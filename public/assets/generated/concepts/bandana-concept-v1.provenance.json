@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Image 1 is the approved art style; image 2 is the real band reference. Draw ONLY John, the rightmost man in image 2. Identity and outfit: dark bandana around forehead, dark sunglasses, short dark beard, stocky powerful build, black leather motorcycle jacket over a plain dark T-shirt, black jeans and dark boots, dark angular V-shaped electric guitar on a shoulder strap. Match image 1's original arcade/comic illustration, adult proportions about six heads tall, strong anatomical shoulders with continuous shoulder-elbow-wrist chains and plausible hands and grips. Do NOT draw the person from image 1; use only that image's drawing style. Full body three-quarter fighting stance facing right. Both boots and every instrument extremity fully visible with 10 percent empty margin. Plain opaque charcoal background with a subtle ground shadow. Detailed fabric, skin, hair and instrument hardware, restrained warm rim light. No writing of any kind: all patches are blank geometric shapes. No logos, lettering, names, watermarks or UI. One person, two arms, two hands, normal anatomy. This is original game art, not a copy of any existing videogame character.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Image 1 is the approved art style; image 2 is the real band reference. Draw ONLY John, the rightmost man in image 2. Identity and outfit: dark bandana around forehead, dark sunglasses, short dark beard, stocky powerful build, black leather motorcycle jacket over a plain dark T-shirt, black jeans and dark boots, dark angular V-shaped electric guitar on a shoulder strap. Match image 1's original arcade/comic illustration, adult proportions about six heads tall, strong anatomical shoulders with continuous shoulder-elbow-wrist chains and plausible hands and grips. Do NOT draw the person from image 1; use only that image's drawing style. Full body three-quarter fighting stance facing right. Both boots and every instrument extremity fully visible with 10 percent empty margin. Plain opaque charcoal background with a subtle ground shadow. Detailed fabric, skin, hair and instrument hardware, restrained warm rim light. No writing of any kind: all patches are blank geometric shapes. No logos, lettering, names, watermarks or UI. One person, two arms, two hands, normal anatomy. This is original game art, not a copy of any existing videogame character.",
+    "seed": 54251,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab680bd/O6-6V3BC57TacacG3bDAC_z2dbqEBd.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/276a18c9affbd16659b21fa7c7e471df7a0af013/public/assets/drunkard-band.jpg"
+    ],
+    "output_format": "png"
+  },
+  "seed": 54251,
+  "requestId": "01a2798d-4e41-7a40-8a66-ab89a511791e",
+  "generatedAt": "2026-12-15T11:54:10.689Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6843b/A2ZEcwzh-CP9HFMfT0_lj_czd6LpHd.png"
+  ],
+  "files": [
+    "bandana-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

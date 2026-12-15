@@ -5,7 +5,7 @@ import { Script } from 'node:vm';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['config', 'animation', 'simulation', 'input', 'save', 'audio', 'renderer', 'main'];
+const modules = ['config', 'animation', 'sprite-data', 'sprites', 'simulation', 'input', 'save', 'audio', 'renderer', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -13,6 +13,13 @@ for (const name of modules) {
   const stripped = source.replace(/^import .+ from '\.\/[^']+';\r?\n/gm, '').replace(/^export /gm, '');
   if (/^import |^export /m.test(stripped)) throw new Error(`Unsupported module syntax in ${name}`);
   javascript += `\n// ${name}\n${stripped}`;
+}
+const acceptedAssets = JSON.parse(await read('generated-assets.json'));
+for (const asset of acceptedAssets.assets) {
+  const relativeUrl = `./${asset.path}`;
+  if (!javascript.includes(JSON.stringify(relativeUrl))) throw new Error(`Generated sprite is not wired: ${asset.id}`);
+  const data = await readFile(resolve(root, asset.path));
+  javascript = javascript.replaceAll(JSON.stringify(relativeUrl), JSON.stringify(`data:image/png;base64,${data.toString('base64')}`));
 }
 new Script(javascript, { filename: 'drunkard-runtime.js' });
 const image = await readFile(resolve(root, 'public/assets/drunkard-band.jpg'));

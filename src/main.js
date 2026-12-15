@@ -4,6 +4,7 @@ import { Input } from './input.js';
 import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
+import { heroSprites } from './sprites.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -37,6 +38,7 @@ let previewClip = 'idle';
 let previewTime = 0;
 let previewPaused = settings.reducedMotion;
 let portraitAccumulator = 0;
+let artworkReady = false;
 
 function persist() {
   if (storage) writeSave(storage, settings, warn);
@@ -144,8 +146,26 @@ function updatePreviewToggle() {
 }
 $('preview-toggle').addEventListener('click', () => { previewPaused = !previewPaused; updatePreviewToggle(); });
 updatePreviewToggle();
+$('start-button').disabled = true;
+$('start-button').textContent = 'LOADING GENERATED ART...';
+document.documentElement.dataset.spriteStatus = 'loading';
+heroSprites.load().then(() => {
+  artworkReady = true;
+  document.documentElement.dataset.spriteStatus = 'ready';
+  $('start-button').disabled = false;
+  $('start-button').textContent = 'HIT THE STAGE ↗';
+  drawPreviews();
+}).catch((error) => {
+  document.documentElement.dataset.spriteStatus = 'error';
+  $('start-button').textContent = 'ARTWORK FAILED / RELOAD';
+  warn(`Generated artwork could not load: ${error.message} Reload the page to retry.`);
+});
 
 function start() {
+  if (!artworkReady) {
+    warn('Generated character artwork is not ready. Wait for loading or reload if it failed.');
+    return;
+  }
   void audio.unlock(settings);
   game = createGame(selectedHero);
   renderer.effects = [];

@@ -1,0 +1,274 @@
+import argparse
+import hashlib
+import json
+import shutil
+import statistics
+from collections import deque
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+
+HEROES = ("denim", "plaid", "beard", "bandana")
+FRAME_NAMES = (
+    "idle-a", "idle-b", "walk-pass-left", "walk-pass-right",
+    "walk-contact-left", "walk-contact-right", "jab-windup", "jab-contact",
+    "cross-contact", "kick-contact", "heavy-windup", "heavy-contact",
+    "jump", "dodge", "hurt", "knockdown",
+)
+CELL = 320
+PIVOT = (160, 300)
+SOURCE_VERSIONS = {"denim": "v3", "plaid": "v2", "beard": "v1", "bandana": "v2"}
+PADDING = 12
+
+
+def remove_matte(source: Image.Image) -> Image.Image:
+    rgba = source.convert("RGBA")
+    result = []
+    for r, g, b, alpha in rgba.get_flattened_data():
+        spill = max(0, min(r, b) - g)
+        if spill > 140 or min(r, b) > 20 and g < min(r, b) * 0.22 and abs(r - b) < 45:
+            result.append((0, 0, 0, 0))
+        elif spill > 28:
+            coverage = 1 - spill / 255
+            result.append((
+                max(0, round((r - spill) / coverage)),
+                min(255, round(g / coverage)),
+                max(0, round((b - spill) / coverage)),
+                round(alpha * coverage),
+            ))
+        else:
+            result.append((r, g, b, alpha))
+    rgba.putdata(result)
+    return rgba
+
+
+def bounds(image: Image.Image) -> tuple[int, int, int, int] | None:
+    return image.getchannel("A").point(lambda value: 255 if value > 32 else 0).getbbox()
+
+def isolate_cell(tile: Image.Image) -> Image.Image:
+    width, height = tile.size
+    alpha = bytearray(value if value >= 32 else 0 for value in tile.getchannel("A").tobytes())
+    visited = bytearray(len(alpha))
+    components = []
+    for start, value in enumerate(alpha):
+        if value <= 32 or visited[start]:
+            continue
+        queue = deque([start])
+        visited[start] = 1
+        component = []
+        touches_edge = False
+        while queue:
+            index = queue.popleft()
+            component.append(index)
+            x, y = index % width, index // width
+            touches_edge = touches_edge or x == 0 or y == 0 or x == width - 1 or y == height - 1
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < width and 0 <= ny < height:
+                    neighbor = ny * width + nx
+                    if alpha[neighbor] > 32 and not visited[neighbor]:
+                        visited[neighbor] = 1
+                        queue.append(neighbor)
+        components.append((component, touches_edge))
+    largest = max((len(component) for component, _ in components), default=0)
+    for component, touches_edge in components:
+        if len(component) <= 24 or touches_edge and len(component) < largest * 0.25:
+            for index in component:
+                alpha[index] = 0
+    tile.putalpha(Image.frombytes("L", tile.size, bytes(alpha)))
+    return tile
+
+
+def load_sheet(source_path: Path, gray: bool = False) -> Image.Image:
+    with Image.open(source_path) as source:
+        source.load()
+        if source.size != (1024, 1024):
+            raise ValueError(f"{source_path.name}: expected a 1024x1024 sheet, got {source.size}")
+        source = source.convert("RGB")
+    if gray:
+        rgba = source.convert("RGBA")
+        ImageDraw.floodfill(rgba, (0, 0), (0, 0, 0, 0), thresh=24)
+        return rgba
+    pixels = source.load()
+    vertical = []
+    horizontal = []
+    for position in range(254, 771):
+        if min(abs(position - boundary) for boundary in (256, 512, 768)) > 2:
+            continue
+        if sum(max(pixels[position, y]) < 90 for y in range(1024)) > 819:
+            vertical.append(position)
+        if sum(max(pixels[x, position]) < 90 for x in range(1024)) > 819:
+            horizontal.append(position)
+    original = source.copy().load()
+    is_matte = lambda color: min(color[0], color[2]) - color[1] > 140
+    for x in vertical:
+        for y in range(1024):
+            if is_matte(original[max(0, x - 5), y]) and is_matte(original[min(1023, x + 5), y]):
+                pixels[x, y] = (255, 0, 255)
+    for y in horizontal:
+        for x in range(1024):
+            if is_matte(original[x, max(0, y - 5)]) and is_matte(original[x, min(1023, y + 5)]):
+                pixels[x, y] = (255, 0, 255)
+    return remove_matte(source)
+
+
+def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, shared_legs: tuple[int, ...] = ()) -> tuple[Image.Image, dict]:
+    source = load_sheet(source_path)
+    gray_sources = {}
+    for index, path in (overrides or {}).items():
+        gray_sources[index] = load_sheet(path, gray=True)
+    tiles = []
+    boxes = []
+    for index, name in enumerate(FRAME_NAMES):
+        x, y = index % 4 * 256, index // 4 * 256
+        sheet = gray_sources.get(index, source)
+        tile = isolate_cell(sheet.crop((x - PADDING, y - PADDING, x + 256 + PADDING, y + 256 + PADDING)))
+        box = bounds(tile)
+        if box is None:
+            raise ValueError(f"{source_path.name}/{name}: empty sprite")
+        size = 256 + PADDING * 2
+        if min(box[0], box[1], size - box[2], size - box[3]) < 1:
+            raise ValueError(f"{source_path.name}/{name}: artwork touches a cell edge: {box}")
+        if (box[2] - box[0]) * (box[3] - box[1]) < 600:
+            raise ValueError(f"{source_path.name}/{name}: implausibly small sprite")
+        tiles.append(tile)
+        boxes.append(box)
+    standing_height = statistics.median(boxes[i][3] - boxes[i][1] for i in range(6))
+    scale = 220 / standing_height
+    for box in boxes:
+        half_span = max(abs(box[0] - 128 - PADDING), abs(box[2] - 128 - PADDING))
+        scale = min(scale, 150 / max(1, half_span), 288 / (box[3] - box[1]))
+    if standing_height * scale < 175:
+        raise ValueError(f"{source_path.name}: frame layout forces unreadably small runtime art")
+    atlas = Image.new("RGBA", (CELL * 4, CELL * 4), (0, 0, 0, 0))
+    frames = []
+    rendered_frames = []
+    for index, (tile, box) in enumerate(zip(tiles, boxes)):
+        size = round((256 + PADDING * 2) * scale)
+        scaled = tile.resize((size, size), Image.Resampling.LANCZOS)
+        frame = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
+        offset = (round(PIVOT[0] - (128 + PADDING) * scale), round(PIVOT[1] - box[3] * scale))
+        frame.alpha_composite(scaled, offset)
+        alpha = frame.getchannel("A").point(lambda value: 0 if value < 8 else value)
+        frame.putalpha(alpha)
+        frame_box = bounds(frame)
+        if frame_box is None or min(frame_box[0], frame_box[1], CELL - frame_box[2], CELL - frame_box[3]) < 8:
+            raise ValueError(f"{source_path.name}/{FRAME_NAMES[index]}: normalized frame clips: {frame_box}")
+        if abs(frame_box[3] - PIVOT[1]) > 3:
+            raise ValueError(f"{source_path.name}/{FRAME_NAMES[index]}: inconsistent baseline")
+        atlas.alpha_composite(frame, (index % 4 * CELL, index // 4 * CELL))
+        rendered_frames.append(frame)
+        frames.append({"name": FRAME_NAMES[index], "index": index, "contentBox": list(frame_box)})
+    for index in shared_legs:
+        frame = rendered_frames[index]
+        lower_body = isolate_cell(rendered_frames[0].crop((0, 204, CELL, CELL)))
+        frame.paste((0, 0, 0, 0), (0, 204, CELL, CELL))
+        frame.alpha_composite(lower_body, (0, 204))
+        frames[index]["contentBox"] = list(bounds(frame))
+        atlas.paste(frame, (index % 4 * CELL, index // 4 * CELL))
+    return atlas, {
+        "cell": CELL, "columns": 4, "rows": 4, "pivot": list(PIVOT),
+        "scale": scale, "standingHeight": standing_height * scale, "frames": frames,
+    }
+
+
+def write_json(path: Path, value: dict) -> None:
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+def preserve_source(source: Path, target: Path) -> None:
+    if source.resolve() != target.resolve():
+        shutil.copy2(source, target)
+
+
+def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) -> dict:
+    source_path = source_dir / f"{hero}-atlas-{version}.png"
+    provenance_path = source_path.with_suffix(".provenance.json")
+    provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    if not provenance.get("requestId") or provenance.get("provider") != "fal":
+        raise ValueError(f"{hero}: source has no valid generation provenance")
+    overrides = {12: source_dir / "denim-atlas-v2.png", 14: source_dir / "denim-atlas-v2.png"} if hero == "denim" else {}
+    shared_legs = (8, 10, 11) if hero == "plaid" else ()
+    atlas, metadata = process_sheet(source_path, overrides, shared_legs)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    source_output = output_dir / "sources"
+    source_output.mkdir(exist_ok=True)
+    preserve_source(source_path, source_output / source_path.name)
+    preserve_source(provenance_path, source_output / provenance_path.name)
+    additional_sources = []
+    for extra in sorted(set(overrides.values())):
+        extra_provenance = extra.with_suffix(".provenance.json")
+        preserve_source(extra, source_output / extra.name)
+        preserve_source(extra_provenance, source_output / extra_provenance.name)
+        additional_sources.append(json.loads(extra_provenance.read_text(encoding="utf-8")))
+    atlas_path = output_dir / f"{hero}-sprites.png"
+    atlas.save(atlas_path, optimize=True, compress_level=9)
+    digest = hashlib.sha256(atlas_path.read_bytes()).hexdigest()
+    derived = {
+        **provenance,
+        "files": [atlas_path.name],
+        "sourceFile": f"sources/{source_path.name}",
+        "sourceSha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "sha256": digest,
+        "additionalSources": additional_sources,
+        "frameSourceOverrides": {str(index): path.name for index, path in overrides.items()},
+        "sharedLowerBodyFrames": list(shared_legs),
+        "transformations": [
+            "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+            "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+            "Normalize all sixteen frames with one uniform scale per hero.",
+            "Align feet to shared baseline and preserve horizontal cell registration.",
+            "Pack sixteen real RGBA frames into a 4x4 atlas; no new anatomy is painted.",
+            "For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion.",
+        ],
+        "sprite": metadata,
+    }
+    write_json(atlas_path.with_suffix(".provenance.json"), derived)
+    write_json(output_dir / f"{hero}-sprites.json", metadata)
+    return {
+        "id": f"{hero}-sprites",
+        "path": f"public/assets/generated/{atlas_path.name}",
+        "background_policy": "transparent",
+        "corner_alpha_policy": "all-zero",
+        "provenance": f"public/assets/generated/{hero}-sprites.provenance.json",
+        "source_size": {"width": CELL * 4, "height": CELL * 4},
+        "integration": {
+            "display_size": {"width": CELL, "height": CELL},
+            "physics_role": "decorative",
+            "anchor": {"x": PIVOT[0], "y": PIVOT[1]},
+            "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement.",
+        },
+        "sprite": metadata,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Validate and process generated 4x4 hero sheets. Requires Pillow.")
+    parser.add_argument("--source-dir", type=Path, required=True)
+    parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--version")
+    parser.add_argument("--hero", choices=HEROES)
+    args = parser.parse_args()
+    heroes = (args.hero,) if args.hero else HEROES
+    output = args.project / "public" / "assets" / "generated"
+    assets = [process_hero(hero, args.source_dir, output, args.version or SOURCE_VERSIONS[hero]) for hero in heroes]
+    manifest_path = args.project / "generated-assets.json"
+    existing = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"version": 1, "assets": []}
+    replaced = {asset["id"] for asset in assets}
+    existing["assets"] = [asset for asset in existing["assets"] if asset["id"] not in replaced] + assets
+    write_json(manifest_path, existing)
+    runtime = {}
+    for asset in existing["assets"]:
+        hero = asset["id"].removesuffix("-sprites")
+        if hero in HEROES:
+            runtime[hero] = {"url": f"./{asset['path']}", **asset["sprite"]}
+    if set(runtime) == set(HEROES):
+        source = "// Generated by tools/process-sprites.py; edit source art or the processor instead.\n"
+        source += "export const SPRITE_DATA = " + json.dumps(runtime, indent=2) + ";\n"
+        (args.project / "src" / "sprite-data.js").write_text(source, encoding="utf-8")
+    for asset in assets:
+        print(f"PASS {asset['id']}: 16 RGBA frames; standing height {asset['sprite']['standingHeight']:.1f}; shared baseline {PIVOT[1]}")
+
+
+if __name__ == "__main__":
+    main()

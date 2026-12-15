@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Image 1 is the approved art style; image 2 is the real band reference. Draw ONLY Savvas, the third man from the left, the tall bassist in the middle-right in image 2. Identity and outfit: bald head, very long full dark beard reaching the chest, tall broad strong build, sleeveless black leather vest, black trousers and black boots, dark angular long-neck four-string electric bass on a strap, visible bare forearms; no sunglasses and no bandana. Match image 1's original arcade/comic illustration, adult proportions about six heads tall, strong anatomical shoulders with continuous shoulder-elbow-wrist chains and plausible hands and grips. Do NOT draw the person from image 1; use only that image's drawing style. Full body three-quarter fighting stance facing right. Both boots and every instrument extremity fully visible with 10 percent empty margin. Plain opaque charcoal background with a subtle ground shadow. Detailed fabric, skin, hair and instrument hardware, restrained warm rim light. No writing of any kind: all patches are blank geometric shapes. No logos, lettering, names, watermarks or UI. One person, two arms, two hands, normal anatomy. This is original game art, not a copy of any existing videogame character.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Image 1 is the approved art style; image 2 is the real band reference. Draw ONLY Savvas, the third man from the left, the tall bassist in the middle-right in image 2. Identity and outfit: bald head, very long full dark beard reaching the chest, tall broad strong build, sleeveless black leather vest, black trousers and black boots, dark angular long-neck four-string electric bass on a strap, visible bare forearms; no sunglasses and no bandana. Match image 1's original arcade/comic illustration, adult proportions about six heads tall, strong anatomical shoulders with continuous shoulder-elbow-wrist chains and plausible hands and grips. Do NOT draw the person from image 1; use only that image's drawing style. Full body three-quarter fighting stance facing right. Both boots and every instrument extremity fully visible with 10 percent empty margin. Plain opaque charcoal background with a subtle ground shadow. Detailed fabric, skin, hair and instrument hardware, restrained warm rim light. No writing of any kind: all patches are blank geometric shapes. No logos, lettering, names, watermarks or UI. One person, two arms, two hands, normal anatomy. This is original game art, not a copy of any existing videogame character.",
+    "seed": 54250,
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab680bd/O6-6V3BC57TacacG3bDAC_z2dbqEBd.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/276a18c9affbd16659b21fa7c7e471df7a0af013/public/assets/drunkard-band.jpg"
+    ],
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 54250,
+  "requestId": "01a2798d-4e49-7430-af02-f459a465fcd2",
+  "generatedAt": "2026-12-15T11:54:10.689Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6843b/wxx2kYAHUgj8bHx-c-yEE_YcsEcWuB.png"
+  ],
+  "files": [
+    "beard-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

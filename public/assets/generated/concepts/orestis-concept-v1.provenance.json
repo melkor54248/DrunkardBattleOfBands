@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original full-body character concept for Orestis, a heavy-metal guitarist hero in the game Drunkard: Battle of the Bands. Orestis is the leftmost man in the authorized band reference photo: short dark hair, short dark beard, light sleeveless denim vest with small original graphic patches over a black T-shirt, worn blue jeans, dark boots, and a dark double-cutaway electric guitar on a shoulder strap. Match those identity and clothing cues without copying any third-party band logos. Grounded adult proportions, approximately six heads tall, strong but believable anatomy, broad shoulders, bold outlined arcade illustration, detailed denim seams and instrument hardware, restrained charcoal and warm rose accents. A readable three-quarter fighting stance facing right, both feet fully visible. Both upper arms visibly originate at the shoulder sockets; continuous shoulder-elbow-wrist anatomy, naturally bending elbows. Left hand convincingly frets the guitar neck and right hand rests by the strings; five-finger hands with natural thumbs, no floating grips, no disconnected limbs or extra digits. Keep the face and both hands readable rather than hidden behind the guitar. Classic late-1980s/early-1990s belt-scrolling arcade energy, but entirely original artwork: do not copy Final Fight characters, sprites, logos, poses, or backgrounds. One character only, centered on a simple opaque charcoal studio background, soft ground shadow, even readable lighting, generous safe margin around the entire character and guitar. No text, labels, frame grid, watermark, UI, or sprite sheet. This is concept art for review, not animation-ready production art.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original full-body character concept for Orestis, a heavy-metal guitarist hero in the game Drunkard: Battle of the Bands. Orestis is the leftmost man in the authorized band reference photo: short dark hair, short dark beard, light sleeveless denim vest with small original graphic patches over a black T-shirt, worn blue jeans, dark boots, and a dark double-cutaway electric guitar on a shoulder strap. Match those identity and clothing cues without copying any third-party band logos. Grounded adult proportions, approximately six heads tall, strong but believable anatomy, broad shoulders, bold outlined arcade illustration, detailed denim seams and instrument hardware, restrained charcoal and warm rose accents. A readable three-quarter fighting stance facing right, both feet fully visible. Both upper arms visibly originate at the shoulder sockets; continuous shoulder-elbow-wrist anatomy, naturally bending elbows. Left hand convincingly frets the guitar neck and right hand rests by the strings; five-finger hands with natural thumbs, no floating grips, no disconnected limbs or extra digits. Keep the face and both hands readable rather than hidden behind the guitar. Classic late-1980s/early-1990s belt-scrolling arcade energy, but entirely original artwork: do not copy Final Fight characters, sprites, logos, poses, or backgrounds. One character only, centered on a simple opaque charcoal studio background, soft ground shadow, even readable lighting, generous safe margin around the entire character and guitar. No text, labels, frame grid, watermark, UI, or sprite sheet. This is concept art for review, not animation-ready production art.",
+    "seed": 54248,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/276a18c9affbd16659b21fa7c7e471df7a0af013/public/assets/drunkard-band.jpg"
+    ],
+    "aspect_ratio": "1:1",
+    "output_format": "png",
+    "resolution": "1K"
+  },
+  "seed": 54248,
+  "requestId": "01a27904-e54d-7e71-abc1-ea64355bb455",
+  "generatedAt": "2026-12-15T09:25:07.657Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab680bd/O6-6V3BC57TacacG3bDAC_z2dbqEBd.png"
+  ],
+  "files": [
+    "orestis-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

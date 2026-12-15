@@ -1,5 +1,6 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT, MOVES } from './animation.js';
+import { heroSprites, drawHeroSprite } from './sprites.js';
 
 function blend(a, b, amount) {
   return `color-mix(in srgb, ${a} ${100 - amount}%, ${b} ${amount}%)`;
@@ -296,6 +297,22 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
       }
       if (actor.invulnerable > 1 || actor.overdrive > 0) glow(ctx, actor.x, actor.y - 90, 130, actor.overdrive > 0 ? c.success : c.link, 0.25);
     }
+  }
+  if (hero && heroSprites.state === 'ready') {
+    drawHeroSprite(ctx, actor, time, scale, portrait);
+    if (!portrait && pose.trail > 0.1) {
+      ctx.save();
+      ctx.translate(actor.x, actor.y);
+      ctx.scale(actor.facing || 1, 1);
+      ctx.globalAlpha = pose.trail * 0.55;
+      const bassSlam = actor.id === 'beard' && pose.state === 'heavy';
+      ctx.beginPath();
+      ctx.ellipse(bassSlam ? 75 : 40, bassSlam ? -35 : -125, bassSlam ? 65 : 90,
+        bassSlam ? 28 : 50, 0, -1.2, 1.2);
+      ctx.strokeStyle = accent; ctx.lineWidth = 5; ctx.stroke();
+      ctx.restore();
+    }
+    return;
   }
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -778,8 +795,13 @@ export function drawHeroPortrait(canvas, heroId, clip = 'idle', time = 0) {
   text(ctx, 'D/R', 130, 190, 140, accent, 'center');
   ctx.restore();
   glow(ctx, 130, 80, 160, accent, 0.25);
-  const frame = portraitFrame(previewActor(hero, clip, time), clip, time);
-  drawFighter(ctx, frame.actor, c, time, true, true, false, frame.scale);
+  const actor = previewActor(hero, clip, time);
+  if (heroSprites.state === 'ready') {
+    drawHeroSprite(ctx, actor, time, 1, true);
+  } else {
+    const frame = portraitFrame(actor, clip, time);
+    drawFighter(ctx, frame.actor, c, time, true, true, false, frame.scale);
+  }
   ctx.fillStyle = c.ink; ctx.fillRect(0, 290, 260, 20);
   text(ctx, hero.nickname, 130, 304, 9, accent, 'center', 'Consolas');
 }

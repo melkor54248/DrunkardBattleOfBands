@@ -51,7 +51,26 @@ high-DPI selection portraits, and photo-cropped HUD portraits.
 Each hero has a different special-callout name; all use the same radial Mosh
 mechanic, scaled by the hero's damage.
 
-### Version 1.2 sprite and animation pass
+### Version 1.3 generated characters and animation
+
+All four playable members now use generated raster artwork rather than the
+procedural fighter drawings. Each hero has a real-alpha 4x4 atlas with 16 authored
+poses for breathing, a four-pose walk cycle, jab/cross/kick, heavy attacks, jump,
+dodge, recoil, and knockdown. These are limited-frame arcade animations, not
+motion-capture or individually generated 60-fps sequences.
+
+The generated concepts, selected source sheets, processing records, and provider
+request IDs are preserved under [public/assets/generated/](public/assets/generated/).
+The latest batch used balanced Nano Banana 2 generation: 12 image requests
+(including repairs), approximately **$0.96** at the verified $0.08 image price,
+within the authorized $1.00 cap. The earlier Orestis concept was a separate request.
+No key or paid AI connection is needed to play, test, build, or deploy the game.
+
+Artwork loads before starting a run. A missing or malformed atlas shows an
+explicit warning and disables start rather than silently reverting the game
+to old character art. The offline release embeds all four atlases.
+
+### Animation timing
 
 Version 1.2 uses adult-proportioned original arcade illustrations,
 with a jab/cross/kick combo, overhead instrument swings, planted walking cycles,
@@ -72,7 +91,7 @@ locally alone does not publish a new version.
 |---|---|---|
 | Move across belt / depth | WASD or arrows | Direction buttons |
 | Three-hit combo | J, hold or tap | STRIKE |
-| Heavy instrument swing | K | HEAVY |
+| Heavy instrument strike / bass slam | K | HEAVY |
 | Jump / airborne strike | Space, then attack | JUMP, then STRIKE |
 | Invulnerable dodge | L + direction | DODGE + direction |
 | Mosh crowd clear | E at 100 Hype | MOSH |
@@ -130,9 +149,24 @@ npm run preview
 ```
 
 The build produces a single offline HTML file, including the user-supplied photo,
-CSS, JavaScript, and procedural assets. Preview serves that release at
+CSS, JavaScript, generated hero atlases, and procedural stage/audio assets. Preview serves that release at
 <http://127.0.0.1:5197>. Build output is ignored by Git and can be regenerated.
 The scaffold's root test runner does not run this game's independent test suite.
+
+`npm run validate:assets` checks the actual PNG pixels, alpha, frame bounds,
+ground baseline, provenance hashes, memory limits, clip selection, and loader
+failures. The ordinary `npm test` includes these checks.
+
+Optional art-authoring tools use Python 3.10+ and Pillow 12.1.1:
+
+```powershell
+python -m pip install -r tools\requirements-art.txt
+python tools\process-sprites.py --source-dir public\assets\generated\sources --project .
+python -m unittest discover -s tools -p test_process_sprites.py
+```
+
+The processor reproduces the checked-in atlases and generated runtime metadata
+from the preserved provider outputs. It performs no network calls or paid generation.
 
 ## Public deployment
 
@@ -161,9 +195,18 @@ drunkard/
   package.json
   index.html
   public/assets/drunkard-band.jpg
+  public/assets/generated/
+    *-sprites.png
+    *-sprites.json
+    *-sprites.provenance.json
+    concepts/
+    sources/
+  generated-assets.json
   src/
     config.js
     animation.js
+    sprite-data.js                 (generated)
+    sprites.js
     simulation.js
     input.js
     renderer.js
@@ -173,17 +216,22 @@ drunkard/
     style.css
   tests/game.test.js
   tests/animation.test.js
+  tests/sprites.test.js
   tools/build.js
   tools/server.js
+  tools/process-sprites.py
+  tools/test_process_sprites.py
+  tools/requirements-art.txt
   dist/index.html                 (generated)
 ```
 
 ## Art, audio, and replacement
 
 The supplied band photograph is included unchanged; the read-only original was
-not edited. Rival performers, illustrated fighters, stage, instruments,
-lighting, sparks, riffs, and sound cues are original procedural game art. No paid asset
-generation ran. No real band's recordings are included.
+not edited. Hero artwork was generated through fal.ai with the user's authorization
+and then processed into RGBA animation atlases. Opponents, venues, lighting and
+effects remain procedural Canvas art; music and sound cues remain Web Audio
+synthesis. No real band's recordings are included.
 
 Visual contracts live in [src/renderer.js](src/renderer.js): `drawFighter`
 renders an actor with ground-contact origin `(x,y)`, facing, pose, and jump
@@ -191,13 +239,17 @@ height. Preserve that origin, the roughly 80x220 logical-pixel standing fighter 
 depth sorting, telegraphs, and collision rules when replacing art. The four
 hero IDs and appearance traits live in [src/config.js](src/config.js).
 The main-menu photo can be replaced at the same JPEG path and rebuilt.
+Hero frame selection/loading is owned by [src/sprites.js](src/sprites.js), with
+generated layout metadata in [src/sprite-data.js](src/sprite-data.js).
+Keep the 320x320 cell, `(160,300)` ground pivot, and 16-frame semantic order when
+replacing atlases. Source pixels and runtime collision logic are independent.
 
 Audio contracts live in [src/audio.js](src/audio.js): retain `unlock`, `apply`,
 `tick`, and `play(type)` when replacing synthesis with recordings. Keep
 master/music/effects buses, gesture unlock, pause handling, and persisted levels.
-Replacing procedural fighter art or sound requires updating these presentation
-modules; simply dropping an unreferenced PNG or WAV into the folder will not
-change the game.
+Replacing audio requires updating its presentation module. Generated hero art
+uses the registered atlas paths; run the processor and rebuild after changing
+source sheets. An unreferenced PNG or WAV does not change the game.
 
 For generated production art/audio, `/generate-assets` can generate and integrate
 replacements when `FAL_KEY` is configured. Review costs and authorize generation

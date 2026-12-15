@@ -1,0 +1,217 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of the exact hero in the reference image: John, dark bandana around forehead, dark sunglasses, short dark beard, stocky powerful build, black leather motorcycle jacket over a plain dark T-shirt, black jeans and dark boots, dark angular V-shaped electric guitar on a shoulder strap.\r\nMatch the reference's face, adult body proportions, outfit, colors, inked comic shading and instrument. Original arcade beat-em-up artwork. SAME identity, same full-body scale, same three-quarter RIGHT-FACING view in EVERY cell.\r\nThe output is exactly 1024 by 1024 pixels containing EXACTLY SIXTEEN separate complete character drawings, arranged in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS. Each cell is 256 by 256 pixels. Every pose must fit wholly inside its own cell with at least 12 pixels clear margin. Do not span cells. No labels, no numbers, no lettering, no logos, no grid/border lines.\r\nBACKGROUND: pure uniform bright MAGENTA RGB(255,0,255) everywhere outside the figures, including between arms, between legs and between the figure and its instrument. This is a chroma-key source. NO checkerboard, NO ground plane, NO shadows, NO light glow, NO magenta/pink clothing or details.\r\nAll standing poses have boots on the same baseline 220 pixels down their own cell, pelvis centered horizontally. Keep figure height about 176 pixels, leaving at least 24 EMPTY pixels above and below each figure. Kneeling and prone poses retain natural scale: do NOT enlarge them to fill their cell. Keep every limb and instrument inside the cell. Hands grip the actual neck/body/sticks; arms visibly join shoulder sockets. Exactly two arms and two legs. The guitar/bass or both drumsticks MUST remain visible in ALL sixteen cells, including idle, walking, punching, jumping, hurt, and lying down. Never make the instrument disappear.\r\nRead this pose list left to right, then top to bottom:\r\nROW 1: (1) neutral fighting stance with instrument; (2) distinct relaxed breathing stance; (3) walking passing pose with LEFT knee advancing; (4) walking passing pose with RIGHT knee advancing.\r\nROW 2: (5) walking left heel planted, right leg back; (6) walking right heel planted, left leg back; (7) obvious compact punch anticipation, front fist drawn back; (8) fully extended front-hand jab contact toward the RIGHT.\r\nROW 3: (9) rear-hand cross punch contact toward the RIGHT, torso twisted and connected shoulder; (10) powerful horizontal front kick toward the RIGHT with the other boot planted, instrument braced close; (11) overhead heavy-attack anticipation, guitar/bass or sticks physically lifted ABOVE THE HEAD in both hands; (12) heavy-attack CONTACT with that instrument swung horizontally FORWARD TOWARD THE RIGHT, not still above the head and not merely a raised fist.\r\nROW 4: (13) airborne jump with both knees tucked; (14) low forward dodge crouch; (15) hurt recoil leaning back with arms reacting; (16) defeated body LYING HORIZONTALLY on the ground, full body and instrument visible at natural scale.\r\nFor a guitarist/bassist the instrument stays on its strap when one hand punches. For Sakis, use drumsticks only and keep them connected to his palms. All outfit patches are plain shapes without writing.\r\nThis must be a usable sprite-sheet grid of sixteen DIFFERENT poses, not a character poster, not repeated identical standing figures, not a storyboard.\nImage 2 is a draft sheet to REPAIR. Preserve its identity and distinct poses but SHRINK all drawings to 176 pixels standing height inside each 256-pixel cell. Leave wide pure magenta gutters. Remove ALL grid lines. Restore any missing guitar/bass/sticks. Redraw any cropped boots, hands, or instruments completely. Both heavy-attack frames must lift then strike WITH the actual instrument. Deliver the corrected whole 4x4 sheet, not a crop.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of the exact hero in the reference image: John, dark bandana around forehead, dark sunglasses, short dark beard, stocky powerful build, black leather motorcycle jacket over a plain dark T-shirt, black jeans and dark boots, dark angular V-shaped electric guitar on a shoulder strap.\r\nMatch the reference's face, adult body proportions, outfit, colors, inked comic shading and instrument. Original arcade beat-em-up artwork. SAME identity, same full-body scale, same three-quarter RIGHT-FACING view in EVERY cell.\r\nThe output is exactly 1024 by 1024 pixels containing EXACTLY SIXTEEN separate complete character drawings, arranged in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS. Each cell is 256 by 256 pixels. Every pose must fit wholly inside its own cell with at least 12 pixels clear margin. Do not span cells. No labels, no numbers, no lettering, no logos, no grid/border lines.\r\nBACKGROUND: pure uniform bright MAGENTA RGB(255,0,255) everywhere outside the figures, including between arms, between legs and between the figure and its instrument. This is a chroma-key source. NO checkerboard, NO ground plane, NO shadows, NO light glow, NO magenta/pink clothing or details.\r\nAll standing poses have boots on the same baseline 220 pixels down their own cell, pelvis centered horizontally. Keep figure height about 176 pixels, leaving at least 24 EMPTY pixels above and below each figure. Kneeling and prone poses retain natural scale: do NOT enlarge them to fill their cell. Keep every limb and instrument inside the cell. Hands grip the actual neck/body/sticks; arms visibly join shoulder sockets. Exactly two arms and two legs. The guitar/bass or both drumsticks MUST remain visible in ALL sixteen cells, including idle, walking, punching, jumping, hurt, and lying down. Never make the instrument disappear.\r\nRead this pose list left to right, then top to bottom:\r\nROW 1: (1) neutral fighting stance with instrument; (2) distinct relaxed breathing stance; (3) walking passing pose with LEFT knee advancing; (4) walking passing pose with RIGHT knee advancing.\r\nROW 2: (5) walking left heel planted, right leg back; (6) walking right heel planted, left leg back; (7) obvious compact punch anticipation, front fist drawn back; (8) fully extended front-hand jab contact toward the RIGHT.\r\nROW 3: (9) rear-hand cross punch contact toward the RIGHT, torso twisted and connected shoulder; (10) powerful horizontal front kick toward the RIGHT with the other boot planted, instrument braced close; (11) overhead heavy-attack anticipation, guitar/bass or sticks physically lifted ABOVE THE HEAD in both hands; (12) heavy-attack CONTACT with that instrument swung horizontally FORWARD TOWARD THE RIGHT, not still above the head and not merely a raised fist.\r\nROW 4: (13) airborne jump with both knees tucked; (14) low forward dodge crouch; (15) hurt recoil leaning back with arms reacting; (16) defeated body LYING HORIZONTALLY on the ground, full body and instrument visible at natural scale.\r\nFor a guitarist/bassist the instrument stays on its strap when one hand punches. For Sakis, use drumsticks only and keep them connected to his palms. All outfit patches are plain shapes without writing.\r\nThis must be a usable sprite-sheet grid of sixteen DIFFERENT poses, not a character poster, not repeated identical standing figures, not a storyboard.\nImage 2 is a draft sheet to REPAIR. Preserve its identity and distinct poses but SHRINK all drawings to 176 pixels standing height inside each 256-pixel cell. Leave wide pure magenta gutters. Remove ALL grid lines. Restore any missing guitar/bass/sticks. Redraw any cropped boots, hands, or instruments completely. Both heavy-attack frames must lift then strike WITH the actual instrument. Deliver the corrected whole 4x4 sheet, not a crop.",
+    "seed": 54251,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6843b/A2ZEcwzh-CP9HFMfT0_lj_czd6LpHd.png",
+      "https://v3b.fal.media/files/b/0ab68441/Pw_HmYAPD7Dk8CWsvaCt3_bIkwhsTg.png"
+    ],
+    "output_format": "png"
+  },
+  "seed": 54251,
+  "requestId": "01a27992-a6a2-7892-9e43-cba6d0759d49",
+  "generatedAt": "2026-12-15T12:00:00.919Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6845e/CFJyNgcdFrn0lId_A9BVq_1sCmutb4.png"
+  ],
+  "files": [
+    "bandana-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/bandana-atlas-v2.png",
+  "sourceSha256": "b34a882a824702417563106c676eaa86bbb8a3b8ef0072f8e4f70e0f67761891",
+  "sha256": "ae9b8c35e1f6224ee3ee44c3ccaf3a0b7c1a5027aa61f6bc5328dc9fdb195cb8",
+  "additionalSources": [],
+  "frameSourceOverrides": {},
+  "sharedLowerBodyFrames": [],
+  "transformations": [
+    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+    "Normalize all sixteen frames with one uniform scale per hero.",
+    "Align feet to shared baseline and preserve horizontal cell registration.",
+    "Pack sixteen real RGBA frames into a 4x4 atlas; no new anatomy is painted.",
+    "For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion."
+  ],
+  "sprite": {
+    "cell": 320,
+    "columns": 4,
+    "rows": 4,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9503239740820735,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          86,
+          77,
+          244,
+          300
+        ]
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          81,
+          75,
+          240,
+          300
+        ]
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          98,
+          80,
+          259,
+          300
+        ]
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          94,
+          79,
+          254,
+          300
+        ]
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          86,
+          81,
+          245,
+          300
+        ]
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          85,
+          80,
+          244,
+          300
+        ]
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          81,
+          80,
+          243,
+          300
+        ]
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          74,
+          81,
+          248,
+          300
+        ]
+      },
+      {
+        "name": "cross-contact",
+        "index": 8,
+        "contentBox": [
+          76,
+          86,
+          246,
+          300
+        ]
+      },
+      {
+        "name": "kick-contact",
+        "index": 9,
+        "contentBox": [
+          70,
+          86,
+          263,
+          300
+        ]
+      },
+      {
+        "name": "heavy-windup",
+        "index": 10,
+        "contentBox": [
+          80,
+          54,
+          236,
+          300
+        ]
+      },
+      {
+        "name": "heavy-contact",
+        "index": 11,
+        "contentBox": [
+          83,
+          61,
+          216,
+          300
+        ]
+      },
+      {
+        "name": "jump",
+        "index": 12,
+        "contentBox": [
+          89,
+          117,
+          252,
+          300
+        ]
+      },
+      {
+        "name": "dodge",
+        "index": 13,
+        "contentBox": [
+          66,
+          59,
+          271,
+          300
+        ]
+      },
+      {
+        "name": "hurt",
+        "index": 14,
+        "contentBox": [
+          80,
+          85,
+          240,
+          300
+        ]
+      },
+      {
+        "name": "knockdown",
+        "index": 15,
+        "contentBox": [
+          45,
+          168,
+          277,
+          300
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "cell": 320,
+  "columns": 4,
+  "rows": 4,
+  "pivot": [
+    160,
+    300
+  ],
+  "scale": 0.9482758620689655,
+  "standingHeight": 220.0,
+  "frames": [
+    {
+      "name": "idle-a",
+      "index": 0,
+      "contentBox": [
+        103,
+        80,
+        244,
+        301
+      ]
+    },
+    {
+      "name": "idle-b",
+      "index": 1,
+      "contentBox": [
+        103,
+        75,
+        238,
+        301
+      ]
+    },
+    {
+      "name": "walk-pass-left",
+      "index": 2,
+      "contentBox": [
+        101,
+        80,
+        234,
+        301
+      ]
+    },
+    {
+      "name": "walk-pass-right",
+      "index": 3,
+      "contentBox": [
+        101,
+        80,
+        230,
+        301
+      ]
+    },
+    {
+      "name": "walk-contact-left",
+      "index": 4,
+      "contentBox": [
+        103,
+        81,
+        231,
+        301
+      ]
+    },
+    {
+      "name": "walk-contact-right",
+      "index": 5,
+      "contentBox": [
+        101,
+        78,
+        243,
+        301
+      ]
+    },
+    {
+      "name": "jab-windup",
+      "index": 6,
+      "contentBox": [
+        86,
+        88,
+        230,
+        301
+      ]
+    },
+    {
+      "name": "jab-contact",
+      "index": 7,
+      "contentBox": [
+        83,
+        85,
+        260,
+        301
+      ]
+    },
+    {
+      "name": "cross-contact",
+      "index": 8,
+      "contentBox": [
+        103,
+        92,
+        259,
+        301
+      ]
+    },
+    {
+      "name": "kick-contact",
+      "index": 9,
+      "contentBox": [
+        73,
+        81,
+        269,
+        301
+      ]
+    },
+    {
+      "name": "heavy-windup",
+      "index": 10,
+      "contentBox": [
+        96,
+        64,
+        232,
+        301
+      ]
+    },
+    {
+      "name": "heavy-contact",
+      "index": 11,
+      "contentBox": [
+        97,
+        66,
+        261,
+        301
+      ]
+    },
+    {
+      "name": "jump",
+      "index": 12,
+      "contentBox": [
+        80,
+        109,
+        255,
+        301
+      ]
+    },
+    {
+      "name": "dodge",
+      "index": 13,
+      "contentBox": [
+        71,
+        122,
+        267,
+        300
+      ]
+    },
+    {
+      "name": "hurt",
+      "index": 14,
+      "contentBox": [
+        83,
+        90,
+        251,
+        301
+      ]
+    },
+    {
+      "name": "knockdown",
+      "index": 15,
+      "contentBox": [
+        41,
+        201,
+        271,
+        301
+      ]
+    }
+  ]
+}

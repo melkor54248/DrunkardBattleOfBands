@@ -25,7 +25,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 |---|---|---|
 | C1 | Belt movement | WASD/arrows move horizontally and in depth; speed is normalized diagonally. Fighters only hit opponents in their depth lane. |
 | C2 | Combo | J chains a jab, cross, and kick while held or tapped; the kick has extra damage and knockback. Contact occurs at 50/50/70 ms, with 240/260/340 ms total durations. Facing commits until recovery. Jumping adds damage. |
-| C3 | Heavy | K winds up and swings the instrument in a wider, slower arc; contact at 140 ms, recovery completes at 580 ms. It hits multiple enemies and knocks them back. Dodging or taking damage before contact cancels the pending blow. |
+| C3 | Heavy | K winds up an instrument-powered heavy strike; contact at 140 ms, recovery completes at 580 ms. Guitarists swing, Sakis strikes with sticks, and Savvas calls a forward bass slam. It hits multiple enemies and knocks them back. Dodging or taking damage before contact cancels the pending blow. |
 | C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
 | C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E starts a radial Mosh blast with contact at 100 ms and 700 ms total duration; it knocks back nearby enemies and grants brief invulnerability. |
 | C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
@@ -38,6 +38,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
 | C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
+| C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 
 ### Ally abilities
 
@@ -96,13 +97,24 @@ K.O. previews, with a pause control. Reduced motion starts previews paused.
 Preview framing fits long weapon arcs and falling bodies inside each card;
 gameplay world scale and collision envelopes do not change between moves.
 
+Version 1.3 replaces playable hero drawing with original photo-referenced
+generated raster poses, cleaned and assembled into transparent 4x4 atlases.
+Each member has two idle poses, four walking poses, jab anticipation/contact,
+cross contact, kick, heavy anticipation/contact, jump, dodge, recoil, and K.O.
+The source poses are limited-frame arcade animation, not continuously generated
+motion. Specials reuse the heavy poses with the existing Mosh effects. Savvas's
+heavy poses are a bass-powered fist/slam gesture with a forward sonic arc, not a
+literal overhead bass swing. Opponents and environments retain procedural art.
+The earlier mathematical arm rig remains for those drawings/loading previews;
+the generated heroes' visible anatomy is baked into the reviewed sprite pixels.
+
 Procedural square/saw riffs, kick/snare/hat patterns, and short synthesized
 effects are placeholders, not recordings or imitations of existing songs.
 
 ## Scope and decisions
 
 IN: four complete arenas, five allied assists, four opponent roles including boss, directional
-combat, procedural assets/audio, local best score/settings, desktop and touch.
+combat, generated hero atlases, procedural venues/audio, local best score/settings, desktop and touch.
 OUT: multiplayer, gamepad, online leaderboard, narrative cinematics, inventory,
 licensed music, monetization, real alcohol simulation. The supplied Drunkard
 photo is included locally as the menu and selection reference; no other photos
@@ -114,7 +126,7 @@ or recordings are used.
 | Lane-based hits | Positioning must matter more than button mashing | attack depth checks | Decided |
 | Telegraph attacks | Give a surrounded player a readable escape | enemy windup / dodge | Decided |
 | Four short genre arenas | Contrast Drunkard with fictional music-scene rivals | arena data / genre renderers | Decided |
-| Procedural placeholders | Complete, original, offline-capable and free | renderer / audio | Decided |
+| Hybrid asset pipeline | Generated hero presentation with offline procedural opponents, stages and audio | sprite atlases / renderer / audio | Decided |
 
 Assumptions: modern browser, JavaScript enabled, keyboard or touch available.
 Open design questions: none blocking. Balance and subjective music quality

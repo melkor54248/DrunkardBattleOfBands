@@ -11,12 +11,15 @@ The next responsible role is the user as playtester and balance reviewer.
 Zero runtime dependencies; native ES modules and Canvas 2D. No framework is
 necessary for fewer than 12 concurrent fighters. Node 18+ provides development
 server, deterministic tests, and an offline single-HTML build. No CDN calls,
-analytics, cookies, external fonts, paid generation, or backend.
+analytics, cookies, external fonts, runtime AI generation, or backend.
+Paid asset authoring is an offline step; no provider credentials are shipped.
 
 | Module | Interface / responsibility | Persisted data |
 |---|---|---|
 | config | Arena and fighter tuning, coordinate constants | None |
 | animation | Pure pose sampling, move timing, two-bone arm/leg solving, instrument anchors and preview framing | None |
+| sprite-data | Generated atlas layout, ground pivot, frame names and content bounds | None |
+| sprites | Four-image loader with explicit ready/error state, raster frame selection and drawing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named actions from keyboard and multi-pointer buttons; release on focus loss | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
@@ -113,6 +116,46 @@ expiry, finite poses, and hand-anchor error below 0.01 logical units across the
 entire authored clip set. Frame-by-frame raster export and terminal-screen
 player death cinematics are deferred; neither is needed by the runtime rig.
 
+## Generated raster integration / version 1.3
+
+Playable heroes now use `src/sprites.js`, not live limb drawing. The procedural
+rig is retained for opponents and the explicitly labeled loading preview.
+Existing pure rig tests remain useful for that path but do not certify raster
+anatomy; generated frames are visually reviewed and pixel-validated separately.
+
+Four 1280x1280 PNGs each contain sixteen real RGBA cells, 320x320 logical pixels,
+with pivot `(160,300)` and 220-pixel neutral standing height. `selectSpriteFrame`
+reads the same action contact timestamp as simulation, including Overdrive's
+scaled timeline. It chooses the authored contact cell exactly when damage
+becomes active. Walking reads `walkPhase`; idle breathing is a two-frame loop.
+Jump uses its tucked pose plus the existing vertical height; K.O. selects the
+prone cell without rotating an already-prone image a second time.
+Simulation, lane tests, reach, damage and persistent data are unchanged.
+
+`HeroSpriteBank` waits for all four images and validates dimensions. Main disables
+start until ready and surfaces failures through the existing warning panel.
+Failed art never produces a success-shaped load result. UI previews redraw
+once loading finishes; enemies continue using the procedural renderer.
+The build embeds all four PNGs as data URLs and compiles the assembled runtime.
+No CDN or provider endpoint is needed by the deployed/offline game.
+
+`tools/process-sprites.py` is an optional Python/Pillow authoring tool, not a build
+dependency. It removes the explicitly requested chroma matte, unmixed edge spill,
+and artificial source grid artifacts, isolates padded source cells, uses one
+scale per hero, and aligns ground baselines. Source-generated boots truncated by
+a grid boundary in three Sakis cells are replaced by the complete generated
+neutral lower body; Orestis's two missing-instrument cells use the documented
+neutral-background repair source. Every operation and real provider request
+is recorded in per-atlas provenance. No additional anatomy is silently painted.
+Accepted paths and contracts live in `generated-assets.json`; the processor
+generates `src/sprite-data.js`. Reprocessing from preserved sources is deterministic.
+
+Budgets: decoded atlas pixels at most 32 MiB (actual four-atlas RGBA payload:
+25 MiB); encoded runtime PNGs at most 4 MiB. Source/reference images are preserved
+but excluded from the shipped single-HTML payload. Generated concepts and sheets
+are prototype candidates; provider terms and likeness approval still require
+human review before commercial use.
+
 Campaign state holds arena index, wave index, active opponents, clear state, and
 exit gate. Enemies spawn inside the current arena; no combatant can be knocked
 outside it. Dead-enemy drops and round heals keep the short campaign recoverable.
@@ -162,4 +205,4 @@ win/loss, save validation/failures, and input mapping. Browser pass covers actua
 boot/input, menus, pause, persistence, audio graph, responsive UI, no console
 errors, and build equivalence. [QA.md](QA.md) records evidence and manual checks.
 Build copies no source maps or test hooks: dist/index.html embeds runtime modules,
-CSS and procedural assets. Serve dist with any static HTTP host.
+CSS, generated hero PNGs, and procedural venue/audio assets. Serve dist with any static HTTP host.

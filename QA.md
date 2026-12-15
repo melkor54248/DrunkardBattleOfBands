@@ -1,11 +1,11 @@
 # Drunkard QA and release record
 
-Date: 2026-12-15. Build: 1.2.0. Owner: assistant, initial engineering/QA.
-Decision: ready for public prototype playtesting, not a certified commercial release.
+Date: 2026-12-15. Build: 1.3.0. Owner: assistant, initial engineering/QA.
+Decision: user-approved for public prototype deployment, not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 41 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 47 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -22,6 +22,56 @@ Node 18 itself was not available/tested during this run.
 | C13 | All hero IDs/stats; four complete campaigns driven only by legal movement/combat actions | Pass |
 | C14 | All five distinct assists, forward-lane filtering, shared cooldown, finite charges, gate refill, terminal-state rejection, buff expiration | Pass |
 | C15 | Contact timestamps, exactly-once impact, interruption, committed facing, stable stationary/windup cycles, falling-body cleanup, limb lengths, finite poses, and grip attachment | Pass in 1.2 |
+| C16 | Actual RGBA bytes, 64 frame bounds/baselines, provenance hashes, live drawImage frame selection, memory/download budgets and loader failures | Pass in 1.3 |
+
+## Version 1.3 generated sprite evidence
+
+- The user approved committing, pushing, and deploying this generated-art release.
+  Publication uses the existing test/build/Pages workflow and requires no further
+  image generation or provider credits.
+- Generation: three new character concepts and four initial atlases, followed
+  by four atlas repairs and one final Orestis repair. Twelve successful requests
+  at the verified $0.08 price total approximately $0.96, under the agreed $1.00
+  cap. The pre-existing Orestis concept was a separate earlier request.
+- Rejected/partially used drafts are not blindly promoted. Selected sources are
+  Orestis v3 with v2 jump/recoil overrides, Sakis v2, Savvas v1, and John v2.
+  Savvas v2 duplicated his bass, so it was rejected. His selected heavy poses
+  use the documented bass-slam visual rather than claiming an overhead swing.
+- The tool strips chroma matte and grid artifacts, removes adjacent-cell/noise
+  components, normalizes one scale per hero, and aligns 64 cells to y=300.
+  Three truncated Sakis lower-body regions reuse complete neutral source legs.
+  Source and derived hashes plus actual provider request IDs are preserved.
+- `npm test` includes six generated-art tests over the actual PNG bytes: true
+  RGBA alpha, transparent cell edges, no high-alpha magenta spill, nonempty
+  varied poses, exact recorded bounds, baseline tolerance, matching provenance,
+  at most 32 MiB decoded pixels and at most 4 MiB encoded runtime PNGs.
+- `python -m unittest discover -s tools -p test_process_sprites.py`: three
+  processing tests pass for matte removal, spill unmixing and neighbor cleanup.
+  Python syntax/execution is checked locally; Pylance could not index the
+  separate standalone checkout through its workspace tool.
+- Browser source-mode gameplay used each actual atlas on the game canvas,
+  verified by drawImage instrumentation (not just portrait appearance):
+  Orestis score 298, Sakis 648, Savvas 261, John 485. Named hero and score updated,
+  and no gameplay errors or unhandled rejections were captured.
+- Actual gameplay painting included authored jab, cross, kick, walk, jump/dodge,
+  heavy anticipation/contact and recoil cells. The heavy contact frame agrees
+  with simulation; both source and compiled loaders are covered by smoke checks.
+- Aborting an atlas request sets the page to explicit error state, disables
+  start, and shows the failing asset. Removing the fault and reloading recovers.
+- Sprite source/reference PNGs are kept out of the runtime payload. The current
+  compiled single-file release is approximately 4.1 MiB and embeds all hero art.
+- Final standalone smoke test: all atlases loaded from embedded data, combo
+  preview changed real pixels, pause froze them, and John scored 660 in combat
+  with no captured errors. Runtime HTTP/CDN requests: zero.
+- At 390x844, Sakis starts with generated art, touch controls remain visible,
+  the page has no horizontal overflow, and reduced motion freezes the preview.
+  The development server also serves PNG atlases with `image/png`.
+- Reprocessing from the preserved project source folder reproduced all four
+  runtime atlases byte-for-byte, not merely visually similar outputs.
+- Existing vector-rig anchor tests do not guarantee generated pixel anatomy.
+  Raster silhouettes, hand/shoulder continuity and source repairs were visually
+  inspected. Remaining limits are low frame count, AI pose inconsistencies,
+  and the usual need for a human likeness/animation-feel review.
 
 ## Version 1.2 animation review
 
@@ -134,7 +184,7 @@ embedded photo crops; no paid or externally generated assets were used.
 | Persistent preferences and failure paths | Pass | QA |
 | Human full campaign, difficulty, and sound quality | Pending external playtest | User / band |
 | Real multitouch phone, Safari, Firefox, gamepad | Not certified; gamepad explicitly out of scope | Future platform QA |
-| Final animated likenesses and licensed recordings | Out of scope; procedural placeholders intentionally ship | Art/audio |
+| Hero art likeness and limited-frame animation polish | Generated candidate integrated; human approval remains | Art/audio |
 
 ## Manual checklist
 
