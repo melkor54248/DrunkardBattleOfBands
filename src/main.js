@@ -1,0 +1,278 @@
+import { ARENAS, HEROES, ASSISTS } from './config.js';
+import { createGame, step, summonAssist } from './simulation.js';
+import { Input } from './input.js';
+import { AudioEngine } from './audio.js';
+import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
+import { Renderer, drawHeroPortrait } from './renderer.js';
+
+const $ = (id) => document.getElementById(id);
+function warn(message) {
+  console.warn(message);
+  $('warning').textContent = message;
+  $('warning').hidden = false;
+}
+
+let storage;
+let settings;
+try {
+  storage = window.localStorage;
+  settings = loadSave(storage, warn);
+} catch (error) {
+  warn(`Browser storage is unavailable: ${error.message}. Scores will only last this session.`);
+  settings = { ...DEFAULT_SAVE };
+}
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMotion = true;
+const audio = new AudioEngine(warn);
+const canvas = $('game');
+const renderer = new Renderer(canvas);
+const input = new Input(canvas, () => { if (screen === 'playing') show('pause'); });
+let game = null;
+let screen = 'menu';
+let returnScreen = 'menu';
+let selectedHero = HEROES[0].id;
+let announcementTimer = 0;
+let hudSnapshot = '';
+
+function persist() {
+  if (storage) writeSave(storage, settings, warn);
+  $('best-score').textContent = String(settings.best).padStart(6, '0');
+}
+
+function refreshSettings() {
+  for (const name of ['master', 'music', 'effects']) {
+    $(name).value = settings[name];
+    $(`${name}-value`).textContent = `${Math.round(settings[name] * 100)}%`;
+  }
+  $('muted').checked = settings.muted;
+  $('reducedMotion').checked = settings.reducedMotion;
+  $('mute-button').textContent = settings.muted ? 'SOUND OFF' : 'SOUND ON';
+  $('mute-button').setAttribute('aria-label', settings.muted ? 'Unmute audio' : 'Mute audio');
+  document.documentElement.dataset.reducedMotion = settings.reducedMotion;
+  audio.apply(settings);
+}
+
+function show(next) {
+  screen = next;
+  input.active = next === 'playing';
+  input.clear();
+  for (const element of document.querySelectorAll('.screen')) {
+    const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
+    element.hidden = element.id !== panelId;
+  }
+  const inGame = game && !['menu', 'select', 'credits', 'help'].includes(next);
+  $('hud').hidden = !inGame;
+  $('arena-bottom').hidden = !inGame;
+  $('pause-button').hidden = next !== 'playing';
+  $('touch-controls').hidden = next !== 'playing';
+  $('assist-controls').hidden = next !== 'playing';
+  if (next === 'playing') canvas.focus({ preventScroll: true });
+  else {
+    const panel = next === 'won' || next === 'lost' ? $('result-screen') : $(`${next}-screen`);
+    panel?.querySelector('button, input')?.focus({ preventScroll: true });
+  }
+}
+
+function chooseHero(id) {
+  selectedHero = id;
+  for (const button of document.querySelectorAll('[data-hero]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.hero === id));
+  }
+  $('hero-tagline').textContent = HEROES.find((hero) => hero.id === id).tagline;
+}
+
+for (const [index, hero] of HEROES.entries()) {
+  const button = document.createElement('button');
+  button.className = 'hero-card';
+  button.dataset.hero = hero.id;
+  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-label', `${hero.name}, ${hero.role}. ${hero.look}`);
+  const number = document.createElement('small');
+  number.textContent = `MEMBER 0${index + 1} / ${hero.role.split(' / ')[0]}`;
+  const portrait = document.createElement('canvas');
+  portrait.width = 520;
+  portrait.height = 620;
+  portrait.getContext('2d').scale(2, 2);
+  portrait.setAttribute('aria-hidden', 'true');
+  const title = document.createElement('h3');
+  title.textContent = hero.name;
+  const role = document.createElement('small');
+  role.textContent = `${hero.nickname} / ${hero.role.split(' / ')[1]}`;
+  const description = document.createElement('p');
+  description.textContent = hero.look;
+  button.append(number, portrait, title, role, description);
+  for (const [i, label] of ['POWER', 'SPEED', 'TOUGHNESS'].entries()) {
+    const stat = document.createElement('div');
+    stat.className = 'hero-stat';
+    stat.textContent = label;
+    const pips = document.createElement('span');
+    pips.className = 'stat-pips';
+    pips.setAttribute('aria-label', `${hero.stats[i]} out of 5`);
+    for (let j = 0; j < 5; j++) {
+      const pip = document.createElement('i');
+      if (j < hero.stats[i]) pip.className = 'on';
+      pips.append(pip);
+    }
+    stat.append(pips);
+    button.append(stat);
+  }
+  button.addEventListener('click', () => { chooseHero(hero.id); void audio.unlock(settings); });
+  $('hero-grid').append(button);
+  drawHeroPortrait(portrait, hero.id);
+}
+
+function start() {
+  void audio.unlock(settings);
+  game = createGame(selectedHero);
+  renderer.effects = [];
+  renderer.camera = 0;
+  renderer.shake = 0;
+  hudSnapshot = '';
+  show('playing');
+  updateHud();
+}
+
+function result() {
+  const won = game.status === 'won';
+  settings.best = Math.max(settings.best, game.score);
+  persist();
+  $('result-kicker').textContent = won ? 'THE HEADLINE BELONGS TO DRUNKARD' : 'THE TOUR IS NOT OVER';
+  $('result-title').textContent = won ? 'STAGE RECLAIMED.' : 'DOWN. NOT OUT.';
+  $('result-copy').textContent = won ? `${game.player.name} brought the house down. Four rival genres. One unforgettable encore.` :
+    'Watch the windups, dodge through the crowd, and save your Mosh for when you are surrounded.';
+  $('result-score').textContent = String(game.score).padStart(6, '0');
+  $('result-kills').textContent = game.kills;
+  show(game.status);
+}
+
+function updateHud() {
+  if (!game) return;
+  const p = game.player;
+  const signature = [p.hp, p.hype, game.score, game.streak, game.arena, game.wave, game.enemies.length, game.cleared,
+    game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive)].join('/');
+  if (signature === hudSnapshot) return;
+  hudSnapshot = signature;
+  $('hero-name').textContent = p.name;
+  $('hud-avatar').textContent = p.name[0];
+  $('hud-avatar').dataset.hero = p.id;
+  $('health-label').textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
+  $('health-fill').style.width = `${p.hp / p.maxHp * 100}%`;
+  $('health-meter').setAttribute('aria-valuenow', Math.ceil(p.hp));
+  $('health-meter').setAttribute('aria-valuemax', p.maxHp);
+  $('health-meter').setAttribute('aria-valuemin', 0);
+  $('hype-fill').style.width = `${p.hype}%`;
+  $('hype-meter').setAttribute('aria-valuenow', p.hype);
+  $('hype-meter').setAttribute('aria-valuemin', 0);
+  $('hype-meter').setAttribute('aria-valuemax', 100);
+  $('hype-label').textContent = p.hype;
+  $('special-label').textContent = p.hype === 100 ? 'E - MOSH READY!' : 'E - BUILD THE PIT';
+  $('score').textContent = String(game.score).padStart(6, '0');
+  $('combo').textContent = game.streak > 1 ? `${game.streak} HITS / x${Math.min(5, 1 + Math.floor(game.streak / 6))}` : 'MAKE SOME NOISE';
+  $('arena-number').textContent = `SIDE A / TRACK 0${game.arena + 1}`;
+  $('arena-name').textContent = ARENAS[game.arena].name;
+  $('wave-label').textContent = `${ARENAS[game.arena].band} / WAVE ${game.wave + 1} / ${game.enemies.length} LEFT`;
+  $('gate-label').textContent = game.cleared ? 'EXIT OPEN / MOVE RIGHT >>' : 'EXIT LOCKED / CLEAR THE PIT';
+  for (const [index, ally] of ASSISTS.entries()) {
+    const button = $(`assist-${index + 1}`);
+    const ready = game.assists[index] && game.assistCooldown === 0;
+    button.disabled = !ready;
+    button.querySelector('small').textContent = !game.assists[index] ? 'USED / NEXT ARENA' :
+      game.assistCooldown > 0 ? `WAIT ${Math.ceil(game.assistCooldown)}s` : ally.ability;
+    button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${ready ? 'Ready.' : 'Unavailable.'}`);
+  }
+  $('ally-status').textContent = p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'ONE CALL PER BAND / ARENA';
+}
+
+for (let index = 0; index < ASSISTS.length; index++) {
+  const button = $(`assist-${index + 1}`);
+  button.querySelector('b').textContent = ASSISTS[index].name;
+  button.title = ASSISTS[index].description;
+  button.addEventListener('click', (event) => {
+    if (event.detail === 0 && screen === 'playing') {
+      summonAssist(game, index);
+      canvas.focus();
+    }
+  });
+}
+$('play-button').addEventListener('click', () => { void audio.unlock(settings); show('select'); });
+$('start-button').addEventListener('click', start);
+$('replay-button').addEventListener('click', start);
+$('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
+$('resume-button').addEventListener('click', () => { void audio.unlock(settings); show('playing'); });
+$('pause-button').addEventListener('click', () => show('pause'));
+$('home-link').addEventListener('click', (event) => { event.preventDefault(); game = null; show('menu'); });
+for (const button of document.querySelectorAll('[data-menu]')) button.addEventListener('click', () => { game = null; show('menu'); });
+for (const button of document.querySelectorAll('[data-open]')) {
+  button.addEventListener('click', () => {
+    returnScreen = screen;
+    refreshSettings();
+    show(button.dataset.open);
+  });
+}
+for (const button of document.querySelectorAll('[data-back]')) button.addEventListener('click', () => show(returnScreen));
+for (const key of ['master', 'music', 'effects', 'muted', 'reducedMotion']) {
+  $(key).addEventListener('input', () => {
+    settings[key] = $(key).type === 'checkbox' ? $(key).checked : Number($(key).value);
+    refreshSettings();
+    persist();
+    void audio.unlock(settings);
+  });
+}
+$('mute-button').addEventListener('click', () => {
+  settings.muted = !settings.muted;
+  refreshSettings();
+  persist();
+  void audio.unlock(settings);
+  $('mute-button').blur();
+  if (screen === 'playing') canvas.focus();
+});
+window.addEventListener('keydown', (event) => {
+  if (event.code !== 'Escape') return;
+  if (screen === 'pause') { show('playing'); event.stopImmediatePropagation(); }
+  else if (['settings', 'help', 'credits'].includes(screen)) show(returnScreen);
+  else if (screen === 'select') show('menu');
+}, { capture: true });
+function pauseForFocus() {
+  input.clear();
+  if (screen === 'playing') show('pause');
+}
+window.addEventListener('blur', pauseForFocus);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseForFocus(); });
+chooseHero(selectedHero);
+refreshSettings();
+$('best-score').textContent = String(settings.best).padStart(6, '0');
+show('menu');
+
+let previous = performance.now();
+let accumulator = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - previous) / 1000);
+  previous = now;
+  if (screen === 'playing') {
+    accumulator += dt;
+    while (accumulator >= 1 / 60 && screen === 'playing') {
+      step(game, input.sample(), 1 / 60);
+      accumulator -= 1 / 60;
+      for (const event of game.events) {
+        audio.play(event.type);
+        renderer.event(event, settings.reducedMotion);
+        if (['wave', 'clear', 'special', 'assist'].includes(event.type)) {
+          $('announcement').textContent = event.text;
+          announcementTimer = 2;
+        }
+      }
+      game.events.length = 0;
+      if (game.status !== 'playing') result();
+    }
+    updateHud();
+  } else accumulator = 0;
+  if (announcementTimer > 0 && screen === 'playing') {
+    announcementTimer -= dt;
+    if (announcementTimer <= 0) $('announcement').textContent = '';
+  }
+  $('announcement').hidden = screen !== 'playing';
+  const live = screen === 'playing';
+  renderer.draw(game, live ? dt : 0, settings.reducedMotion);
+  audio.tick(dt, live ? 'fight' : ['menu', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);

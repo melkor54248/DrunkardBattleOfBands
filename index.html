@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Choose your Drunkard band member. Reclaim the headline in a heavy-metal belt-scrolling beat 'em up.">
+  <title>DRUNKARD - Battle of the Bands</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="masthead">
+      <a class="wordmark" href="#menu" id="home-link" aria-label="Drunkard main menu">D<span>/</span>RUNKARD</a>
+      <span class="masthead-note">BATTLE OF THE BANDS <i>VOL. 01</i></span>
+      <div class="top-actions">
+        <button id="mute-button" class="icon-button" aria-label="Mute audio">SOUND ON</button>
+        <button id="pause-button" class="icon-button" hidden>PAUSE <kbd>ESC</kbd></button>
+      </div>
+    </header>
+    <section id="game-shell" aria-label="Drunkard game">
+      <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Game field. Move with WASD or arrows. J strike, K heavy, L dodge, Space jump, E special."></canvas>
+      <div id="hud" hidden>
+        <div class="hero-hud">
+          <div class="hud-portrait" id="hud-avatar" aria-hidden="true">D</div>
+          <div class="health-block"><b id="hero-name">ORESTIS</b><span id="health-label"></span>
+            <div class="meter" role="progressbar" aria-label="Health" id="health-meter"><div id="health-fill"></div></div>
+            <div class="hype-line"><small>HYPE / <span id="hype-label">0</span>%</small><span id="special-label">E - MOSH</span></div>
+            <div class="meter hype" role="progressbar" aria-label="Hype" id="hype-meter"><div id="hype-fill"></div></div>
+          </div>
+        </div>
+        <div class="stage-hud"><small id="arena-number">SIDE A / TRACK 01</small><b id="arena-name"></b><span id="wave-label"></span></div>
+        <div class="score-hud"><small>TOUR SCORE</small><b id="score">000000</b><span id="combo">MAKE SOME NOISE</span></div>
+      </div>
+      <div id="announcement" role="status" aria-live="polite"></div>
+      <div id="screen-layer">
+        <section id="menu-screen" class="screen menu-screen">
+          <div class="photo-wall" aria-hidden="true"></div>
+          <div class="poster-copy">
+            <div class="eyebrow"><span class="live-dot"></span> FOUR MEMBERS. ONE HEADLINE.</div>
+            <h1>DRUNK<span>ARD</span></h1>
+            <div class="subtitle"><span>BATTLE OF THE BANDS</span><span class="edition">EST. LOUD</span></div>
+            <p class="pitch">They stole your slot.<br>Take back the stage.</p>
+            <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
+            <button id="play-button" class="primary large">CHOOSE YOUR MEMBER <span aria-hidden="true">&#8599;</span></button>
+            <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
+            <div class="best-line">PERSONAL BEST <strong id="best-score">000000</strong><span>NO TICKETS. NO RULES.</span></div>
+          </div>
+          <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
+          <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
+        </section>
+        <section id="select-screen" class="screen panel-screen" hidden>
+          <div class="select-heading"><div><p class="eyebrow">BACKSTAGE / SELECT YOUR FIGHTER</p><h2>CHOOSE YOUR<br><em>WEAPON.</em></h2></div>
+            <img class="band-reference" src="./public/assets/drunkard-band.jpg" alt="Drunkard, left to right: Orestis on guitar, Sakis on drums, Savvas on bass, John on guitar."></div>
+          <div id="hero-grid" class="hero-grid" role="group" aria-label="Choose a band member"></div>
+          <div class="select-footer"><button data-menu class="secondary">BACK</button><p id="hero-tagline"></p><button id="start-button" class="primary">HIT THE STAGE &#8599;</button></div>
+        </section>
+        <section id="pause-screen" class="screen modal-screen" hidden>
+          <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p>The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
+        </section>
+        <section id="settings-screen" class="screen modal-screen" hidden>
+          <div class="modal settings"><p class="eyebrow">SOUNDCHECK</p><h2>TURN IT <em>UP.</em></h2>
+            <label>Master volume <output id="master-value"></output><input id="master" type="range" min="0" max="1" step="0.05"></label>
+            <label>Music <output id="music-value"></output><input id="music" type="range" min="0" max="1" step="0.05"></label>
+            <label>Sound effects <output id="effects-value"></output><input id="effects" type="range" min="0" max="1" step="0.05"></label>
+            <label class="check"><input id="muted" type="checkbox"> Mute all audio</label>
+            <label class="check"><input id="reducedMotion" type="checkbox"> Reduce motion / disable camera shake</label>
+            <button data-back class="primary">DONE / BACK</button>
+          </div>
+        </section>
+        <section id="help-screen" class="screen modal-screen" hidden>
+          <div class="modal help"><p class="eyebrow">SURVIVE THE SUPPORT ACTS</p><h2>PIT <em>RULES.</em></h2>
+            <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Wide instrument swing. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / MOSH</dt><dd>At 100% Hype, clear the pit in every direction.</dd></dl>
+            <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
+              Clear both waves, then move right. Four rival genres. One headliner.
+              Keys 1-5 summon Metallica (forward thunder), Iron Maiden (shield),
+              Judas Priest (stun), Motörhead (speed), and Slayer (arena damage).
+              Each band helps once per arena, with five seconds between calls.
+              Touch controls appear below the game.</p><button data-back class="primary">GOT IT</button></div>
+        </section>
+        <section id="credits-screen" class="screen modal-screen" hidden>
+          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Allies: Metallica, Iron Maiden, Judas Priest, Motörhead, Slayer. Unofficial fan-game references, not endorsements. Assist figures are original stylized stage avatars, not portraits of those bands' members.</p><p>Genre rivals are fictional performers. All graphics, riffs, and sound effects are original game content. No band logos, recordings, or lyrics are used.</p><p>No paid assets. No data collection.</p><button data-back class="primary">BACK</button></div>
+        </section>
+        <section id="result-screen" class="screen modal-screen" hidden>
+          <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
+        </section>
+      </div>
+      <div class="arena-bottom" id="arena-bottom" hidden><span>MOVE ON THE DEPTH AXIS. CONTROL THE CROWD.</span><span id="gate-label">EXIT LOCKED / CLEAR THE PIT</span></div>
+    </section>
+    <section id="assist-controls" aria-label="Allied band assists" hidden>
+      <div class="ally-caption"><span>BACKSTAGE ALLIANCE</span><small id="ally-status">ONE CALL PER BAND / ARENA</small></div>
+      <div class="ally-buttons">
+        <button id="assist-1" data-action="assist1"><kbd>1</kbd><b>Metallica</b><small>THUNDER LINE</small></button>
+        <button id="assist-2" data-action="assist2"><kbd>2</kbd><b>Iron Maiden</b><small>IRON GUARD</small></button>
+        <button id="assist-3" data-action="assist3"><kbd>3</kbd><b>Judas Priest</b><small>STEEL SHOCK</small></button>
+        <button id="assist-4" data-action="assist4"><kbd>4</kbd><b>Motörhead</b><small>OVERDRIVE</small></button>
+        <button id="assist-5" data-action="assist5"><kbd>5</kbd><b>Slayer</b><small>RIFT STORM</small></button>
+      </div>
+    </section>
+    <section id="touch-controls" aria-label="Touch controls" hidden>
+      <p class="rotate-hint">ROTATE TO LANDSCAPE FOR A WIDER STAGE</p>
+      <div class="dpad"><button data-action="up" aria-label="Move up">&#9650;</button><button data-action="left" aria-label="Move left">&#9664;</button><button data-action="down" aria-label="Move down">&#9660;</button><button data-action="right" aria-label="Move right">&#9654;</button></div>
+      <div class="touch-attacks"><button data-action="light">J <small>STRIKE</small></button><button data-action="heavy">K <small>HEAVY</small></button><button data-action="jump">SPACE <small>JUMP</small></button><button data-action="dodge">L <small>DODGE</small></button><button data-action="special">E <small>MOSH</small></button></div>
+    </section>
+    <footer><span class="footer-left">01 <span>/</span> FOUR GENRES. FOUR LEGENDS.</span><span id="footer-controls"><kbd>WASD</kbd> MOVE <kbd>J</kbd> STRIKE <kbd>K</kbd> HEAVY <kbd>1-5</kbd> ALLIES</span><span>PLAY LOUD. FIGHT LOUDER.</span></footer>
+    <div id="warning" role="alert" hidden></div>
+    <noscript>This game needs JavaScript enabled.</noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

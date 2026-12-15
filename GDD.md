@@ -1,0 +1,103 @@
+# Drunkard: Battle of the Bands
+
+## Player promise
+
+A short, complete, single-player belt-scrolling beat 'em up about reclaiming a
+stolen headlining slot. Choose one of the four Drunkard members from the
+user-supplied band photo and fight fictional disco, synth-pop, EDM, and Greek pop
+rivals through a festival. Left to right, the heroes are Orestis, Sakis, Savvas,
+and John, as named by the user. Class subtitles are game nicknames. Cartoon combat only;
+the title is a band name, not an alcohol mechanic. All music and characters are original.
+
+## Pillars and core loop
+
+Read the crowd, move along the depth axis to line up opponents, commit to a
+directional combo, then dodge the counterattack. Risk getting surrounded to build
+Hype and cash it in with a crowd-clearing Mosh special.
+
+Every 20-40 seconds: approach a pack, group opponents, attack, evade a telegraph,
+collect a recovery pickup, clear the gate, and move right. Target first session:
+1-4 minutes; expert clears can be substantially faster.
+
+## Concrete rules and acceptance criteria
+
+| ID | System | Rules / observable acceptance |
+|---|---|---|
+| C1 | Belt movement | WASD/arrows move horizontally and in depth; speed is normalized diagonally. Fighters only hit opponents in their depth lane. |
+| C2 | Combo | J chains three strikes while held or tapped; the third strike has extra damage and knockback. Facing matters. Jumping adds damage. |
+| C3 | Heavy | K swings a guitar in a wider, slower arc; it hits multiple enemies and knocks them back. |
+| C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
+| C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E releases a radial Mosh blast, knocks back nearby enemies, and grants brief invulnerability. |
+| C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
+| C7 | Campaign | Four arenas: Disco Inferno (Mirrorball Mob), Neon Boulevard (Velvet Signal), Bassline Bunker (Drop Syndicate), Bouzoukia Royale (Velvet Encore). Each has two waves and a locked right exit. There are 27 opponents total. Last wave contains the Velvet King; defeating all final opponents wins. |
+| C8 | Recovery | Start at the chosen hero's maximum health (120-180) and 35 Hype. Every third knockout drops a 28-health water pickup; next arena heals 30. Zero health loses. |
+| C9 | Scoring | Hits earn damage-based points; knockouts award bonuses; consecutive hits build a multiplier up to x5 and expire after 2.5 seconds. Damage ends the streak. Best score persists. |
+| C10 | Screens | Menu, how-to-play, credits, pause, settings, victory, defeat, and live HUD all work with no external services. Replay resets the campaign. |
+| C11 | Audio | Original procedural menu riff, heavier fight riff, impact/jump/dodge/pickup/special/result cues. Separate master/music/effects controls and mute persist. |
+| C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
+| C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
+| C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
+
+### Ally abilities
+
+- Metallica / Thunder Line: 95 damage, forward 720-unit lane, 75-unit depth reach.
+- Iron Maiden / Iron Guard: five seconds of invulnerability.
+- Judas Priest / Steel Shock: 20 damage and three-second stun, within 370 horizontal
+  and 160 depth units; interrupts windups.
+- Motörhead / Overdrive: six seconds of 55% faster movement and 40% faster attack recovery.
+- Slayer / Rift Storm: 42 damage to every living opponent in the active wave.
+
+Assists are intentionally strong but finite. Wave changes do not refill them;
+crossing an arena gate does. They are unofficial fan-game references, not endorsements.
+Their brief visual summons are original stage avatars, not specific celebrity likenesses.
+
+## Input and UI flow
+
+Keyboard: WASD/arrows move; J strike; K guitar; L dodge; Space jump; E Mosh;
+Escape/P pause. On-screen pointer controls offer the same gameplay actions.
+Menus use native buttons, Tab, Enter, and Escape for returning from settings/help.
+Gamepad and rebinding are out of scope for this release.
+
+Menu -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
+Gameplay -> Victory or Defeat -> Replay / Menu. Menu also links Settings, How to
+Play, and Credits. HUD shows health, Hype, score, combo, arena, wave, and enemies.
+
+## Art and audio direction
+
+Illustrated arcade/comic aesthetic: charcoal, rose, warm amber, distressed lines,
+oversized condensed lettering, speaker stacks, hanging cables, a festival crowd,
+and parallax trusses. The belt is a perspective-projected floor; characters have
+depth-sorted shadows, jump height, attack poses, jackets, hair, instruments, and
+distinct silhouettes. Faces have brows, eyes, noses, mouths, hair, and beard
+strands. Denim patches, plaid stitching, leather highlights, boot laces, guitar
+frets, strings, knobs, and reflected finishes replace the original block figures.
+Portraits are high-DPI character illustrations; the HUD uses cropped band photos.
+Enemy roles differ by size; factions use disco curls/flared trousers,
+synth-pop keytars, EDM helmets, and Greek pop white suits. Mirrorball lighting,
+city windows, equalizer walls, and velvet curtains distinguish the four venues.
+Hit sparks, floating impact words, landing dust, and optional camera shake convey
+impact without gore. Theme-aware UI and Canvas palette use Clawpilot tokens.
+
+Procedural square/saw riffs, kick/snare/hat patterns, and short synthesized
+effects are placeholders, not recordings or imitations of existing songs.
+
+## Scope and decisions
+
+IN: four complete arenas, five allied assists, four opponent roles including boss, directional
+combat, procedural assets/audio, local best score/settings, desktop and touch.
+OUT: multiplayer, gamepad, online leaderboard, narrative cinematics, inventory,
+licensed music, monetization, real alcohol simulation. The supplied Drunkard
+photo is included locally as the menu and selection reference; no other photos
+or recordings are used.
+
+| Decision | Why | Implementation | Status |
+|---|---|---|---|
+| Canvas 2D with a belt plane | Low entity count; full control without network dependencies | renderer / simulation | Decided |
+| Lane-based hits | Positioning must matter more than button mashing | attack depth checks | Decided |
+| Telegraph attacks | Give a surrounded player a readable escape | enemy windup / dodge | Decided |
+| Four short genre arenas | Contrast Drunkard with fictional music-scene rivals | arena data / genre renderers | Decided |
+| Procedural placeholders | Complete, original, offline-capable and free | renderer / audio | Decided |
+
+Assumptions: modern browser, JavaScript enabled, keyboard or touch available.
+Open design questions: none blocking. Balance and subjective music quality
+require human playtesting after the automated release pass.
