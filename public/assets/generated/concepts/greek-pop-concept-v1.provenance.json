@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style, NOT its face, clothing or person. Create an original male Greek-pop nightclub rival with slick dark hair and short stubble, tailored ivory blazer over an open-collar black shirt, gold chain, dark tailored combat trousers and polished dark ankle boots, muscular stylish build with an arrogant lounge-performer stance; empty hands, no microphone or handheld prop, not resembling any real singer. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match the reference's hand-inked comic shading and readable muscular anatomy. Entire boots, hands, hair and cape inside the canvas with at least 10 percent empty margin. Plain opaque charcoal background and subtle floor shadow. No text, letters, logos, watermarks, weapons, UI, existing copyrighted game characters or real celebrities. No magenta or pink costume details. This is a new fictional music-genre rival.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style, NOT its face, clothing or person. Create an original male Greek-pop nightclub rival with slick dark hair and short stubble, tailored ivory blazer over an open-collar black shirt, gold chain, dark tailored combat trousers and polished dark ankle boots, muscular stylish build with an arrogant lounge-performer stance; empty hands, no microphone or handheld prop, not resembling any real singer. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match the reference's hand-inked comic shading and readable muscular anatomy. Entire boots, hands, hair and cape inside the canvas with at least 10 percent empty margin. Plain opaque charcoal background and subtle floor shadow. No text, letters, logos, watermarks, weapons, UI, existing copyrighted game characters or real celebrities. No magenta or pink costume details. This is a new fictional music-genre rival.",
+    "seed": 64304,
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/201df3ba0ec149b03dd1226ad37c317ef30f7619/public/assets/generated/concepts/orestis-concept-v1.png"
+    ]
+  },
+  "seed": 64304,
+  "requestId": "01a279c5-f64d-7e13-8cca-fefdec81398d",
+  "generatedAt": "2026-12-15T12:55:57.481Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab685ae/PSdST22DB0SJJTVRDTfqg_TPkLiGl5.png"
+  ],
+  "files": [
+    "greek-pop-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

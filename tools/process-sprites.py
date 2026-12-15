@@ -6,10 +6,13 @@ import statistics
 from collections import deque
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 
 HEROES = ("denim", "plaid", "beard", "bandana")
+VILLAINS = ("disco", "synth", "edm", "greek-pop", "velvet-king")
+VILLAIN_VERSIONS = {"disco": "v1", "synth": "v1", "edm": "v2", "greek-pop": "v1", "velvet-king": "v1"}
+VILLAIN_FRAMES = (0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 14, 15)
 FRAME_NAMES = (
     "idle-a", "idle-b", "walk-pass-left", "walk-pass-right",
     "walk-contact-left", "walk-contact-right", "jab-windup", "jab-contact",
@@ -113,7 +116,7 @@ def load_sheet(source_path: Path, gray: bool = False) -> Image.Image:
     return remove_matte(source)
 
 
-def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, shared_legs: tuple[int, ...] = ()) -> tuple[Image.Image, dict]:
+def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, shared_legs: tuple[int, ...] = (), frame_indices: tuple[int, ...] = tuple(range(16))) -> tuple[Image.Image, dict]:
     source = load_sheet(source_path)
     gray_sources = {}
     for index, path in (overrides or {}).items():
@@ -167,8 +170,18 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
         frame.alpha_composite(lower_body, (0, 204))
         frames[index]["contentBox"] = list(bounds(frame))
         atlas.paste(frame, (index % 4 * CELL, index // 4 * CELL))
+    if not frame_indices or len(frame_indices) % 4 or any(index < 0 or index >= 16 for index in frame_indices):
+        raise ValueError("Selected frames must form complete four-column rows from the source sheet")
+    if frame_indices != tuple(range(16)):
+        compact = Image.new("RGBA", (CELL * 4, CELL * (len(frame_indices) // 4)), (0, 0, 0, 0))
+        selected = []
+        for index, source_index in enumerate(frame_indices):
+            x, y = source_index % 4 * CELL, source_index // 4 * CELL
+            compact.paste(atlas.crop((x, y, x + CELL, y + CELL)), (index % 4 * CELL, index // 4 * CELL))
+            selected.append({**frames[source_index], "index": index, "sourceIndex": source_index})
+        atlas, frames = compact, selected
     return atlas, {
-        "cell": CELL, "columns": 4, "rows": 4, "pivot": list(PIVOT),
+        "cell": CELL, "columns": 4, "rows": len(frame_indices) // 4, "pivot": list(PIVOT),
         "scale": scale, "standingHeight": standing_height * scale, "frames": frames,
     }
 
@@ -181,7 +194,7 @@ def preserve_source(source: Path, target: Path) -> None:
         shutil.copy2(source, target)
 
 
-def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) -> dict:
+def process_character(hero: str, source_dir: Path, output_dir: Path, version: str, villain: bool = False) -> dict:
     source_path = source_dir / f"{hero}-atlas-{version}.png"
     provenance_path = source_path.with_suffix(".provenance.json")
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
@@ -189,7 +202,20 @@ def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) ->
         raise ValueError(f"{hero}: source has no valid generation provenance")
     overrides = {12: source_dir / "denim-atlas-v2.png", 14: source_dir / "denim-atlas-v2.png"} if hero == "denim" else {}
     shared_legs = (8, 10, 11) if hero == "plaid" else ()
-    atlas, metadata = process_sheet(source_path, overrides, shared_legs)
+    atlas, metadata = process_sheet(source_path, overrides, shared_legs, VILLAIN_FRAMES if villain else tuple(range(16)))
+    if villain and hero == "edm":
+        alpha = atlas.getchannel("A")
+        edge = ImageChops.subtract(alpha.filter(ImageFilter.MaxFilter(3)), alpha)
+        rim = Image.new("RGBA", atlas.size, (135, 154, 145, 0))
+        rim.putalpha(edge.point(lambda value: min(120, value)))
+        atlas = Image.alpha_composite(rim, atlas)
+        atlas.putdata([pixel if pixel[3] else (0, 0, 0, 0) for pixel in atlas.get_flattened_data()])
+        for index, frame in enumerate(metadata["frames"]):
+            x, y = index % 4 * CELL, index // 4 * CELL
+            box = bounds(atlas.crop((x, y, x + CELL, y + CELL)))
+            if box is None or min(box[0], box[1], CELL - box[2], CELL - box[3]) < 8 or abs(box[3] - PIVOT[1]) > 3:
+                raise ValueError(f"{hero}/{frame['name']}: contrast rim violates frame bounds")
+            frame["contentBox"] = list(box)
     output_dir.mkdir(parents=True, exist_ok=True)
     source_output = output_dir / "sources"
     source_output.mkdir(exist_ok=True)
@@ -216,10 +242,14 @@ def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) ->
         "transformations": [
             "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
             "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
-            "Normalize all sixteen frames with one uniform scale per hero.",
+            "Normalize source frames with one uniform scale per character.",
             "Align feet to shared baseline and preserve horizontal cell registration.",
-            "Pack sixteen real RGBA frames into a 4x4 atlas; no new anatomy is painted.",
-            "For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion.",
+            "Pack selected real RGBA frames into four-column rows; no new anatomy is painted.",
+            *(
+                ["For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion."]
+                if shared_legs else []
+            ),
+            *(["Add a subtle one-pixel neutral rim for dark-stage EDM readability and clear invisible RGB under zero alpha."] if villain and hero == "edm" else []),
         ],
         "sprite": metadata,
     }
@@ -227,11 +257,12 @@ def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) ->
     write_json(output_dir / f"{hero}-sprites.json", metadata)
     return {
         "id": f"{hero}-sprites",
+        "family": "villain" if villain else "hero",
         "path": f"public/assets/generated/{atlas_path.name}",
         "background_policy": "transparent",
         "corner_alpha_policy": "all-zero",
         "provenance": f"public/assets/generated/{hero}-sprites.provenance.json",
-        "source_size": {"width": CELL * 4, "height": CELL * 4},
+        "source_size": {"width": CELL * 4, "height": CELL * metadata["rows"]},
         "integration": {
             "display_size": {"width": CELL, "height": CELL},
             "physics_role": "decorative",
@@ -243,31 +274,40 @@ def process_hero(hero: str, source_dir: Path, output_dir: Path, version: str) ->
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate and process generated 4x4 hero sheets. Requires Pillow.")
+    parser = argparse.ArgumentParser(description="Validate generated character sheets and process transparent atlases. Requires Pillow.")
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--version")
-    parser.add_argument("--hero", choices=HEROES)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--hero", choices=HEROES)
+    group.add_argument("--villains", action="store_true")
+    group.add_argument("--villain", choices=VILLAINS)
     args = parser.parse_args()
-    heroes = (args.hero,) if args.hero else HEROES
+    villain = bool(args.villains or args.villain)
+    if villain:
+        heroes = (args.villain,) if args.villain else VILLAINS
+    else:
+        heroes = (args.hero,) if args.hero else HEROES
     output = args.project / "public" / "assets" / "generated"
-    assets = [process_hero(hero, args.source_dir, output, args.version or SOURCE_VERSIONS[hero]) for hero in heroes]
+    versions = VILLAIN_VERSIONS if villain else SOURCE_VERSIONS
+    assets = [process_character(hero, args.source_dir, output, args.version or versions[hero], villain) for hero in heroes]
     manifest_path = args.project / "generated-assets.json"
     existing = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"version": 1, "assets": []}
     replaced = {asset["id"] for asset in assets}
     existing["assets"] = [asset for asset in existing["assets"] if asset["id"] not in replaced] + assets
     write_json(manifest_path, existing)
-    runtime = {}
-    for asset in existing["assets"]:
-        hero = asset["id"].removesuffix("-sprites")
-        if hero in HEROES:
-            runtime[hero] = {"url": f"./{asset['path']}", **asset["sprite"]}
-    if set(runtime) == set(HEROES):
-        source = "// Generated by tools/process-sprites.py; edit source art or the processor instead.\n"
-        source += "export const SPRITE_DATA = " + json.dumps(runtime, indent=2) + ";\n"
-        (args.project / "src" / "sprite-data.js").write_text(source, encoding="utf-8")
+    for members, export_name, filename in ((HEROES, "SPRITE_DATA", "sprite-data.js"), (VILLAINS, "VILLAIN_DATA", "villain-data.js")):
+        runtime = {}
+        for asset in existing["assets"]:
+            key = asset["id"].removesuffix("-sprites")
+            if key in members:
+                runtime[key] = {"url": f"./{asset['path']}", **asset["sprite"]}
+        if set(runtime) == set(members):
+            source = "// Generated by tools/process-sprites.py; edit source art or the processor instead.\n"
+            source += f"export const {export_name} = " + json.dumps(runtime, indent=2) + ";\n"
+            (args.project / "src" / filename).write_text(source, encoding="utf-8")
     for asset in assets:
-        print(f"PASS {asset['id']}: 16 RGBA frames; standing height {asset['sprite']['standingHeight']:.1f}; shared baseline {PIVOT[1]}")
+        print(f"PASS {asset['id']}: {len(asset['sprite']['frames'])} RGBA frames; standing height {asset['sprite']['standingHeight']:.1f}; shared baseline {PIVOT[1]}")
 
 
 if __name__ == "__main__":

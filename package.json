@@ -1,6 +1,6 @@
 {
   "name": "drunkard",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "A complete offline-capable heavy-metal belt-scrolling beat 'em up.",

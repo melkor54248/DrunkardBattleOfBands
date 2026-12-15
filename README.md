@@ -51,7 +51,33 @@ high-DPI selection portraits, and photo-cropped HUD portraits.
 Each hero has a different special-callout name; all use the same radial Mosh
 mechanic, scaled by the hero's damage.
 
-### Version 1.3 generated characters and animation
+### Version 1.4 generated genre rivals
+
+The four genre factions and the Velvet King now use generated animated sprites
+matching the heroes' illustrated arcade style:
+
+| Design | Appearance |
+|---|---|
+| Disco / Mirrorball Mob | Afro, ivory/gold flared suit and platform boots |
+| Synth-pop / Velvet Signal | Orange asymmetric hair, silver shoulder panels and cyan-trimmed jacket |
+| EDM / Drop Syndicate | Electronic helmet, lime visor and technical stagewear |
+| Greek pop / Velvet Encore | Slick hair, ivory blazer, black open-collar shirt and gold chain |
+| Velvet King | Broad silver-haired boss, gold lapels and crimson velvet cape |
+
+Each design has a compact twelve-frame RGBA atlas: idle, four walking poses,
+short/heavy windup and contact, recoil and knockdown. Grunts, rushers and bruisers
+share the faction design, with existing size/speed differences, width variants,
+and readable **GRUNT / RUSHER / BRUISER** labels. The boss has its own art and
+**BOSS** marker. Combat stats, attack authority, hit ranges, and campaign content
+are unchanged. Rivals are fictional performers, not portraits of real artists.
+
+The villain batch generated ten successful images at the listed $0.08 price,
+approximately **$0.80**, below the authorized $1.50 cap. No further paid
+generation is needed to play or publish this working tree.
+Review the five designs together in the
+[villain concept lineup](public/assets/generated/concepts/villain-lineup.png).
+
+### Version 1.3 generated heroes and animation
 
 All four playable members now use generated raster artwork rather than the
 procedural fighter drawings. Each hero has a real-alpha 4x4 atlas with 16 authored
@@ -61,14 +87,14 @@ motion-capture or individually generated 60-fps sequences.
 
 The generated concepts, selected source sheets, processing records, and provider
 request IDs are preserved under [public/assets/generated/](public/assets/generated/).
-The latest batch used balanced Nano Banana 2 generation: 12 image requests
+The hero batch used balanced Nano Banana 2 generation: 12 image requests
 (including repairs), approximately **$0.96** at the verified $0.08 image price,
 within the authorized $1.00 cap. The earlier Orestis concept was a separate request.
 No key or paid AI connection is needed to play, test, build, or deploy the game.
 
-Artwork loads before starting a run. A missing or malformed atlas shows an
+All nine hero/villain atlases load before starting a run. A missing or malformed atlas shows an
 explicit warning and disables start rather than silently reverting the game
-to old character art. The offline release embeds all four atlases.
+to old character art. The offline release embeds all nine atlases.
 
 ### Animation timing
 
@@ -109,7 +135,7 @@ the gate. Defeat the Velvet King and the remaining fighters to win.
 | Arena | Fictional rivals | Visual identity |
 |---|---|---|
 | Disco Inferno | The Mirrorball Mob / disco | Mirrorball, amber beams, curls, flared trousers |
-| Neon Boulevard | The Velvet Signal / synth-pop | Neon city windows and keytars |
+| Neon Boulevard | The Velvet Signal / synth-pop | Neon city windows and angular silver/cyan stagewear |
 | Bassline Bunker | Drop Syndicate / EDM | LED equalizer walls, decks, helmeted performers |
 | Bouzoukia Royale | The Velvet Encore / Greek pop | Velvet curtains, columns, white suits |
 
@@ -149,7 +175,7 @@ npm run preview
 ```
 
 The build produces a single offline HTML file, including the user-supplied photo,
-CSS, JavaScript, generated hero atlases, and procedural stage/audio assets. Preview serves that release at
+CSS, JavaScript, generated hero/villain atlases, and procedural stage/audio assets. Preview serves that release at
 <http://127.0.0.1:5197>. Build output is ignored by Git and can be regenerated.
 The scaffold's root test runner does not run this game's independent test suite.
 
@@ -162,6 +188,7 @@ Optional art-authoring tools use Python 3.10+ and Pillow 12.1.1:
 ```powershell
 python -m pip install -r tools\requirements-art.txt
 python tools\process-sprites.py --source-dir public\assets\generated\sources --project .
+python tools\process-sprites.py --source-dir public\assets\generated\sources --project . --villains
 python -m unittest discover -s tools -p test_process_sprites.py
 ```
 
@@ -206,6 +233,7 @@ drunkard/
     config.js
     animation.js
     sprite-data.js                 (generated)
+    villain-data.js                (generated)
     sprites.js
     simulation.js
     input.js
@@ -228,8 +256,8 @@ drunkard/
 ## Art, audio, and replacement
 
 The supplied band photograph is included unchanged; the read-only original was
-not edited. Hero artwork was generated through fal.ai with the user's authorization
-and then processed into RGBA animation atlases. Opponents, venues, lighting and
+not edited. Hero and villain artwork was generated through fal.ai with the user's
+authorization and then processed into RGBA animation atlases. Venues, lighting and
 effects remain procedural Canvas art; music and sound cues remain Web Audio
 synthesis. No real band's recordings are included.
 
@@ -239,9 +267,10 @@ height. Preserve that origin, the roughly 80x220 logical-pixel standing fighter 
 depth sorting, telegraphs, and collision rules when replacing art. The four
 hero IDs and appearance traits live in [src/config.js](src/config.js).
 The main-menu photo can be replaced at the same JPEG path and rebuilt.
-Hero frame selection/loading is owned by [src/sprites.js](src/sprites.js), with
-generated layout metadata in [src/sprite-data.js](src/sprite-data.js).
-Keep the 320x320 cell, `(160,300)` ground pivot, and 16-frame semantic order when
+Character frame selection/loading is owned by [src/sprites.js](src/sprites.js),
+with generated layouts in [src/sprite-data.js](src/sprite-data.js) and
+[src/villain-data.js](src/villain-data.js). Keep the 320x320 cell, `(160,300)`
+ground pivot, hero sixteen-frame order and villain twelve-frame order when
 replacing atlases. Source pixels and runtime collision logic are independent.
 
 Audio contracts live in [src/audio.js](src/audio.js): retain `unlock`, `apply`,

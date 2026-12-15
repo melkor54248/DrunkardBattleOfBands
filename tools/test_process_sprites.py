@@ -1,6 +1,7 @@
 import unittest
 import importlib.util
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image, ImageDraw
 
@@ -37,6 +38,22 @@ class SpriteProcessingTests(unittest.TestCase):
         cleaned = isolate_cell(source)
         self.assertEqual(bounds(cleaned), (20, 10, 45, 59))
         self.assertEqual(cleaned.getpixel((5, 1))[3], 0)
+
+    def test_villain_compaction_keeps_source_pose_order_and_ground_pivot(self):
+        source = Image.new("RGB", (1024, 1024), (255, 0, 255))
+        draw = ImageDraw.Draw(source)
+        for index in range(16):
+            x, y = index % 4 * 256, index // 4 * 256
+            draw.rectangle((x + 96, y + 40, x + 160, y + 219), fill=(200, 150, 100))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "sheet.png"
+            source.save(path)
+            atlas, metadata = processing.process_sheet(path, frame_indices=processing.VILLAIN_FRAMES)
+        self.assertEqual(atlas.size, (1280, 960))
+        self.assertEqual(metadata["pivot"], [160, 300])
+        self.assertEqual([frame["sourceIndex"] for frame in metadata["frames"]], list(processing.VILLAIN_FRAMES))
+        self.assertEqual(metadata["frames"][10]["name"], "hurt")
+        self.assertEqual(metadata["frames"][11]["name"], "knockdown")
 
 
 if __name__ == "__main__":

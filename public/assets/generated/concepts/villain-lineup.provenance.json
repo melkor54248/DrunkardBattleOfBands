@@ -1,0 +1,46 @@
+{
+  "kind": "local-concept-contact-sheet",
+  "sources": [
+    {
+      "file": "disco-concept-v1.png",
+      "sha256": "3d72047f5d6e214b7a95348f3f67622799ccc8213c367eba1f9fbaf5976c97f0",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a279c5-f623-7691-bb4a-a1360525b7d9"
+    },
+    {
+      "file": "synth-concept-v1.png",
+      "sha256": "526dc744c84b9164d6de79e74ec92be7450a8a3bfb4d6029f501acf873a000d5",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a279c5-f69a-7e92-8ad6-ba78d4447bbc"
+    },
+    {
+      "file": "edm-concept-v1.png",
+      "sha256": "68605483e8e5e24be44cf62891281fce228d3a2380478f16f5f87d646918ff4f",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a279c5-f620-77e2-b13d-f7756d8c213b"
+    },
+    {
+      "file": "greek-pop-concept-v1.png",
+      "sha256": "b117708ac6c0f3385490c34fb6cd246c95580d7d3599267c179570469ae2cf52",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a279c5-f64d-7e13-8cca-fefdec81398d"
+    },
+    {
+      "file": "velvet-king-concept-v1.png",
+      "sha256": "82dc14e546d7a7c64e23a903a129ddd7969150e0a28413a70305dc48f15331c0",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a279c5-f6e9-7493-b865-38dac4c6bb34"
+    }
+  ],
+  "transformations": [
+    "Resize complete source concepts to 320x320 without cropping",
+    "Arrange five concepts with local captions on an 1800x470 canvas"
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

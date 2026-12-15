@@ -4,7 +4,7 @@ import { Input } from './input.js';
 import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
-import { heroSprites } from './sprites.js';
+import { heroSprites, villainSprites } from './sprites.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -149,7 +149,7 @@ updatePreviewToggle();
 $('start-button').disabled = true;
 $('start-button').textContent = 'LOADING GENERATED ART...';
 document.documentElement.dataset.spriteStatus = 'loading';
-heroSprites.load().then(() => {
+Promise.all([heroSprites.load(), villainSprites.load()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
   $('start-button').disabled = false;

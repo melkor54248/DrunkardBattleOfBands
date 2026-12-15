@@ -39,6 +39,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
+| C17 | Generated rivals | Four fictional genre designs plus a distinct Velvet King use twelve-frame transparent atlases. Grunt/rusher/bruiser variants retain their existing sizes/speeds and add width and labeled-role cues. Enemy windup and contact poses match actual attack phases; recoil and K.O. use distinct cells. |
 
 ### Ally abilities
 
@@ -104,9 +105,19 @@ cross contact, kick, heavy anticipation/contact, jump, dodge, recoil, and K.O.
 The source poses are limited-frame arcade animation, not continuously generated
 motion. Specials reuse the heavy poses with the existing Mosh effects. Savvas's
 heavy poses are a bass-powered fist/slam gesture with a forward sonic arc, not a
-literal overhead bass swing. Opponents and environments retain procedural art.
+literal overhead bass swing. Environments retain procedural art.
 The earlier mathematical arm rig remains for those drawings/loading previews;
 the generated heroes' visible anatomy is baked into the reviewed sprite pixels.
+
+Version 1.4 extends generated art to every opponent. Disco uses an afro and
+ivory/gold flares; synth-pop uses asymmetric orange hair and silver/cyan
+stagewear; EDM uses a black electronic helmet and lime accents; Greek pop uses
+an ivory blazer and open black collar. The Velvet King is a broad, older,
+silver-haired performer with gold lapels and a crimson cape. A subtle rim keeps
+the dark EDM silhouette visible against the stage. These are original fictional
+characters, not real musicians. Faction roles share the selected design but
+remain distinguishable by scale, width, movement/windup pacing and role labels.
+The boss retains its existing radial slam, not a new mechanic.
 
 Procedural square/saw riffs, kick/snare/hat patterns, and short synthesized
 effects are placeholders, not recordings or imitations of existing songs.
@@ -114,7 +125,7 @@ effects are placeholders, not recordings or imitations of existing songs.
 ## Scope and decisions
 
 IN: four complete arenas, five allied assists, four opponent roles including boss, directional
-combat, generated hero atlases, procedural venues/audio, local best score/settings, desktop and touch.
+combat, generated character atlases, procedural venues/audio, local best score/settings, desktop and touch.
 OUT: multiplayer, gamepad, online leaderboard, narrative cinematics, inventory,
 licensed music, monetization, real alcohol simulation. The supplied Drunkard
 photo is included locally as the menu and selection reference; no other photos
@@ -126,7 +137,7 @@ or recordings are used.
 | Lane-based hits | Positioning must matter more than button mashing | attack depth checks | Decided |
 | Telegraph attacks | Give a surrounded player a readable escape | enemy windup / dodge | Decided |
 | Four short genre arenas | Contrast Drunkard with fictional music-scene rivals | arena data / genre renderers | Decided |
-| Hybrid asset pipeline | Generated hero presentation with offline procedural opponents, stages and audio | sprite atlases / renderer / audio | Decided |
+| Hybrid asset pipeline | Generated fighter presentation with offline procedural stages and audio | sprite atlases / renderer / audio | Decided |
 
 Assumptions: modern browser, JavaScript enabled, keyboard or touch available.
 Open design questions: none blocking. Balance and subjective music quality

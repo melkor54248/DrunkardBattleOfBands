@@ -5,10 +5,12 @@ import { inflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HEROES } from '../src/config.js';
+import { HEROES, ARENAS, ENEMIES } from '../src/config.js';
 import { MOVES, previewActor } from '../src/animation.js';
 import { SPRITE_DATA } from '../src/sprite-data.js';
-import { HeroSpriteBank, selectSpriteFrame } from '../src/sprites.js';
+import { VILLAIN_DATA } from '../src/villain-data.js';
+import { SpriteBank, selectSpriteFrame, selectVillainFrame, villainSpriteId, VILLAIN_ROLES } from '../src/sprites.js';
+import { createGame, step } from '../src/simulation.js';
 
 const spriteProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -46,12 +48,20 @@ function decodeRgba(path) {
   return { file, pixels, width, height };
 }
 
-test('all four generated atlases have valid alpha, matching provenance, complete frames and stable baselines', () => {
+test('all generated hero and villain atlases have real alpha, complete frames, provenance and stable baselines', () => {
   assert.deepEqual(Object.keys(SPRITE_DATA).sort(), HEROES.map((hero) => hero.id).sort());
+  assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), ['disco', 'synth', 'edm', 'greek-pop', 'velvet-king'].sort());
+  const manifest = JSON.parse(readFileSync(resolve(spriteProject, 'generated-assets.json'), 'utf8'));
+  assert.equal(manifest.assets.length, 9);
   let decodedBytes = 0, payloadBytes = 0;
-  for (const hero of HEROES) {
-    const data = SPRITE_DATA[hero.id];
-    assert.equal(data.frames.length, 16);
+  for (const [id, data] of Object.entries({ ...SPRITE_DATA, ...VILLAIN_DATA })) {
+    const count = id in SPRITE_DATA ? 16 : 12;
+    const accepted = manifest.assets.find((asset) => asset.id === `${id}-sprites`);
+    const { url, ...layout } = data;
+    assert.ok(accepted, `${id}: missing acceptance contract`);
+    assert.equal(url, `./${accepted.path}`);
+    assert.deepEqual(accepted.sprite, layout);
+    assert.equal(data.frames.length, count);
     assert.deepEqual(data.pivot, [160, 300]);
     const path = resolve(spriteProject, data.url);
     const png = decodeRgba(path);
@@ -61,10 +71,12 @@ test('all four generated atlases have valid alpha, matching provenance, complete
     assert.ok(provenance.requestId);
     assert.equal(provenance.sha256, createHash('sha256').update(png.file).digest('hex'));
     assert.ok(existsSync(resolve(dirname(path), provenance.sourceFile)));
+    assert.equal(provenance.sourceSha256, createHash('sha256').update(readFileSync(resolve(dirname(path), provenance.sourceFile))).digest('hex'));
+    assert.deepEqual(provenance.sprite, layout);
     decodedBytes += png.pixels.length;
     payloadBytes += png.file.length;
     const hashes = new Set();
-    for (let frame = 0; frame < 16; frame++) {
+    for (let frame = 0; frame < count; frame++) {
       const ox = frame % 4 * data.cell, oy = Math.floor(frame / 4) * data.cell;
       let left = data.cell, top = data.cell, right = 0, bottom = 0, occupied = 0;
       const hash = createHash('sha256');
@@ -79,7 +91,7 @@ test('all four generated atlases have valid alpha, matching provenance, complete
             right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
             occupied++;
           }
-          if (alpha > 64) assert.ok(!(png.pixels[index] > 170 && png.pixels[index + 2] > 170 && png.pixels[index + 1] < 80), `${hero.id}/${frame}: magenta spill`);
+          if (alpha > 64) assert.ok(!(png.pixels[index] > 170 && png.pixels[index + 2] > 170 && png.pixels[index + 1] < 80), `${id}/${frame}: magenta spill`);
         }
       }
       hashes.add(hash.digest('hex'));
@@ -88,10 +100,10 @@ test('all four generated atlases have valid alpha, matching provenance, complete
       assert.ok(Math.abs(bottom - 300) <= 3);
       assert.ok(Math.min(left, top, data.cell - right, data.cell - bottom) >= 8);
     }
-    assert.ok(hashes.size >= 14, `${hero.id}: poses must not be repeated static images`);
+    assert.ok(hashes.size >= count - 2, `${id}: poses must not be repeated static images`);
   }
-  assert.ok(decodedBytes <= 32 * 1024 * 1024, 'Decoded atlas memory budget is 32 MiB.');
-  assert.ok(payloadBytes <= 4 * 1024 * 1024, 'Runtime atlas download budget is 4 MiB.');
+  assert.ok(decodedBytes <= 64 * 1024 * 1024, 'Combined decoded character atlas budget is 64 MiB.');
+  assert.ok(payloadBytes <= 8 * 1024 * 1024, 'Combined runtime atlas download budget is 8 MiB.');
 });
 
 test('raster contact frames agree exactly with simulation move timing including Overdrive', () => {
@@ -139,7 +151,7 @@ test('image bank waits for every atlas, validates dimensions and caches a succes
     naturalHeight = 1280;
     set src(value) { this.url = value; queueMicrotask(() => { loaded++; this.onload(); }); }
   }
-  const bank = new HeroSpriteBank(() => new GoodImage());
+  const bank = new SpriteBank(() => new GoodImage());
   assert.throws(() => bank.get('denim'), /not ready/);
   const first = bank.load();
   assert.equal(bank.state, 'loading');
@@ -158,11 +170,72 @@ test('broken or incorrectly sized generated artwork rejects rather than pretendi
     naturalHeight = 32;
     set src(value) { this.url = value; queueMicrotask(() => this.onload()); }
   }
-  const badSize = new HeroSpriteBank(() => new BadImage());
+  const badSize = new SpriteBank(() => new BadImage());
   await assert.rejects(badSize.load(), /dimensions/);
   assert.equal(badSize.state, 'error');
   assert.throws(() => badSize.get('denim'), /not ready/);
-  const missing = new HeroSpriteBank(() => ({ set src(value) { this.url = value; queueMicrotask(() => this.onerror()); } }));
+  const missing = new SpriteBank(() => ({ set src(value) { this.url = value; queueMicrotask(() => this.onerror()); } }));
   await assert.rejects(missing.load(), /Cannot load/);
   assert.equal(missing.state, 'error');
+});
+
+test('each genre selects its own villain and the final boss always uses the distinct boss atlas', () => {
+  const expected = ['disco', 'synth', 'edm', 'greek-pop'];
+  for (let index = 0; index < ARENAS.length; index++) {
+    for (const kind of ['grunt', 'rusher', 'bruiser']) {
+      assert.equal(villainSpriteId({ kind, genre: ARENAS[index].genre }), expected[index]);
+    }
+    assert.equal(villainSpriteId({ kind: 'boss', genre: ARENAS[index].genre }), 'velvet-king');
+  }
+  assert.throws(() => villainSpriteId({ kind: 'grunt', genre: 'UNKNOWN' }), /Unknown villain genre/);
+  assert.throws(() => villainSpriteId({ kind: 'unknown', genre: 'DISCO' }), /Unknown villain role/);
+  assert.throws(() => villainSpriteId({ kind: 'toString', genre: 'DISCO' }), /Unknown villain role/);
+  assert.throws(() => selectVillainFrame({ kind: '__proto__' }), /Unknown villain role/);
+  assert.ok(VILLAIN_ROLES.rusher.width < VILLAIN_ROLES.grunt.width);
+  assert.ok(VILLAIN_ROLES.bruiser.width > VILLAIN_ROLES.grunt.width);
+  assert.equal(new Set(Object.values(VILLAIN_ROLES).map((role) => role.label)).size, 4);
+});
+
+test('villain windup and contact frames match actual simulation impacts for every combat role', () => {
+  for (const kind of Object.keys(ENEMIES)) {
+    const game = createGame(), enemy = game.enemies[0];
+    Object.assign(enemy, ENEMIES[kind], { kind, x: game.player.x + 50, y: game.player.y, cooldown: 0 });
+    game.enemies = [enemy];
+    step(game, {}, 1 / 60);
+    const heavy = kind === 'bruiser' || kind === 'boss';
+    assert.equal(selectVillainFrame(enemy), heavy ? 8 : 6);
+    const hp = game.player.hp;
+    enemy.windupLeft = 0.001;
+    step(game, {}, 1 / 60);
+    assert.equal(game.player.hp, hp - ENEMIES[kind].damage);
+    assert.equal(selectVillainFrame(enemy), heavy ? 9 : 7);
+    enemy.stun = 0.4;
+    assert.equal(selectVillainFrame(enemy), 10);
+    enemy.dead = true; enemy.deathTime = 0.2;
+    assert.equal(selectVillainFrame(enemy), 11);
+  }
+});
+
+test('villain walk frames follow ground phase while idle pacing distinguishes roles', () => {
+  const frames = new Set();
+  for (let i = 0; i < 4; i++) {
+    const actor = { kind: 'grunt', moving: true, walkPhase: i * Math.PI / 2 + 0.01 };
+    frames.add(selectVillainFrame(actor, 0));
+    assert.equal(selectVillainFrame(actor, 0), selectVillainFrame(actor, 100));
+  }
+  assert.equal(frames.size, 4);
+  assert.notEqual(selectVillainFrame({ kind: 'rusher' }, 0.4), selectVillainFrame({ kind: 'bruiser' }, 0.4));
+  assert.equal(selectVillainFrame({ kind: 'grunt', moving: true, stun: 1 }), 10);
+});
+
+test('villain bank validates compact atlas dimensions and waits for all five images', async () => {
+  let count = 0;
+  const bank = new SpriteBank(() => ({
+    naturalWidth: 1280, naturalHeight: 960,
+    set src(value) { this.url = value; queueMicrotask(() => { count++; this.onload(); }); },
+  }), VILLAIN_DATA);
+  await bank.load();
+  assert.equal(count, 5);
+  assert.equal(bank.state, 'ready');
+  assert.ok(bank.get('edm').url.endsWith('edm-sprites.png'));
 });

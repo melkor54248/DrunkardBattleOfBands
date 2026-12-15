@@ -18,8 +18,8 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 |---|---|---|
 | config | Arena and fighter tuning, coordinate constants | None |
 | animation | Pure pose sampling, move timing, two-bone arm/leg solving, instrument anchors and preview framing | None |
-| sprite-data | Generated atlas layout, ground pivot, frame names and content bounds | None |
-| sprites | Four-image loader with explicit ready/error state, raster frame selection and drawing | None |
+| sprite-data / villain-data | Generated atlas layouts, ground pivots, frame names and content bounds | None |
+| sprites | Shared image-bank loader with explicit ready/error state, hero/villain frame selection and drawing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named actions from keyboard and multi-pointer buttons; release on focus loss | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
@@ -132,10 +132,10 @@ Jump uses its tucked pose plus the existing vertical height; K.O. selects the
 prone cell without rotating an already-prone image a second time.
 Simulation, lane tests, reach, damage and persistent data are unchanged.
 
-`HeroSpriteBank` waits for all four images and validates dimensions. Main disables
+The original hero image bank waits for all four images and validates dimensions. Main disables
 start until ready and surfaces failures through the existing warning panel.
 Failed art never produces a success-shaped load result. UI previews redraw
-once loading finishes; enemies continue using the procedural renderer.
+once loading finishes. Version 1.4 below extends this to enemy imagery.
 The build embeds all four PNGs as data URLs and compiles the assembled runtime.
 No CDN or provider endpoint is needed by the deployed/offline game.
 
@@ -150,11 +150,49 @@ is recorded in per-atlas provenance. No additional anatomy is silently painted.
 Accepted paths and contracts live in `generated-assets.json`; the processor
 generates `src/sprite-data.js`. Reprocessing from preserved sources is deterministic.
 
-Budgets: decoded atlas pixels at most 32 MiB (actual four-atlas RGBA payload:
-25 MiB); encoded runtime PNGs at most 4 MiB. Source/reference images are preserved
+Version 1.3 hero-only budgets: decoded atlas pixels at most 32 MiB (actual
+four-atlas RGBA payload: 25 MiB); encoded hero PNGs at most 4 MiB. Source/reference images are preserved
 but excluded from the shipped single-HTML payload. Generated concepts and sheets
 are prototype candidates; provider terms and likeness approval still require
 human review before commercial use.
+
+## Generated villains / version 1.4
+
+Five original faction/boss concepts extend the same art style. `villain-data.js`
+is generated from accepted records alongside hero data. Four genres map to
+`disco`, `synth`, `edm`, and `greek-pop`; `kind === boss` always maps to the
+independent `velvet-king` atlas. Unknown roles/genres fail explicitly rather than
+quietly drawing a different faction.
+
+Villain atlases are compact 1280x960 RGBA images with twelve 320x320 cells,
+the same `(160,300)` pivot and nominal 220-pixel standing height. Source indices
+`0,1,2,3,4,5,6,7,10,11,14,15` retain idle, four-phase walking, short windup/contact,
+heavy windup/contact, recoil and K.O. Only useful enemy poses ship. Source
+sixteen-pose sheets and real provider provenance remain preserved.
+
+`SpriteBank(createImage,registry)` is shared by hero and villain registries.
+Main waits for both banks (nine images), so missing enemy art is a visible load
+error and cannot start a falsely ready run. The build embeds all nine atlases;
+no provider key or runtime generation is introduced.
+
+Villain frame priority is death > recoil > windup > contact/recovery > movement >
+idle. Grunts/rushers use cells 6/7; bruisers and the boss use 8/9. Contact begins
+when simulation ends windup and sets recovery, exactly when damage is tested.
+Death uses hurt then a pre-drawn prone cell without extra rotation. Width scales
+and idle pacing distinguish roles; ground-driven walking and all gameplay stats
+remain unchanged. Backed role labels and a clamped boss header preserve readability.
+
+The existing authoring tool's `--villains` / `--villain` mode reuses matte removal,
+source isolation, scale normalization and provenance writing, then compacts
+selected cells. EDM gains a recorded one-pixel neutral contrast rim; it changes
+presentation only. Reprocessing does not regenerate or spend on AI.
+
+Current combined budgets are 64 MiB decoded atlas pixels and 8 MiB encoded PNGs.
+Measured assets are 48.4375 MiB decoded and approximately 4.8 MiB encoded for
+124 total hero/villain cells. These exclude browser/GPU duplicate storage and
+are not a universal low-end phone memory guarantee. A renderer smoke pass covers
+every faction, each role label, and both boss attack phases; Node tests validate
+the actual pixels, generated metadata and primary-source hashes.
 
 Campaign state holds arena index, wave index, active opponents, clear state, and
 exit gate. Enemies spawn inside the current arena; no combatant can be knocked
@@ -205,4 +243,4 @@ win/loss, save validation/failures, and input mapping. Browser pass covers actua
 boot/input, menus, pause, persistence, audio graph, responsive UI, no console
 errors, and build equivalence. [QA.md](QA.md) records evidence and manual checks.
 Build copies no source maps or test hooks: dist/index.html embeds runtime modules,
-CSS, generated hero PNGs, and procedural venue/audio assets. Serve dist with any static HTTP host.
+CSS, generated character PNGs, and procedural venue/audio assets. Serve dist with any static HTTP host.

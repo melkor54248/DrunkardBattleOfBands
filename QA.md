@@ -1,11 +1,11 @@
 # Drunkard QA and release record
 
-Date: 2026-12-15. Build: 1.3.0. Owner: assistant, initial engineering/QA.
+Date: 2026-12-15. Build: 1.4.0. Owner: assistant, initial engineering/QA.
 Decision: user-approved for public prototype deployment, not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 47 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 51 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -23,6 +23,56 @@ Node 18 itself was not available/tested during this run.
 | C14 | All five distinct assists, forward-lane filtering, shared cooldown, finite charges, gate refill, terminal-state rejection, buff expiration | Pass |
 | C15 | Contact timestamps, exactly-once impact, interruption, committed facing, stable stationary/windup cycles, falling-body cleanup, limb lengths, finite poses, and grip attachment | Pass in 1.2 |
 | C16 | Actual RGBA bytes, 64 frame bounds/baselines, provenance hashes, live drawImage frame selection, memory/download budgets and loader failures | Pass in 1.3 |
+| C17 | All four faction mappings, independent boss, role cues, actual attack contact frames, compact atlas dimensions and missing-villain load failures | Pass in 1.4 |
+
+## Version 1.4 villain evidence
+
+- User scope: five core designs (four factions plus boss), balanced quality,
+  at most $1.50, local integration without automatic deployment. Existing combat
+  stats and level/wave data were not changed.
+- After local review, the user explicitly approved committing, pushing and
+  deploying this release. Publication uses the existing test/build/Pages
+  workflow and requires no further image generation or provider credits.
+- Generation: five concepts and five completed animation sheets. The listed
+  $0.08 price gives approximately $0.80 for ten successful images. One EDM
+  submission was rejected before generation for exhausted balance; after the
+  user confirmed adding credit, the retry completed. No automatic extra
+  generation occurred beyond the authorized scope.
+- Selected sheets are disco/synth/Greek pop/Velvet King v1 and EDM v2.
+  Five compact RGBA atlases contain 60 accepted cells. Together with hero art:
+  nine atlases, 124 cells, approximately 4.8 MiB encoded PNGs, and
+  48.4375 MiB decoded pixels. Current combined limits are 8 MiB / 64 MiB.
+- Node tests inspect actual pixels, corners, frame bounds, source/provenance
+  hashes and generated-metadata agreement. They cover faction/boss selection,
+  finite role mapping, phase-driven walking, role pacing, all five loads and
+  windup/contact agreement with real simulation impacts for every enemy role.
+- Four Python tests pass, including source-to-compact pose order. Original
+  sheets and request records are retained; EDM has a documented neutral rim
+  for dark-stage contrast. The disco concept's invented belt lettering is
+  reference-only; runtime poses use the plain-buckle design.
+- Browser gameplay: Savvas scored 1159, reached wave two, and actual disco
+  PNG frames 2-6/10/11 were observed painting on the game canvas. No gameplay
+  errors or unhandled rejections were captured on that successful path.
+- A six-scene renderer fixture uses the actual game renderer and cached PNGs:
+  each of the four genre scenes selected its own correct atlas and drew GRUNT,
+  RUSHER and BRUISER labels; separate boss windup/contact scenes used the
+  independent Velvet King atlas and BOSS label. These are rendering fixtures,
+  not a claim that a human completed every arena in the browser.
+- Blocking EDM's atlas request produced the explicit error state, warning
+  naming the asset, and disabled start. Removing the fault/reloading recovered.
+- Warm CPU-side Canvas submission, 180 frames at 1280x720: five fighters median
+  0.2 ms / p95 0.6 ms; synthetic ten-fighter case median 0.5 ms / p95 1.0 ms.
+  This does not measure GPU completion or certify real-phone performance.
+- The final 7.4 MiB single-HTML build loaded all nine embedded atlases, rendered
+  actual enemy frames in combat, and reached wave two with score 1159.
+  Runtime HTTP requests and captured gameplay errors were both zero.
+  Pause froze the world pixels; at 390x844, touch controls remained visible,
+  all artwork was ready, and no horizontal page overflow appeared.
+- Reprocessing all villain sources reproduced all nine hero/villain PNGs
+  byte-for-byte, preserving the existing hero artwork.
+- Prototype limits remain: low-frame-count animation, shared faction art across
+  role variants, and human likeness/art/feel approval. No real artist likenesses
+  were requested for villains.
 
 ## Version 1.3 generated sprite evidence
 

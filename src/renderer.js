@@ -1,6 +1,6 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT, MOVES } from './animation.js';
-import { heroSprites, drawHeroSprite } from './sprites.js';
+import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, VILLAIN_ROLES } from './sprites.js';
 
 function blend(a, b, amount) {
   return `color-mix(in srgb, ${a} ${100 - amount}%, ${b} ${amount}%)`;
@@ -278,6 +278,20 @@ function drawShoulder(ctx, arm, base, highlight, c) {
   ctx.restore();
 }
 
+function drawEnemyHealth(ctx, actor, c, scale, accent) {
+  if (actor.dead) return;
+  const role = VILLAIN_ROLES[actor.kind];
+  if (!Object.hasOwn(VILLAIN_ROLES, actor.kind)) throw new Error(`Unknown enemy health-bar role: ${actor.kind}`);
+  const barWidth = actor.kind === 'boss' ? 110 : 52;
+  const by = Math.max(145, actor.y - 229 * scale);
+  ctx.fillStyle = c.ink; ctx.fillRect(actor.x - barWidth / 2 - 1, by - 1, barWidth + 2, 6);
+  ctx.fillStyle = accent; ctx.fillRect(actor.x - barWidth / 2, by, barWidth * Math.max(0, actor.hp / actor.maxHp), 3);
+  ctx.fillStyle = c.ink;
+  ctx.fillRect(actor.x - role.label.length * 3.2, by - 17, role.label.length * 6.4, 12);
+  text(ctx, role.label, actor.x, by - 5, 9, c.paper, 'center', 'Consolas');
+  if (actor.kind === 'boss') text(ctx, 'THE VELVET KING', actor.x, by - 18, 13, c.warning, 'center');
+}
+
 export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false, still = false, portraitScale = 1.12) {
   const depth = portrait ? 1 : 0.93 + (actor.y - 390) / 235 * 0.12;
   const scale = portrait ? portraitScale : (hero ? 1.04 : (actor.size || 1) * 0.87) * depth;
@@ -312,6 +326,11 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
       ctx.strokeStyle = accent; ctx.lineWidth = 5; ctx.stroke();
       ctx.restore();
     }
+    return;
+  }
+  if (!hero && villainSprites.state === 'ready') {
+    drawVillainSprite(ctx, actor, time, scale);
+    if (!portrait) drawEnemyHealth(ctx, actor, c, scale, accent);
     return;
   }
   ctx.save();
@@ -462,13 +481,7 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
     ctx.restore();
   }
   ctx.restore();
-  if (!portrait && !hero && !actor.dead) {
-    const barWidth = actor.kind === 'boss' ? 110 : 48;
-    const by = actor.y - 229 * scale;
-    ctx.fillStyle = c.ink; ctx.fillRect(actor.x - barWidth / 2 - 1, by - 1, barWidth + 2, 6);
-    ctx.fillStyle = accent; ctx.fillRect(actor.x - barWidth / 2, by, barWidth * Math.max(0, actor.hp / actor.maxHp), 3);
-    if (actor.kind === 'boss') text(ctx, 'THE VELVET KING', actor.x, by - 8, 13, c.warning, 'center');
-  }
+  if (!portrait && !hero) drawEnemyHealth(ctx, actor, c, scale, accent);
 }
 
 export class Renderer {
