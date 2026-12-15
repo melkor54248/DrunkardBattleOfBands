@@ -1,4 +1,5 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
+import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT, MOVES } from './animation.js';
 
 function blend(a, b, amount) {
   return `color-mix(in srgb, ${a} ${100 - amount}%, ${b} ${amount}%)`;
@@ -88,7 +89,7 @@ function speaker(ctx, x, y, scale, c) {
   ctx.restore();
 }
 
-function guitar(ctx, kind, color, c) {
+function guitar(ctx, kind, color, c, shape = 'strat') {
   if (kind === 'sticks') {
     line(ctx, [[-7, 16], [39, -65]], c.ink, 7);
     line(ctx, [[-7, 16], [39, -65]], c.warning, 4);
@@ -99,15 +100,24 @@ function guitar(ctx, kind, color, c) {
     return;
   }
   ctx.save();
-  ctx.rotate(0.62);
+  ctx.rotate(GUITAR_TILT);
   const finish = material(ctx, -30, -10, 60, 55, c.ink, color);
   ctx.beginPath();
-  ctx.moveTo(-8, -8);
-  ctx.bezierCurveTo(-22, -31, -30, -17, -23, -5);
-  ctx.bezierCurveTo(-54, 13, -31, 49, -10, 38);
-  ctx.bezierCurveTo(10, 52, 39, 36, 27, 15);
-  ctx.bezierCurveTo(15, 2, 33, -10, 21, -19);
-  ctx.bezierCurveTo(14, -25, 16, -3, 5, -8);
+  if (shape === 'v') {
+    ctx.moveTo(-7, -13); ctx.lineTo(-42, 48); ctx.lineTo(0, 27);
+    ctx.lineTo(37, 51); ctx.lineTo(9, -15); ctx.lineTo(6, -3); ctx.lineTo(-5, -3);
+  } else if (kind === 'bass') {
+    ctx.moveTo(-7, -15); ctx.lineTo(-32, -25); ctx.lineTo(-21, 7);
+    ctx.lineTo(-45, 37); ctx.lineTo(-2, 28); ctx.lineTo(29, 45);
+    ctx.lineTo(23, 12); ctx.lineTo(12, -22); ctx.lineTo(5, -9);
+  } else {
+    ctx.moveTo(-8, -8);
+    ctx.bezierCurveTo(-22, -31, -30, -17, -23, -5);
+    ctx.bezierCurveTo(-54, 13, -31, 49, -10, 38);
+    ctx.bezierCurveTo(10, 52, 39, 36, 27, 15);
+    ctx.bezierCurveTo(15, 2, 33, -10, 21, -19);
+    ctx.bezierCurveTo(14, -25, 16, -3, 5, -8);
+  }
   ctx.closePath();
   ctx.fillStyle = finish; ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 3; ctx.stroke();
   line(ctx, [[-24, 4], [-31, 15], [-26, 29]], blend(color, c.paper, 40), 2);
@@ -208,26 +218,77 @@ function face(ctx, actor, c, hero, accent) {
 }
 
 function limb(ctx, points, width, base, highlight, c) {
-  line(ctx, points, c.ink, width + 4);
-  line(ctx, points, base, width);
-  line(ctx, points.map(([x, y]) => [x - 2, y - 1]), highlight, Math.max(2, width * 0.22));
+  for (let i = 0; i < points.length - 1; i++) {
+    const [x, y] = points[i], [tx, ty] = points[i + 1];
+    const angle = Math.atan2(ty - y, tx - x);
+    const nx = Math.sin(angle), ny = -Math.cos(angle);
+    const radius = width * (i === 0 ? 0.55 : 0.45);
+    const tip = width * (i === 0 ? 0.48 : 0.31);
+    polygon(ctx, [[x + nx * radius, y + ny * radius], [tx + nx * tip, ty + ny * tip],
+      [tx - nx * tip, ty - ny * tip], [x - nx * radius, y - ny * radius]],
+    material(ctx, Math.min(x, tx), Math.min(y, ty), Math.abs(tx - x) + width, Math.abs(ty - y) + width, base, highlight), c.ink, 1.8);
+    ellipse(ctx, x, y, radius * 0.8, radius * 0.8, base);
+    line(ctx, [[x + nx * radius * 0.6, y + ny * radius * 0.6], [tx + nx * tip * 0.6, ty + ny * tip * 0.6]], highlight, 1.3);
+  }
 }
 
-export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false) {
+function drawHand(ctx, arm, c, grip, relaxed = false) {
+  ctx.save();
+  ctx.translate(...arm.wrist);
+  ctx.rotate(arm.angle);
+  ctx.fillStyle = c.leather;
+  ctx.fillRect(-6, -4.5, 7, 9);
+  line(ctx, [[-5, -4], [-5, 4]], c.steel, 1);
+  ctx.beginPath();
+  ctx.moveTo(-1, -3.2);
+  ctx.quadraticCurveTo(3, -5, 6, -4.6);
+  ctx.quadraticCurveTo(10, -5, 11, -2.5);
+  ctx.lineTo(relaxed ? 15 : 11, 2.4);
+  ctx.quadraticCurveTo(8, 5.2, 4, 4.1);
+  ctx.lineTo(-1, 3);
+  ctx.closePath();
+  ctx.fillStyle = material(ctx, 0, -4, 11, 8, c.skin, c.skinShade);
+  ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.1; ctx.stroke();
+  for (let i = 0; i < 3; i++) {
+    const y = -2.8 + i * 2.2;
+    line(ctx, [[grip ? 4.8 : 8, y], [grip ? 8.5 : 10.2, y + 0.5]], c.skinShade, 0.7);
+  }
+  ctx.beginPath(); ctx.moveTo(2, 2);
+  ctx.quadraticCurveTo(3.5, 0, 6.5, grip ? 0.5 : 2);
+  ctx.quadraticCurveTo(9, grip ? 1.5 : 5, 6, 5.5);
+  ctx.quadraticCurveTo(3, 5, 2, 2);
+  ctx.fillStyle = c.skin; ctx.fill(); ctx.strokeStyle = c.skinShade; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.restore();
+}
+
+function drawShoulder(ctx, arm, base, highlight, c) {
+  ctx.save();
+  ctx.translate(...arm.shoulder);
+  ctx.rotate(Math.atan2(arm.joint[1] - arm.shoulder[1], arm.joint[0] - arm.shoulder[0]));
+  ctx.beginPath();
+  ctx.moveTo(-4, -7);
+  ctx.bezierCurveTo(1, -10, 9, -9, 15, -4);
+  ctx.quadraticCurveTo(18, 0, 14, 5);
+  ctx.bezierCurveTo(8, 9, 1, 9, -4, 6);
+  ctx.fillStyle = material(ctx, -4, -9, 21, 18, base, highlight);
+  ctx.fill();
+  ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.stroke();
+  line(ctx, [[0, -6], [6, -6], [11, -3]], highlight, 1.2);
+  ctx.restore();
+}
+
+export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false, still = false, portraitScale = 1.12) {
   const depth = portrait ? 1 : 0.93 + (actor.y - 390) / 235 * 0.12;
-  const scale = portrait ? 1.32 : (actor.size || 1.08) * depth;
-  const seed = typeof actor.id === 'number' ? actor.id : HEROES.findIndex((entry) => entry.id === actor.id);
-  const attacking = hero ? actor.poseTime > 0 : actor.windupLeft > 0;
-  const moving = !portrait && !attacking && (hero ? actor.moving || actor.dodge > 0 : actor.cooldown > 0);
-  const stride = moving ? Math.sin(time * 11 + seed) * 11 : 0;
-  const breathe = portrait ? 0 : Math.sin(time * 3 + seed) * 1.5;
-  const jumping = hero && actor.jump > 0 ? Math.sin(actor.jump / 0.7 * Math.PI) * 90 : 0;
+  const scale = portrait ? portraitScale : (hero ? 1.04 : (actor.size || 1) * 0.87) * depth;
+  const pose = sampleAnimation(actor, time, still);
+  const breadth = actor.id === 'beard' ? 1.15 : actor.id === 'bandana' ? 1.1 :
+    actor.id === 'plaid' || actor.kind === 'rusher' ? 0.9 : actor.kind === 'bruiser' ? 1.12 : 1;
   const accent = c[hero ? actor.color : actor.genre === 'DISCO' ? 'warning' : actor.genre === 'SYNTH-POP' ? 'accent' : actor.genre === 'EDM' ? 'success' : 'warning'];
   if (!portrait) {
-    ctx.save(); ctx.globalAlpha = 0.55;
-    ellipse(ctx, actor.x + 5, actor.y + 3, 35 * scale, 9 * scale, c.ink);
+    ctx.save(); ctx.globalAlpha = 0.5 * pose.alpha;
+    ellipse(ctx, actor.x + 5, actor.y + 3, (pose.fall > 0.5 ? 86 : 34) * scale, 8 * scale, c.ink);
     ctx.restore();
-    if (hero) {
+    if (hero && !actor.dead) {
       ellipse(ctx, actor.x, actor.y + 3, 39, 12, null, c.accent, 2);
       if (actor.dodgeCooldown > 0) {
         ctx.beginPath(); ctx.ellipse(actor.x, actor.y + 3, 43, 15, 0, 0, Math.PI * 2 * (1 - actor.dodgeCooldown / 0.95));
@@ -238,22 +299,23 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
   }
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.translate(actor.x, actor.y - jumping);
-  ctx.scale(scale * (actor.facing || 1), scale);
-  if (hero && actor.dodge > 0) ctx.transform(1, 0, 0.3, 0.85, 15, 0);
-  if (actor.stun > 0) ctx.rotate(-0.09);
-  const knee = jumping ? 17 : 0;
+  ctx.globalAlpha *= pose.alpha;
+  ctx.translate(actor.x, actor.y - pose.jumpHeight);
+  ctx.scale(scale * (actor.facing || 1) * breadth, scale);
+  ctx.rotate(pose.rootAngle);
   const pants = hero && actor.id === 'denim' ? blend(c.steel, c.link, 22) : c.leather;
-  limb(ctx, [[-11, -69], [-19 - stride, -37 + knee], [-25 - stride, -8 - knee]], 19, pants, c.steel, c);
-  limb(ctx, [[12, -68], [18 + stride, -38 - knee], [25 + stride, -7]], 20, pants, c.steel, c);
-  if (!hero && actor.genre === 'DISCO') {
-    for (const [x, bottom] of [[-25 - stride, -8 - knee], [25 + stride, -7]]) {
-      polygon(ctx, [[x - 7, -36], [x + 8, -36], [x + 18, bottom], [x - 17, bottom]],
-        material(ctx, x - 17, -36, 35, 35, c.leather, c.steel), c.ink);
-      line(ctx, [[x, -33], [x + 4, bottom - 2]], accent, 1);
+  const feet = [];
+  for (const [side, hip] of [['back', [-13, -95 + pose.hipY]], ['front', [13, -95 + pose.hipY]]]) {
+    const leg = solveLimb(hip, [pose[`${side}FootX`], pose[`${side}FootY`]], 49, 49, -1);
+    limb(ctx, [hip, leg.joint, leg.end], side === 'back' ? 20 : 22, pants, blend(pants, c.paper, 20), c);
+    line(ctx, [[leg.joint[0] - 6, leg.joint[1] - 4], [leg.joint[0] + 5, leg.joint[1] + 1]], c.ink, 1.5);
+    if (!hero && actor.genre === 'DISCO') {
+      polygon(ctx, [[leg.joint[0] - 7, leg.joint[1]], [leg.joint[0] + 8, leg.joint[1]],
+        [leg.end[0] + 17, leg.end[1]], [leg.end[0] - 15, leg.end[1]]], pants, accent, 0.7);
     }
+    feet.push(leg.end);
   }
-  for (const [x, y] of [[-25 - stride, -8 - knee], [25 + stride, -7]]) {
+  for (const [x, y] of feet) {
     ctx.beginPath(); ctx.moveTo(x - 9, y - 10); ctx.lineTo(x + 7, y - 9);
     ctx.quadraticCurveTo(x + 9, y - 1, x + 17, y);
     ctx.lineTo(x + 18, y + 6); ctx.lineTo(x - 11, y + 6); ctx.closePath();
@@ -261,99 +323,120 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
     line(ctx, [[x - 9, y + 4], [x + 16, y + 4]], c.steel, 2);
     for (let i = 0; i < 3; i++) line(ctx, [[x - 3, y - 7 + i * 3], [x + 5, y - 7 + i * 3]], c.steel, 0.8);
   }
-  ctx.translate(0, breathe);
-  const swing = attacking && hero ? Math.sin(clamp(actor.poseTime / (actor.pose === 'heavy' ? 0.21 : 0.3), 0, 1) * Math.PI) : 0;
-  const armEnd = attacking ? 66 + swing * 20 : 24;
+  ctx.translate(0, -95 + pose.hipY);
+  ctx.rotate(pose.lean);
+  ctx.translate(0, 95);
   const sleeved = !hero || actor.id === 'plaid' || actor.id === 'bandana';
   const sleeve = hero && actor.id === 'plaid' ? blend(c.ink, c.accent, 30) :
     !hero && actor.genre === 'DISCO' ? blend(c.paper, c.warning, 23) :
       !hero && actor.genre === 'GREEK POP' ? c.paper : c.leather;
-  limb(ctx, [[-24, -125], [-36, -103], [-18, -83]], 13, sleeved ? sleeve : c.skinShade, sleeved ? c.steel : c.skin, c);
+  const arms = armRig(actor, pose);
+  const backArm = arms.back;
   const jacket = hero && actor.id === 'denim' ? blend(c.paper, c.steel, 35) :
     hero && actor.id === 'plaid' ? blend(c.ink, c.accent, 30) :
       !hero && actor.genre === 'DISCO' ? blend(c.paper, c.warning, 23) :
         !hero && actor.genre === 'GREEK POP' ? c.paper : c.leather;
-  ctx.beginPath(); ctx.moveTo(-20, -133);
-  ctx.bezierCurveTo(-35, -127, -32, -98, -23, -75);
-  ctx.lineTo(-25, -64); ctx.quadraticCurveTo(0, -56, 27, -65);
-  ctx.lineTo(23, -87); ctx.bezierCurveTo(32, -114, 29, -131, 17, -134);
-  ctx.closePath(); ctx.fillStyle = material(ctx, -30, -130, 58, 65, jacket, blend(jacket, c.ink, 40));
+  const [backX, backY] = backArm.shoulder, [frontX, frontY] = arms.front.shoulder;
+  ctx.beginPath(); ctx.moveTo(-13, -178); ctx.lineTo(backX - 4, backY - 5);
+  ctx.bezierCurveTo(backX - 7, backY + 11, -29, -137, -24, -125);
+  ctx.lineTo(-23, -95); ctx.quadraticCurveTo(0, -88, 25, -96);
+  ctx.lineTo(23, -125); ctx.bezierCurveTo(32, -142, frontX + 8, frontY + 5, frontX + 3, frontY - 6);
+  ctx.lineTo(12, -178); ctx.closePath();
+  ctx.fillStyle = material(ctx, -33, -174, 66, 83, jacket, blend(jacket, c.ink, 40));
   ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 2.5; ctx.stroke();
   if (hero && actor.id === 'plaid') {
     ctx.save(); ctx.clip();
-    for (let x = -30; x <= 30; x += 10) line(ctx, [[x, -138], [x + 4, -58]], c.steel, 2);
-    for (let y = -130; y < -60; y += 11) line(ctx, [[-32, y], [30, y + 3]], c.steel, 2);
-    for (let y = -130; y < -60; y += 22) line(ctx, [[-32, y + 3], [30, y + 6]], c.ink, 2);
+    for (let x = -30; x <= 30; x += 9) line(ctx, [[x, -182], [x + 4, -89]], c.steel, 1.5);
+    for (let y = -173; y < -90; y += 10) line(ctx, [[-34, y], [34, y + 3]], c.steel, 1.5);
+    for (let y = -173; y < -90; y += 20) line(ctx, [[-34, y + 3], [34, y + 6]], c.ink, 2);
     ctx.restore();
-    line(ctx, [[3, -125], [5, -65]], c.leather, 3);
-    for (let y = -117; y < -65; y += 12) ellipse(ctx, 5, y, 1.5, 1.5, c.paper);
-    polygon(ctx, [[-23, -115], [-8, -114], [-9, -102], [-22, -102]], null, c.steel);
+    line(ctx, [[3, -169], [5, -94]], c.leather, 3);
+    for (let y = -159; y < -93; y += 12) ellipse(ctx, 5, y, 1.3, 1.3, c.paper);
+    polygon(ctx, [[-24, -155], [-9, -155], [-9, -140], [-23, -140]], null, c.steel);
   } else {
-    polygon(ctx, [[-8, -131], [10, -131], [15, -67], [-12, -67]], c.ink);
-    polygon(ctx, [[-23, -130], [-9, -128], [-17, -103], [-20, -114]], blend(jacket, c.paper, 25), c.ink);
-    polygon(ctx, [[19, -130], [9, -127], [17, -103], [23, -115]], blend(jacket, c.paper, 20), c.ink);
-    text(ctx, hero ? 'D/R' : actor.genre === 'DISCO' ? '77' : 'VIP', 0, -91, 10, accent, 'center', 'Consolas');
-    for (const x of [-21, 19]) {
-      line(ctx, [[x, -95], [x + 1, -72]], c.steel, 1);
-      ellipse(ctx, x, -118, 1.5, 1.5, c.paper);
+    polygon(ctx, [[-8, -174], [9, -174], [14, -96], [-13, -96]], c.ink);
+    polygon(ctx, [[-26, -171], [-8, -174], [-15, -141], [-23, -155]], blend(jacket, c.paper, 25), c.ink);
+    polygon(ctx, [[25, -171], [9, -174], [16, -142], [25, -156]], blend(jacket, c.paper, 20), c.ink);
+    text(ctx, hero ? 'D/R' : actor.genre === 'DISCO' ? '77' : 'VIP', 0, -134, 11, accent, 'center', 'Consolas');
+    for (const x of [-22, 21]) {
+      line(ctx, [[x, -129], [x + 1, -103]], c.steel, 1);
+      ellipse(ctx, x, -162, 1.5, 1.5, c.paper);
     }
     if (hero && actor.id === 'denim') {
-      for (const [x, y, w, h] of [[-24, -113, 10, 14], [-22, -90, 10, 9], [15, -104, 10, 15]]) {
+      for (const [x, y, w, h] of [[-27, -158, 12, 16], [-23, -128, 11, 12], [15, -147, 11, 18]]) {
         ctx.fillStyle = c.ink; ctx.fillRect(x, y, w, h);
         line(ctx, [[x + 2, y + 3], [x + w - 2, y + 5], [x + 2, y + h - 2]], c.paper, 1);
       }
     }
   }
-  ctx.fillStyle = c.leather; ctx.fillRect(-25, -68, 51, 6);
-  ctx.strokeStyle = c.steel; ctx.lineWidth = 2; ctx.strokeRect(-3, -69, 10, 7);
-  ctx.beginPath(); ctx.moveTo(20, -64); ctx.bezierCurveTo(42, -44, 38, -35, 18, -45);
+  line(ctx, [[-17, -118], [-7, -113]], blend(jacket, c.ink, 50), 1.5);
+  line(ctx, [[17, -109], [8, -102]], c.steel, 0.8);
+  ctx.fillStyle = c.leather; ctx.fillRect(-24, -100, 49, 7);
+  ctx.strokeStyle = c.steel; ctx.lineWidth = 2; ctx.strokeRect(-3, -101, 10, 8);
+  ctx.beginPath(); ctx.moveTo(20, -96); ctx.bezierCurveTo(42, -78, 35, -64, 18, -76);
   ctx.strokeStyle = c.steel; ctx.lineWidth = 1.5; ctx.stroke();
-  limb(ctx, [[0, -132], [1, -142]], 15, c.skinShade, c.skin, c);
+  limb(ctx, [backArm.shoulder, backArm.joint, backArm.wrist], 16,
+    sleeved ? sleeve : c.skinShade, sleeved ? c.steel : c.skin, c);
+  drawShoulder(ctx, backArm, sleeved ? sleeve : c.skinShade, sleeved ? c.steel : c.skin, c);
+  limb(ctx, [[0, -176], [1, -189]], 13, c.skinShade, c.skin, c);
+  ctx.save(); ctx.translate(0, -198); ctx.rotate(pose.headTilt);
+  ctx.scale(actor.id === 'plaid' ? 0.9 : actor.id === 'bandana' ? 1.1 : 1, 1);
+  ctx.scale(0.65, 0.65); ctx.translate(0, 153);
   face(ctx, actor, c, hero, accent);
+  ctx.restore();
   if (hero && actor.id === 'beard') {
     for (let i = 0; i < 5; i++) {
-      line(ctx, [[-31 + i, -114], [-28 + i, -108], [-34 + i, -103]], c.leather, 1);
-    }
-    if (!hero && actor.genre === 'DISCO') {
-      for (const [x, y] of [[-22, -118], [19, -112], [-19, -92], [22, -81]]) {
-        line(ctx, [[x - 3, y], [x + 3, y]], c.paper, 1);
-        line(ctx, [[x, y - 3], [x, y + 3]], c.paper, 1);
-      }
-      ctx.beginPath(); ctx.arc(1, -119, 12, 0, Math.PI);
-      ctx.strokeStyle = c.warning; ctx.lineWidth = 2; ctx.stroke();
-      ellipse(ctx, 1, -105, 3, 4, c.warning, c.ink);
+      line(ctx, [[-33 + i, -149], [-29 + i, -142], [-34 + i, -136]], c.leather, 1);
     }
   }
-  if (hero) {
-    line(ctx, [[-17, -129], [17, -74]], c.ink, 6);
-    line(ctx, [[-17, -129], [17, -74]], c.steel, 1);
-    ctx.save(); ctx.translate(attacking ? 40 : 2, attacking ? -94 : -86);
-    if (attacking) ctx.rotate(actor.pose === 'heavy' ? -1.3 + swing * 1.5 : -0.5 + swing * 0.5);
-    guitar(ctx, actor.instrument, accent, c); ctx.restore();
+  if (!hero && actor.genre === 'DISCO') {
+    for (const [x, y] of [[-24, -162], [23, -149], [-19, -126], [22, -111]]) {
+      line(ctx, [[x - 3, y], [x + 3, y]], c.paper, 1);
+      line(ctx, [[x, y - 3], [x, y + 3]], c.paper, 1);
+    }
+    ctx.beginPath(); ctx.arc(1, -170, 12, 0, Math.PI);
+    ctx.strokeStyle = c.warning; ctx.lineWidth = 2; ctx.stroke();
+    ellipse(ctx, 1, -156, 3, 4, c.warning, c.ink);
   }
-  limb(ctx, [[25, -124], [38, attacking ? -110 : -103], [armEnd, attacking ? -114 + swing * 17 : -88]], 13,
+  if (hero && actor.instrument !== 'sticks') {
+    line(ctx, [[-17, -173], [17, -103]], c.ink, 6);
+    line(ctx, [[-17, -173], [17, -103]], c.steel, 1);
+    ctx.save(); ctx.translate(pose.guitarX, pose.guitarY); ctx.rotate(pose.guitarAngle);
+    ctx.scale(actor.instrument === 'bass' ? 0.9 : 0.8, actor.instrument === 'bass' ? 0.95 : 0.85);
+    guitar(ctx, actor.instrument, accent, c, actor.id === 'bandana' ? 'v' : 'strat'); ctx.restore();
+  }
+  const frontArm = arms.front;
+  limb(ctx, [backArm.joint, backArm.wrist], 12, sleeved ? sleeve : c.skinShade, sleeved ? c.steel : c.skin, c);
+  limb(ctx, [frontArm.shoulder, frontArm.joint, frontArm.wrist], 17,
     sleeved ? sleeve : c.skin, sleeved ? c.steel : c.skinShade, c);
-  line(ctx, [[armEnd - 6, attacking ? -114 + swing * 17 : -88], [armEnd - 1, attacking ? -111 + swing * 17 : -84]], c.leather, 10);
-  ellipse(ctx, armEnd + 3, attacking ? -110 + swing * 17 : -84, 7, 8, c.skin, c.ink, 1.5);
-  for (let i = 0; i < 3; i++) line(ctx, [[armEnd + i * 2, attacking ? -109 + swing * 17 : -84],
-    [armEnd + i * 2, attacking ? -105 + swing * 17 : -79]], c.skinShade, 0.8);
+  drawShoulder(ctx, frontArm, sleeved ? sleeve : c.skin, sleeved ? c.steel : c.skinShade, c);
+  for (const arm of [backArm, frontArm]) {
+    const [hx, hy] = arm.palm;
+    if (hero && actor.instrument === 'sticks') {
+      const direction = pose.trail > 0.1 ? 1 : -1;
+      line(ctx, [[hx - 8, hy - direction * 8], [hx + 33, hy + direction * 34]], c.ink, 4);
+      line(ctx, [[hx - 8, hy - direction * 8], [hx + 33, hy + direction * 34]], c.warning, 2.5);
+    }
+    drawHand(ctx, arm, c, arm.grip || actor.instrument === 'sticks', pose.state === 'hurt' || pose.state === 'knockdown');
+  }
   if (!hero) {
-    const micY = attacking ? -117 : -91;
-    line(ctx, [[armEnd + 5, micY], [armEnd + 8, micY - 24]], c.steel, 5);
-    ellipse(ctx, armEnd + 8, micY - 28, 7, 9, c.leather, c.paper, 1);
+    const [hx, hy] = frontArm.palm;
+    line(ctx, [[hx, hy], [hx + 5, hy - 22]], c.steel, 4);
+    ellipse(ctx, hx + 5, hy - 27, 6, 8, c.leather, c.paper, 0.7);
     if (actor.genre === 'SYNTH-POP') {
-      polygon(ctx, [[-26, -102], [20, -88], [17, -69], [-28, -81]], c.leather, accent);
-      for (let i = 0; i < 9; i++) line(ctx, [[-22 + i * 4, -94 + i], [-23 + i * 4, -83 + i]], c.paper, 2);
+      polygon(ctx, [[-28, -137], [26, -124], [22, -102], [-30, -115]], c.leather, accent);
+      for (let i = 0; i < 11; i++) line(ctx, [[-24 + i * 4, -130 + i], [-25 + i * 4, -118 + i]], c.paper, 2);
     }
   }
-  if (attacking && hero) {
+  if (pose.trail > 0.1) {
     ctx.save();
-    ctx.translate(20, -100);
-    ctx.strokeStyle = accent; ctx.lineWidth = actor.pose === 'heavy' ? 10 : 5;
-    ctx.globalAlpha = 0.75;
-    ctx.beginPath(); ctx.ellipse(25, 0, 90 + swing * 15, 59, -0.3, -1.2, 1.3); ctx.stroke();
-    ctx.globalAlpha = 0.9; ctx.strokeStyle = c.paper; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(25, -3, 85 + swing * 15, 54, -0.3, -1.1, 0.9); ctx.stroke();
+    ctx.globalAlpha *= pose.trail * 0.65;
+    const heavy = pose.state === 'heavy' || pose.state === 'special';
+    const ty = pose.state === 'kick' ? -108 : -154;
+    ctx.strokeStyle = accent; ctx.lineWidth = heavy ? 9 : 4;
+    ctx.beginPath(); ctx.ellipse(23, ty, heavy ? 100 : 76, heavy ? 66 : 22, -0.1, -1.1, 1.1); ctx.stroke();
+    ctx.strokeStyle = c.paper; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(25, ty - 3, heavy ? 94 : 70, heavy ? 60 : 18, -0.1, -1.1, 0.9); ctx.stroke();
     ctx.restore();
   }
   if (actor.flash > 0) {
@@ -362,9 +445,9 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
     ctx.restore();
   }
   ctx.restore();
-  if (!portrait && !hero) {
+  if (!portrait && !hero && !actor.dead) {
     const barWidth = actor.kind === 'boss' ? 110 : 48;
-    const by = actor.y - 196 * scale;
+    const by = actor.y - 229 * scale;
     ctx.fillStyle = c.ink; ctx.fillRect(actor.x - barWidth / 2 - 1, by - 1, barWidth + 2, 6);
     ctx.fillStyle = accent; ctx.fillRect(actor.x - barWidth / 2, by, barWidth * Math.max(0, actor.hp / actor.maxHp), 3);
     if (actor.kind === 'boss') text(ctx, 'THE VELVET KING', actor.x, by - 8, 13, c.warning, 'center');
@@ -404,6 +487,8 @@ export class Renderer {
     } else if (['ko', 'pickup'].includes(event.type)) {
       this.addEffect({ kind: 'text', x: event.x, y: event.y - 50, vy: -50, vx: 0,
         text: event.type === 'ko' ? 'K.O.' : '+ HEALTH', life: 0.8, max: 0.8 });
+    } else if (event.type === 'land' && !reducedMotion) {
+      this.addEffect({ kind: 'dust', x: event.x, y: event.y, vx: 0, vy: 0, life: 0.25, max: 0.25 });
     } else if (event.type === 'special' || event.type === 'assist') {
       if (!reducedMotion) this.shake = event.type === 'special' ? 14 : 8;
       this.addEffect({ kind: event.type === 'assist' ? 'assist' : 'ring', x: event.x, y: event.y,
@@ -620,7 +705,7 @@ export class Renderer {
         ctx.fillStyle = c.steel; ctx.fillRect(pickup.x - 5, pickup.y - 34 + bob, 10, 6);
         text(ctx, '+', pickup.x, pickup.y - 10 + bob, 16, c.ink, 'center', 'Consolas');
       }
-      const actors = [...game.enemies, game.player].sort((a, b) => a.y - b.y);
+      const actors = [...game.enemies, ...game.defeated, game.player].sort((a, b) => a.y - b.y);
       for (const actor of actors) drawFighter(ctx, actor, c, time, actor === game.player);
       for (const effect of this.effects) {
         effect.life -= dt; effect.x += effect.vx * dt; effect.y += effect.vy * dt;
@@ -634,6 +719,8 @@ export class Renderer {
           ctx.strokeText(effect.text, 0, 0); text(ctx, effect.text, 0, 0, 29, c.warning, 'center');
         } else if (effect.kind === 'assist') {
           this.drawAssist(effect);
+        } else if (effect.kind === 'dust') {
+          ellipse(ctx, effect.x, effect.y, 15 + (1 - effect.life / effect.max) * 32, 7, null, c.steel, 2);
         } else {
           const progress = 1 - effect.life / effect.max;
           ellipse(ctx, effect.x, effect.y, 280 * progress, 125 * progress, null, c.accent, 9 * effect.life);
@@ -673,13 +760,13 @@ export class Renderer {
     }
     ctx.save(); ctx.translate(effect.x - 110, effect.y + 5); ctx.globalAlpha *= 0.7;
     drawFighter(ctx, { ...HEROES[(effect.index + 1) % HEROES.length], x: 0, y: 0, facing: effect.facing,
-      size: 1.2, pose: 'heavy', poseTime: 0.2, moving: false }, { ...c, accent: color }, 0, true);
+      action: { move: 'heavy', elapsed: MOVES.heavy.activeAt, duration: MOVES.heavy.duration } }, { ...c, accent: color }, 0, true);
     ctx.restore();
     text(ctx, ASSISTS[effect.index].name.toUpperCase(), effect.x, effect.y - 245 - progress * 15, 26, color, 'center');
   }
 }
 
-export function drawHeroPortrait(canvas, heroId) {
+export function drawHeroPortrait(canvas, heroId, clip = 'idle', time = 0) {
   const ctx = canvas.getContext('2d'), c = palette();
   const hero = HEROES.find((entry) => entry.id === heroId), accent = c[hero.color];
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -691,7 +778,8 @@ export function drawHeroPortrait(canvas, heroId) {
   text(ctx, 'D/R', 130, 190, 140, accent, 'center');
   ctx.restore();
   glow(ctx, 130, 80, 160, accent, 0.25);
-  drawFighter(ctx, { ...hero, x: 120, y: 300, facing: 1 }, c, 0, true, true);
+  const frame = portraitFrame(previewActor(hero, clip, time), clip, time);
+  drawFighter(ctx, frame.actor, c, time, true, true, false, frame.scale);
   ctx.fillStyle = c.ink; ctx.fillRect(0, 290, 260, 20);
   text(ctx, hero.nickname, 130, 304, 9, accent, 'center', 'Consolas');
 }

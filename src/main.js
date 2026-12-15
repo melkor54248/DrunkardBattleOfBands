@@ -32,6 +32,11 @@ let returnScreen = 'menu';
 let selectedHero = HEROES[0].id;
 let announcementTimer = 0;
 let hudSnapshot = '';
+const portraits = new Map();
+let previewClip = 'idle';
+let previewTime = 0;
+let previewPaused = settings.reducedMotion;
+let portraitAccumulator = 0;
 
 function persist() {
   if (storage) writeSave(storage, settings, warn);
@@ -48,6 +53,7 @@ function refreshSettings() {
   $('mute-button').textContent = settings.muted ? 'SOUND OFF' : 'SOUND ON';
   $('mute-button').setAttribute('aria-label', settings.muted ? 'Unmute audio' : 'Mute audio');
   document.documentElement.dataset.reducedMotion = settings.reducedMotion;
+  if (settings.reducedMotion) { previewPaused = true; updatePreviewToggle(); }
   audio.apply(settings);
 }
 
@@ -117,8 +123,27 @@ for (const [index, hero] of HEROES.entries()) {
   }
   button.addEventListener('click', () => { chooseHero(hero.id); void audio.unlock(settings); });
   $('hero-grid').append(button);
+  portraits.set(hero.id, portrait);
   drawHeroPortrait(portrait, hero.id);
 }
+
+function drawPreviews() {
+  for (const [id, portrait] of portraits) drawHeroPortrait(portrait, id, previewClip, previewTime);
+}
+for (const button of document.querySelectorAll('[data-preview]')) {
+  button.addEventListener('click', () => {
+    previewClip = button.dataset.preview;
+    previewTime = 0.14;
+    for (const entry of document.querySelectorAll('[data-preview]')) entry.setAttribute('aria-pressed', String(entry === button));
+    drawPreviews();
+  });
+}
+function updatePreviewToggle() {
+  $('preview-toggle').textContent = previewPaused ? 'PLAY PREVIEW' : 'PAUSE PREVIEW';
+  $('preview-toggle').setAttribute('aria-pressed', String(previewPaused));
+}
+$('preview-toggle').addEventListener('click', () => { previewPaused = !previewPaused; updatePreviewToggle(); });
+updatePreviewToggle();
 
 function start() {
   void audio.unlock(settings);
@@ -247,6 +272,11 @@ let accumulator = 0;
 function frame(now) {
   const dt = Math.min(0.1, (now - previous) / 1000);
   previous = now;
+  if (screen === 'select' && !previewPaused) {
+    previewTime += dt;
+    portraitAccumulator += dt;
+    if (portraitAccumulator >= 1 / 30) { drawPreviews(); portraitAccumulator = 0; }
+  }
   if (screen === 'playing') {
     accumulator += dt;
     while (accumulator >= 1 / 60 && screen === 'playing') {

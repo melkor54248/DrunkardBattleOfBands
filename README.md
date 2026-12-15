@@ -51,6 +51,21 @@ high-DPI selection portraits, and photo-cropped HUD portraits.
 Each hero has a different special-callout name; all use the same radial Mosh
 mechanic, scaled by the hero's damage.
 
+### Version 1.2 sprite and animation pass
+
+Version 1.2 uses adult-proportioned original arcade illustrations,
+with a jab/cross/kick combo, overhead instrument swings, planted walking cycles,
+jump tuck and landing compression, dodges, hurt recoil, and falling K.O. bodies.
+Damage now lands at the visible contact pose, rather than immediately on input.
+Wrist-oriented fists and grips replace the old oval hands; fretting and
+strumming hands stay attached to the instruments throughout the authored motion.
+
+On character selection, use **ANIMATION PREVIEW** to compare all four members'
+stance, walk, combo, heavy, jump, dodge, hit, and K.O. poses. **PAUSE PREVIEW**
+freezes the comparison. Reduced motion disables preview autoplay by default.
+Pushes to `main` publish the tested build to the public Pages site; rebuilding
+locally alone does not publish a new version.
+
 ## Controls
 
 | Action | Keyboard | Touch |
@@ -124,7 +139,7 @@ The scaffold's root test runner does not run this game's independent test suite.
 The standalone repository deploys through
 [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 In repository **Settings > Pages**, set the source to **GitHub Actions**.
-Every push to `main` runs all 29 regression tests, builds the self-contained
+Every push to `main` runs the full regression suite, builds the self-contained
 release, and deploys only the generated site to GitHub Pages. Deployment can also
 be started manually from the workflow's **Run workflow** button.
 No npm install, paid hosting, deployment secret, or provider API key is required.
@@ -148,6 +163,7 @@ drunkard/
   public/assets/drunkard-band.jpg
   src/
     config.js
+    animation.js
     simulation.js
     input.js
     renderer.js
@@ -156,6 +172,7 @@ drunkard/
     main.js
     style.css
   tests/game.test.js
+  tests/animation.test.js
   tools/build.js
   tools/server.js
   dist/index.html                 (generated)
@@ -170,7 +187,7 @@ generation ran. No real band's recordings are included.
 
 Visual contracts live in [src/renderer.js](src/renderer.js): `drawFighter`
 renders an actor with ground-contact origin `(x,y)`, facing, pose, and jump
-height. Preserve that origin, the roughly 70x190 logical-pixel fighter envelope,
+height. Preserve that origin, the roughly 80x220 logical-pixel standing fighter envelope,
 depth sorting, telegraphs, and collision rules when replacing art. The four
 hero IDs and appearance traits live in [src/config.js](src/config.js).
 The main-menu photo can be replaced at the same JPEG path and rebuilt.

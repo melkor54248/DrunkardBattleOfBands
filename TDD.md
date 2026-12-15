@@ -16,6 +16,7 @@ analytics, cookies, external fonts, paid generation, or backend.
 | Module | Interface / responsibility | Persisted data |
 |---|---|---|
 | config | Arena and fighter tuning, coordinate constants | None |
+| animation | Pure pose sampling, move timing, two-bone arm/leg solving, instrument anchors and preview framing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named actions from keyboard and multi-pointer buttons; release on focus loss | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
@@ -40,11 +41,13 @@ contact; jumps affect rendering and vulnerability, not depth alignment.
 
 ## Combat and content
 
-Fighters hold world x, belt y, facing, health, cooldowns, knockback, stun, attack
-pose, and jump timer. Attacks resolve once per activation, one hit per target.
+Fighters hold world x, belt y, facing, health, cooldowns, knockback, stun, action
+timeline, distance-driven walk phase, and jump timer. Attacks resolve once per
+activation at the contact timestamp, one hit per target.
 Enemy windups snapshot their attack direction and center, allowing players to
 evade rather than being followed by instant damage. Hype and score are bounded;
-dead actors are removed after the update pass. Event/particle counts are capped.
+dead actors are removed from combat after the update pass, with a separate
+bounded list of noncombatant falling bodies lasting 850 ms. Event/particle counts are capped.
 Enemies separate in depth to avoid exact stacking.
 
 Simulation also owns five per-arena assist charges, a shared five-second cooldown,
@@ -59,9 +62,56 @@ All coordinates remain logical ground-contact coordinates; collision reach did
 not change with the art. Background geometry and texture are cached once per
 arena in an offscreen canvas. Beams, motes, actors, and impact trails composite
 over the cache. Four genres select distinct scenery and enemy costume families.
-High-DPI portrait canvases render the same fighter artwork. A previous string-ID
-walk-phase expression could produce nonfinite coordinates; phases now use a
-numeric member index, and the browser pass checks every hero and attack pose.
+High-DPI portrait canvases render the same fighter artwork. Walking advances
+from actual ground displacement, not wall-clock time or a cooldown heuristic.
+Held input against an arena edge therefore does not produce sliding feet.
+
+## Animation contract and pass findings
+
+The original art had oversized heads, fixed elbow positions, oval hands, a shared
+short attack swing, and no contact/recovery timeline. Enemy walking could play
+while standing still, damage preceded its visible swing, and K.O. actors vanished.
+The 1.2 pass replaces those behaviors with the following explicit contract:
+
+- `MOVES` owns clip names, damage-contact timestamps, duration, and hit envelopes.
+  `jab`, `cross`, `kick`, `heavy`, and `special` are non-looping action clips.
+  Simulation owns `action.elapsed`, `duration`, `activeAt`, `resolved`, and facing.
+  Input immediately begins anticipation; damage and swing/SFX events occur once
+  at contact. Overdrive scales contact and total duration by the same factor.
+- State priority is knockdown > hurt > dodge > action > enemy windup >
+  enemy contact/recovery > jump > movement > idle. Jump height can still affect
+  lower-body pose during an aerial attack. Incoming damage and dodge cancel a
+  pending action. Enemy contact holds a 300 ms recovery pose.
+- `sampleAnimation` is pure. Key poses use fast strike interpolation and eased
+  recovery. Leg joints solve from planted feet; idle breath, jump tuck, landing
+  compression, leaning dodges, hurt recoil, and a falling/fading K.O. are separate.
+  Simulation remains 60 Hz. Selection previews render at 30 Hz.
+- `armRig` solves upper arm (39 units), forearm (33), and palm extension (6).
+  Wrist orientation derives from elbow-to-wrist direction, not a fixed circle.
+  `guitarPoint` applies the exact same tilt/scale/rotation as the rendered guitar.
+  Fretting and strumming palms meet those anchors; the attacking hand releases
+  on a jab/cross. Heavy attacks hold the neck with both hands. Sticks pass through
+  the palms and render before the fingers. Near and far elbows use opposite
+  bend directions. The far forearm renders above the torso to avoid detached hands.
+- Both shoulder sockets are immutable torso-local joints: back `(-28,-163)` and
+  front `(28,-163)`. The torso outline, upper arms, and deltoid contours all use
+  those same joints under one body transform. Crosses and heavy swings must not
+  move an arm root into the chest to reach a grip. Their hand/weapon key poses
+  are authored within the fixed-root arm's reach instead. Far upper-arm geometry
+  remains visible over the outfit, with its hand in front of the instrument.
+- Shared rig names are hip, knee, foot, shoulder, elbow, wrist, palm. Original
+  vector artwork is authored in the renderer; there is no external sprite-sheet
+  dependency or asset export step. Every hero and rival uses the same rig contract.
+- `previewActor` and `portraitFrame` produce isolated presentation data only;
+  they never change live combat. Eight native-button clip selectors have immediate
+  feedback and no blocking transitions. The preview can be paused; reduced-motion
+  settings pause autoplay without removing gameplay-critical telegraphs.
+
+Regression checks cover sub-contact no-damage, exactly-once impact, moving
+targets, interruption, facing locks, scaled timing, stationary cycles, body
+expiry, finite poses, and hand-anchor error below 0.01 logical units across the
+entire authored clip set. Frame-by-frame raster export and terminal-screen
+player death cinematics are deferred; neither is needed by the runtime rig.
 
 Campaign state holds arena index, wave index, active opponents, clear state, and
 exit gate. Enemies spawn inside the current arena; no combatant can be knocked

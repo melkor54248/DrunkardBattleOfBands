@@ -24,10 +24,10 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | ID | System | Rules / observable acceptance |
 |---|---|---|
 | C1 | Belt movement | WASD/arrows move horizontally and in depth; speed is normalized diagonally. Fighters only hit opponents in their depth lane. |
-| C2 | Combo | J chains three strikes while held or tapped; the third strike has extra damage and knockback. Facing matters. Jumping adds damage. |
-| C3 | Heavy | K swings a guitar in a wider, slower arc; it hits multiple enemies and knocks them back. |
+| C2 | Combo | J chains a jab, cross, and kick while held or tapped; the kick has extra damage and knockback. Contact occurs at 50/50/70 ms, with 240/260/340 ms total durations. Facing commits until recovery. Jumping adds damage. |
+| C3 | Heavy | K winds up and swings the instrument in a wider, slower arc; contact at 140 ms, recovery completes at 580 ms. It hits multiple enemies and knocks them back. Dodging or taking damage before contact cancels the pending blow. |
 | C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
-| C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E releases a radial Mosh blast, knocks back nearby enemies, and grants brief invulnerability. |
+| C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E starts a radial Mosh blast with contact at 100 ms and 700 ms total duration; it knocks back nearby enemies and grants brief invulnerability. |
 | C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
 | C7 | Campaign | Four arenas: Disco Inferno (Mirrorball Mob), Neon Boulevard (Velvet Signal), Bassline Bunker (Drop Syndicate), Bouzoukia Royale (Velvet Encore). Each has two waves and a locked right exit. There are 27 opponents total. Last wave contains the Velvet King; defeating all final opponents wins. |
 | C8 | Recovery | Start at the chosen hero's maximum health (120-180) and 35 Hype. Every third knockout drops a 28-health water pickup; next arena heals 30. Zero health loses. |
@@ -37,6 +37,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
 | C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
+| C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 
 ### Ally abilities
 
@@ -77,6 +78,23 @@ synth-pop keytars, EDM helmets, and Greek pop white suits. Mirrorball lighting,
 city windows, equalizer walls, and velvet curtains distinguish the four venues.
 Hit sparks, floating impact words, landing dust, and optional camera shake convey
 impact without gore. Theme-aware UI and Canvas palette use Clawpilot tokens.
+
+Version 1.2 takes inspiration from the grounded proportions and emphatic combat
+poses of classic arcade brawlers, including the user's Final Fight reference,
+without copying sprites, characters, logos, or stages. Heads are smaller relative
+to the torso and legs; Savvas has the broadest stance, Sakis a lighter silhouette,
+and John a stockier jacket. Orestis carries a double-cutaway guitar, Savvas an
+angular long-neck bass, John a V-shaped guitar, and Sakis separate drumsticks.
+Hands use wrist-oriented palms, thumbs, knuckles, and instrument-specific grips.
+The elbow bends outward rather than folding across the chest unnaturally.
+Both upper arms stay joined to the outfit's shoulder sockets in every pose;
+crosses and heavy swings reposition the hands/weapon rather than detaching an
+arm root. Shaded deltoid contours blend the upper arms into those sockets.
+
+Character selection includes stance, walk, combo, heavy, jump, dodge, hit, and
+K.O. previews, with a pause control. Reduced motion starts previews paused.
+Preview framing fits long weapon arcs and falling bodies inside each card;
+gameplay world scale and collision envelopes do not change between moves.
 
 Procedural square/saw riffs, kick/snare/hat patterns, and short synthesized
 effects are placeholders, not recordings or imitations of existing songs.

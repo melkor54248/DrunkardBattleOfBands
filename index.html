@@ -61,6 +61,20 @@
           <div class="select-heading"><div><p class="eyebrow">BACKSTAGE / SELECT YOUR FIGHTER</p><h2>CHOOSE YOUR<br><em>WEAPON.</em></h2></div>
             <img class="band-reference" src="./public/assets/drunkard-band.jpg" alt="Drunkard, left to right: Orestis on guitar, Sakis on drums, Savvas on bass, John on guitar."></div>
           <div id="hero-grid" class="hero-grid" role="group" aria-label="Choose a band member"></div>
+          <div class="sprite-preview">
+            <span>ANIMATION PREVIEW</span>
+            <div role="group" aria-label="Preview character animation">
+              <button data-preview="idle" aria-pressed="true">STANCE</button>
+              <button data-preview="walk" aria-pressed="false">WALK</button>
+              <button data-preview="combo" aria-pressed="false">COMBO</button>
+              <button data-preview="heavy" aria-pressed="false">HEAVY</button>
+              <button data-preview="jump" aria-pressed="false">JUMP</button>
+              <button data-preview="dodge" aria-pressed="false">DODGE</button>
+              <button data-preview="hurt" aria-pressed="false">HIT</button>
+              <button data-preview="knockdown" aria-pressed="false">K.O.</button>
+            </div>
+            <button id="preview-toggle" aria-pressed="false">PAUSE PREVIEW</button>
+          </div>
           <div class="select-footer"><button data-menu class="secondary">BACK</button><p id="hero-tagline"></p><button id="start-button" class="primary">HIT THE STAGE &#8599;</button></div>
         </section>
         <section id="pause-screen" class="screen modal-screen" hidden>

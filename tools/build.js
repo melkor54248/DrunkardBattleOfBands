@@ -1,10 +1,11 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['config', 'simulation', 'input', 'save', 'audio', 'renderer', 'main'];
+const modules = ['config', 'animation', 'simulation', 'input', 'save', 'audio', 'renderer', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -13,6 +14,7 @@ for (const name of modules) {
   if (/^import |^export /m.test(stripped)) throw new Error(`Unsupported module syntax in ${name}`);
   javascript += `\n// ${name}\n${stripped}`;
 }
+new Script(javascript, { filename: 'drunkard-runtime.js' });
 const image = await readFile(resolve(root, 'public/assets/drunkard-band.jpg'));
 const imageUrl = `data:image/jpeg;base64,${image.toString('base64')}`;
 const css = (await read('src/style.css')).replaceAll('../public/assets/drunkard-band.jpg', imageUrl);

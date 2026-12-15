@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ARENA_WIDTH, ARENAS, HEROES, ENEMIES, BELT, ASSISTS } from '../src/config.js';
-import { createGame, step, attack, summonAssist } from '../src/simulation.js';
+import { createGame, step, attack as beginAttack, summonAssist } from '../src/simulation.js';
 import { KEY_ACTIONS } from '../src/input.js';
 import { DEFAULT_SAVE, SAVE_KEY, loadSave, writeSave, validSave } from '../src/save.js';
 
@@ -13,7 +13,20 @@ function isolated(hero = 'denim') {
   enemy.y = game.player.y;
   enemy.hp = enemy.maxHp = 1000;
   enemy.cooldown = 100;
+  enemy.speed = 0;
   return game;
+}
+
+function advanceContact(game) {
+  for (let frame = 0; frame < 60 && game.player.action && !game.player.action.resolved; frame++) {
+    step(game, {}, 1 / 60);
+  }
+}
+
+function attack(game, kind) {
+  const started = beginAttack(game, kind);
+  if (started) advanceContact(game);
+  return started;
 }
 
 test('four photo-inspired heroes are selectable with distinct tuning', () => {
@@ -55,7 +68,7 @@ test('three-hit combo has stronger finisher and knockback', () => {
   }
   assert.equal(game.player.combo, 3);
   assert.equal(enemy.hp, 1000 - 16 - 16 - 28);
-  assert.equal(enemy.vx, 430);
+  assert.ok(enemy.vx > 350 && enemy.vx <= 430);
   assert.equal(game.streak, 3);
 });
 
@@ -75,7 +88,7 @@ test('special requires full Hype and hits opponents behind the player', () => {
   game.player.hype = 100;
   assert.equal(attack(game, 'special'), true);
   assert.equal(game.enemies[0].hp, 940);
-  assert.equal(game.enemies[0].vx, -800);
+  assert.ok(game.enemies[0].vx < -650 && game.enemies[0].vx >= -800);
   assert.equal(game.player.hype, 11);
   assert.ok(game.player.invulnerable > 0);
 });
@@ -135,6 +148,7 @@ test('enemy impact damages, then invulnerability prevents overlapping damage', (
 test('jump adds damage and evades attacks during its airborne middle', () => {
   const game = isolated(), enemy = game.enemies[0];
   step(game, { jump: true, light: true }, 1 / 60);
+  advanceContact(game);
   assert.equal(enemy.hp, 976);
   game.player.jump = 0.4;
   enemy.windupLeft = 0.001;
@@ -175,6 +189,7 @@ test('boss radial slam hits behind, but can be interrupted', () => {
 test('score streak multiplier, expiration, and dead-target scoring are bounded', () => {
   const game = isolated();
   game.streak = 11;
+  game.streakTime = 2.5;
   attack(game, 'light');
   assert.equal(game.score, 48);
   game.streakTime = 0.001;
@@ -357,7 +372,7 @@ test('Motörhead boosts movement and attack recovery, then expires', () => {
   step(game, { right: true }, 0.1);
   step(control, { right: true }, 0.1);
   assert.ok(Math.abs((game.player.x - start) / (control.player.x - start) - 1.55) < 0.001);
-  attack(game, 'heavy');
+  beginAttack(game, 'heavy');
   assert.equal(game.player.cooldown, 0.58 * 0.6);
   game.enemies[0].cooldown = 100;
   for (let i = 0; i < 62; i++) step(game, {}, 0.1);

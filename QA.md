@@ -1,11 +1,11 @@
 # Drunkard QA and release record
 
-Date: 2026-12-14. Build: 1.1.0. Owner: assistant, initial engineering/QA.
-Decision: ready for local prototype playtesting, not a certified commercial release.
+Date: 2026-12-15. Build: 1.2.0. Owner: assistant, initial engineering/QA.
+Decision: ready for public prototype playtesting, not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 29 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 41 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -21,6 +21,47 @@ Node 18 itself was not available/tested during this run.
 | C11-C12 | Volume/schema validation, corrupt/unknown saves, quota failure warnings, named key actions | Pass |
 | C13 | All hero IDs/stats; four complete campaigns driven only by legal movement/combat actions | Pass |
 | C14 | All five distinct assists, forward-lane filtering, shared cooldown, finite charges, gate refill, terminal-state rejection, buff expiration | Pass |
+| C15 | Contact timestamps, exactly-once impact, interruption, committed facing, stable stationary/windup cycles, falling-body cleanup, limb lengths, finite poses, and grip attachment | Pass in 1.2 |
+
+## Version 1.2 animation review
+
+The original oversized head proportions, repeated single-arm swing, fixed
+wrists, finger-line ovals, misplaced elbow bend, and missing K.O. follow-through
+were the primary readability problems. The new rig separates key poses and
+contact timing, and retains each member's photo-inspired silhouette.
+
+- Hand regression: all four members, eight authored clip families, 180 samples
+  per family. Forearms remain 33 logical units, palm extension remains 6, wrist
+  angle follows the forearm, and held palm-to-instrument error stays below
+  0.01 logical units. Heavy key poses were adjusted rather than accepting
+  stretched arms or floating grips.
+- Shoulder follow-up: the rear socket previously jumped from the shoulder to
+  the chest for crosses and heavy swings. Both sockets are now fixed, and the
+  torso outline and shaded shoulder joins share the same anchors. A regression
+  checks 12960 actor poses across all members, nine clips, and both facings:
+  no socket drift and constant 39-unit upper-arm length. The earlier hand-grip
+  constraints still pass after re-authoring the affected cross/weapon poses.
+- Browser raster check: 1920 samples across all four heroes and all eight
+  preview families; no fighter pixels reached a card boundary after framing
+  adjustments. Long bass swings, jump peaks, and wide falling bodies are included.
+- Browser preview checks: combo changes actual rendered pixels over time;
+  pause freezes those pixels. Eight clip buttons are available for comparison.
+- Final standalone build: selected Savvas, scored 723 through actual keyboard
+  combat, jumped, dodged, and paused; no errors or unhandled rejections captured.
+  At 390x844, the heavy-preview control works without horizontal overflow.
+  Enabling reduced motion freezes the preview pixels and shows PLAY PREVIEW.
+- The standalone builder now compiles the assembled runtime before writing
+  HTML. This caught a module-flattening identifier collision during validation;
+  the UI accumulator was renamed and the rebuilt offline game passed browser checks.
+- All four full-campaign bots still win through legal actions after moving damage
+  from input time to the visible contact timestamp.
+- The user approved committing, pushing, and deploying the sprite, animation,
+  hand, and shoulder fixes. The existing GitHub Pages pipeline tests and builds
+  the release before publication. Art and balance remain open to further playtest feedback.
+
+The renderer still uses original vector artwork, not copied Final Fight sprites
+or a downloaded sprite sheet. Sprite export and a terminal player-death cinematic
+are deferred; active-combat enemy knockdowns and all requested preview clips work.
 
 The full-campaign bot reads state for targeting but changes the game only through
 `step` actions: no health resets, forced kills, skipped arenas, or modified stats.
@@ -63,6 +104,16 @@ files. Full win progression is covered in Node; a human full-campaign win-screen
 playthrough remains on the checklist below.
 
 ## Performance sample
+
+Version 1.2, isolated warmed Canvas submission, 180 samples:
+five fighters median 1.8 ms / p95 4.7 ms; ten fighters median 2.9 ms / p95 10.0 ms.
+The ten-fighter stress case reaches the renderer's target budget and should be
+watched on low-end devices. Four simultaneous retina selection previews measured
+median 1.7 ms / p95 2.4 ms; they update at 30 Hz. A combined synthetic
+world-plus-preview stress run reached 11.2 ms p95 for world rendering; those two
+workloads do not both animate during normal gameplay.
+
+Previous 1.1 measurement for comparison:
 
 CPU-side Canvas draw submission after backdrop warm-up, 120 frames at logical
 1280x720 with ten fighters (more than shipped encounters), reduced motion enabled:

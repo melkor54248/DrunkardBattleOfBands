@@ -112,7 +112,7 @@ em { font-style: italic; color: var(--cp-accent); }
 .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .hero-card { background: var(--cp-bg-elevated); border: 1px solid var(--cp-border-strong); border-radius: 10px; text-align: left; padding: 12px; min-width: 0; position: relative; }
 .hero-card[aria-pressed="true"] { border: 2px solid var(--cp-accent); background: var(--cp-highlight); padding: 11px; }
-.hero-card canvas { width: 100%; height: clamp(120px, 15vw, 220px); object-fit: cover; object-position: center 30%; display: block; border-radius: 6px; margin: 8px 0 12px; }
+.hero-card canvas { width: 100%; height: clamp(140px, 16vw, 230px); object-fit: contain; display: block; border-radius: 6px; margin: 8px 0 12px; background: var(--cp-stage-ink); }
 .hero-card small { font: 8px Consolas, monospace; letter-spacing: 1px; color: var(--cp-text-soft); }
 .hero-card h3 { font-family: Impact, "Arial Narrow", sans-serif; font-size: clamp(15px, 1.7vw, 25px); margin: 5px 0; letter-spacing: 0.5px; }
 .hero-card p { color: var(--cp-text-soft); font-size: 10px; min-height: 28px; margin: 8px 0; }
@@ -186,6 +186,11 @@ kbd { font: 9px Consolas, monospace; padding: 3px 5px; border: 1px solid var(--c
 .ally-buttons b { display: block; font-size: 12px; }
 .ally-buttons small { display: block; font: 7px Consolas, monospace; color: var(--cp-text-soft); margin-top: 5px; letter-spacing: 0.6px; }
 .hero-card[aria-pressed="true"]::after { content: "SELECTED"; position: absolute; right: 16px; top: 42px; padding: 5px 8px; background: var(--cp-accent); color: var(--cp-accent-fg); border-radius: 3px; font: 800 8px "Segoe UI", sans-serif; letter-spacing: 1px; }
+.sprite-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.sprite-preview > span { font: 8px Consolas, monospace; color: var(--cp-text-soft); letter-spacing: 1px; }
+.sprite-preview > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.sprite-preview button { min-height: 32px; border: 1px solid var(--cp-border-strong); border-radius: 6px; padding: 6px 9px; background: var(--cp-surface); font-size: 8px; font-weight: 800; }
+.sprite-preview [aria-pressed="true"] { border-color: var(--cp-accent); color: var(--cp-accent); background: var(--cp-highlight); }
 @media (min-width: 1000px) and (pointer: fine) { #touch-controls { display: none; } }
 @media (max-width: 1100px) {
   #app { padding: 0 20px; }
@@ -228,6 +233,7 @@ kbd { font: 9px Consolas, monospace; padding: 3px 5px; border: 1px solid var(--c
   .hero-card { padding: 8px; }
   .hero-card[aria-pressed="true"] { padding: 7px; }
   .hero-card canvas { height: 150px; }
+  .sprite-preview button { min-height: 44px; }
   .hero-card h3 { font-size: 18px; margin-bottom: 3px; }
   .hero-stat { margin-top: 3px; }
   .hero-card small { font-size: 7px; }
