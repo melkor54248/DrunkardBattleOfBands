@@ -1,6 +1,6 @@
 import { ARENAS, HEROES, ASSISTS } from './config.js';
-import { createGame, step, summonAssist } from './simulation.js';
-import { Input } from './input.js';
+import { createGame, step } from './simulation.js';
+import { Input, wantsTouchControls } from './input.js';
 import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
@@ -39,6 +39,21 @@ let previewTime = 0;
 let previewPaused = settings.reducedMotion;
 let portraitAccumulator = 0;
 let artworkReady = false;
+let touchOverride = null;
+let touchControlsEnabled = false;
+const coarsePointer = matchMedia('(any-pointer: coarse)');
+
+function syncTouchControls() {
+  touchControlsEnabled = wantsTouchControls({
+    width: window.innerWidth, coarse: coarsePointer.matches, touchPoints: navigator.maxTouchPoints
+  }, touchOverride);
+  document.documentElement.dataset.touchControls = String(touchControlsEnabled);
+  $('touch-controls').hidden = screen !== 'playing' || !touchControlsEnabled;
+  $('touch-button').setAttribute('aria-pressed', String(touchControlsEnabled));
+  $('touch-button').setAttribute('aria-label', touchControlsEnabled ? 'Hide touch controls' : 'Show touch controls');
+  hudSnapshot = '';
+  updateHud();
+}
 
 function persist() {
   if (storage) writeSave(storage, settings, warn);
@@ -61,6 +76,7 @@ function refreshSettings() {
 
 function show(next) {
   screen = next;
+  document.documentElement.dataset.screen = next;
   input.active = next === 'playing';
   input.clear();
   for (const element of document.querySelectorAll('.screen')) {
@@ -71,7 +87,8 @@ function show(next) {
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
-  $('touch-controls').hidden = next !== 'playing';
+  $('touch-button').hidden = next !== 'playing';
+  syncTouchControls();
   $('assist-controls').hidden = next !== 'playing';
   if (next === 'playing') canvas.focus({ preventScroll: true });
   else {
@@ -210,6 +227,9 @@ function updateHud() {
   $('hype-meter').setAttribute('aria-valuemax', 100);
   $('hype-label').textContent = p.hype;
   $('special-label').textContent = p.hype === 100 ? 'E - MOSH READY!' : 'E - BUILD THE PIT';
+  $('touch-special').disabled = p.hype < 100;
+  $('touch-hype').textContent = p.hype === 100 ? 'READY!' : `${p.hype}% HYPE`;
+  $('touch-special').setAttribute('aria-label', p.hype === 100 ? 'Mosh ready. Clear the pit.' : `Mosh unavailable. ${p.hype} of 100 percent Hype.`);
   $('score').textContent = String(game.score).padStart(6, '0');
   $('combo').textContent = game.streak > 1 ? `${game.streak} HITS / x${Math.min(5, 1 + Math.floor(game.streak / 6))}` : 'MAKE SOME NOISE';
   $('arena-number').textContent = `SIDE A / TRACK 0${game.arena + 1}`;
@@ -220,9 +240,11 @@ function updateHud() {
     const button = $(`assist-${index + 1}`);
     const ready = game.assists[index] && game.assistCooldown === 0;
     button.disabled = !ready;
-    button.querySelector('small').textContent = !game.assists[index] ? 'USED / NEXT ARENA' :
-      game.assistCooldown > 0 ? `WAIT ${Math.ceil(game.assistCooldown)}s` : ally.ability;
-    button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${ready ? 'Ready.' : 'Unavailable.'}`);
+    const status = !game.assists[index] ? 'Used until next arena.' :
+      game.assistCooldown > 0 ? `Ready in ${Math.ceil(game.assistCooldown)} seconds.` : 'Ready.';
+    button.querySelector('small').textContent = !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / NEXT ARENA') :
+      game.assistCooldown > 0 ? `${touchControlsEnabled ? '' : 'WAIT '}${Math.ceil(game.assistCooldown)}s` : touchControlsEnabled ? 'READY' : ally.ability;
+    button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${status}`);
   }
   $('ally-status').textContent = p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'ONE CALL PER BAND / ARENA';
 }
@@ -231,12 +253,6 @@ for (let index = 0; index < ASSISTS.length; index++) {
   const button = $(`assist-${index + 1}`);
   button.querySelector('b').textContent = ASSISTS[index].name;
   button.title = ASSISTS[index].description;
-  button.addEventListener('click', (event) => {
-    if (event.detail === 0 && screen === 'playing') {
-      summonAssist(game, index);
-      canvas.focus();
-    }
-  });
 }
 $('play-button').addEventListener('click', () => { void audio.unlock(settings); show('select'); });
 $('start-button').addEventListener('click', start);
@@ -244,6 +260,14 @@ $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
 $('resume-button').addEventListener('click', () => { void audio.unlock(settings); show('playing'); });
 $('pause-button').addEventListener('click', () => show('pause'));
+$('touch-button').addEventListener('click', () => {
+  input.clear();
+  touchOverride = !touchControlsEnabled;
+  syncTouchControls();
+  canvas.focus({ preventScroll: true });
+});
+window.addEventListener('resize', () => { input.clear(); syncTouchControls(); });
+coarsePointer.addEventListener('change', () => { input.clear(); syncTouchControls(); });
 $('home-link').addEventListener('click', (event) => { event.preventDefault(); game = null; show('menu'); });
 for (const button of document.querySelectorAll('[data-menu]')) button.addEventListener('click', () => { game = null; show('menu'); });
 for (const button of document.querySelectorAll('[data-open]')) {
@@ -268,7 +292,7 @@ $('mute-button').addEventListener('click', () => {
   persist();
   void audio.unlock(settings);
   $('mute-button').blur();
-  if (screen === 'playing') canvas.focus();
+  if (screen === 'playing') canvas.focus({ preventScroll: true });
 });
 window.addEventListener('keydown', (event) => {
   if (event.code !== 'Escape') return;
@@ -281,6 +305,8 @@ function pauseForFocus() {
   if (screen === 'playing') show('pause');
 }
 window.addEventListener('blur', pauseForFocus);
+if (window.screen.orientation) window.screen.orientation.addEventListener('change', pauseForFocus);
+else window.addEventListener('orientationchange', pauseForFocus);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseForFocus(); });
 chooseHero(selectedHero);
 refreshSettings();

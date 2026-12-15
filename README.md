@@ -115,14 +115,27 @@ locally alone does not publish a new version.
 
 | Action | Keyboard | Touch |
 |---|---|---|
-| Move across belt / depth | WASD or arrows | Direction buttons |
-| Three-hit combo | J, hold or tap | STRIKE |
+| Move across belt / depth | WASD or arrows | Slide on eight-way thumb pad |
+| Three-hit combo | J, hold or tap | Hold STRIKE |
 | Heavy instrument strike / bass slam | K | HEAVY |
 | Jump / airborne strike | Space, then attack | JUMP, then STRIKE |
 | Invulnerable dodge | L + direction | DODGE + direction |
 | Mosh crowd clear | E at 100 Hype | MOSH |
 | Allied band assists | 1-5 | Named ally buttons below stage |
 | Pause | Escape / P | Header PAUSE |
+
+Touch controls appear automatically on touch-capable devices (including hybrid
+laptops) or windows narrower than 1000 pixels. **TOUCH** in the header overrides
+visibility for this page session; refreshing restores automatic detection.
+Hold movement and an attack with separate fingers. Sliding across the pad changes
+direction; its center and the area outside it stop movement.
+
+During touch play, controls fit the viewport: below the stage in portrait,
+beside it in landscape, with all five allies along the bottom. Targets are at
+least 44 CSS pixels, safe-area insets are respected, and the stage stays 16:9.
+Landscape is recommended for a larger stage. MOSH shows current Hype and is
+disabled until full. Rotating pauses the fight; focus loss also pauses and clears
+held controls. Desktop keyboard bindings and combat rules are unchanged.
 
 Line up on the depth axis before attacking. Windup areas show where an enemy
 will strike. Heavy blows interrupt attacks and push groups back. Land hits to
@@ -245,6 +258,7 @@ drunkard/
   tests/game.test.js
   tests/animation.test.js
   tests/sprites.test.js
+  tests/input.test.js
   tools/build.js
   tools/server.js
   tools/process-sprites.py

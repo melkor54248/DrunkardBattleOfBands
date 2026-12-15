@@ -40,6 +40,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 | C17 | Generated rivals | Four fictional genre designs plus a distinct Velvet King use twelve-frame transparent atlases. Grunt/rusher/bruiser variants retain their existing sizes/speeds and add width and labeled-role cues. Enemy windup and contact poses match actual attack phases; recoil and K.O. use distinct cells. |
+| C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
 
 ### Ally abilities
 
@@ -58,6 +59,11 @@ Their brief visual summons are original stage avatars, not specific celebrity li
 
 Keyboard: WASD/arrows move; J strike; K guitar; L dodge; Space jump; E Mosh;
 Escape/P pause. On-screen pointer controls offer the same gameplay actions.
+Touch-capable devices, hybrids, and narrow windows show them automatically;
+TOUCH in the header toggles them for the current page session. Slide to change
+direction, hold STRIKE with another finger, and use the five named ally buttons.
+Controls dock below the stage in portrait and beside it in landscape. Rotation
+pauses for a deliberate resume; no orientation lock is imposed.
 Menus use native buttons, Tab, Enter, and Escape for returning from settings/help.
 Gamepad and rebinding are out of scope for this release.
 

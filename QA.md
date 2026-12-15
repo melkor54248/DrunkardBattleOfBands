@@ -1,11 +1,12 @@
 # Drunkard QA and release record
 
-Date: 2026-12-15. Build: 1.4.0. Owner: assistant, initial engineering/QA.
-Decision: user-approved for public prototype deployment, not a certified commercial release.
+Date: 2026-12-15. Build: 1.5.0. Owner: assistant, initial engineering/QA.
+Decision: user approved committing, pushing and deploying the mobile controls.
+This public prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 51 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 63 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -24,6 +25,46 @@ Node 18 itself was not available/tested during this run.
 | C15 | Contact timestamps, exactly-once impact, interruption, committed facing, stable stationary/windup cycles, falling-body cleanup, limb lengths, finite poses, and grip attachment | Pass in 1.2 |
 | C16 | Actual RGBA bytes, 64 frame bounds/baselines, provenance hashes, live drawImage frame selection, memory/download budgets and loader failures | Pass in 1.3 |
 | C17 | All four faction mappings, independent boss, role cues, actual attack contact frames, compact atlas dimensions and missing-villain load failures | Pass in 1.4 |
+| C18 | Twelve input regressions, viewport bounds/target measurements, native multi-touch, sliding/cancellation and real combat | Pass locally; physical-device testing pending |
+
+## Version 1.5 mobile controls
+
+- Baseline: at 844x390 the old controls began at y=604, below the viewport.
+  The new layout keeps all 18 gameplay buttons and three header buttons visible.
+- Measured at 320x568, 568x320, 390x844, 844x390, 768x1024 and 1180x820:
+  no page overflow or scroll offset during touch play; every control measured
+  at least 44x44 CSS pixels. The stage aspect remained 16:9 within pixel rounding.
+  The wide browser reported both fine and coarse pointers with ten touch points,
+  exercising hybrid detection rather than assuming primary mouse means no touch.
+- Native trusted Chromium touch events held movement and STRIKE together.
+  Actual Canvas sprite transforms moved while jab/cross/kick frames painted.
+  Sliding switched right to down-right without losing the attack pointer.
+  Two fingers on STRIKE retained the pressed state when one was released;
+  cancellation removed pressed states and delivered lost-capture events.
+  Normal release also removed both captures; subsequent Canvas samples stayed
+  at one x position and showed only idle frames, not stuck movement or attacks.
+- Touch-only combat reached score 694 and 100 Hype; MOSH enabled, activated,
+  then disabled while damage refilled Hype. The resulting arena-clear score was
+  2126. No combat tuning, atlas, campaign or paid-generation changes were needed.
+- Manual hide/show worked and persisted over viewport resize without changing
+  saves. Pausing froze Canvas pixels and cleared pressed visuals. The orientation
+  change handler paused, and P paused even from a focused attack button.
+  Keyboard movement/strike and Enter on an ally button still worked; Iron Maiden
+  consumed its one charge and displayed the shared cooldown on the other allies.
+  With touch hidden at 320 pixels wide, all three header buttons still fit,
+  measure at least 44x44, and introduce no horizontal overflow.
+- Input tests cover keyboard aliases, 120 ms tap expiry, diagonals, multiple
+  pointers on one button, sliding/neutral/outside/re-entry, source-owned cancel
+  buffers, window release for disabled buttons, reentrant capture cleanup,
+  blur, inactive/right-click rejection and keyboard/assistive clicks.
+- The final self-contained build passed syntax checking and ran directly from
+  `file://`. All nine atlases loaded, native movement + STRIKE worked together,
+  releases cleared, and the four phone viewport sizes passed the same bounds/
+  target checks. Captured runtime HTTP requests and page errors were both zero.
+- Browser checks are emulation/integration evidence, not physical iOS/Android
+  certification. Real-phone ergonomics, browser chrome and notched safe areas
+  remain the next user playtest. The user explicitly authorized publication
+  through the existing test/build/GitHub Pages workflow.
 
 ## Version 1.4 villain evidence
 

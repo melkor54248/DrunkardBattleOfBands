@@ -21,7 +21,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | sprite-data / villain-data | Generated atlas layouts, ground pivots, frame names and content bounds | None |
 | sprites | Shared image-bank loader with explicit ready/error state, hero/villain frame selection and drawing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
-| input | Named actions from keyboard and multi-pointer buttons; release on focus loss | None |
+| input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
 | audio | User-gesture unlock, master/music/effects buses, procedural tracks and cues | None |
 | save | Versioned schema validation and explicit storage warnings | Best score, volumes, mute, reduced motion |
@@ -41,6 +41,37 @@ Frame order: sample named actions, step simulation, drain events, render, update
 Renderer coordinates use a 1280x720 logical canvas and a capped 2x backing
 resolution fitted to available CSS size. Simulation positions refer to ground
 contact; jumps affect rendering and vulnerability, not depth alignment.
+
+## Touch input and responsive play
+
+`Input` owns every gameplay button, including native keyboard/assistive clicks
+on allies. Main does not invoke assists through a second click pathway. Movement
+buttons declare one or two named actions; simulation remains responsible for
+diagonal normalization, attack timing, Hype, cooldowns and assist charges.
+
+Each pointer records its capture owner, current button, movement pad and actions.
+Sliding hit-tests only inside that same pad, keeping capture on the initial
+button. Neutral/outside positions stop movement without triggering nearby attacks.
+Pressed visuals derive from all live pointers, so releasing one finger cannot
+release another holding the same button. Tap buffers retain the existing 120 ms
+window and are source-owned: cancellation discards only that pointer's queue.
+Clear removes state before releasing captures to tolerate reentrant lost-capture
+events. Window release/cancel also cleans up disabled controls. Gameplay focus
+uses `preventScroll`; pause keys work even from a focused native control.
+
+Automatic visibility uses any coarse pointer, `maxTouchPoints`, or width below
+1000 CSS pixels. A session-only TOUCH override requires no save-schema change.
+Main exposes screen/touch mode through root data attributes; fitted CSS applies
+only during active touch play. Portrait uses a control dock, landscape uses side
+rails, and both keep the allies reachable without page scrolling. A size-contained
+play area fits a 16:9 stage without distorting sprites; dynamic viewport height
+and safe-area padding keep browser chrome/notches outside targets.
+
+Resize, capability changes and manual toggles clear held input. Orientation,
+blur and hidden-page transitions additionally pause. MOSH and assist readiness
+remain derived from simulation state. Node tests use an injected host/document/
+clock rather than DOM packages; browser validation separately exercises native
+multi-touch and actual Canvas movement/attack frames.
 
 ## Combat and content
 

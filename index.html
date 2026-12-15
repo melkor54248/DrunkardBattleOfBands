@@ -23,9 +23,11 @@
       <span class="masthead-note">BATTLE OF THE BANDS <i>VOL. 01</i></span>
       <div class="top-actions">
         <button id="mute-button" class="icon-button" aria-label="Mute audio">SOUND ON</button>
+        <button id="touch-button" class="icon-button" aria-pressed="false" aria-controls="touch-controls" hidden>TOUCH</button>
         <button id="pause-button" class="icon-button" hidden>PAUSE <kbd>ESC</kbd></button>
       </div>
     </header>
+    <div id="play-area">
     <section id="game-shell" aria-label="Drunkard game">
       <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Game field. Move with WASD or arrows. J strike, K heavy, L dodge, Space jump, E special."></canvas>
       <div id="hud" hidden>
@@ -98,7 +100,9 @@
               Keys 1-5 summon Metallica (forward thunder), Iron Maiden (shield),
               Judas Priest (stun), Motörhead (speed), and Slayer (arena damage).
               Each band helps once per arena, with five seconds between calls.
-              Touch controls appear below the game.</p><button data-back class="primary">GOT IT</button></div>
+              Touch: slide on the eight-way pad and hold STRIKE with another finger.
+              Use TOUCH in the header to show or hide controls. Rotate for a wider stage.
+              Rotating pauses the fight; resume when ready.</p><button data-back class="primary">GOT IT</button></div>
         </section>
         <section id="credits-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero and villain concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. Generation provenance is included with the source.</p><p>Allies: Metallica, Iron Maiden, Judas Priest, Motörhead, Slayer. Unofficial fan-game references, not endorsements. Assist figures reuse original game avatars, not portraits of those bands' members.</p><p>Fictional venues and effects are procedurally drawn. Music and effects are original procedural game audio. No band recordings or lyrics are used.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
@@ -109,6 +113,22 @@
       </div>
       <div class="arena-bottom" id="arena-bottom" hidden><span>MOVE ON THE DEPTH AXIS. CONTROL THE CROWD.</span><span id="gate-label">EXIT LOCKED / CLEAR THE PIT</span></div>
     </section>
+    </div>
+    <section id="touch-controls" aria-label="Touch controls" hidden>
+      <div class="touch-help"><span>MOVE + ATTACK TOGETHER</span><span>LANDSCAPE RECOMMENDED</span></div>
+      <div class="dpad" data-move-pad role="group" aria-label="Slide to move in eight directions">
+        <button data-action="up left" aria-label="Move up and left">&#8598;</button><button data-action="up" aria-label="Move up">&#8593;</button><button data-action="up right" aria-label="Move up and right">&#8599;</button>
+        <button data-action="left" aria-label="Move left">&#8592;</button><span class="dpad-center" aria-hidden="true">MOVE</span><button data-action="right" aria-label="Move right">&#8594;</button>
+        <button data-action="down left" aria-label="Move down and left">&#8601;</button><button data-action="down" aria-label="Move down">&#8595;</button><button data-action="down right" aria-label="Move down and right">&#8600;</button>
+      </div>
+      <div class="touch-attacks" role="group" aria-label="Combat actions">
+        <button data-action="light" class="touch-strike" aria-label="Strike. Hold for a three-hit combo.">STRIKE<small>HOLD / COMBO</small></button>
+        <button data-action="heavy" aria-label="Heavy attack">HEAVY</button>
+        <button data-action="jump" aria-label="Jump">JUMP</button>
+        <button data-action="dodge" aria-label="Dodge">DODGE</button>
+        <button data-action="special" id="touch-special" aria-label="Mosh. Requires 100 percent Hype." disabled>MOSH<small id="touch-hype">BUILD HYPE</small></button>
+      </div>
+    </section>
     <section id="assist-controls" aria-label="Allied band assists" hidden>
       <div class="ally-caption"><span>BACKSTAGE ALLIANCE</span><small id="ally-status">ONE CALL PER BAND / ARENA</small></div>
       <div class="ally-buttons">
@@ -118,11 +138,6 @@
         <button id="assist-4" data-action="assist4"><kbd>4</kbd><b>Motörhead</b><small>OVERDRIVE</small></button>
         <button id="assist-5" data-action="assist5"><kbd>5</kbd><b>Slayer</b><small>RIFT STORM</small></button>
       </div>
-    </section>
-    <section id="touch-controls" aria-label="Touch controls" hidden>
-      <p class="rotate-hint">ROTATE TO LANDSCAPE FOR A WIDER STAGE</p>
-      <div class="dpad"><button data-action="up" aria-label="Move up">&#9650;</button><button data-action="left" aria-label="Move left">&#9664;</button><button data-action="down" aria-label="Move down">&#9660;</button><button data-action="right" aria-label="Move right">&#9654;</button></div>
-      <div class="touch-attacks"><button data-action="light">J <small>STRIKE</small></button><button data-action="heavy">K <small>HEAVY</small></button><button data-action="jump">SPACE <small>JUMP</small></button><button data-action="dodge">L <small>DODGE</small></button><button data-action="special">E <small>MOSH</small></button></div>
     </section>
     <footer><span class="footer-left">01 <span>/</span> FOUR GENRES. FOUR LEGENDS.</span><span id="footer-controls"><kbd>WASD</kbd> MOVE <kbd>J</kbd> STRIKE <kbd>K</kbd> HEAVY <kbd>1-5</kbd> ALLIES</span><span>PLAY LOUD. FIGHT LOUDER.</span></footer>
     <div id="warning" role="alert" hidden></div>
