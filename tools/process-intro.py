@@ -1,0 +1,99 @@
+"""Prepare reviewed comic PNGs for runtime without cropping or baked dialogue."""
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from PIL import Image, __version__ as pillow_version
+
+
+INTRO_SOURCES = (
+    ("01-silence", "v2"),
+    ("02-not-trending", "v1"),
+    ("03-last-straw", "v2"),
+    ("04-the-plan", "v2"),
+    ("05-their-home-turf", "v2"),
+    ("06-first-stage", "v1"),
+)
+
+
+def prepare_panel(image: Image.Image) -> Image.Image:
+    if image.width < 960 or abs(image.width / image.height - 16 / 9) > 0.02:
+        raise ValueError(f"Expected a landscape comic panel, got {image.size}.")
+    if image.mode == "RGBA" and image.getchannel("A").getextrema() != (255, 255):
+        raise ValueError("Comic art must be opaque.")
+    height = round(image.height * 1024 / image.width)
+    return image.convert("RGB").resize((1024, height), Image.Resampling.LANCZOS)
+
+
+def process_intro(source_dir: Path, project: Path) -> None:
+    manifest_path = project / "generated-assets.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assets = [asset for asset in manifest["assets"] if asset.get("family") != "intro"]
+    target = project / "public" / "assets" / "generated" / "intro"
+    originals = project / "public" / "assets" / "generated" / "sources" / "intro"
+    target.mkdir(parents=True, exist_ok=True)
+    originals.mkdir(parents=True, exist_ok=True)
+    for identifier, version in INTRO_SOURCES:
+        for retained_version in dict.fromkeys(("v1", version)):
+            retained = source_dir / f"intro-{identifier}-{retained_version}.png"
+            if retained.resolve() != (originals / retained.name).resolve():
+                shutil.copy2(retained, originals / retained.name)
+                shutil.copy2(retained.with_suffix(".provenance.json"), originals / retained.with_suffix(".provenance.json").name)
+        source_name = f"intro-{identifier}-{version}.png"
+        source = source_dir / source_name
+        receipt = source.with_suffix(".provenance.json")
+        provider = json.loads(receipt.read_text(encoding="utf-8"))
+        if not provider.get("requestId"):
+            raise ValueError(f"Missing provider request provenance: {receipt}")
+        with Image.open(source) as image:
+            prepared = prepare_panel(image)
+        name = f"intro-{identifier}-v1.png"
+        output = target / name
+        prepared.save(output, optimize=True)
+        digest = hashlib.sha256(output.read_bytes()).hexdigest()
+        provenance = {
+            **provider,
+            "files": [name],
+            "sourceFile": f"../sources/intro/{source_name}",
+            "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+            "sha256": digest,
+            "processing": {
+                "tool": "tools/process-intro.py",
+                "pillow": pillow_version,
+                "steps": ["convert to opaque RGB", "Lanczos resize to width 1024 preserving aspect", "PNG optimize"],
+                "crop": None,
+                "dialogue": "None baked into processing; editable HTML owns all story dialogue.",
+            },
+        }
+        output.with_suffix(".provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+        notes = "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+        if identifier == "02-not-trending":
+            notes += " Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
+        assets.append({
+            "id": f"intro-{identifier[3:]}",
+            "family": "intro",
+            "path": output.relative_to(project).as_posix(),
+            "provenance": output.with_suffix(".provenance.json").relative_to(project).as_posix(),
+            "background_policy": "full-bleed",
+            "source_size": {"width": prepared.width, "height": prepared.height},
+            "sha256": digest,
+            "integration": {
+                "display_size": {"width": 1280, "height": 720},
+                "physics_role": "decorative",
+                "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls.",
+            },
+            "review": {"status": "accepted", "notes": notes},
+        })
+        print(f"{name}: {prepared.width}x{prepared.height}, {output.stat().st_size} bytes")
+    manifest["assets"] = assets
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-dir", type=Path, required=True)
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
+    arguments = parser.parse_args()
+    process_intro(arguments.source_dir.resolve(), arguments.project.resolve())

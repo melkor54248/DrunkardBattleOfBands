@@ -5,6 +5,7 @@ import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
 import { heroSprites, villainSprites } from './sprites.js';
+import { INTRO_PANELS, introNavigation } from './intro.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -42,6 +43,93 @@ let artworkReady = false;
 let touchOverride = null;
 let touchControlsEnabled = false;
 const coarsePointer = matchMedia('(any-pointer: coarse)');
+let introIndex = 0;
+let introCompleted = false;
+let introImage = null;
+let introImageRequest = 0;
+
+function renderIntro() {
+  const panel = INTRO_PANELS[introIndex];
+  const request = ++introImageRequest;
+  $('intro-screen').dataset.panel = panel.id;
+  $('intro-counter').textContent = `PANEL ${String(introIndex + 1).padStart(2, '0')} / ${String(INTRO_PANELS.length).padStart(2, '0')}`;
+  $('intro-location').textContent = panel.location;
+  $('intro-title').textContent = panel.title;
+  $('intro-caption').textContent = panel.caption;
+  $('intro-dialogue').replaceChildren(...panel.lines.map((line) => {
+    const balloon = document.createElement('blockquote');
+    const speaker = document.createElement('b');
+    speaker.textContent = line.speaker;
+    const text = document.createElement('p');
+    text.textContent = line.text;
+    balloon.append(speaker, text);
+    return balloon;
+  }));
+  $('intro-progress').replaceChildren(...INTRO_PANELS.map((_, index) => {
+    const mark = document.createElement('span');
+    mark.classList.toggle('current', index === introIndex);
+    mark.classList.toggle('read', index < introIndex);
+    return mark;
+  }));
+  $('intro-back').disabled = introIndex === 0;
+  $('intro-next').textContent = introIndex === INTRO_PANELS.length - 1 ? 'CHOOSE YOUR MEMBER' : 'NEXT PANEL \u2192';
+  const art = $('intro-art');
+  introImage?.remove();
+  art.setAttribute('aria-busy', 'true');
+  art.dataset.status = 'loading';
+  $('intro-art-status').hidden = false;
+  $('intro-art-status').textContent = 'LOADING COMIC ART...';
+  const image = new Image();
+  introImage = image;
+  image.alt = panel.alt;
+  image.decoding = 'async';
+  image.onload = () => {
+    if (request !== introImageRequest) return;
+    if (image.naturalWidth < 960 || Math.abs(image.naturalWidth / image.naturalHeight - 16 / 9) > 0.02) {
+      showIntroArtError(`Invalid comic dimensions for ${panel.id}.`);
+      return;
+    }
+    art.setAttribute('aria-busy', 'false');
+    art.dataset.status = 'ready';
+    $('intro-art-status').hidden = true;
+    art.append(image);
+  };
+  image.onerror = () => {
+    if (request === introImageRequest) showIntroArtError(`Cannot load comic panel ${panel.id}.`);
+  };
+  image.src = panel.url;
+  $('intro-panel').scrollTop = 0;
+  $('intro-copy').scrollTop = 0;
+}
+
+function showIntroArtError(message) {
+  $('intro-art').setAttribute('aria-busy', 'false');
+  $('intro-art').dataset.status = 'error';
+  $('intro-art-status').hidden = false;
+  $('intro-art-status').textContent = 'COMIC ART UNAVAILABLE. THE STORY IS BELOW; CONTINUE OR SKIP TO PLAY.';
+  warn(`${message} Reload to retry. Story text and Skip remain available.`);
+}
+
+function beginIntro() {
+  game = null;
+  introIndex = 0;
+  show('intro');
+  renderIntro();
+  $('intro-panel').focus({ preventScroll: true });
+}
+
+function navigateIntro(action) {
+  const next = introNavigation(introIndex, action);
+  if (next.complete) {
+    introCompleted = true;
+    $('play-button').textContent = 'CHOOSE YOUR MEMBER \u2197';
+    show('select');
+    return;
+  }
+  introIndex = next.index;
+  renderIntro();
+  $('intro-panel').focus({ preventScroll: true });
+}
 
 function syncTouchControls() {
   touchControlsEnabled = wantsTouchControls({
@@ -75,6 +163,11 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (screen === 'intro' && next !== 'intro') {
+    introImageRequest++;
+    introImage?.remove();
+    introImage = null;
+  }
   screen = next;
   document.documentElement.dataset.screen = next;
   input.active = next === 'playing';
@@ -83,7 +176,7 @@ function show(next) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
   }
-  const inGame = game && !['menu', 'select', 'credits', 'help'].includes(next);
+  const inGame = game && !['menu', 'select', 'intro', 'credits', 'help'].includes(next);
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
@@ -197,9 +290,9 @@ function result() {
   const won = game.status === 'won';
   settings.best = Math.max(settings.best, game.score);
   persist();
-  $('result-kicker').textContent = won ? 'THE HEADLINE BELONGS TO DRUNKARD' : 'THE TOUR IS NOT OVER';
-  $('result-title').textContent = won ? 'STAGE RECLAIMED.' : 'DOWN. NOT OUT.';
-  $('result-copy').textContent = won ? `${game.player.name} brought the house down. Four rival genres. One unforgettable encore.` :
+  $('result-kicker').textContent = won ? 'FOUR SCENES. ONE UNFORGETTABLE ENCORE.' : 'THE TOUR IS NOT OVER';
+  $('result-title').textContent = won ? 'CROWD WON OVER.' : 'DOWN. NOT OUT.';
+  $('result-copy').textContent = won ? `${game.player.name} and Drunkard won the crowd on every rival's home turf. Metal never needed permission.` :
     'Watch the windups, dodge through the crowd, and save your Mosh for when you are surrounded.';
   $('result-score').textContent = String(game.score).padStart(6, '0');
   $('result-kills').textContent = game.kills;
@@ -254,7 +347,15 @@ for (let index = 0; index < ASSISTS.length; index++) {
   button.querySelector('b').textContent = ASSISTS[index].name;
   button.title = ASSISTS[index].description;
 }
-$('play-button').addEventListener('click', () => { void audio.unlock(settings); show('select'); });
+$('play-button').addEventListener('click', () => {
+  void audio.unlock(settings);
+  if (introCompleted) show('select');
+  else beginIntro();
+});
+$('intro-next').addEventListener('click', () => navigateIntro('next'));
+$('intro-back').addEventListener('click', () => navigateIntro('back'));
+$('intro-skip').addEventListener('click', () => navigateIntro('skip'));
+$('replay-intro').addEventListener('click', beginIntro);
 $('start-button').addEventListener('click', start);
 $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
@@ -295,6 +396,15 @@ $('mute-button').addEventListener('click', () => {
   if (screen === 'playing') canvas.focus({ preventScroll: true });
 });
 window.addEventListener('keydown', (event) => {
+  if (screen === 'intro') {
+    const action = { ArrowRight: 'next', ArrowLeft: 'back', Escape: 'skip' }[event.code];
+    if (action) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!event.repeat) navigateIntro(action);
+    }
+    return;
+  }
   if (event.code !== 'Escape') return;
   if (screen === 'pause') { show('playing'); event.stopImmediatePropagation(); }
   else if (['settings', 'help', 'credits'].includes(screen)) show(returnScreen);
@@ -348,7 +458,7 @@ function frame(now) {
   $('announcement').hidden = screen !== 'playing';
   const live = screen === 'playing';
   renderer.draw(game, live ? dt : 0, settings.reducedMotion);
-  audio.tick(dt, live ? 'fight' : ['menu', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
+  audio.tick(dt, live ? 'fight' : ['menu', 'intro', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

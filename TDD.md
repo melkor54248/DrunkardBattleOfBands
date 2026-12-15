@@ -22,12 +22,13 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | sprites | Shared image-bank loader with explicit ready/error state, hero/villain frame selection and drawing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
+| intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
 | audio | User-gesture unlock, master/music/effects buses, procedural tracks and cues | None |
 | save | Versioned schema validation and explicit storage warnings | Best score, volumes, mute, reduced motion |
 | main | Owns DOM screens, fixed-step loop, audio/event routing, focus and persistence | Calls save only |
 
-State: menu / select / playing / paused / settings / help / credits / won / lost.
+State: menu / intro / select / playing / paused / settings / help / credits / won / lost.
 Only main changes screen state; simulation runs only while playing. Settings
 records a return screen so closing never accidentally resumes combat.
 The selection screen maps the supplied band photo, left to right, to four
@@ -41,6 +42,42 @@ Frame order: sample named actions, step simulation, drain events, render, update
 Renderer coordinates use a 1280x720 logical canvas and a capped 2x backing
 resolution fitted to available CSS size. Simulation positions refer to ground
 contact; jumps affect rendering and vulnerability, not depth alignment.
+
+## Graphic-novel intro
+
+`src/intro.js` owns six ordered records: `id`, `url`, `location`, `title`,
+`caption`, `lines[{speaker,text}]`, and `alt`. `introNavigation(index, action)`
+validates state, clamps Back and returns completion on final Next or Skip.
+Main owns DOM rendering, screen transitions and a page-session completion flag.
+No timers advance story text, no save-schema change, and no simulation is created
+until HIT THE STAGE. Returning to the menu after completion skips repeated
+reading; selection exposes a restart-from-panel-one replay control.
+
+Narration/balloons use `textContent`, semantic headings/blockquote elements and
+an explicitly focused article. Next/Back/Skip are native 44-pixel-minimum buttons.
+Arrow keys turn one page per non-repeated press; Escape skips. Hidden gameplay
+input is inactive. Portrait scrolls the panel, short landscape scrolls a focusable
+text region while keeping the entire image fitted and navigation outside it.
+CSS root screen state fits the dynamic viewport and safe areas. OS or saved
+reduced-motion disables the short reveal; there is no auto-pan, strobe or reading
+deadline. Existing user-gesture audio unlock and menu riff cover the comic;
+no narration or additional audio service was generated.
+
+Art loads separately from required fighter atlases, one displayed panel at a
+time. A monotonically increasing request ID ignores late results after rapid
+navigation. Current-panel load errors/invalid dimensions display an explicit
+warning plus an inline status; story text, Next and Skip remain available.
+This optional presentation failure must not disable HIT THE STAGE.
+
+`tools/process-intro.py` preserves original/repaired provider PNGs and receipts,
+downsizes accepted art to width 1024 with Lanczos (aspect preserved, no crop),
+and records source/derived SHA-256, processing and review in the existing raster
+manifest. Four source panels use v2 cleanup; office/entrance use v1. Runtime
+PNGs are 1024x572 because the provider's 1K landscape is 1376x768, slightly wider
+than exact 16:9. Use contain, not stretch. Six panels have separate limits of
+12 MiB encoded / 32 MiB decoded RGBA; character atlas limits remain unchanged.
+The build inlines accepted images from both families, compiles the assembled
+module namespace and embeds no source/provenance/credential requests.
 
 ## Touch input and responsive play
 

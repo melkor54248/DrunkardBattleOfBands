@@ -1,0 +1,43 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit this original graphic-novel panel. Preserve the exact scene, composition, four characters, faces, clothes, anatomy, poses, warm lighting, ink contours, halftone and 16:9 framing. Only remove ALL lettering, logos and emblems from the entire picture. Every amplifier brand label must become a plain blank dark rectangular plate. Every jacket or denim vest patch must become plain solid dark fabric, with NO artwork, emblems, skulls or words. Every wall poster must become an abstract unlettered geometric print, NO text. Any street sign must become a plain blank panel. Keep believable fabric folds, stitching and surface lighting. No replacement letters, pseudo-writing or watermarks. The result is a clean professional cinematic illustration with absolutely no typography or brand markings anywhere. Keep every person and instrument exactly as shown; do not redesign them.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit this original graphic-novel panel. Preserve the exact scene, composition, four characters, faces, clothes, anatomy, poses, warm lighting, ink contours, halftone and 16:9 framing. Only remove ALL lettering, logos and emblems from the entire picture. Every amplifier brand label must become a plain blank dark rectangular plate. Every jacket or denim vest patch must become plain solid dark fabric, with NO artwork, emblems, skulls or words. Every wall poster must become an abstract unlettered geometric print, NO text. Any street sign must become a plain blank panel. Keep believable fabric folds, stitching and surface lighting. No replacement letters, pseudo-writing or watermarks. The result is a clean professional cinematic illustration with absolutely no typography or brand markings anywhere. Keep every person and instrument exactly as shown; do not redesign them.",
+    "seed": 65304,
+    "output_format": "png",
+    "aspect_ratio": "16:9",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab68fcb/z8bD8sXyimXa34c4_JOB7_mgD7pzVf.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 65304,
+  "requestId": "01a27b53-86db-7122-a143-46e09bd61b12",
+  "generatedAt": "2026-12-15T20:10:17.902Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab68fdc/FyLv_uaSsmqACqhGXM9dv_W4bEVwZ8.png"
+  ],
+  "files": [
+    "intro-04-the-plan-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/intro/intro-04-the-plan-v2.png",
+  "sourceSha256": "e2dda99d4eb7340e3e036411db373307e283af5ae07074e0cb4f87c2b17f6e64",
+  "sha256": "4af41000f0da1ac479c8577e909ddd72b3cf36e82f626330655b05cb1132685d",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

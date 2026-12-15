@@ -1,0 +1,32 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Back in the band's underground rehearsal room. Savvas the bald long-bearded bassist in a black leather vest is foreground center leaning forward with both hands resting naturally on an amplifier, determined rather than angry. Orestis the denim guitarist, Sakis the bald plaid drummer and John the bandana guitarist listen close around him. Empty beer-free water bottles, bass and guitar cases in background, warm single overhead lamp. A united four-person band discussion, no duplicate members, no stage crowd.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Back in the band's underground rehearsal room. Savvas the bald long-bearded bassist in a black leather vest is foreground center leaning forward with both hands resting naturally on an amplifier, determined rather than angry. Orestis the denim guitarist, Sakis the bald plaid drummer and John the bandana guitarist listen close around him. Empty beer-free water bottles, bass and guitar cases in background, warm single overhead lamp. A united four-person band discussion, no duplicate members, no stage crowd.",
+    "seed": 65203,
+    "output_format": "png",
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/bandana-concept-v1.png"
+    ]
+  },
+  "seed": 65203,
+  "requestId": "01a27b50-ca5e-7b62-ad00-3ededb608cd2",
+  "generatedAt": "2026-12-15T20:07:15.624Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab68fca/OeYc7VQB0Yy-SfinYg1VB_F8jVrEj4.png"
+  ],
+  "files": [
+    "intro-03-last-straw-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

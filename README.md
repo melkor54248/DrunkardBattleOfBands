@@ -1,8 +1,8 @@
 # DRUNKARD / Battle of the Bands
 
 A complete short belt-scrolling beat 'em up for the web. Choose one of the four
-photo-inspired Drunkard heroes, fight through four rival music genres, and reclaim
-the festival headline.
+photo-inspired Drunkard heroes and win over four rival music scenes on their own
+home turf after managers dismiss metal as yesterday's trend.
 
 **[Play online](https://melkor54248.github.io/DrunkardBattleOfBands/)** |
 [Source repository](https://github.com/melkor54248/DrunkardBattleOfBands)
@@ -31,6 +31,32 @@ npm run dev --prefix samples\drunkard
 
 If that port is in use, run `npm run dev -- --port 5198`.
 Stop the server with Ctrl+C.
+
+## Graphic-novel opening
+
+**START THE STORY** opens a six-panel illustrated prologue: unanswered calls,
+a dismissive manager, the band's decision to stop asking permission, and a tour
+of rival venues to earn new fans. The final panel arrives at Disco Inferno,
+then hands off to character selection. This replaces the stolen-slot premise.
+
+Use **NEXT PANEL / BACK** or the arrow keys; **SKIP INTRO** or Escape goes straight
+to selection. Read at your pace; there is no automatic page timer. Completion/
+skip is remembered only for this page session. **READ INTRO AGAIN** on selection
+restarts it; replaying a fight does not force the story again.
+
+Panels keep their full composition on phones and desktops, with independently
+readable HTML captions, speaker balloons, image descriptions, focus indicators
+and reduced-motion support. Short screens can scroll the story text without
+losing navigation. If a comic image fails, the game warns explicitly; text and
+Skip still work, and the optional intro does not block valid fighter artwork.
+
+Six initial fal.ai / Nano Banana 2 requests plus four lettering cleanups used
+the approved **$0.80 cap** at the verified $0.08/image price. All narrative text
+is HTML, not generated image lettering. One reviewed exception is the office's
+generic POP/DANCE posters; these are environmental labels, not story dialogue
+or real artist branding. No runtime AI, generated voice or video is involved.
+Original/repaired PNGs and request provenance are retained; runtime copies are
+downsized without cropping for mobile delivery.
 
 ## Four members, four play styles
 
@@ -240,6 +266,7 @@ drunkard/
     *-sprites.json
     *-sprites.provenance.json
     concepts/
+    intro/
     sources/
   generated-assets.json
   src/
@@ -250,6 +277,7 @@ drunkard/
     sprites.js
     simulation.js
     input.js
+    intro.js
     renderer.js
     audio.js
     save.js
@@ -259,10 +287,13 @@ drunkard/
   tests/animation.test.js
   tests/sprites.test.js
   tests/input.test.js
+  tests/intro.test.js
   tools/build.js
   tools/server.js
   tools/process-sprites.py
   tools/test_process_sprites.py
+  tools/process-intro.py
+  tools/test_process_intro.py
   tools/requirements-art.txt
   dist/index.html                 (generated)
 ```
@@ -271,7 +302,8 @@ drunkard/
 
 The supplied band photograph is included unchanged; the read-only original was
 not edited. Hero and villain artwork was generated through fal.ai with the user's
-authorization and then processed into RGBA animation atlases. Venues, lighting and
+authorization and then processed into RGBA animation atlases. The comic intro
+uses six separately generated illustrations. Gameplay venues, lighting and
 effects remain procedural Canvas art; music and sound cues remain Web Audio
 synthesis. No real band's recordings are included.
 
@@ -286,6 +318,17 @@ with generated layouts in [src/sprite-data.js](src/sprite-data.js) and
 [src/villain-data.js](src/villain-data.js). Keep the 320x320 cell, `(160,300)`
 ground pivot, hero sixteen-frame order and villain twelve-frame order when
 replacing atlases. Source pixels and runtime collision logic are independent.
+
+Comic copy and stable panel IDs live in [src/intro.js](src/intro.js).
+To reproduce the accepted runtime PNGs without paid generation:
+
+```powershell
+python tools\process-intro.py --source-dir public\assets\generated\sources\intro --project .
+python -m unittest discover -s tools -p "test_process_*.py"
+```
+
+This optional authoring step uses the existing Pillow requirements; gameplay,
+Node tests, build and deployment do not require Python.
 
 Audio contracts live in [src/audio.js](src/audio.js): retain `unlock`, `apply`,
 `tick`, and `play(type)` when replacing synthesis with recordings. Keep

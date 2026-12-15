@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Choose your Drunkard band member. Reclaim the headline in a heavy-metal belt-scrolling beat 'em up.">
+  <meta name="description" content="Metal isn't trending? Make them listen. Join Drunkard and win the crowds on rival genres' home turf.">
   <title>DRUNKARD - Battle of the Bands</title>
   <script>
     (() => {
@@ -50,14 +50,37 @@
             <div class="eyebrow"><span class="live-dot"></span> FOUR MEMBERS. ONE HEADLINE.</div>
             <h1>DRUNK<span>ARD</span></h1>
             <div class="subtitle"><span>BATTLE OF THE BANDS</span><span class="edition">EST. LOUD</span></div>
-            <p class="pitch">They stole your slot.<br>Take back the stage.</p>
+            <p class="pitch">Metal isn't trending?<br>Make them listen.</p>
             <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
-            <button id="play-button" class="primary large">CHOOSE YOUR MEMBER <span aria-hidden="true">&#8599;</span></button>
+            <button id="play-button" class="primary large">START THE STORY <span aria-hidden="true">&#8599;</span></button>
             <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
             <div class="best-line">PERSONAL BEST <strong id="best-score">000000</strong><span>NO TICKETS. NO RULES.</span></div>
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
           <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
+        </section>
+        <section id="intro-screen" class="screen comic-screen" aria-label="Drunkard opening comic" hidden>
+          <header class="comic-header">
+            <div><span class="comic-series">DRUNKARD / ISSUE ZERO</span><span id="intro-counter">PANEL 01 / 06</span></div>
+            <button id="intro-skip" class="secondary">SKIP INTRO</button>
+          </header>
+          <article id="intro-panel" class="comic-panel" tabindex="-1" aria-labelledby="intro-title" aria-describedby="intro-caption intro-dialogue">
+            <div class="comic-art" id="intro-art" aria-busy="true">
+              <p id="intro-art-status" role="status">LOADING COMIC ART...</p>
+            </div>
+            <div class="comic-copy" id="intro-copy" tabindex="0" role="region" aria-label="Panel narration and dialogue">
+              <p class="comic-location" id="intro-location"></p>
+              <h2 id="intro-title" aria-live="polite" aria-atomic="true"></h2>
+              <p class="comic-caption" id="intro-caption"></p>
+              <div id="intro-dialogue" class="comic-dialogue"></div>
+            </div>
+          </article>
+          <nav class="comic-nav" aria-label="Comic navigation">
+            <button id="intro-back" class="secondary" disabled>BACK</button>
+            <div id="intro-progress" class="comic-progress" aria-hidden="true"></div>
+            <button id="intro-next" class="primary">NEXT PANEL &#8594;</button>
+          </nav>
+          <p class="comic-reading-hint">READ AT YOUR PACE / ARROWS TO TURN / ESC TO SKIP</p>
         </section>
         <section id="select-screen" class="screen panel-screen" hidden>
           <div class="select-heading"><div><p class="eyebrow">BACKSTAGE / SELECT YOUR FIGHTER</p><h2>CHOOSE YOUR<br><em>WEAPON.</em></h2></div>
@@ -78,6 +101,7 @@
             <button id="preview-toggle" aria-pressed="false">PAUSE PREVIEW</button>
           </div>
           <div class="select-footer"><button data-menu class="secondary">BACK</button><p id="hero-tagline"></p><button id="start-button" class="primary">HIT THE STAGE &#8599;</button></div>
+          <button id="replay-intro" class="secondary">READ INTRO AGAIN</button>
         </section>
         <section id="pause-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p>The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
@@ -105,7 +129,7 @@
               Rotating pauses the fight; resume when ready.</p><button data-back class="primary">GOT IT</button></div>
         </section>
         <section id="credits-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero and villain concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. Generation provenance is included with the source.</p><p>Allies: Metallica, Iron Maiden, Judas Priest, Motörhead, Slayer. Unofficial fan-game references, not endorsements. Assist figures reuse original game avatars, not portraits of those bands' members.</p><p>Fictional venues and effects are procedurally drawn. Music and effects are original procedural game audio. No band recordings or lyrics are used.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
+          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero and villain concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening comic uses separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Allies: Metallica, Iron Maiden, Judas Priest, Motörhead, Slayer. Unofficial fan-game references, not endorsements. Assist figures reuse original game avatars, not portraits of those bands' members.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio. No band recordings or lyrics are used.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
         </section>
         <section id="result-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>

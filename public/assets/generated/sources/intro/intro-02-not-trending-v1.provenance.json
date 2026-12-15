@@ -1,0 +1,32 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Cold modern music booking office. A fictional middle-aged male manager in a plain business suit at a desk gestures dismissively toward the four metal bandmates standing together on the other side. The manager looks at a tablet instead of meeting their eyes; tablet is featureless with no writing. Abstract brightly colored dance/pop concert posters on the wall, absolutely no text or logos. Manager foreground left, four clearly distinct bandmates midground right with disappointed expressions. No fists, no combat. The band are being dismissed as unfashionable, not auditioning.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Cold modern music booking office. A fictional middle-aged male manager in a plain business suit at a desk gestures dismissively toward the four metal bandmates standing together on the other side. The manager looks at a tablet instead of meeting their eyes; tablet is featureless with no writing. Abstract brightly colored dance/pop concert posters on the wall, absolutely no text or logos. Manager foreground left, four clearly distinct bandmates midground right with disappointed expressions. No fists, no combat. The band are being dismissed as unfashionable, not auditioning.",
+    "seed": 65202,
+    "output_format": "png",
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/bandana-concept-v1.png"
+    ]
+  },
+  "seed": 65202,
+  "requestId": "01a27b50-840f-7171-a267-6f33b6b594fd",
+  "generatedAt": "2026-12-15T20:07:00.663Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab68fc8/tOk4dvW_F-2Ye61q5nazF_n3cpID0S.png"
+  ],
+  "files": [
+    "intro-02-not-trending-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

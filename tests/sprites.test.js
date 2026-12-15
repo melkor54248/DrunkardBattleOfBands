@@ -52,7 +52,7 @@ test('all generated hero and villain atlases have real alpha, complete frames, p
   assert.deepEqual(Object.keys(SPRITE_DATA).sort(), HEROES.map((hero) => hero.id).sort());
   assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), ['disco', 'synth', 'edm', 'greek-pop', 'velvet-king'].sort());
   const manifest = JSON.parse(readFileSync(resolve(spriteProject, 'generated-assets.json'), 'utf8'));
-  assert.equal(manifest.assets.length, 9);
+  assert.equal(manifest.assets.filter((asset) => asset.sprite).length, 9);
   let decodedBytes = 0, payloadBytes = 0;
   for (const [id, data] of Object.entries({ ...SPRITE_DATA, ...VILLAIN_DATA })) {
     const count = id in SPRITE_DATA ? 16 : 12;

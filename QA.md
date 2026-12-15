@@ -1,12 +1,13 @@
 # Drunkard QA and release record
 
-Date: 2026-12-15. Build: 1.5.0. Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the mobile controls.
-This public prototype is not a certified commercial release.
+Date: 2026-12-15. Build: 1.6.0.
+Owner: assistant, initial engineering/QA.
+Decision: user approved committing, pushing and deploying the graphic-novel intro.
+This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 63 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 67 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -26,6 +27,63 @@ Node 18 itself was not available/tested during this run.
 | C16 | Actual RGBA bytes, 64 frame bounds/baselines, provenance hashes, live drawImage frame selection, memory/download budgets and loader failures | Pass in 1.3 |
 | C17 | All four faction mappings, independent boss, role cues, actual attack contact frames, compact atlas dimensions and missing-villain load failures | Pass in 1.4 |
 | C18 | Twelve input regressions, viewport bounds/target measurements, native multi-touch, sliding/cancellation and real combat | Pass locally; physical-device testing pending |
+| C19 | Six-panel content/asset/navigation tests, actual browser reading/completion/skip/replay, responsive bounds, reduced motion and failure recovery | Pass locally; band review pending |
+
+## Version 1.6 graphic-novel intro
+
+- Approved scope: six new balanced Nano Banana 2 comic panels, with four optional
+  repairs and a hard $0.80 total cap. Ten successful image requests at the
+  listed $0.08 price give an estimated $0.80; no voice/video generation or
+  further paid requests.
+- Six v1 scenes were reviewed for identity, anatomy, composition and continuity.
+  Panels 1/3/4/5 needed lettering/brand cleanup; their v2 repairs were accepted.
+  Panel 2's generic POP/DANCE posters are a recorded environmental exception,
+  not dialogue or real artist branding. Small costume details are stylized,
+  not a claim of photographic likeness or perfect generative continuity.
+- Original and repaired 1376x768 PNGs and real request receipts are preserved.
+  Runtime panels are aspect-preserving 1024x572 RGB PNGs, no crop, about 7.3 MiB
+  encoded / 13.40625 MiB decoded RGBA-equivalent across all six. Their explicit
+  limits are 12 MiB encoded / 32 MiB decoded; character atlas limits are unchanged.
+  The self-contained HTML is approximately 17.1 MiB, larger than the sprite-only
+  release; real mobile network/load-time review remains appropriate.
+- The new canon replaces the stolen-slot story with dismissed managers and
+  winning fans on rival venues' home turf. Menu, result text, GDD and README
+  match. Story text has stable panel IDs and speaker fields, not raster captions.
+  No combat statistics, waves, saves or assist mechanics changed.
+- Browser source-mode reading visited all six actual images, verified their
+  natural dimensions, then completed to selection. Back, both arrow directions,
+  Skip/Escape, session bypass and READ INTRO AGAIN worked. Focus moved to the
+  article after page turns and to the first hero after completion.
+- Thirty measurements (six panels at 320x568, 390x844, 568x320, 844x390,
+  1280x800) found no page overflow or off-screen/undersized navigation targets.
+  All buttons measured at least 44x44 CSS pixels. On short landscape, the full
+  image remains fitted while focusable story text scrolls; PageDown advanced
+  its scroll position from 0 to 140 pixels.
+- OS reduced-motion emulation set the runtime reduced-motion flag to true and CSS
+  image animation to none. Waiting did not advance a page. No setting changes
+  were persisted by these checks.
+- Aborting the first image showed a named console/banner warning and an inline
+  status while preserving the story. A first fault-injection check caught the
+  warning overlay intercepting Skip; it was moved above the bottom navigation
+  and made pointer-transparent. Retest at 320x568 successfully clicked Skip,
+  reached selection with enabled HIT THE STAGE, and reload recovered artwork.
+- A delayed first image could not replace panel 2 after Next. Skipping before a
+  delayed request failed did not show a stale warning or attach hidden artwork.
+  Errors in current comic art are explicit; obsolete requests are invalidated.
+- Four new Node tests cover content identity/length, all navigation boundaries,
+  invalid commands, actual PNG decode/size/budget, source/derived SHA-256 and
+  provider provenance. Two new Pillow tests check no-crop resize boundaries and
+  rejection of square, too-small or transparent sources. Combined processing
+  suite: six tests including the existing sprite tests.
+- Reprocessing the retained source directory reproduced all six accepted PNGs
+  byte-for-byte. The final self-contained HTML loaded every comic panel from
+  `file://`, completed to selection, and started Savvas with all nine atlases.
+  Native two-finger movement + STRIKE reached wave two, score 809 and 100 Hype;
+  actual Canvas transforms/attack frames advanced and release cleared both
+  controls. Captured runtime HTTP requests and page errors were zero.
+- The user explicitly authorized publication through GitHub Pages. Physical
+  iOS/Android ergonomics, screen-reader behavior and the band's final dialogue/
+  likeness approval remain user acceptance checks.
 
 ## Version 1.5 mobile controls
 

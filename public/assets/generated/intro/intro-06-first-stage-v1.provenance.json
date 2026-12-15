@@ -1,0 +1,46 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Low-angle heroic view from inside a lavish disco club toward its open entrance. The four metal bandmates enter together carrying their own instruments: Orestis denim vest with red electric guitar at center left, bald Sakis plaid shirt with two drumsticks, bald long-bearded Savvas leather vest with angular bass, John bandana sunglasses leather jacket with V guitar. Gold mirrorball overhead, warm amber spotlights, adult disco fans in flared outfits turn to look with curious surprise, not fear. Four heroes grounded and defiant, natural hands attached to shoulders, entire heads visible. The beginning of a musical challenge to win the crowd, not violence against the audience. No posters, logos or text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Low-angle heroic view from inside a lavish disco club toward its open entrance. The four metal bandmates enter together carrying their own instruments: Orestis denim vest with red electric guitar at center left, bald Sakis plaid shirt with two drumsticks, bald long-bearded Savvas leather vest with angular bass, John bandana sunglasses leather jacket with V guitar. Gold mirrorball overhead, warm amber spotlights, adult disco fans in flared outfits turn to look with curious surprise, not fear. Four heroes grounded and defiant, natural hands attached to shoulders, entire heads visible. The beginning of a musical challenge to win the crowd, not violence against the audience. No posters, logos or text.",
+    "seed": 65206,
+    "output_format": "png",
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/bandana-concept-v1.png"
+    ]
+  },
+  "seed": 65206,
+  "requestId": "01a27b51-9e32-70d3-b7bc-057f3c67be74",
+  "generatedAt": "2026-12-15T20:08:12.698Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab68fcf/AoTnCtkjEKi2JKZsMAxrr_cRL5mQ0x.png"
+  ],
+  "files": [
+    "intro-06-first-stage-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/intro/intro-06-first-stage-v1.png",
+  "sourceSha256": "96886ee891ad83bb40371aa90e0b66969fe65223bc63e212e5037be87652cc08",
+  "sha256": "8b22da7efac3ae19fc8147fd971c0e237a5b20dbe08256fb8d37132a77b1c2c4",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

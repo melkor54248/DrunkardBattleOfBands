@@ -2,10 +2,11 @@
 
 ## Player promise
 
-A short, complete, single-player belt-scrolling beat 'em up about reclaiming a
-stolen headlining slot. Choose one of the four Drunkard members from the
-user-supplied band photo and fight fictional disco, synth-pop, EDM, and Greek pop
-rivals through a festival. Left to right, the heroes are Orestis, Sakis, Savvas,
+A short, complete, single-player belt-scrolling beat 'em up about winning over
+new audiences after music managers dismiss heavy metal as no longer trendy.
+Choose one of the four Drunkard members from the user-supplied band photo and
+challenge fictional disco, synth-pop, EDM, and Greek pop rivals in their own
+venues, earning the crowd rather than chasing trends. Left to right, the heroes are Orestis, Sakis, Savvas,
 and John, as named by the user. Class subtitles are game nicknames. Cartoon combat only;
 the title is a band name, not an alcohol mechanic. All music and characters are original.
 
@@ -41,6 +42,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 | C17 | Generated rivals | Four fictional genre designs plus a distinct Velvet King use twelve-frame transparent atlases. Grunt/rusher/bruiser variants retain their existing sizes/speeds and add width and labeled-role cues. Enemy windup and contact poses match actual attack phases; recoil and K.O. use distinct cells. |
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
+| C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 
 ### Ally abilities
 
@@ -67,9 +69,36 @@ pauses for a deliberate resume; no orientation lock is imposed.
 Menus use native buttons, Tab, Enter, and Escape for returning from settings/help.
 Gamepad and rebinding are out of scope for this release.
 
-Menu -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
+Menu -> Opening comic -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
 Gameplay -> Victory or Defeat -> Replay / Menu. Menu also links Settings, How to
 Play, and Credits. HUD shows health, Hype, score, combo, arena, wave, and enemies.
+Completing or skipping the comic bypasses it on subsequent starts in that page
+session. Selection offers READ INTRO AGAIN; a refresh resets that session choice.
+
+## Opening comic / narrative canon
+
+The assistant owns initial narrative, artwork integration and engineering QA;
+the user owns band-voice/art approval. `src/intro.js` is the canonical ordered
+dialogue and panel mapping; this section owns story intent. This replaces the
+old stolen-headline-slot premise. Victory means winning four rival scenes'
+audiences, not accepting a manager's preferred trend.
+
+| Stable panel ID | Beat | Voice / intent |
+|---|---|---|
+| silence | Unanswered calls in rehearsal | Orestis: weary, direct, still committed |
+| not-trending | A manager dismisses metal as unfashionable | Manager: commercially dismissive; John: dry defiance |
+| last-straw | The band refuses to let gatekeepers define listeners | Savvas: grounded resolve; Sakis: impatient wit |
+| the-plan | Visit disco, synth-pop, EDM and Greek-pop venues | John: decisive; Orestis: no trend-chasing |
+| their-home-turf | Enter the rival district to earn new fans | Sakis: rhythmic bravado, not contempt for audiences |
+| first-stage | Arrive at Disco Inferno / Mirrorball Mob | Orestis: earn the encore; hand off to member selection |
+
+This is a linear English comic, not branching dialogue or a timed cutscene.
+No quest variables, voice synthesis or new save fields. Keep each balloon under
+110 characters, at most two balloons per panel, with explicit speaker IDs.
+Future translations belong in the content layer, never painted into the art.
+Crowds are potential fans, not civilian combat targets; the existing fictional
+rival performers remain the arcade opponents. Combat, allies and progression
+are unchanged. Rival venues are their home turf, not private homes.
 
 ## Art and audio direction
 

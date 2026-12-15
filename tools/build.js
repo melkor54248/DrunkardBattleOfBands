@@ -5,7 +5,7 @@ import { Script } from 'node:vm';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['config', 'animation', 'sprite-data', 'villain-data', 'sprites', 'simulation', 'input', 'save', 'audio', 'renderer', 'main'];
+const modules = ['config', 'animation', 'sprite-data', 'villain-data', 'sprites', 'simulation', 'input', 'save', 'audio', 'renderer', 'intro', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -17,7 +17,7 @@ for (const name of modules) {
 const acceptedAssets = JSON.parse(await read('generated-assets.json'));
 for (const asset of acceptedAssets.assets) {
   const relativeUrl = `./${asset.path}`;
-  if (!javascript.includes(JSON.stringify(relativeUrl))) throw new Error(`Generated sprite is not wired: ${asset.id}`);
+  if (!javascript.includes(JSON.stringify(relativeUrl))) throw new Error(`Generated artwork is not wired: ${asset.id}`);
   const data = await readFile(resolve(root, asset.path));
   javascript = javascript.replaceAll(JSON.stringify(relativeUrl), JSON.stringify(`data:image/png;base64,${data.toString('base64')}`));
 }
