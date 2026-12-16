@@ -729,5 +729,1173 @@ export const VILLAIN_DATA = {
         "sourceIndex": 15
       }
     ]
+  },
+  "disco-rusher": {
+    "url": "./public/assets/generated/disco-rusher-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9128630705394191,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          101,
+          80,
+          217,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          100,
+          80,
+          216,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          104,
+          79,
+          212,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          104,
+          78,
+          209,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          104,
+          80,
+          208,
+          301
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          102,
+          78,
+          204,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          86,
+          81,
+          213,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          74,
+          80,
+          244,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          101,
+          87,
+          216,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          70,
+          94,
+          249,
+          301
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          61,
+          78,
+          223,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          46,
+          243,
+          273,
+          301
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "disco-bruiser": {
+    "url": "./public/assets/generated/disco-bruiser-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9302325581395349,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          96,
+          81,
+          226,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          95,
+          80,
+          226,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          98,
+          79,
+          227,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          96,
+          80,
+          225,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          99,
+          79,
+          223,
+          300
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          96,
+          80,
+          221,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          89,
+          83,
+          239,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          76,
+          84,
+          268,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          84,
+          67,
+          239,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          66,
+          104,
+          245,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          73,
+          77,
+          243,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          41,
+          214,
+          273,
+          300
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "synth-rusher": {
+    "url": "./public/assets/generated/synth-rusher-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9302325581395349,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          98,
+          88,
+          223,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          98,
+          88,
+          222,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          95,
+          79,
+          227,
+          299
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          95,
+          80,
+          227,
+          299
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          102,
+          78,
+          218,
+          300
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          100,
+          78,
+          220,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          77,
+          82,
+          231,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          70,
+          84,
+          255,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          83,
+          70,
+          237,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          68,
+          106,
+          229,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          80,
+          70,
+          240,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          42,
+          222,
+          275,
+          300
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "synth-bruiser": {
+    "url": "./public/assets/generated/synth-bruiser-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9586056644880174,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          83,
+          78,
+          225,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          85,
+          77,
+          227,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          89,
+          80,
+          228,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          91,
+          81,
+          226,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          91,
+          80,
+          225,
+          300
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          93,
+          79,
+          224,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          70,
+          81,
+          232,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          66,
+          84,
+          255,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          78,
+          70,
+          239,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          72,
+          101,
+          237,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          79,
+          79,
+          230,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          38,
+          227,
+          276,
+          300
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "edm-rusher": {
+    "url": "./public/assets/generated/edm-rusher-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.946236559139785,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          90,
+          77,
+          229,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          99,
+          78,
+          231,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          101,
+          81,
+          221,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          101,
+          80,
+          216,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          100,
+          80,
+          223,
+          300
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          96,
+          79,
+          224,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          79,
+          80,
+          229,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          77,
+          77,
+          250,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          91,
+          70,
+          228,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          68,
+          93,
+          241,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          92,
+          72,
+          231,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          38,
+          215,
+          273,
+          300
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "edm-bruiser": {
+    "url": "./public/assets/generated/edm-bruiser-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9734513274336283,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          97,
+          80,
+          249,
+          301
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          96,
+          80,
+          226,
+          301
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          95,
+          79,
+          224,
+          301
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          93,
+          81,
+          226,
+          301
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          87,
+          80,
+          230,
+          301
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          88,
+          80,
+          221,
+          301
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          79,
+          82,
+          266,
+          301
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          70,
+          82,
+          261,
+          301
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          77,
+          64,
+          235,
+          301
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          70,
+          113,
+          239,
+          301
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          70,
+          65,
+          252,
+          301
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          37,
+          232,
+          274,
+          301
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "greek-pop-rusher": {
+    "url": "./public/assets/generated/greek-pop-rusher-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9128630705394191,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          106,
+          79,
+          212,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          106,
+          79,
+          212,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          107,
+          79,
+          211,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          103,
+          79,
+          215,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          107,
+          81,
+          209,
+          301
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          108,
+          79,
+          208,
+          301
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          89,
+          84,
+          224,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          77,
+          83,
+          240,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          89,
+          77,
+          219,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          78,
+          101,
+          223,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          74,
+          94,
+          231,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          46,
+          233,
+          273,
+          301
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  },
+  "greek-pop-bruiser": {
+    "url": "./public/assets/generated/greek-pop-bruiser-sprites.png",
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.944206008583691,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          105,
+          80,
+          215,
+          300
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          107,
+          80,
+          219,
+          300
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          100,
+          80,
+          215,
+          300
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          98,
+          81,
+          216,
+          300
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          96,
+          80,
+          214,
+          300
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          103,
+          80,
+          211,
+          300
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          80,
+          86,
+          242,
+          300
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          76,
+          84,
+          255,
+          300
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          87,
+          67,
+          226,
+          300
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          75,
+          107,
+          238,
+          300
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          73,
+          81,
+          233,
+          300
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          40,
+          217,
+          274,
+          300
+        ],
+        "sourceIndex": 15
+      }
+    ]
   }
 };

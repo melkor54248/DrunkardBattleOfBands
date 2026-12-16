@@ -786,6 +786,150 @@
       }
     },
     {
+      "id": "intro-silence",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-01-silence-v1.png",
+      "provenance": "public/assets/generated/intro/intro-01-silence-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "76eaf79435043821f441daa1b3fa8124855c2ba7a84207abf1eaa68dc9716659",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "intro-not-trending",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-02-not-trending-v1.png",
+      "provenance": "public/assets/generated/intro/intro-02-not-trending-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "04f22a08a2d65a4ea92d61a56d9384188b4a133bfbea92f759273c22a822990f",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
+      }
+    },
+    {
+      "id": "intro-last-straw",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-03-last-straw-v1.png",
+      "provenance": "public/assets/generated/intro/intro-03-last-straw-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "25f3ad2b5de267882190379a9672b8086e17b3cbeaf1937d16c8b19f78b9c074",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "intro-the-plan",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-04-the-plan-v1.png",
+      "provenance": "public/assets/generated/intro/intro-04-the-plan-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "4af41000f0da1ac479c8577e909ddd72b3cf36e82f626330655b05cb1132685d",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "intro-their-home-turf",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-05-their-home-turf-v1.png",
+      "provenance": "public/assets/generated/intro/intro-05-their-home-turf-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "260ed4347650fc10730ceb4f7e25c8fa9701684a12105b4c8095df8afa2aa131",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "intro-first-stage",
+      "family": "intro",
+      "path": "public/assets/generated/intro/intro-06-first-stage-v1.png",
+      "provenance": "public/assets/generated/intro/intro-06-first-stage-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "8b22da7efac3ae19fc8147fd971c0e237a5b20dbe08256fb8d37132a77b1c2c4",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
       "id": "disco-sprites",
       "family": "villain",
       "path": "public/assets/generated/disco-sprites.png",
@@ -1631,147 +1775,1355 @@
       }
     },
     {
-      "id": "intro-silence",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-01-silence-v1.png",
-      "provenance": "public/assets/generated/intro/intro-01-silence-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "disco-rusher-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/disco-rusher-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/disco-rusher-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "76eaf79435043821f441daa1b3fa8124855c2ba7a84207abf1eaa68dc9716659",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9128630705394191,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              101,
+              80,
+              217,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              100,
+              80,
+              216,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              104,
+              79,
+              212,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              104,
+              78,
+              209,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              104,
+              80,
+              208,
+              301
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              102,
+              78,
+              204,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              86,
+              81,
+              213,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              74,
+              80,
+              244,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              101,
+              87,
+              216,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              70,
+              94,
+              249,
+              301
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              61,
+              78,
+              223,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              46,
+              243,
+              273,
+              301
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     },
     {
-      "id": "intro-not-trending",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-02-not-trending-v1.png",
-      "provenance": "public/assets/generated/intro/intro-02-not-trending-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "disco-bruiser-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/disco-bruiser-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/disco-bruiser-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "04f22a08a2d65a4ea92d61a56d9384188b4a133bfbea92f759273c22a822990f",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9302325581395349,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              96,
+              81,
+              226,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              95,
+              80,
+              226,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              98,
+              79,
+              227,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              96,
+              80,
+              225,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              99,
+              79,
+              223,
+              300
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              96,
+              80,
+              221,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              89,
+              83,
+              239,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              76,
+              84,
+              268,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              84,
+              67,
+              239,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              66,
+              104,
+              245,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              73,
+              77,
+              243,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              41,
+              214,
+              273,
+              300
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     },
     {
-      "id": "intro-last-straw",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-03-last-straw-v1.png",
-      "provenance": "public/assets/generated/intro/intro-03-last-straw-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "synth-rusher-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/synth-rusher-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/synth-rusher-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "25f3ad2b5de267882190379a9672b8086e17b3cbeaf1937d16c8b19f78b9c074",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9302325581395349,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              98,
+              88,
+              223,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              98,
+              88,
+              222,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              95,
+              79,
+              227,
+              299
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              95,
+              80,
+              227,
+              299
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              102,
+              78,
+              218,
+              300
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              100,
+              78,
+              220,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              77,
+              82,
+              231,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              70,
+              84,
+              255,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              83,
+              70,
+              237,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              68,
+              106,
+              229,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              80,
+              70,
+              240,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              42,
+              222,
+              275,
+              300
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     },
     {
-      "id": "intro-the-plan",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-04-the-plan-v1.png",
-      "provenance": "public/assets/generated/intro/intro-04-the-plan-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "synth-bruiser-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/synth-bruiser-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/synth-bruiser-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "4af41000f0da1ac479c8577e909ddd72b3cf36e82f626330655b05cb1132685d",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9586056644880174,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              83,
+              78,
+              225,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              85,
+              77,
+              227,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              89,
+              80,
+              228,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              91,
+              81,
+              226,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              91,
+              80,
+              225,
+              300
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              93,
+              79,
+              224,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              70,
+              81,
+              232,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              66,
+              84,
+              255,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              78,
+              70,
+              239,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              72,
+              101,
+              237,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              79,
+              79,
+              230,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              38,
+              227,
+              276,
+              300
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     },
     {
-      "id": "intro-their-home-turf",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-05-their-home-turf-v1.png",
-      "provenance": "public/assets/generated/intro/intro-05-their-home-turf-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "edm-rusher-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/edm-rusher-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/edm-rusher-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "260ed4347650fc10730ceb4f7e25c8fa9701684a12105b4c8095df8afa2aa131",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.946236559139785,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              90,
+              77,
+              229,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              99,
+              78,
+              231,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              101,
+              81,
+              221,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              101,
+              80,
+              216,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              100,
+              80,
+              223,
+              300
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              96,
+              79,
+              224,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              79,
+              80,
+              229,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              77,
+              77,
+              250,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              91,
+              70,
+              228,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              68,
+              93,
+              241,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              92,
+              72,
+              231,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              38,
+              215,
+              273,
+              300
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     },
     {
-      "id": "intro-first-stage",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-06-first-stage-v1.png",
-      "provenance": "public/assets/generated/intro/intro-06-first-stage-v1.provenance.json",
-      "background_policy": "full-bleed",
+      "id": "edm-bruiser-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/edm-bruiser-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/edm-bruiser-sprites.provenance.json",
       "source_size": {
-        "width": 1024,
-        "height": 572
+        "width": 1280,
+        "height": 960
       },
-      "sha256": "8b22da7efac3ae19fc8147fd971c0e237a5b20dbe08256fb8d37132a77b1c2c4",
       "integration": {
         "display_size": {
-          "width": 1280,
-          "height": 720
+          "width": 320,
+          "height": 320
         },
         "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
       },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9734513274336283,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              97,
+              80,
+              249,
+              301
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              96,
+              80,
+              226,
+              301
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              95,
+              79,
+              224,
+              301
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              93,
+              81,
+              226,
+              301
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              87,
+              80,
+              230,
+              301
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              88,
+              80,
+              221,
+              301
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              79,
+              82,
+              266,
+              301
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              70,
+              82,
+              261,
+              301
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              77,
+              64,
+              235,
+              301
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              70,
+              113,
+              239,
+              301
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              70,
+              65,
+              252,
+              301
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              37,
+              232,
+              274,
+              301
+            ],
+            "sourceIndex": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "greek-pop-rusher-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/greek-pop-rusher-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/greek-pop-rusher-sprites.provenance.json",
+      "source_size": {
+        "width": 1280,
+        "height": 960
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
+      },
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.9128630705394191,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              106,
+              79,
+              212,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              106,
+              79,
+              212,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              107,
+              79,
+              211,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              103,
+              79,
+              215,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              107,
+              81,
+              209,
+              301
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              108,
+              79,
+              208,
+              301
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              89,
+              84,
+              224,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              77,
+              83,
+              240,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              89,
+              77,
+              219,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              78,
+              101,
+              223,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              74,
+              94,
+              231,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              46,
+              233,
+              273,
+              301
+            ],
+            "sourceIndex": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "greek-pop-bruiser-sprites",
+      "family": "villain",
+      "path": "public/assets/generated/greek-pop-bruiser-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/greek-pop-bruiser-sprites.provenance.json",
+      "source_size": {
+        "width": 1280,
+        "height": 960
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
+      },
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 3,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.944206008583691,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              105,
+              80,
+              215,
+              300
+            ],
+            "sourceIndex": 0
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              107,
+              80,
+              219,
+              300
+            ],
+            "sourceIndex": 1
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              100,
+              80,
+              215,
+              300
+            ],
+            "sourceIndex": 2
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              98,
+              81,
+              216,
+              300
+            ],
+            "sourceIndex": 3
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              96,
+              80,
+              214,
+              300
+            ],
+            "sourceIndex": 4
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              103,
+              80,
+              211,
+              300
+            ],
+            "sourceIndex": 5
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              80,
+              86,
+              242,
+              300
+            ],
+            "sourceIndex": 6
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              76,
+              84,
+              255,
+              300
+            ],
+            "sourceIndex": 7
+          },
+          {
+            "name": "heavy-windup",
+            "index": 8,
+            "contentBox": [
+              87,
+              67,
+              226,
+              300
+            ],
+            "sourceIndex": 10
+          },
+          {
+            "name": "heavy-contact",
+            "index": 9,
+            "contentBox": [
+              75,
+              107,
+              238,
+              300
+            ],
+            "sourceIndex": 11
+          },
+          {
+            "name": "hurt",
+            "index": 10,
+            "contentBox": [
+              73,
+              81,
+              233,
+              300
+            ],
+            "sourceIndex": 14
+          },
+          {
+            "name": "knockdown",
+            "index": 11,
+            "contentBox": [
+              40,
+              217,
+              274,
+              300
+            ],
+            "sourceIndex": 15
+          }
+        ]
       }
     }
   ]

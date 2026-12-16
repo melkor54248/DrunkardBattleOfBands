@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original very broad muscular adult male EDM stage enforcer with dark skin, close-cropped hair and visible determined human face, a charcoal padded stage-tech vest with two compact round speaker grilles firmly sewn onto the outer shoulders, restrained lime circuit piping, gray cargo trousers and heavy armored black sneakers; human body with two normal arms and legs, no robot suit, no helmet, no weapons, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original very broad muscular adult male EDM stage enforcer with dark skin, close-cropped hair and visible determined human face, a charcoal padded stage-tech vest with two compact round speaker grilles firmly sewn onto the outer shoulders, restrained lime circuit piping, gray cargo trousers and heavy armored black sneakers; human body with two normal arms and legs, no robot suit, no helmet, no weapons, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 66406,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/e848c6f7c1c12c708bf2d79be6180d27d6bf93ca/public/assets/generated/concepts/edm-concept-v1.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png"
+  },
+  "seed": 66406,
+  "requestId": "01a27dcf-3bcc-7e20-9254-98611371ffb4",
+  "generatedAt": "2026-12-16T07:44:36.518Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a022/eVXuHztVGfgPjKAMLgqUF_MiBtXj2T.png"
+  ],
+  "files": [
+    "edm-bruiser-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

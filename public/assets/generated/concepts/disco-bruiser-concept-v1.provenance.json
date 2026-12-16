@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original very broad muscular adult male disco club bouncer with dark skin, bald head, strong clean-shaven square face, a metallic-gold bomber jacket over a plain ivory shirt, dark chocolate flared trousers, heavy cream platform boots, wide gold wrist cuffs and a solid unlettered belt buckle; formidable but human grounded build, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original very broad muscular adult male disco club bouncer with dark skin, bald head, strong clean-shaven square face, a metallic-gold bomber jacket over a plain ivory shirt, dark chocolate flared trousers, heavy cream platform boots, wide gold wrist cuffs and a solid unlettered belt buckle; formidable but human grounded build, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 66402,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/e848c6f7c1c12c708bf2d79be6180d27d6bf93ca/public/assets/generated/concepts/disco-concept-v1.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png"
+  },
+  "seed": 66402,
+  "requestId": "01a27dcd-5e90-7cd1-abf0-fbc56e026417",
+  "generatedAt": "2026-12-16T07:42:34.555Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a016/79c2wDqkxy7ufYgfCRwIO_nftRLKCo.png"
+  ],
+  "files": [
+    "disco-bruiser-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

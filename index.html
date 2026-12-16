@@ -106,6 +106,16 @@
         <section id="pause-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p>The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
         </section>
+        <section id="loading-screen" class="screen modal-screen" aria-label="Loading rival artwork" hidden>
+          <div class="modal">
+            <p class="eyebrow">NEXT VENUE / MEET THE RIVALS</p>
+            <h2>NEW<br><em>FACES.</em></h2>
+            <p id="rival-loading-status" role="status" aria-live="polite">LOADING RIVALS...</p>
+            <p>The fight is frozen while this venue's artwork loads.</p>
+            <button id="rival-retry" class="primary" hidden>RETRY ARTWORK</button>
+            <button data-menu class="secondary">MAIN MENU</button>
+          </div>
+        </section>
         <section id="settings-screen" class="screen modal-screen" hidden>
           <div class="modal settings"><p class="eyebrow">SOUNDCHECK</p><h2>TURN IT <em>UP.</em></h2>
             <label>Master volume <output id="master-value"></output><input id="master" type="range" min="0" max="1" step="0.05"></label>

@@ -428,3 +428,13 @@ html[data-screen="intro"] #warning { position: fixed; z-index: 20; left: 8px; ri
 @media (prefers-reduced-motion: reduce) { button { transition: none; } .comic-art img { animation: none; } }
 html[data-reduced-motion="true"] button { transition: none; }
 html[data-reduced-motion="true"] .comic-art img { animation: none; }
+html[data-screen="loading"] #app {
+  height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+html[data-screen="loading"] .masthead { height: 48px; }
+html[data-screen="loading"] .masthead-note,
+html[data-screen="loading"] footer { display: none; }
+html[data-screen="loading"] #play-area { min-height: 0; }
+html[data-screen="loading"] #game-shell { height: 100%; aspect-ratio: auto; }
+html[data-screen="loading"] #warning { position: fixed; z-index: 20; left: 8px; right: 8px; top: 48px; max-height: 20dvh; overflow: auto; pointer-events: none; }

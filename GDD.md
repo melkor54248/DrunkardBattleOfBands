@@ -40,9 +40,24 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
-| C17 | Generated rivals | Four fictional genre designs plus a distinct Velvet King use twelve-frame transparent atlases. Grunt/rusher/bruiser variants retain their existing sizes/speeds and add width and labeled-role cues. Enemy windup and contact poses match actual attack phases; recoil and K.O. use distinct cells. |
+| C17 | Generated rivals | Thirteen fictional designs: a distinct grunt, rusher and bruiser per genre plus the Velvet King, each with a twelve-frame transparent atlas. Existing sizes/speeds, attack timing and campaign counts remain unchanged. Backed names/role labels distinguish characters; windup/contact, recoil and K.O. use distinct poses. |
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
+| C20 | Arena art loading | Start waits for four heroes and three Disco designs. Venue gates freeze the world while the next complete cast loads; final venue also loads the boss. Failures name the asset with Retry/Menu controls. Old banks release after successful swaps; menu cancellation and replay must never activate stale venue art. |
+
+### Villain identity / role ownership
+
+| Scene | Grunt | Rusher | Bruiser |
+|---|---|---|---|
+| Disco | Mirrorball - original afro/flared suit | Starlight - copper jumpsuit and roller skates | Gold Standard - gold bomber and broad bouncer build |
+| Synth-pop | Velvet Signal - original orange hair | Static - swept white hair and blue jacket | Chrome - dark bob and long silver coat |
+| EDM | Drop Unit - original lime-visored helmet | Glitch - platinum buns, headphones and lime dancewear | Basswall - shoulder-speaker vest and powerful build |
+| Greek pop | Velvet Encore - original ivory blazer | Spotlight - dark ponytail, crimson blazer and gold boots | Velvet Rope - shaved head, moustache and burgundy waistcoat |
+
+The Velvet King remains the independent silver-haired final boss. This is a
+visual roster expansion, not new combat archetypes: no new enemy counts, attack
+rules, reach or balance changes. Names and role mappings are presentation owned
+by `src/sprites.js`; `src/config.js` still owns all mechanical tuning.
 
 ### Ally abilities
 

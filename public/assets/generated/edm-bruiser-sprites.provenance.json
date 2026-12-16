@@ -1,0 +1,187 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original very broad muscular adult male EDM stage enforcer with dark skin, close-cropped hair and visible determined human face, a charcoal padded stage-tech vest with two compact round speaker grilles firmly sewn onto the outer shoulders, restrained lime circuit piping, gray cargo trousers and heavy armored black sneakers; human body with two normal arms and legs, no robot suit, no helmet, no weapons, empty hands.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: ROW3 COLUMN3 must show BOTH arms raised HIGH OVER THE HEAD, fists above the crown, crouching knees. ROW3 COLUMN4 must show BOTH fists striking DOWN toward the floor in front of the body with bent knees, NOT a one-arm horizontal punch. The heavy attack needs two visibly DIFFERENT anticipation/contact poses. Make the compact shoulder speaker grilles visibly round. Preserve natural adult anatomy and the same character.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original very broad muscular adult male EDM stage enforcer with dark skin, close-cropped hair and visible determined human face, a charcoal padded stage-tech vest with two compact round speaker grilles firmly sewn onto the outer shoulders, restrained lime circuit piping, gray cargo trousers and heavy armored black sneakers; human body with two normal arms and legs, no robot suit, no helmet, no weapons, empty hands.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: ROW3 COLUMN3 must show BOTH arms raised HIGH OVER THE HEAD, fists above the crown, crouching knees. ROW3 COLUMN4 must show BOTH fists striking DOWN toward the floor in front of the body with bent knees, NOT a one-arm horizontal punch. The heavy attack needs two visibly DIFFERENT anticipation/contact poses. Make the compact shoulder speaker grilles visibly round. Preserve natural adult anatomy and the same character.",
+    "seed": 66406,
+    "resolution": "1K",
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6a022/eVXuHztVGfgPjKAMLgqUF_MiBtXj2T.png"
+    ]
+  },
+  "seed": 66406,
+  "requestId": "01a27dd2-04b1-79e0-8c16-69f24c278b34",
+  "generatedAt": "2026-12-16T07:47:45.613Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a034/_Hu_lIUopWDeL-3Ihs3Bi_vV806LDn.png"
+  ],
+  "files": [
+    "edm-bruiser-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/edm-bruiser-atlas-v2.png",
+  "sourceSha256": "10cf85c8dcc43a97a499b38fbf2ddb80ad2ace9d7a3cef81564141968a5518e6",
+  "sha256": "5c40f609d9f27c8a93dd21f0083313e569e39c6c355849bd2b47ee999a6c4c72",
+  "additionalSources": [],
+  "frameSourceOverrides": {},
+  "sharedLowerBodyFrames": [],
+  "transformations": [
+    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+    "Normalize source frames with one uniform scale per character.",
+    "Align feet to shared baseline and preserve horizontal cell registration.",
+    "Pack selected real RGBA frames into four-column rows; no new anatomy is painted."
+  ],
+  "sprite": {
+    "cell": 320,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      160,
+      300
+    ],
+    "scale": 0.9734513274336283,
+    "standingHeight": 220.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          97,
+          80,
+          249,
+          301
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          96,
+          80,
+          226,
+          301
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          95,
+          79,
+          224,
+          301
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          93,
+          81,
+          226,
+          301
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          87,
+          80,
+          230,
+          301
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          88,
+          80,
+          221,
+          301
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          79,
+          82,
+          266,
+          301
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          70,
+          82,
+          261,
+          301
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          77,
+          64,
+          235,
+          301
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          70,
+          113,
+          239,
+          301
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          70,
+          65,
+          252,
+          301
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          37,
+          232,
+          274,
+          301
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  }
+}

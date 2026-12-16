@@ -77,7 +77,41 @@ high-DPI selection portraits, and photo-cropped HUD portraits.
 Each hero has a different special-callout name; all use the same radial Mosh
 mechanic, scaled by the hero's damage.
 
-### Version 1.4 generated genre rivals
+### Expanded villain roster
+
+Each genre now has a different grunt, rusher and bruiser design instead of one
+character stretched across all three roles. Eight new villains bring the roster
+to **thirteen**, including the existing Velvet King:
+
+| Genre | Existing grunt | New rusher | New bruiser |
+|---|---|---|---|
+| Disco | Mirrorball | Starlight - copper roller dancer | Gold Standard - gold-jacketed bouncer |
+| Synth-pop | Velvet Signal | Static - white hair and blue jacket | Chrome - silver-coated enforcer |
+| EDM | Drop Unit | Glitch - platinum buns and lime dancewear | Basswall - armored speaker vest |
+| Greek pop | Velvet Encore | Spotlight - crimson blazer and ponytail | Velvet Rope - moustached nightclub doorman |
+
+New silhouettes, outfits, faces and animation sheets are original artwork, not
+palette swaps or real celebrity portraits. Backed names appear above role/health
+labels. Stats, hitboxes, timing, eight waves and 27 opponents remain unchanged;
+Starlight's skates are visual character design, not new movement physics.
+
+Review the [eight-character lineup](public/assets/generated/concepts/villain-variety-lineup.png).
+The batch used eighteen successful requests (eight concepts, eight sheets,
+two attack-pose repairs), approximately **$1.44** at the verified $0.08/image
+price, below the approved $2.00 cap.
+
+For mobile memory, only the current arena's three villains load (four in the
+final arena including the boss). Gate transitions freeze combat while the next
+cast loads, then swap complete banks and release old image references. Failure
+shows the exact asset with **RETRY ARTWORK / MAIN MENU**; replay loads Disco again.
+Leaving a loading screen cancels its requests; losing focus keeps the resumed
+venue paused until you explicitly continue.
+
+The offline HTML still embeds the complete catalog and comic (about 22 MiB);
+arena loading limits decoded images, not that single file's download size.
+Source-mode HTTP also defers later venues' image requests.
+
+### Version 1.4 original generated genre rivals
 
 The four genre factions and the Velvet King now use generated animated sprites
 matching the heroes' illustrated arcade style:
@@ -91,8 +125,8 @@ matching the heroes' illustrated arcade style:
 | Velvet King | Broad silver-haired boss, gold lapels and crimson velvet cape |
 
 Each design has a compact twelve-frame RGBA atlas: idle, four walking poses,
-short/heavy windup and contact, recoil and knockdown. Grunts, rushers and bruisers
-share the faction design, with existing size/speed differences, width variants,
+short/heavy windup and contact, recoil and knockdown. In version 1.4, grunts, rushers and bruisers
+shared the faction design, with existing size/speed differences, width variants,
 and readable **GRUNT / RUSHER / BRUISER** labels. The boss has its own art and
 **BOSS** marker. Combat stats, attack authority, hit ranges, and campaign content
 are unchanged. Rivals are fictional performers, not portraits of real artists.
@@ -118,9 +152,11 @@ The hero batch used balanced Nano Banana 2 generation: 12 image requests
 within the authorized $1.00 cap. The earlier Orestis concept was a separate request.
 No key or paid AI connection is needed to play, test, build, or deploy the game.
 
-All nine hero/villain atlases load before starting a run. A missing or malformed atlas shows an
-explicit warning and disables start rather than silently reverting the game
-to old character art. The offline release embeds all nine atlases.
+All four hero atlases and Disco's three villain atlases load before starting.
+A missing or malformed starting atlas shows an explicit warning and disables
+start rather than silently reverting to old art. Later casts load at venue
+gates with frozen combat and explicit retry. The offline release embeds all
+seventeen hero/villain atlases, plus the six optional comic panels.
 
 ### Animation timing
 
@@ -288,6 +324,7 @@ drunkard/
   tests/sprites.test.js
   tests/input.test.js
   tests/intro.test.js
+  tests/villain-loading.test.js
   tools/build.js
   tools/server.js
   tools/process-sprites.py

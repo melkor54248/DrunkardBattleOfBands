@@ -1,13 +1,13 @@
 # Drunkard QA and release record
 
-Date: 2026-12-15. Build: 1.6.0.
+Date: 2026-12-16. Build: 1.7.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the graphic-novel intro.
+Decision: user approved committing, pushing and deploying the expanded villains.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 67 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 74 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -28,6 +28,58 @@ Node 18 itself was not available/tested during this run.
 | C17 | All four faction mappings, independent boss, role cues, actual attack contact frames, compact atlas dimensions and missing-villain load failures | Pass in 1.4 |
 | C18 | Twelve input regressions, viewport bounds/target measurements, native multi-touch, sliding/cancellation and real combat | Pass locally; physical-device testing pending |
 | C19 | Six-panel content/asset/navigation tests, actual browser reading/completion/skip/replay, responsive bounds, reduced motion and failure recovery | Pass locally; band review pending |
+| C20 | Arena-scoped request/memory bounds, complete-bank swaps, cancellation, retry, focus pause, replay and distinct role designs | Pass locally; real-phone performance review pending |
+
+## Version 1.7 expanded villains
+
+- Approved: eight new characters (one rusher and one bruiser per existing genre),
+  balanced Nano Banana 2, hard $2.00 cap including repairs. Eighteen successful
+  requests (eight concepts, eight sheets, two repairs) estimate $1.44 at the
+  verified $0.08/image price. No additional generation was needed.
+- Reviewed lineup: Starlight/Gold Standard, Static/Chrome, Glitch/Basswall,
+  Spotlight/Velvet Rope. Each is a distinct original person/outfit/silhouette,
+  not a palette swap. Original grunts and Velvet King remain. Display names
+  accompany role labels; mechanics and all eight waves/27 opponents are unchanged.
+- Starlight and Basswall source sheets use v2 to clarify short/heavy windups.
+  Other new sheets use v1. All concepts, original/repaired sheets and request
+  receipts are retained. The matte/scale/baseline pipeline produced 96 additional
+  true-alpha cells with clear edges, complete bounds and source/derived hashes.
+- The seventeen-atlas catalog measures 8,830,608 encoded bytes / 85.9375 MiB
+  decoded RGBA-equivalent; all-catalog limits are now 12/96 MiB. The live
+  character residency gate remains 64 MiB. Four heroes + current cast require
+  39.0625 MiB, or 43.75 in the final arena; maximum distinct venue overlap is
+  57.8125 MiB before old images are explicitly released.
+- Browser startup requested only four hero and three Disco PNGs, not later
+  factions/boss. A test-only routed main-module fixture advanced real simulation
+  gates and waves (not a human full-campaign clear). All four arenas painted
+  their actual three different role PNGs and all eight new names; the final
+  wave painted the independent Velvet King. Banks retained exactly three/four
+  images. Returning from the final venue to a fresh run loaded Disco correctly.
+- Aborting synth-rusher at a gate froze the simulation, retained the old Disco
+  bank and showed the named error plus a reachable 44-pixel Retry button at
+  390x844. Removing the fault and clicking Retry loaded Synth-pop, resumed and
+  cleared its warning. Delayed load + blur resumed to Pause, not active combat.
+  Menu cancellation aborted pending EDM requests without stale activation;
+  starting again restored a ready Disco run. Returning to Menu after a failed
+  later cast also resets cleanly into the retained Disco bank's ready state.
+  Retry remained reachable with no horizontal overflow at 320x568, 568x320 and
+  844x390; short screens can scroll the loading panel.
+- Seven new Node tests cover distinct names/role mapping, full-cast readiness,
+  request deduplication, atomic swap/image release, stale cancellation, explicit
+  failures/fresh retry, invalid sizes, replay and live decoded budget bounds.
+  Actual pixel/provenance checks now cover all seventeen atlases. Six existing
+  Pillow processing tests pass; no new dependencies were installed.
+- Regenerating all thirteen villain atlases from retained sources reproduced
+  all seventeen accepted hero/villain PNGs byte-for-byte, preserving old artwork.
+  A temporary compiled-offline fixture verified all four arena swaps and bank
+  sizes of 3/3/3/4. The genuine unmodified offline build has no fixture hooks;
+  native two-finger Savvas combat reached wave two with score 945, painted three
+  distinct Disco PNGs including Starlight and Gold Standard, and released all
+  controls. Captured runtime HTTP requests and page errors were zero.
+- Catalog/decoded calculations are application-owned image estimates, not GPU
+  completion or physical-device certification. The offline file still embeds
+  the full catalog, so per-arena loading is not a reduction of its download size.
+  The user explicitly authorized publication through GitHub Pages.
 
 ## Version 1.6 graphic-novel intro
 

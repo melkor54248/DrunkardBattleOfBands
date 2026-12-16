@@ -19,7 +19,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | config | Arena and fighter tuning, coordinate constants | None |
 | animation | Pure pose sampling, move timing, two-bone arm/leg solving, instrument anchors and preview framing | None |
 | sprite-data / villain-data | Generated atlas layouts, ground pivots, frame names and content bounds | None |
-| sprites | Shared image-bank loader with explicit ready/error state, hero/villain frame selection and drawing | None |
+| sprites | Shared image loader, arena-scoped villain-bank swaps/cancellation, named role mapping and frame drawing | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
@@ -28,7 +28,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | save | Versioned schema validation and explicit storage warnings | Best score, volumes, mute, reduced motion |
 | main | Owns DOM screens, fixed-step loop, audio/event routing, focus and persistence | Calls save only |
 
-State: menu / intro / select / playing / paused / settings / help / credits / won / lost.
+State: menu / intro / select / playing / paused / loading / settings / help / credits / won / lost.
 Only main changes screen state; simulation runs only while playing. Settings
 records a return screen so closing never accidentally resumes combat.
 The selection screen maps the supplied band photo, left to right, to four
@@ -224,13 +224,14 @@ but excluded from the shipped single-HTML payload. Generated concepts and sheets
 are prototype candidates; provider terms and likeness approval still require
 human review before commercial use.
 
-## Generated villains / version 1.4
+## Generated villains / expanded role roster
 
-Five original faction/boss concepts extend the same art style. `villain-data.js`
-is generated from accepted records alongside hero data. Four genres map to
-`disco`, `synth`, `edm`, and `greek-pop`; `kind === boss` always maps to the
-independent `velvet-king` atlas. Unknown roles/genres fail explicitly rather than
-quietly drawing a different faction.
+The five original faction/boss designs now have eight additional role-specific
+characters. `villain-data.js` is generated from accepted records alongside hero
+data. `VILLAIN_CAST` maps each genre's grunt to its original design and its rusher/
+bruiser to independent `*-rusher` / `*-bruiser` atlases. `VILLAIN_NAMES` owns the
+backed display names; `kind === boss` always selects `velvet-king`. Unknown roles/
+genres fail explicitly rather than quietly drawing a different faction.
 
 Villain atlases are compact 1280x960 RGBA images with twelve 320x320 cells,
 the same `(160,300)` pivot and nominal 220-pixel standing height. Source indices
@@ -238,10 +239,27 @@ the same `(160,300)` pivot and nominal 220-pixel standing height. Source indices
 heavy windup/contact, recoil and K.O. Only useful enemy poses ship. Source
 sixteen-pose sheets and real provider provenance remain preserved.
 
-`SpriteBank(createImage,registry)` is shared by hero and villain registries.
-Main waits for both banks (nine images), so missing enemy art is a visible load
-error and cannot start a falsely ready run. The build embeds all nine atlases;
-no provider key or runtime generation is introduced.
+`SpriteBank(createImage,registry).load(signal)` validates each image and can
+abort pending requests. `ArenaSpriteBank` wraps complete villain banks: it
+deduplicates same-genre requests, retains the old complete bank while a candidate
+loads, atomically commits a successful cast, then clears old sources/references.
+Failure rejects explicitly, cancels remaining partial loads, and permits retry
+with a fresh candidate. Superseding/cancelling aborts old requests so late
+completion cannot overwrite a newer cast.
+
+Startup waits for four heroes plus Disco's three designs. After `step` changes
+the arena, main immediately enters `loading`, clears input, stops subsequent
+simulation steps and skips drawing the not-yet-ready new world. A successful
+cast resumes play, or pause if focus/orientation changed while loading. Failure
+keeps the game frozen with named warning/Retry/Menu. Leaving for the menu
+invalidates the run request and cancels pending loads; starting over reloads
+Disco when necessary. No combat state is serialized or advanced during loading.
+
+The self-contained build embeds all seventeen character atlases and optional
+comic PNGs. Source HTTP requests are per arena; the offline file still contains
+the entire encoded catalog. Arena loading reduces application-held decoded
+images, not that file's download/JS-string storage. No provider key or runtime
+generation is introduced.
 
 Villain frame priority is death > recoil > windup > contact/recovery > movement >
 idle. Grunts/rushers use cells 6/7; bruisers and the boss use 8/9. Contact begins
@@ -255,10 +273,13 @@ source isolation, scale normalization and provenance writing, then compacts
 selected cells. EDM gains a recorded one-pixel neutral contrast rim; it changes
 presentation only. Reprocessing does not regenerate or spend on AI.
 
-Current combined budgets are 64 MiB decoded atlas pixels and 8 MiB encoded PNGs.
-Measured assets are 48.4375 MiB decoded and approximately 4.8 MiB encoded for
-124 total hero/villain cells. These exclude browser/GPU duplicate storage and
-are not a universal low-end phone memory guarantee. A renderer smoke pass covers
+The full catalog has 220 cells: 64 hero and 156 villain. It measures 85.9375 MiB
+decoded RGBA-equivalent / approximately 8.42 MiB encoded PNG. Catalog-only checks
+allow 96 MiB decoded / 12 MiB encoded; they do not imply all art is resident.
+The live decoded character budget remains 64 MiB: heroes plus one cast use
+39.0625 MiB (43.75 final), and even an old/new venue overlap peaks at 57.8125 MiB.
+These exclude comic art, JS strings, browser caches/GPU duplication and are not
+a universal low-end phone memory guarantee. A renderer smoke pass covers
 every faction, each role label, and both boss attack phases; Node tests validate
 the actual pixels, generated metadata and primary-source hashes.
 

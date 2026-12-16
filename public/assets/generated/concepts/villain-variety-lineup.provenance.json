@@ -1,0 +1,67 @@
+{
+  "kind": "local-concept-contact-sheet",
+  "sources": [
+    {
+      "file": "disco-rusher-concept-v1.png",
+      "sha256": "d9836768bf67b2eeab70191e328cf0059edc15481ccef36e811d19dfcb953877",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dcc-f66e-7651-9ceb-8d7a03f4eb24"
+    },
+    {
+      "file": "disco-bruiser-concept-v1.png",
+      "sha256": "492682ebee62db6ba651337048d890f157e59af4610a73ec065f4618a6cf42d8",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dcd-5e90-7cd1-abf0-fbc56e026417"
+    },
+    {
+      "file": "synth-rusher-concept-v1.png",
+      "sha256": "61a9aa9dcd4204cc96cd1b75fa4747e5ef0d9db0083eac62c44a05f9cf8801fb",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dcd-d3c3-7481-bfd1-cfa0aaa37ea6"
+    },
+    {
+      "file": "synth-bruiser-concept-v1.png",
+      "sha256": "eb82d84dbf0107c21224c9669ca7377b6399cd50b1e15fd2728e498f4a88c0f4",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dce-5392-7ae3-b8a7-34cc7c8de556"
+    },
+    {
+      "file": "edm-rusher-concept-v1.png",
+      "sha256": "84d928b6baf9855ee2b76c4f585feeddedd653488dffe7bd09bd1eff471c9f7b",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dce-c706-7d33-b242-21b89965ae8a"
+    },
+    {
+      "file": "edm-bruiser-concept-v1.png",
+      "sha256": "851c7f648b06a70a781f1322f08d6a5159b9efbf5cdf6b76d36c416a6ace7efb",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dcf-3bcc-7e20-9254-98611371ffb4"
+    },
+    {
+      "file": "greek-pop-rusher-concept-v1.png",
+      "sha256": "3b7d632eb9e0b037e6c63e764d11a27a22c4ffc3dc0c9521ce71efc54cc46efd",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dcf-ad46-7942-9c9c-a6a65bd52478"
+    },
+    {
+      "file": "greek-pop-bruiser-concept-v1.png",
+      "sha256": "c8ccfd10758bd1fe0507429388ae3a1da31029a416b8013963afb253c2aa7597",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27dd0-205a-7e71-aa44-66769fe7db30"
+    }
+  ],
+  "transformations": [
+    "Resize complete generated concepts without cropping",
+    "Arrange eight concepts with local captions on a1280x800 canvas"
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

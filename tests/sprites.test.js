@@ -9,7 +9,7 @@ import { HEROES, ARENAS, ENEMIES } from '../src/config.js';
 import { MOVES, previewActor } from '../src/animation.js';
 import { SPRITE_DATA } from '../src/sprite-data.js';
 import { VILLAIN_DATA } from '../src/villain-data.js';
-import { SpriteBank, selectSpriteFrame, selectVillainFrame, villainSpriteId, VILLAIN_ROLES } from '../src/sprites.js';
+import { SpriteBank, selectSpriteFrame, selectVillainFrame, villainSpriteId, VILLAIN_ROLES, VILLAIN_CAST } from '../src/sprites.js';
 import { createGame, step } from '../src/simulation.js';
 
 const spriteProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,9 +50,9 @@ function decodeRgba(path) {
 
 test('all generated hero and villain atlases have real alpha, complete frames, provenance and stable baselines', () => {
   assert.deepEqual(Object.keys(SPRITE_DATA).sort(), HEROES.map((hero) => hero.id).sort());
-  assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), ['disco', 'synth', 'edm', 'greek-pop', 'velvet-king'].sort());
+  assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), [...Object.values(VILLAIN_CAST).flatMap(Object.values), 'velvet-king'].sort());
   const manifest = JSON.parse(readFileSync(resolve(spriteProject, 'generated-assets.json'), 'utf8'));
-  assert.equal(manifest.assets.filter((asset) => asset.sprite).length, 9);
+  assert.equal(manifest.assets.filter((asset) => asset.sprite).length, 17);
   let decodedBytes = 0, payloadBytes = 0;
   for (const [id, data] of Object.entries({ ...SPRITE_DATA, ...VILLAIN_DATA })) {
     const count = id in SPRITE_DATA ? 16 : 12;
@@ -102,8 +102,8 @@ test('all generated hero and villain atlases have real alpha, complete frames, p
     }
     assert.ok(hashes.size >= count - 2, `${id}: poses must not be repeated static images`);
   }
-  assert.ok(decodedBytes <= 64 * 1024 * 1024, 'Combined decoded character atlas budget is 64 MiB.');
-  assert.ok(payloadBytes <= 8 * 1024 * 1024, 'Combined runtime atlas download budget is 8 MiB.');
+  assert.ok(decodedBytes <= 96 * 1024 * 1024, 'Complete offline character catalog budget is 96 MiB decoded; arena-scoped residency is tested separately.');
+  assert.ok(payloadBytes <= 12 * 1024 * 1024, 'Complete character catalog download budget is 12 MiB.');
 });
 
 test('raster contact frames agree exactly with simulation move timing including Overdrive', () => {
@@ -183,7 +183,7 @@ test('each genre selects its own villain and the final boss always uses the dist
   const expected = ['disco', 'synth', 'edm', 'greek-pop'];
   for (let index = 0; index < ARENAS.length; index++) {
     for (const kind of ['grunt', 'rusher', 'bruiser']) {
-      assert.equal(villainSpriteId({ kind, genre: ARENAS[index].genre }), expected[index]);
+      assert.equal(villainSpriteId({ kind, genre: ARENAS[index].genre }), kind === 'grunt' ? expected[index] : `${expected[index]}-${kind}`);
     }
     assert.equal(villainSpriteId({ kind: 'boss', genre: ARENAS[index].genre }), 'velvet-king');
   }
@@ -228,14 +228,14 @@ test('villain walk frames follow ground phase while idle pacing distinguishes ro
   assert.equal(selectVillainFrame({ kind: 'grunt', moving: true, stun: 1 }), 10);
 });
 
-test('villain bank validates compact atlas dimensions and waits for all five images', async () => {
+test('full-catalog validation checks compact dimensions for all thirteen villain images', async () => {
   let count = 0;
   const bank = new SpriteBank(() => ({
     naturalWidth: 1280, naturalHeight: 960,
     set src(value) { this.url = value; queueMicrotask(() => { count++; this.onload(); }); },
   }), VILLAIN_DATA);
   await bank.load();
-  assert.equal(count, 5);
+  assert.equal(count, 13);
   assert.equal(bank.state, 'ready');
   assert.ok(bank.get('edm').url.endsWith('edm-sprites.png'));
 });

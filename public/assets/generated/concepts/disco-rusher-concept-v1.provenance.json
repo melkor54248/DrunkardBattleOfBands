@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original adult female disco roller dancer with dark skin, a large curly high ponytail, a fitted copper-orange zip-front jumpsuit with ivory side stripes, wristbands and chunky cream quad roller skates; lean athletic build, alert mischievous face, fast low guard; no jewelry logos, no sunglasses, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original adult female disco roller dancer with dark skin, a large curly high ponytail, a fitted copper-orange zip-front jumpsuit with ivory side stripes, wristbands and chunky cream quad roller skates; lean athletic build, alert mischievous face, fast low guard; no jewelry logos, no sunglasses, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 66401,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/e848c6f7c1c12c708bf2d79be6180d27d6bf93ca/public/assets/generated/concepts/disco-concept-v1.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png"
+  },
+  "seed": 66401,
+  "requestId": "01a27dcc-f66e-7651-9ceb-8d7a03f4eb24",
+  "generatedAt": "2026-12-16T07:42:04.811Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a013/xJatNqYWYuBBV-2QoyejM_vfcHU4gv.png"
+  ],
+  "files": [
+    "disco-rusher-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

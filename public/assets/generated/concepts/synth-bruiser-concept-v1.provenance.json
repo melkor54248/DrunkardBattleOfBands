@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original tall broad-shouldered powerful adult woman synth-pop enforcer with medium-brown skin, short blunt dark bob, stern round face, long angular silver-gray coat with cyan geometric trim over a charcoal fully covered shirt, wide dark blue combat trousers and heavy black boots; strong stocky realistic build, visible natural face, empty hands, no helmet or handheld instrument. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original tall broad-shouldered powerful adult woman synth-pop enforcer with medium-brown skin, short blunt dark bob, stern round face, long angular silver-gray coat with cyan geometric trim over a charcoal fully covered shirt, wide dark blue combat trousers and heavy black boots; strong stocky realistic build, visible natural face, empty hands, no helmet or handheld instrument. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 66404,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/e848c6f7c1c12c708bf2d79be6180d27d6bf93ca/public/assets/generated/concepts/synth-concept-v1.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png"
+  },
+  "seed": 66404,
+  "requestId": "01a27dce-5392-7ae3-b8a7-34cc7c8de556",
+  "generatedAt": "2026-12-16T07:43:37.411Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a01c/AH8bkjKx44esO1OV8-8O__HxXS33wL.png"
+  ],
+  "files": [
+    "synth-bruiser-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

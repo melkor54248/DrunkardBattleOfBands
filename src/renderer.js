@@ -1,6 +1,6 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT, MOVES } from './animation.js';
-import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, VILLAIN_ROLES } from './sprites.js';
+import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
 
 function blend(a, b, amount) {
   return `color-mix(in srgb, ${a} ${100 - amount}%, ${b} ${amount}%)`;
@@ -290,6 +290,12 @@ function drawEnemyHealth(ctx, actor, c, scale, accent) {
   ctx.fillRect(actor.x - role.label.length * 3.2, by - 17, role.label.length * 6.4, 12);
   text(ctx, role.label, actor.x, by - 5, 9, c.paper, 'center', 'Consolas');
   if (actor.kind === 'boss') text(ctx, 'THE VELVET KING', actor.x, by - 18, 13, c.warning, 'center');
+  else {
+    const name = VILLAIN_NAMES[villainSpriteId(actor)];
+    ctx.fillStyle = c.ink;
+    ctx.fillRect(actor.x - name.length * 2.7 - 3, by - 32, name.length * 5.4 + 6, 12);
+    text(ctx, name, actor.x, by - 22, 8, c.paper, 'center', 'Consolas');
+  }
 }
 
 export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false, still = false, portraitScale = 1.12) {

@@ -10,8 +10,15 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 
 HEROES = ("denim", "plaid", "beard", "bandana")
-VILLAINS = ("disco", "synth", "edm", "greek-pop", "velvet-king")
-VILLAIN_VERSIONS = {"disco": "v1", "synth": "v1", "edm": "v2", "greek-pop": "v1", "velvet-king": "v1"}
+VILLAINS = (
+    "disco", "synth", "edm", "greek-pop", "velvet-king",
+    "disco-rusher", "disco-bruiser", "synth-rusher", "synth-bruiser",
+    "edm-rusher", "edm-bruiser", "greek-pop-rusher", "greek-pop-bruiser",
+)
+VILLAIN_VERSIONS = {villain: "v1" for villain in VILLAINS}
+VILLAIN_VERSIONS["edm"] = "v2"
+VILLAIN_VERSIONS["edm-bruiser"] = "v2"
+VILLAIN_VERSIONS["disco-rusher"] = "v2"
 VILLAIN_FRAMES = (0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 14, 15)
 FRAME_NAMES = (
     "idle-a", "idle-b", "walk-pass-left", "walk-pass-right",

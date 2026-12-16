@@ -47,6 +47,37 @@ let introIndex = 0;
 let introCompleted = false;
 let introImage = null;
 let introImageRequest = 0;
+let rivalLoadRequest = 0;
+let rivalLoadPaused = false;
+let rivalLoadWarning = '';
+
+async function loadArenaRivals() {
+  const run = game;
+  const genre = ARENAS[run.arena].genre;
+  const request = ++rivalLoadRequest;
+  rivalLoadPaused = document.hidden;
+  $('rival-retry').hidden = true;
+  $('rival-loading-status').textContent = `LOADING ${genre} RIVALS...`;
+  document.documentElement.dataset.villainStatus = 'loading';
+  show('loading');
+  try {
+    await villainSprites.load(genre);
+    if (request !== rivalLoadRequest || game !== run) return;
+    document.documentElement.dataset.villainStatus = 'ready';
+    document.documentElement.dataset.villainGenre = genre;
+    if (rivalLoadWarning && $('warning').textContent === rivalLoadWarning) $('warning').hidden = true;
+    rivalLoadWarning = '';
+    show(rivalLoadPaused ? 'pause' : 'playing');
+  } catch (error) {
+    if (request !== rivalLoadRequest || game !== run) return;
+    document.documentElement.dataset.villainStatus = 'error';
+    $('rival-loading-status').textContent = `${error.message} Retry artwork loading or return to the menu.`;
+    $('rival-retry').hidden = false;
+    rivalLoadWarning = `Rival artwork could not load: ${error.message} Combat is paused; use Retry or Main Menu.`;
+    warn(rivalLoadWarning);
+    $('rival-retry').focus({ preventScroll: true });
+  }
+}
 
 function renderIntro() {
   const panel = INTRO_PANELS[introIndex];
@@ -163,6 +194,12 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (screen === 'loading' && !['loading', 'playing', 'pause'].includes(next)) {
+    rivalLoadRequest++;
+    villainSprites.cancel();
+    document.documentElement.dataset.villainStatus = villainSprites.state;
+    document.documentElement.dataset.villainGenre = villainSprites.genre || '';
+  }
   if (screen === 'intro' && next !== 'intro') {
     introImageRequest++;
     introImage?.remove();
@@ -176,7 +213,7 @@ function show(next) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
   }
-  const inGame = game && !['menu', 'select', 'intro', 'credits', 'help'].includes(next);
+  const inGame = game && !['menu', 'select', 'intro', 'loading', 'credits', 'help'].includes(next);
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
@@ -186,7 +223,7 @@ function show(next) {
   if (next === 'playing') canvas.focus({ preventScroll: true });
   else {
     const panel = next === 'won' || next === 'lost' ? $('result-screen') : $(`${next}-screen`);
-    panel?.querySelector('button, input')?.focus({ preventScroll: true });
+    panel?.querySelector('button:not([hidden]), input')?.focus({ preventScroll: true });
   }
 }
 
@@ -262,6 +299,8 @@ document.documentElement.dataset.spriteStatus = 'loading';
 Promise.all([heroSprites.load(), villainSprites.load()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
+  document.documentElement.dataset.villainStatus = 'ready';
+  document.documentElement.dataset.villainGenre = 'DISCO';
   $('start-button').disabled = false;
   $('start-button').textContent = 'HIT THE STAGE ↗';
   drawPreviews();
@@ -282,7 +321,8 @@ function start() {
   renderer.camera = 0;
   renderer.shake = 0;
   hudSnapshot = '';
-  show('playing');
+  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre) show('playing');
+  else void loadArenaRivals();
   updateHud();
 }
 
@@ -361,6 +401,7 @@ $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
 $('resume-button').addEventListener('click', () => { void audio.unlock(settings); show('playing'); });
 $('pause-button').addEventListener('click', () => show('pause'));
+$('rival-retry').addEventListener('click', () => { void loadArenaRivals(); });
 $('touch-button').addEventListener('click', () => {
   input.clear();
   touchOverride = !touchControlsEnabled;
@@ -412,6 +453,7 @@ window.addEventListener('keydown', (event) => {
 }, { capture: true });
 function pauseForFocus() {
   input.clear();
+  if (screen === 'loading') rivalLoadPaused = true;
   if (screen === 'playing') show('pause');
 }
 window.addEventListener('blur', pauseForFocus);
@@ -448,6 +490,7 @@ function frame(now) {
       }
       game.events.length = 0;
       if (game.status !== 'playing') result();
+      else if (villainSprites.genre !== ARENAS[game.arena].genre) void loadArenaRivals();
     }
     updateHud();
   } else accumulator = 0;
@@ -457,7 +500,7 @@ function frame(now) {
   }
   $('announcement').hidden = screen !== 'playing';
   const live = screen === 'playing';
-  renderer.draw(game, live ? dt : 0, settings.reducedMotion);
+  if (screen !== 'loading') renderer.draw(game, live ? dt : 0, settings.reducedMotion);
   audio.tick(dt, live ? 'fight' : ['menu', 'intro', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
   requestAnimationFrame(frame);
 }

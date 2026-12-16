@@ -11,13 +11,25 @@ export class SpriteBank {
     this.loading = null;
   }
 
-  load() {
+  load(signal) {
     if (this.loading) return this.loading;
+    if (signal?.aborted) return Promise.reject(signal.reason);
     this.state = 'loading';
     this.loading = Promise.all(Object.entries(this.registry).map(([id, data]) => new Promise((resolve, reject) => {
       const image = this.createImage();
+      const cleanup = () => {
+        signal?.removeEventListener('abort', cancel);
+        image.onload = null;
+        image.onerror = null;
+      };
+      const cancel = () => {
+        cleanup();
+        image.src = '';
+        reject(signal.reason);
+      };
       image.decoding = 'async';
       image.onload = () => {
+        cleanup();
         if (image.naturalWidth !== data.cell * data.columns || image.naturalHeight !== data.cell * data.rows) {
           reject(new Error(`Invalid sprite atlas dimensions for ${id}.`));
           return;
@@ -25,7 +37,11 @@ export class SpriteBank {
         this.images.set(id, image);
         resolve();
       };
-      image.onerror = () => reject(new Error(`Cannot load generated artwork for ${id} (${id}-sprites.png).`));
+      image.onerror = () => {
+        cleanup();
+        reject(new Error(`Cannot load generated artwork for ${id} (${id}-sprites.png).`));
+      };
+      signal?.addEventListener('abort', cancel, { once: true });
       image.src = data.url;
     }))).then(() => { this.state = 'ready'; }).catch((error) => {
       this.state = 'error';
@@ -41,7 +57,92 @@ export class SpriteBank {
 }
 
 export const heroSprites = new SpriteBank();
-export const villainSprites = new SpriteBank(() => new Image(), VILLAIN_DATA);
+export const VILLAIN_CAST = {
+  DISCO: { grunt: 'disco', rusher: 'disco-rusher', bruiser: 'disco-bruiser' },
+  'SYNTH-POP': { grunt: 'synth', rusher: 'synth-rusher', bruiser: 'synth-bruiser' },
+  EDM: { grunt: 'edm', rusher: 'edm-rusher', bruiser: 'edm-bruiser' },
+  'GREEK POP': { grunt: 'greek-pop', rusher: 'greek-pop-rusher', bruiser: 'greek-pop-bruiser' },
+};
+export const VILLAIN_NAMES = {
+  disco: 'MIRRORBALL', 'disco-rusher': 'STARLIGHT', 'disco-bruiser': 'GOLD STANDARD',
+  synth: 'VELVET SIGNAL', 'synth-rusher': 'STATIC', 'synth-bruiser': 'CHROME',
+  edm: 'DROP UNIT', 'edm-rusher': 'GLITCH', 'edm-bruiser': 'BASSWALL',
+  'greek-pop': 'VELVET ENCORE', 'greek-pop-rusher': 'SPOTLIGHT', 'greek-pop-bruiser': 'VELVET ROPE',
+  'velvet-king': 'THE VELVET KING',
+};
+
+export function villainIdsForGenre(genre) {
+  if (!Object.hasOwn(VILLAIN_CAST, genre)) throw new Error(`Unknown villain genre: ${genre}`);
+  return [...Object.values(VILLAIN_CAST[genre]), ...(genre === 'GREEK POP' ? ['velvet-king'] : [])];
+}
+
+export class ArenaSpriteBank {
+  constructor(createImage = () => new Image()) {
+    this.createImage = createImage;
+    this.current = null;
+    this.pending = null;
+    this.genre = null;
+    this.state = 'idle';
+  }
+
+  load(genre = 'DISCO') {
+    const ids = villainIdsForGenre(genre);
+    if (this.pending?.genre === genre) return this.pending.promise;
+    this.cancel();
+    if (this.genre === genre && this.current?.state === 'ready') {
+      this.state = 'ready';
+      return Promise.resolve();
+    }
+    const registry = Object.fromEntries(ids.map((id) => {
+      if (!VILLAIN_DATA[id]) throw new Error(`Missing villain design: ${id}`);
+      return [id, VILLAIN_DATA[id]];
+    }));
+    const bank = new SpriteBank(this.createImage, registry);
+    const controller = new AbortController();
+    const pending = { genre, bank, controller, promise: null };
+    this.pending = pending;
+    this.state = 'loading';
+    pending.promise = bank.load(controller.signal).then(() => {
+      if (this.pending !== pending) throw new Error('Obsolete villain load completed.');
+      const previous = this.current;
+      this.current = bank;
+      this.genre = genre;
+      this.pending = null;
+      this.state = 'ready';
+      if (previous) {
+        for (const image of previous.images.values()) image.src = '';
+        previous.images.clear();
+      }
+    }).catch((error) => {
+      if (this.pending === pending) {
+        this.pending = null;
+        this.state = 'error';
+        controller.abort(error);
+      }
+      for (const image of bank.images.values()) image.src = '';
+      bank.images.clear();
+      throw error;
+    });
+    return pending.promise;
+  }
+
+  cancel() {
+    if (!this.pending) return;
+    const pending = this.pending;
+    this.pending = null;
+    this.state = this.current ? 'ready' : 'idle';
+    pending.controller.abort(new Error('Villain load cancelled.'));
+    for (const image of pending.bank.images.values()) image.src = '';
+    pending.bank.images.clear();
+  }
+
+  get(id) {
+    if (!this.current) throw new Error(`Villain artwork is not ready for ${id}.`);
+    return this.current.get(id);
+  }
+}
+
+export const villainSprites = new ArenaSpriteBank();
 export const VILLAIN_ROLES = {
   grunt: { label: 'GRUNT', width: 1 },
   rusher: { label: 'RUSHER', width: 0.9 },
@@ -52,7 +153,8 @@ export const VILLAIN_ROLES = {
 export function villainSpriteId(actor) {
   if (!Object.hasOwn(VILLAIN_ROLES, actor.kind)) throw new Error(`Unknown villain role: ${actor.kind}`);
   if (actor.kind === 'boss') return 'velvet-king';
-  const key = { DISCO: 'disco', 'SYNTH-POP': 'synth', EDM: 'edm', 'GREEK POP': 'greek-pop' }[actor.genre];
+  if (!Object.hasOwn(VILLAIN_CAST, actor.genre)) throw new Error(`Unknown villain genre: ${actor.genre}`);
+  const key = VILLAIN_CAST[actor.genre][actor.kind];
   if (!key || !VILLAIN_DATA[key]) throw new Error(`Unknown villain genre: ${actor.genre}`);
   return key;
 }
