@@ -1,14 +1,13 @@
 # Drunkard QA and release record
 
-Date: 2026-12-16. Build: 1.8.0.
+Date: 2026-12-16. Build: 1.9.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the animated guests
-and fictional alliance names.
+Decision: user approved committing, pushing and deploying the venue victory comics.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 91 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 97 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -31,6 +30,70 @@ Node 18 itself was not available/tested during this run.
 | C19 | Six-panel content/asset/navigation tests, actual browser reading/completion/skip/replay, responsive bounds, reduced motion and failure recovery | Pass locally; band review pending |
 | C20 | Arena-scoped request/memory bounds, complete-bank swaps, cancellation, retry, focus pause, replay and distinct role designs | Pass locally; real-phone performance review pending |
 | C21 | Five real guest sprites, simulation-owned contact damage, entrances/exits, buff preservation, facing/miss/dead-target guards, loading and pause | Pass locally; band feel/art review pending |
+| C22 | Four two-panel venue chapters, gate/final routing, frozen campaign state, shared navigation, mobile bounds, art failures and offline flow | Pass locally; user narrative/art review pending |
+
+## Version 1.9 venue victory comics
+
+- Approved: eight balanced Nano Banana 2 pictures, three two-panel concert/
+  travel chapters plus a two-panel final concert/encore, hard $1.00 cap including
+  optional repairs. Eight successful images at the verified $0.08/image price
+  estimate $0.64; no paid repairs, voice or video generation.
+- All four members appear in each scene. Live sets show Sakis at the drums,
+  Savvas on bass and Orestis/John on guitar before cheering genre-specific
+  audiences. Travel panels lead disco -> synth-pop -> EDM -> Greek pop.
+  Final bow includes fans from multiple scenes, not a new hostile crowd.
+  Reviewed artwork preserves original outfits/faces and full compositions;
+  small costume/gear and audience details remain stylized generative art.
+- Original 1376x768 PNGs and real request receipts are retained. The existing
+  comic processor's new --encores mode makes uncropped 1024x572 RGB PNGs,
+  records source/derived SHA-256 and leaves opening/character families intact.
+  All eight runtime PNGs reproduced byte-for-byte from retained sources.
+- New art: 10,269,591 encoded bytes /17.875 MiB decoded RGBA-equivalent.
+  Dedicated limits:16 MiB encoded /40 MiB decoded for all eight. One current
+  comic image is application-held; browser caches/GPU copies are outside that
+  estimate. Character budgets are unchanged. The full offline HTML is roughly
+  37.8 MiB because every image remains embedded; mobile download time remains a
+  user-device/network acceptance concern.
+- Source-mode main-module fixture advanced actual gates and final victory,
+  not a human full-campaign clear. All four chapters displayed their two
+  actual images in order. The old venue bank remained active during reading;
+  new-venue art loaded only after Continue/Skip. No new-world render attempted
+  to use an old bank. JSON snapshots of simulation state remained identical
+  while reading, pressing combat keys, Back and Next.
+- Chapter completion preserved arena/selected Savvas/health and yielded a
+  final score1800 in the controlled no-kill fixture, matching terminal results
+  without a second bonus. Replay returned to arena0 with Disco art and the same
+  hero. Unit tests separately verify exactly-once30-health gate healing and
+  alliance refill, wave/clear non-triggers and terminal score immutability.
+- Forty layout checks (eight panels at320x568,390x844,568x320,844x390,1280x800)
+  found no page overflow or off-screen/undersized navigation/header buttons.
+  All targets measured at least44x44 CSS pixels. The existing whole-image
+  contain layout and focusable/scrollable text regions remain in use.
+- Aborting disco-live produced a named warning plus readable text. At320x568,
+  SKIP CHAPTER remained clickable and continued into a ready Synth-pop run;
+  its comic warning cleared. A delayed image aborted after the header Home
+  link could not attach hidden art or surface a stale error. Restart then
+  began arena0, not the abandoned next venue.
+- Blur while reading carried pause-on-ready into the next venue. Escape skipped
+  directly through the normal loading path, ending at Pause until Resume.
+  Reduced-motion emulation yielded animation:none; waiting did not turn pages.
+  A genuine lethal enemy impact showed defeat results, never a victory comic.
+  READ INTRO AGAIN reset the viewer to six opening panels / ISSUE ZERO /
+  SKIP INTRO with no game instance. No settings were persisted by these checks.
+- A compiled offline gate fixture displayed all eight pictures from file://,
+  skipped each chapter into the proper next venue and reached final results
+  with identical score. Captured runtime HTTP requests and page errors were zero.
+  Temporary fixtures are not part of the production build.
+- The unmodified final offline HTML also passed a native two-finger Savvas
+  smoke test, reaching wave2/score809 with no test hook present, no page overflow,
+  no held controls after release, and zero runtime HTTP requests/page errors.
+- Five new chapter tests and one additional actual-PNG acceptance test pass,
+  along with all91 prior cases. One added Pillow test verifies encore-family
+  preservation, correct paths and reproducible re-import; combined authoring
+  suite is nine tests. Browser checks use Chromium focus/viewport emulation,
+  not physical iOS/Android or screen-reader certification.
+- Publication explicitly authorized; further user review of narrative, art and
+  real-device loading/readability remains the next acceptance step.
 
 ## Version 1.8 animated guests and fictional alliances
 

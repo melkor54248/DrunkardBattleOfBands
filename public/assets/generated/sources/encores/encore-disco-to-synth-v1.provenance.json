@@ -1,0 +1,33 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE DISCO VICTORY, NEXT STOP SYNTH-POP. Four Drunkard friends walk TOGETHER left-to-right along the nighttime music district carrying closed guitar/bass cases and a compact drumstick bag, not fighting. Orestis denim front left, John bandana sunglasses leather front right, bald very long-bearded Savvas with bass case, bald plaid Sakis with drumstick bag. Behind them on the left, the golden mirrorball club doorway is filled with smiling disco fans waving goodbye in flared ivory/gold outfits. Ahead on the right, a DISTINCT synth-pop venue glows with large cyan geometric triangular architectural light frames and silver angular doors, adult synth fans with asymmetric hairstyles queue outside. Low-angle wide street view, confident happy band, no lettering anywhere.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE DISCO VICTORY, NEXT STOP SYNTH-POP. Four Drunkard friends walk TOGETHER left-to-right along the nighttime music district carrying closed guitar/bass cases and a compact drumstick bag, not fighting. Orestis denim front left, John bandana sunglasses leather front right, bald very long-bearded Savvas with bass case, bald plaid Sakis with drumstick bag. Behind them on the left, the golden mirrorball club doorway is filled with smiling disco fans waving goodbye in flared ivory/gold outfits. Ahead on the right, a DISTINCT synth-pop venue glows with large cyan geometric triangular architectural light frames and silver angular doors, adult synth fans with asymmetric hairstyles queue outside. Low-angle wide street view, confident happy band, no lettering anywhere.",
+    "seed": 68602,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68602,
+  "requestId": "01a27ee5-b303-79b3-a1d1-7a00c8078f88",
+  "generatedAt": "2026-12-16T12:48:46.414Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a743/i4KFk39I0Y6W5EBIK18Pi_CLu9KYV9.png"
+  ],
+  "files": [
+    "encore-disco-to-synth-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

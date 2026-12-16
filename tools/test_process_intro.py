@@ -1,6 +1,9 @@
 import importlib.util
+import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -28,6 +31,30 @@ class PrepareIntroTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 module.prepare_panel(image)
+
+    def test_encore_import_preserves_other_families_and_reproduces_accepted_bytes(self):
+        with TemporaryDirectory() as folder:
+            project = Path(folder)
+            source = project / "staging"
+            source.mkdir()
+            name = "encore-test-live-v1"
+            Image.new("RGB", (1376, 768), (90, 80, 70)).save(source / f"{name}.png")
+            (source / f"{name}.provenance.json").write_text(json.dumps({"requestId": "test-provider-receipt"}))
+            manifest = project / "generated-assets.json"
+            untouched = [{"id": "intro-original", "family": "intro"}, {"id": "hero-sprites", "family": "hero"}]
+            manifest.write_text(json.dumps({"version": 1, "assets": untouched}))
+            with patch.object(module, "ENCORE_SOURCES", (("test-live", "v1"),)):
+                module.process_intro(source, project, encores=True)
+                output = project / "public" / "assets" / "generated" / "encores" / f"{name}.png"
+                first = output.read_bytes()
+                retained = project / "public" / "assets" / "generated" / "sources" / "encores"
+                module.process_intro(retained, project, encores=True)
+                self.assertEqual(first, output.read_bytes())
+            assets = json.loads(manifest.read_text())["assets"]
+            self.assertEqual(assets[:2], untouched)
+            self.assertEqual(assets[2]["id"], "encore-test-live")
+            self.assertEqual(assets[2]["family"], "encore")
+            self.assertEqual(assets[2]["source_size"], {"width": 1024, "height": 572})
 
 
 if __name__ == "__main__":

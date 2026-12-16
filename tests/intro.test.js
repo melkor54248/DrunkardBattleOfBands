@@ -6,6 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { INTRO_PANELS, introNavigation } from '../src/intro.js';
+import { ENCORE_CHAPTERS } from '../src/encores.js';
 
 const introProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readIntroJson = (path) => JSON.parse(readFileSync(resolve(introProject, path), 'utf8'));
@@ -49,14 +50,17 @@ test('invalid comic state or commands fail explicitly without touching gameplay'
   for (const action of ['', 'jump', undefined]) assert.throws(() => introNavigation(0, action), /Unknown intro action/);
 });
 
-test('comic PNGs are full-bleed landscape images with acceptance, original provider provenance and bounded payload', () => {
+for (const { family, panels, downloadMiB, decodedMiB } of [
+  { family: 'intro', panels: INTRO_PANELS, downloadMiB: 12, decodedMiB: 32 },
+  { family: 'encore', panels: ENCORE_CHAPTERS.flatMap((chapter) => chapter.panels), downloadMiB: 16, decodedMiB: 40 },
+]) test(`${family} PNGs are full-bleed landscapes with acceptance, original provider provenance and bounded payload`, () => {
   const manifest = readIntroJson('generated-assets.json');
-  const accepted = manifest.assets.filter((asset) => asset.family === 'intro');
-  assert.equal(accepted.length, INTRO_PANELS.length);
+  const accepted = manifest.assets.filter((asset) => asset.family === family);
+  assert.equal(accepted.length, panels.length);
   let encoded = 0, decoded = 0;
   const hashes = new Set();
-  for (const panel of INTRO_PANELS) {
-    const asset = accepted.find((entry) => entry.id === `intro-${panel.id}`);
+  for (const panel of panels) {
+    const asset = accepted.find((entry) => entry.id === `${family}-${panel.id}`);
     assert.ok(asset);
     assert.equal(panel.url, `./${asset.path}`);
     assert.equal(asset.background_policy, 'full-bleed');
@@ -99,7 +103,7 @@ test('comic PNGs are full-bleed landscape images with acceptance, original provi
     encoded += png.length;
     decoded += width * height * 4;
   }
-  assert.equal(hashes.size, 6);
-  assert.ok(encoded <= 12 * 1024 * 1024, 'Comic download budget: 12 MiB.');
-  assert.ok(decoded <= 32 * 1024 * 1024, 'Comic decoded budget: 32 MiB.');
+  assert.equal(hashes.size, panels.length);
+  assert.ok(encoded <= downloadMiB * 1024 * 1024, `Comic download budget: ${downloadMiB} MiB.`);
+  assert.ok(decoded <= decodedMiB * 1024 * 1024, `Comic decoded budget: ${decodedMiB} MiB.`);
 });

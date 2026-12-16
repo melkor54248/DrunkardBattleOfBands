@@ -1,0 +1,47 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE BASSLINE BUNKER EDM VENUE. All four Drunkard musicians performing live heavy metal on a low stage seen from a three-quarter crowd angle. Orestis denim plays guitar, John bandana sunglasses leather plays angular guitar, bald long-bearded Savvas plays bass, bald plaid Sakis drums at a visible full drum kit behind the other three. Adult EDM fans in black/lime technical dancewear, sneakers, headphones and glow wristbands CHEER, bounce and raise hands toward the band, genuinely won over. Massive stacked speakers and green-lime LED equalizer columns frame the stage. Music energy and joyful unity, no fight, no DJ replacing the drummer, no fifth bandmate, no printed shirts, signs, logos or text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE BASSLINE BUNKER EDM VENUE. All four Drunkard musicians performing live heavy metal on a low stage seen from a three-quarter crowd angle. Orestis denim plays guitar, John bandana sunglasses leather plays angular guitar, bald long-bearded Savvas plays bass, bald plaid Sakis drums at a visible full drum kit behind the other three. Adult EDM fans in black/lime technical dancewear, sneakers, headphones and glow wristbands CHEER, bounce and raise hands toward the band, genuinely won over. Massive stacked speakers and green-lime LED equalizer columns frame the stage. Music energy and joyful unity, no fight, no DJ replacing the drummer, no fifth bandmate, no printed shirts, signs, logos or text.",
+    "seed": 68605,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68605,
+  "requestId": "01a27ee6-7e40-7f41-bd36-28cb32312bbb",
+  "generatedAt": "2026-12-16T12:49:38.157Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a748/-ziRVZ0rb4bcC1LqdLlfX_XK1KqIfO.png"
+  ],
+  "files": [
+    "encore-edm-live-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/encores/encore-edm-live-v1.png",
+  "sourceSha256": "3743f6585b547d06a21cc47d55de95d5d19d95577f812a795e3ef1121a040380",
+  "sha256": "452562e8ce988d1e5480a33dfec24d9df35c0ffc69999e254b8adba6dde15872",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

@@ -16,6 +16,12 @@ INTRO_SOURCES = (
     ("05-their-home-turf", "v2"),
     ("06-first-stage", "v1"),
 )
+ENCORE_SOURCES = (
+    ("disco-live", "v1"), ("disco-to-synth", "v1"),
+    ("synth-live", "v1"), ("synth-to-edm", "v1"),
+    ("edm-live", "v1"), ("edm-to-greek", "v1"),
+    ("greek-live", "v1"), ("final-encore", "v1"),
+)
 
 
 def prepare_panel(image: Image.Image) -> Image.Image:
@@ -27,21 +33,24 @@ def prepare_panel(image: Image.Image) -> Image.Image:
     return image.convert("RGB").resize((1024, height), Image.Resampling.LANCZOS)
 
 
-def process_intro(source_dir: Path, project: Path) -> None:
+def process_intro(source_dir: Path, project: Path, encores: bool = False) -> None:
+    family = "encore" if encores else "intro"
+    folder = "encores" if encores else "intro"
+    selected_sources = ENCORE_SOURCES if encores else INTRO_SOURCES
     manifest_path = project / "generated-assets.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assets = [asset for asset in manifest["assets"] if asset.get("family") != "intro"]
-    target = project / "public" / "assets" / "generated" / "intro"
-    originals = project / "public" / "assets" / "generated" / "sources" / "intro"
+    assets = [asset for asset in manifest["assets"] if asset.get("family") != family]
+    target = project / "public" / "assets" / "generated" / folder
+    originals = project / "public" / "assets" / "generated" / "sources" / folder
     target.mkdir(parents=True, exist_ok=True)
     originals.mkdir(parents=True, exist_ok=True)
-    for identifier, version in INTRO_SOURCES:
+    for identifier, version in selected_sources:
         for retained_version in dict.fromkeys(("v1", version)):
-            retained = source_dir / f"intro-{identifier}-{retained_version}.png"
+            retained = source_dir / f"{family}-{identifier}-{retained_version}.png"
             if retained.resolve() != (originals / retained.name).resolve():
                 shutil.copy2(retained, originals / retained.name)
                 shutil.copy2(retained.with_suffix(".provenance.json"), originals / retained.with_suffix(".provenance.json").name)
-        source_name = f"intro-{identifier}-{version}.png"
+        source_name = f"{family}-{identifier}-{version}.png"
         source = source_dir / source_name
         receipt = source.with_suffix(".provenance.json")
         provider = json.loads(receipt.read_text(encoding="utf-8"))
@@ -49,14 +58,14 @@ def process_intro(source_dir: Path, project: Path) -> None:
             raise ValueError(f"Missing provider request provenance: {receipt}")
         with Image.open(source) as image:
             prepared = prepare_panel(image)
-        name = f"intro-{identifier}-v1.png"
+        name = f"{family}-{identifier}-v1.png"
         output = target / name
         prepared.save(output, optimize=True)
         digest = hashlib.sha256(output.read_bytes()).hexdigest()
         provenance = {
             **provider,
             "files": [name],
-            "sourceFile": f"../sources/intro/{source_name}",
+            "sourceFile": f"../sources/{folder}/{source_name}",
             "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "sha256": digest,
             "processing": {
@@ -72,8 +81,8 @@ def process_intro(source_dir: Path, project: Path) -> None:
         if identifier == "02-not-trending":
             notes += " Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
         assets.append({
-            "id": f"intro-{identifier[3:]}",
-            "family": "intro",
+            "id": f"{family}-{identifier if encores else identifier[3:]}",
+            "family": family,
             "path": output.relative_to(project).as_posix(),
             "provenance": output.with_suffix(".provenance.json").relative_to(project).as_posix(),
             "background_policy": "full-bleed",
@@ -95,5 +104,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--encores", action="store_true", help="Process the eight venue victory/travel panels instead of the opening.")
     arguments = parser.parse_args()
-    process_intro(arguments.source_dir.resolve(), arguments.project.resolve())
+    process_intro(arguments.source_dir.resolve(), arguments.project.resolve(), arguments.encores)

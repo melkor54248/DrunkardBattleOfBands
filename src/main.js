@@ -6,6 +6,7 @@ import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
 import { heroSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
+import { encoreForProgress } from './encores.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -47,16 +48,21 @@ let introIndex = 0;
 let introCompleted = false;
 let introImage = null;
 let introImageRequest = 0;
+let comicPanels = INTRO_PANELS;
+let comicChapter = null;
+let comicRun = null;
+let comicResumePaused = false;
+let comicWarning = '';
 let rivalLoadRequest = 0;
 let rivalLoadPaused = false;
 let rivalLoadWarning = '';
 
-async function loadArenaRivals() {
+async function loadArenaRivals(pauseOnReady = false) {
   const run = game;
   const genre = ARENAS[run.arena].genre;
   const request = ++rivalLoadRequest;
   releaseAssistSprites();
-  rivalLoadPaused = document.hidden;
+  rivalLoadPaused = document.hidden || pauseOnReady;
   $('rival-retry').hidden = true;
   $('rival-loading-status').textContent = `LOADING ${genre} RIVALS...`;
   document.documentElement.dataset.villainStatus = 'loading';
@@ -84,10 +90,10 @@ async function loadArenaRivals() {
 }
 
 function renderIntro() {
-  const panel = INTRO_PANELS[introIndex];
+  const panel = comicPanels[introIndex];
   const request = ++introImageRequest;
   $('intro-screen').dataset.panel = panel.id;
-  $('intro-counter').textContent = `PANEL ${String(introIndex + 1).padStart(2, '0')} / ${String(INTRO_PANELS.length).padStart(2, '0')}`;
+  $('intro-counter').textContent = `PANEL ${String(introIndex + 1).padStart(2, '0')} / ${String(comicPanels.length).padStart(2, '0')}`;
   $('intro-location').textContent = panel.location;
   $('intro-title').textContent = panel.title;
   $('intro-caption').textContent = panel.caption;
@@ -100,16 +106,22 @@ function renderIntro() {
     balloon.append(speaker, text);
     return balloon;
   }));
-  $('intro-progress').replaceChildren(...INTRO_PANELS.map((_, index) => {
+  $('intro-progress').replaceChildren(...comicPanels.map((_, index) => {
     const mark = document.createElement('span');
     mark.classList.toggle('current', index === introIndex);
     mark.classList.toggle('read', index < introIndex);
     return mark;
   }));
   $('intro-back').disabled = introIndex === 0;
-  $('intro-next').textContent = introIndex === INTRO_PANELS.length - 1 ? 'CHOOSE YOUR MEMBER' : 'NEXT PANEL \u2192';
+  $('intro-next').textContent = introIndex === comicPanels.length - 1 ?
+    comicChapter ? (comicChapter.nextArena === null ? 'SEE TOUR RESULTS' : 'NEXT VENUE \u2192') : 'CHOOSE YOUR MEMBER' : 'NEXT PANEL \u2192';
   const art = $('intro-art');
   introImage?.remove();
+  if (introImage) {
+    introImage.onload = null;
+    introImage.onerror = null;
+    introImage.src = '';
+  }
   art.setAttribute('aria-busy', 'true');
   art.dataset.status = 'loading';
   $('intro-art-status').hidden = false;
@@ -127,6 +139,8 @@ function renderIntro() {
     art.setAttribute('aria-busy', 'false');
     art.dataset.status = 'ready';
     $('intro-art-status').hidden = true;
+    if (comicWarning && $('warning').textContent === comicWarning) $('warning').hidden = true;
+    comicWarning = '';
     art.append(image);
   };
   image.onerror = () => {
@@ -141,21 +155,60 @@ function showIntroArtError(message) {
   $('intro-art').setAttribute('aria-busy', 'false');
   $('intro-art').dataset.status = 'error';
   $('intro-art-status').hidden = false;
-  $('intro-art-status').textContent = 'COMIC ART UNAVAILABLE. THE STORY IS BELOW; CONTINUE OR SKIP TO PLAY.';
-  warn(`${message} Reload to retry. Story text and Skip remain available.`);
+  $('intro-art-status').textContent = 'COMIC ART UNAVAILABLE. READ THE STORY TEXT, THEN CONTINUE OR SKIP.';
+  comicWarning = `${message} Reload to retry. Story text and Skip remain available.`;
+  warn(comicWarning);
 }
 
 function beginIntro() {
   game = null;
+  comicPanels = INTRO_PANELS;
+  comicChapter = null;
+  comicRun = null;
+  comicResumePaused = false;
+  $('intro-screen').dataset.chapter = 'opening';
+  $('intro-screen').setAttribute('aria-label', 'Drunkard opening comic');
+  $('intro-series').textContent = 'DRUNKARD / ISSUE ZERO';
+  $('intro-skip').textContent = 'SKIP INTRO';
   introIndex = 0;
   show('intro');
   renderIntro();
   $('intro-panel').focus({ preventScroll: true });
 }
 
+function beginEncore(chapter) {
+  comicChapter = chapter;
+  comicPanels = chapter.panels;
+  comicRun = game;
+  comicResumePaused = document.hidden;
+  introIndex = 0;
+  game.guest = null;
+  input.clear();
+  renderer.effects = [];
+  renderer.shake = 0;
+  announcementTimer = 0;
+  $('intro-screen').dataset.chapter = chapter.id;
+  $('intro-screen').setAttribute('aria-label', `${ARENAS[chapter.arena].name} victory comic`);
+  $('intro-series').textContent = chapter.series;
+  $('intro-skip').textContent = 'SKIP CHAPTER';
+  if (game.status === 'won') {
+    settings.best = Math.max(settings.best, game.score);
+    persist();
+  }
+  show('intro');
+  renderIntro();
+  $('intro-panel').focus({ preventScroll: true });
+}
+
 function navigateIntro(action) {
-  const next = introNavigation(introIndex, action);
+  const next = introNavigation(introIndex, action, comicPanels.length);
   if (next.complete) {
+    if (comicChapter) {
+      if (game !== comicRun) throw new Error('Comic completion belongs to an obsolete tour.');
+      if (comicChapter.nextArena === null) result();
+      else void loadArenaRivals(comicResumePaused);
+      return;
+    }
     introCompleted = true;
     $('play-button').textContent = 'CHOOSE YOUR MEMBER \u2197';
     show('select');
@@ -208,7 +261,16 @@ function show(next) {
   if (screen === 'intro' && next !== 'intro') {
     introImageRequest++;
     introImage?.remove();
+    if (introImage) {
+      introImage.onload = null;
+      introImage.onerror = null;
+      introImage.src = '';
+    }
     introImage = null;
+    comicChapter = null;
+    comicRun = null;
+    if (comicWarning && $('warning').textContent === comicWarning) $('warning').hidden = true;
+    comicWarning = '';
   }
   screen = next;
   document.documentElement.dataset.screen = next;
@@ -410,7 +472,7 @@ $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
 $('resume-button').addEventListener('click', () => { void audio.unlock(settings); show('playing'); });
 $('pause-button').addEventListener('click', () => show('pause'));
-$('rival-retry').addEventListener('click', () => { void loadArenaRivals(); });
+$('rival-retry').addEventListener('click', () => { void loadArenaRivals(rivalLoadPaused); });
 $('touch-button').addEventListener('click', () => {
   input.clear();
   touchOverride = !touchControlsEnabled;
@@ -463,6 +525,7 @@ window.addEventListener('keydown', (event) => {
 function pauseForFocus() {
   input.clear();
   if (screen === 'loading') rivalLoadPaused = true;
+  if (screen === 'intro' && comicChapter) comicResumePaused = true;
   if (screen === 'playing') show('pause');
 }
 window.addEventListener('blur', pauseForFocus);
@@ -487,6 +550,7 @@ function frame(now) {
   if (screen === 'playing') {
     accumulator += dt;
     while (accumulator >= 1 / 60 && screen === 'playing') {
+      const previousArena = game.arena;
       step(game, input.sample(), 1 / 60);
       accumulator -= 1 / 60;
       for (const event of game.events) {
@@ -498,7 +562,9 @@ function frame(now) {
         }
       }
       game.events.length = 0;
-      if (game.status !== 'playing') result();
+      const chapter = encoreForProgress(previousArena, game);
+      if (chapter) beginEncore(chapter);
+      else if (game.status !== 'playing') result();
       else if (villainSprites.genre !== ARENAS[game.arena].genre) void loadArenaRivals();
     }
     updateHud();
@@ -509,7 +575,7 @@ function frame(now) {
   }
   $('announcement').hidden = screen !== 'playing';
   const live = screen === 'playing';
-  if (screen !== 'loading') renderer.draw(game, live ? dt : 0, settings.reducedMotion);
+  if (screen !== 'loading' && !(screen === 'intro' && comicChapter)) renderer.draw(game, live ? dt : 0, settings.reducedMotion);
   audio.tick(dt, live ? 'fight' : ['menu', 'intro', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
   requestAnimationFrame(frame);
 }

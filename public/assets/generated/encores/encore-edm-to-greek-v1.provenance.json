@@ -1,0 +1,47 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE EDM VICTORY, ARRIVING AT THE FINAL GREEK-POP NIGHTCLUB. Four Drunkard bandmates stand together outside looking toward a grand entrance on RIGHT, carrying closed instrument cases: Orestis denim, John bandana sunglasses leather, bald very long-bearded Savvas, bald plaid Sakis. Behind them to LEFT, black/lime LED dance bunker doorway with cheering adult streetwear fans. Ahead a lavish Greek-pop lounge with ivory classical columns, crimson velvet drapes, gold trim and adult nightclub fans in elegant white blazers and cocktail attire. The band looks determined but excited, dramatic wide nighttime street view, final challenge feeling, no violence or text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE EDM VICTORY, ARRIVING AT THE FINAL GREEK-POP NIGHTCLUB. Four Drunkard bandmates stand together outside looking toward a grand entrance on RIGHT, carrying closed instrument cases: Orestis denim, John bandana sunglasses leather, bald very long-bearded Savvas, bald plaid Sakis. Behind them to LEFT, black/lime LED dance bunker doorway with cheering adult streetwear fans. Ahead a lavish Greek-pop lounge with ivory classical columns, crimson velvet drapes, gold trim and adult nightclub fans in elegant white blazers and cocktail attire. The band looks determined but excited, dramatic wide nighttime street view, final challenge feeling, no violence or text.",
+    "seed": 68606,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68606,
+  "requestId": "01a27ee6-b87b-7360-9028-648000100e76",
+  "generatedAt": "2026-12-16T12:49:59.202Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a74a/7HZYeoA63lL8MLOa6RM_I_pvgCjNih.png"
+  ],
+  "files": [
+    "encore-edm-to-greek-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/encores/encore-edm-to-greek-v1.png",
+  "sourceSha256": "0eb38eed9e1956ed1a224a163d66a20838b5f3c6245e33beda9334430ccfae59",
+  "sha256": "9ff320e0923eb692c2d1904d7631d98606c22bd6aaccdebb08b869d0a24dd7a5",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

@@ -61,7 +61,7 @@
         </section>
         <section id="intro-screen" class="screen comic-screen" aria-label="Drunkard opening comic" hidden>
           <header class="comic-header">
-            <div><span class="comic-series">DRUNKARD / ISSUE ZERO</span><span id="intro-counter">PANEL 01 / 06</span></div>
+            <div><span class="comic-series" id="intro-series">DRUNKARD / ISSUE ZERO</span><span id="intro-counter">PANEL 01 / 06</span></div>
             <button id="intro-skip" class="secondary">SKIP INTRO</button>
           </header>
           <article id="intro-panel" class="comic-panel" tabindex="-1" aria-labelledby="intro-title" aria-describedby="intro-caption intro-dialogue">
@@ -130,7 +130,8 @@
           <div class="modal help"><p class="eyebrow">SURVIVE THE SUPPORT ACTS</p><h2>PIT <em>RULES.</em></h2>
             <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / MOSH</dt><dd>At 100% Hype, clear the pit in every direction.</dd></dl>
             <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
-              Clear both waves, then move right. Four rival genres. One headliner.
+              Clear both waves, then move right. Enjoy or skip the victory concert
+              comic before the next venue. Four rival genres. One headliner.
               Keys 1-5 call Riffstorm (combo), Iron Bastion (shield and uppercut),
               Steel Revenants (stun slam), Redline Riot (speed and dash combo),
               and Ashen Requiem (spinning strikes). Each original alliance helps
@@ -141,7 +142,7 @@
               Rotating pauses the fight; resume when ready.</p><button data-back class="primary">GOT IT</button></div>
         </section>
         <section id="credits-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero, villain and guest concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening comic uses separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Backstage alliances: Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. Their five guest fighters are original fictional characters, not real band members. No real band's name, logo, mascot, recording or lyric is used as an alliance identity.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
+          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero, villain and guest concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening and four two-panel victory/encore chapters use separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Backstage alliances: Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. Their five guest fighters are original fictional characters, not real band members. No real band's name, logo, mascot, recording or lyric is used as an alliance identity.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
         </section>
         <section id="result-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>

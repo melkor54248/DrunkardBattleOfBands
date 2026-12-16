@@ -4100,6 +4100,198 @@
           }
         ]
       }
+    },
+    {
+      "id": "encore-disco-live",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-disco-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-disco-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "3e5d7a2cf5998896c500cd868b1cd03bca3f71bbece5b17528dbbd2386b96622",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-disco-to-synth",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-disco-to-synth-v1.png",
+      "provenance": "public/assets/generated/encores/encore-disco-to-synth-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "78efdab9e753b270edb9a1906ea611886faf942fcb1475501605d77e629eff38",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-synth-live",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-synth-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-synth-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "c89c539e870fcf02284d18e2b0ec13734862486bfacc1032562afcbfcbd20c46",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-synth-to-edm",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-synth-to-edm-v1.png",
+      "provenance": "public/assets/generated/encores/encore-synth-to-edm-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "c78cb5dbdfc8ac765a405f433cb1ea0b223818aa246b1cfb4c5b8c781665eff3",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-edm-live",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-edm-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-edm-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "452562e8ce988d1e5480a33dfec24d9df35c0ffc69999e254b8adba6dde15872",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-edm-to-greek",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-edm-to-greek-v1.png",
+      "provenance": "public/assets/generated/encores/encore-edm-to-greek-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "9ff320e0923eb692c2d1904d7631d98606c22bd6aaccdebb08b869d0a24dd7a5",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-greek-live",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-greek-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-greek-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "5370ddcbb1e6b3dca6e025538595faf6a3297bedf725446ecfa336a7c80c9ce6",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
+    },
+    {
+      "id": "encore-final-encore",
+      "family": "encore",
+      "path": "public/assets/generated/encores/encore-final-encore-v1.png",
+      "provenance": "public/assets/generated/encores/encore-final-encore-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "093a81ef69372f7fc6602cf0f48365def5ee0b7a7cee63c8c757e544dc01975e",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+      }
     }
   ]
 }

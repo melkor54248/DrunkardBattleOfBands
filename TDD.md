@@ -24,6 +24,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
+| encores | Four two-panel victory/travel chapters and pure campaign-progress-to-chapter routing | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
 | audio | User-gesture unlock, master/music/effects buses, procedural tracks and cues | None |
 | save | Versioned schema validation and explicit storage warnings | Best score, volumes, mute, reduced motion |
@@ -47,7 +48,7 @@ contact; jumps affect rendering and vulnerability, not depth alignment.
 ## Graphic-novel intro
 
 `src/intro.js` owns six ordered records: `id`, `url`, `location`, `title`,
-`caption`, `lines[{speaker,text}]`, and `alt`. `introNavigation(index, action)`
+`caption`, `lines[{speaker,text}]`, and `alt`. `introNavigation(index, action, panelCount)`
 validates state, clamps Back and returns completion on final Next or Skip.
 Main owns DOM rendering, screen transitions and a page-session completion flag.
 No timers advance story text, no save-schema change, and no simulation is created
@@ -79,6 +80,47 @@ than exact 16:9. Use contain, not stretch. Six panels have separate limits of
 12 MiB encoded / 32 MiB decoded RGBA; character atlas limits remain unchanged.
 The build inlines accepted images from both families, compiles the assembled
 module namespace and embeds no source/provenance/credential requests.
+
+### Venue concert/travel chapters
+
+`encores.js` exports `ENCORE_CHAPTERS` and pure `encoreForProgress(previousArena,game)`.
+The fixed-step loop snapshots arena before `step`; after draining events it
+chooses the completed venue's chapter on an arena increment or final `won`.
+Normal waves/clear-without-exiting return no chapter. No simulation/combat
+balance changes were needed. The existing final-win score is persisted at
+chapter entry, with ordinary result formatting after chapter completion.
+
+The same `intro-screen` viewer now accepts either the six opening panels or a
+two-panel chapter. Main owns selected panels, chapter/run identity and a
+focus-loss flag. Stable chapter data identifies its source arena and next arena
+(null for final results); no arbitrary string callbacks or persisted progress.
+Opening completion still goes to selection; chapter completion/Skip loads the
+already-advanced venue, or shows terminal results. Returning home invalidates
+the story/image context; the next start has a fresh campaign. A skipped opening
+does not disable later concert chapters.
+
+`show('intro')` clears input/captures, hides combat controls/HUD and stops steps.
+During campaign comics the renderer must NOT draw `game`: new-venue actors may
+already exist while their atlas bank still belongs to the old venue. The viewer
+alone paints the current picture. Art loads are not combat dependencies; failures
+show inline/banner diagnostics while text/Next/Skip stay usable. On page turns/
+exit, image handlers and sources are released, request IDs invalidate late
+callbacks and only the comic's own warning is cleared. Old images cannot
+replace a new panel or surface a stale error after abandonment.
+
+Before Next/Skip starts venue loading, focus/visibility/orientation loss is
+carried into its pause-on-ready flag. Retry preserves that flag. Story Back/
+Next never mutates HP, Hype, alliance charges, score, enemy snapshots or arena
+index; the initial gate transition already performed its one heal/refill.
+The final comic cannot call `step` again or award a second win bonus.
+
+`tools/process-intro.py --encores` reuses exactly the opening's opaque RGB/
+Lanczos/no-crop pipeline, selecting eight accepted sources into the `encore`
+manifest family under `generated/encores`. Intro and other families are retained.
+Limits for the eight new pictures are16MiB encoded /40MiB decoded if all held;
+runtime owns one current comic image at a time. Character-bank estimates remain
+unchanged and exclude comic/browser/GPU/string storage. The standalone HTML
+grows to roughly38MiB because all pictures remain embedded for file:// play.
 
 ## Touch input and responsive play
 

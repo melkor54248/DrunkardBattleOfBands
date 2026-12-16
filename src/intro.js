@@ -64,9 +64,10 @@ export const INTRO_PANELS = [
   }
 ];
 
-export function introNavigation(index, action) {
-  if (!Number.isInteger(index) || index < 0 || index >= INTRO_PANELS.length) throw new RangeError('Invalid intro panel index.');
+export function introNavigation(index, action, panelCount = INTRO_PANELS.length) {
+  if (!Number.isInteger(panelCount) || panelCount < 1) throw new RangeError('Invalid comic panel count.');
+  if (!Number.isInteger(index) || index < 0 || index >= panelCount) throw new RangeError('Invalid intro panel index.');
   if (!['next', 'back', 'skip'].includes(action)) throw new Error(`Unknown intro action: ${action}`);
-  const complete = action === 'skip' || (action === 'next' && index === INTRO_PANELS.length - 1);
+  const complete = action === 'skip' || (action === 'next' && index === panelCount - 1);
   return { index: complete ? index : action === 'back' ? Math.max(0, index - 1) : index + 1, complete };
 }

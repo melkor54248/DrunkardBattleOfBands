@@ -1,0 +1,47 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: FINAL VICTORY CONCERT INSIDE BOUZOUKIA ROYALE. The four Drunkard musicians triumphantly perform live heavy metal on an opulent Greek-pop club stage. Orestis denim guitarist, John bandana sunglasses leather angular guitarist, bald very long-bearded Savvas bass player, bald plaid-shirt Sakis visibly drumming at his full drum kit in back. Adult GREEK-POP audience in tailored ivory blazers, evening shirts, elegant crimson outfits and stylish dresses now cheers the band enthusiastically, applauding from small tables and standing by the stage. Ivory columns, crimson velvet curtains, gold fixtures, warm theatrical spotlights, flowers near stage. Final crowd won over, warm inclusive celebration, no fight, no lettering/logos.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: FINAL VICTORY CONCERT INSIDE BOUZOUKIA ROYALE. The four Drunkard musicians triumphantly perform live heavy metal on an opulent Greek-pop club stage. Orestis denim guitarist, John bandana sunglasses leather angular guitarist, bald very long-bearded Savvas bass player, bald plaid-shirt Sakis visibly drumming at his full drum kit in back. Adult GREEK-POP audience in tailored ivory blazers, evening shirts, elegant crimson outfits and stylish dresses now cheers the band enthusiastically, applauding from small tables and standing by the stage. Ivory columns, crimson velvet curtains, gold fixtures, warm theatrical spotlights, flowers near stage. Final crowd won over, warm inclusive celebration, no fight, no lettering/logos.",
+    "seed": 68607,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68607,
+  "requestId": "01a27ee7-0aa8-7a40-8b87-500b61cc1caf",
+  "generatedAt": "2026-12-16T12:50:17.211Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a74c/Xt_Q3nU6OXl3x0v4PCTTC_FSHcfJ5g.png"
+  ],
+  "files": [
+    "encore-greek-live-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/encores/encore-greek-live-v1.png",
+  "sourceSha256": "4542361570f010a518ae599f9144698b51068ce779c79c6fb3563acf7024b644",
+  "sha256": "5370ddcbb1e6b3dca6e025538595faf6a3297bedf725446ecfa336a7c80c9ce6",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

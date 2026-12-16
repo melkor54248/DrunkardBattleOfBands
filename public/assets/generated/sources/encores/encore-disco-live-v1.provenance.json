@@ -1,0 +1,33 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE DISCO INFERNO. View from the side of a small stage showing all four Drunkard bandmates performing LIVE heavy metal with joy: Orestis in denim plays his guitar at front left, John in bandana and sunglasses plays his angular guitar front right, bald very long-bearded Savvas plays bass between them, bald plaid-shirt Sakis sits clearly behind a full drum kit at the back center actively using two drumsticks. All four clearly distinguishable. In foreground and beyond stage a joyful packed ADULT DISCO audience in gold/ivory flared suits, platform shoes and shiny dance outfits now raises hands and applauds the band. Huge golden mirrorball, warm amber spotlights and club speakers. This audience loves the show, not a fight. One coherent scene with musicians and audience, expressive happy faces, no fifth band member, no signs or text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE DISCO INFERNO. View from the side of a small stage showing all four Drunkard bandmates performing LIVE heavy metal with joy: Orestis in denim plays his guitar at front left, John in bandana and sunglasses plays his angular guitar front right, bald very long-bearded Savvas plays bass between them, bald plaid-shirt Sakis sits clearly behind a full drum kit at the back center actively using two drumsticks. All four clearly distinguishable. In foreground and beyond stage a joyful packed ADULT DISCO audience in gold/ivory flared suits, platform shoes and shiny dance outfits now raises hands and applauds the band. Huge golden mirrorball, warm amber spotlights and club speakers. This audience loves the show, not a fight. One coherent scene with musicians and audience, expressive happy faces, no fifth band member, no signs or text.",
+    "seed": 68601,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68601,
+  "requestId": "01a27ee5-6bcb-7c51-954d-9aecf8a03cec",
+  "generatedAt": "2026-12-16T12:48:31.256Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a741/bw6AJgo0hagjyjMYku1Mz_MMU7MqJD.png"
+  ],
+  "files": [
+    "encore-disco-live-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

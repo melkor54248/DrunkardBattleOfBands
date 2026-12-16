@@ -45,6 +45,7 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 | C20 | Arena art loading | Start waits for four heroes and three Disco designs. Venue gates freeze the world while the next complete cast loads; final venue also loads the boss. Failures name the asset with Retry/Menu controls. Old banks release after successful swaps; menu cancellation and replay must never activate stale venue art. |
 | C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/death/victory cancels guests. |
+| C22 | Venue victory comics | Three two-panel live-concert/travel chapters appear at completed venue exits. Final victory shows a Greek-pop concert and mixed-scene encore before results. Reuse intro Next/Back/Skip/Escape, no timers. Preserve campaign state and exactly-once gate bonuses; no combat or new-venue rendering under the comic. Missing optional art cannot block progress. |
 
 ### Villain identity / role ownership
 
@@ -103,7 +104,9 @@ Menus use native buttons, Tab, Enter, and Escape for returning from settings/hel
 Gamepad and rebinding are out of scope for this release.
 
 Menu -> Opening comic -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
-Gameplay -> Victory or Defeat -> Replay / Menu. Menu also links Settings, How to
+Gameplay -> Clear venue -> Right exit -> Victory concert/travel comic -> Next venue loading -> Gameplay.
+Final victory -> Concert/final encore comic -> Results -> Replay / Menu.
+Defeat -> Results -> Replay / Menu. Menu also links Settings, How to
 Play, and Credits. HUD shows health, Hype, score, combo, arena, wave, and enemies.
 Completing or skipping the comic bypasses it on subsequent starts in that page
 session. Selection offers READ INTRO AGAIN; a refresh resets that session choice.
@@ -132,6 +135,36 @@ Future translations belong in the content layer, never painted into the art.
 Crowds are potential fans, not civilian combat targets; the existing fictional
 rival performers remain the arcade opponents. Combat, allies and progression
 are unchanged. Rival venues are their home turf, not private homes.
+
+### Victory concerts / narrative payoff
+
+`src/encores.js` owns four two-panel chapters (eight original pictures), using
+the opening's content fields and voice constraints. The assistant owns initial
+integration/QA; the user reviews likenesses, fan representation and band voice.
+Each first panel shows all four members playing LIVE to the defeated scene's
+cheering audience. The second moves to the next scene, except the ending:
+
+| Chapter | Earned concert | Departure / conclusion |
+|---|---|---|
+| disco-encore | Golden mirrorball, disco fans dancing to Drunkard | Wave goodbye, walk toward Neon Boulevard |
+| synth-encore | Cyan stage, angular fashions, shared hooks | Follow the low end to Bassline Bunker |
+| edm-encore | Real drums/bass, lime equalizers, cheering dance crowd | Face the velvet doors of Bouzoukia Royale |
+| final-encore | Greek-pop audience applauds the band's live set | Four music scenes unite for one final bow |
+
+These are freely paced graphic-novel stills, not concert video or new recorded
+music. Audiences keep their own genre identities while becoming fans of another
+band; victory is connection, not cultural erasure or attacking civilians.
+Performance art always includes Orestis/John on guitar, Savvas on bass and Sakis
+on drums; all four are present regardless of the selected playable member.
+
+Non-final chapters trigger only when the player deliberately crosses the cleared
+right gate, never between waves. Simulation performs the existing next-venue
+heal/refill once; presentation then freezes the run before that venue can tick.
+Continue/Skip loads its cast and resumes the same hero/score/Hype/health.
+The last chapter begins after terminal victory, preserving the win bonus and
+best score even if the player leaves before viewing results. Defeat never
+shows a celebratory comic. Reloading still starts a fresh tour; no checkpoint
+or save-schema feature is introduced.
 
 ## Art and audio direction
 

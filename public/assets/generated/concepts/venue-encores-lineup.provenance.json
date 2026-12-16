@@ -1,0 +1,67 @@
+{
+  "kind": "local-comic-contact-sheet",
+  "sources": [
+    {
+      "file": "../encores/encore-disco-live-v1.png",
+      "sha256": "3e5d7a2cf5998896c500cd868b1cd03bca3f71bbece5b17528dbbd2386b96622",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee5-6bcb-7c51-954d-9aecf8a03cec"
+    },
+    {
+      "file": "../encores/encore-disco-to-synth-v1.png",
+      "sha256": "78efdab9e753b270edb9a1906ea611886faf942fcb1475501605d77e629eff38",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee5-b303-79b3-a1d1-7a00c8078f88"
+    },
+    {
+      "file": "../encores/encore-synth-live-v1.png",
+      "sha256": "c89c539e870fcf02284d18e2b0ec13734862486bfacc1032562afcbfcbd20c46",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee5-ee3b-7331-b968-60fcadb947b7"
+    },
+    {
+      "file": "../encores/encore-synth-to-edm-v1.png",
+      "sha256": "c78cb5dbdfc8ac765a405f433cb1ea0b223818aa246b1cfb4c5b8c781665eff3",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee6-40e3-7140-ba5c-3583b0817efb"
+    },
+    {
+      "file": "../encores/encore-edm-live-v1.png",
+      "sha256": "452562e8ce988d1e5480a33dfec24d9df35c0ffc69999e254b8adba6dde15872",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee6-7e40-7f41-bd36-28cb32312bbb"
+    },
+    {
+      "file": "../encores/encore-edm-to-greek-v1.png",
+      "sha256": "9ff320e0923eb692c2d1904d7631d98606c22bd6aaccdebb08b869d0a24dd7a5",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee6-b87b-7360-9028-648000100e76"
+    },
+    {
+      "file": "../encores/encore-greek-live-v1.png",
+      "sha256": "5370ddcbb1e6b3dca6e025538595faf6a3297bedf725446ecfa336a7c80c9ce6",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee7-0aa8-7a40-8b87-500b61cc1caf"
+    },
+    {
+      "file": "../encores/encore-final-encore-v1.png",
+      "sha256": "093a81ef69372f7fc6602cf0f48365def5ee0b7a7cee63c8c757e544dc01975e",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27ee7-50eb-71e1-86a1-fdefa96b8bfd"
+    }
+  ],
+  "transformations": [
+    "Resize full reviewed panels without cropping",
+    "Arrange four two-panel chapters with local labels on1280x1640"
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

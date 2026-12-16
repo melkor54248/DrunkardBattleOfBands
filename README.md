@@ -58,6 +58,40 @@ or real artist branding. No runtime AI, generated voice or video is involved.
 Original/repaired PNGs and request provenance are retained; runtime copies are
 downsized without cropping for mobile delivery.
 
+## Venue victory comics
+
+After clearing a venue, move through its right exit as before. A two-panel
+graphic-novel chapter now shows **all four members playing a live victory set
+for that genre's cheering fans**, then travelling to the next venue:
+
+- Disco Inferno concert -> Neon Boulevard.
+- Neon Boulevard concert -> Bassline Bunker.
+- Bassline Bunker concert -> Bouzoukia Royale.
+- Final Greek-pop concert -> a shared encore for all four scenes -> tour results.
+
+The band earns fans; it does not replace their tastes or turn the audience into
+enemies. Sakis plays drums, Savvas bass, and Orestis/John guitars. The final bow
+completes the intro's promise: metal wins people over on their home turf.
+
+Use the same **NEXT PANEL / BACK**, arrows, **SKIP CHAPTER / Escape** controls.
+There is no reading timer. Completing or skipping loads the next venue, not
+character selection; the final **SEE TOUR RESULTS** preserves the earned score.
+Combat, timers and guest fighters remain frozen, and no new enemy can attack
+under the story. Gate healing, score, Hype, selected hero and alliance refills
+are preserved. Missing optional comic art warns but cannot block Continue/Skip.
+Focus loss while reading leaves the next fight paused for a deliberate resume.
+The header wordmark abandons the current tour and returns to the menu.
+
+Eight balanced fal.ai panels used approximately **$0.64**, below the approved
+$1.00 cap, without paid retries. Original PNGs/receipts and derived hashes are
+retained; all dialogue is readable HTML. Runtime pictures preserve the complete
+composition with the intro's mobile/reduced-motion behavior.
+
+[Review all four illustrated chapters](public/assets/generated/concepts/venue-encores-lineup.png).
+The eight runtime panels add about 9.8 MiB of PNGs. The offline HTML embeds all
+fourteen comic panels and all character art (about 38 MiB total); this is not a
+download-size optimization. Source HTTP loads only the current comic image.
+
 ## Four members, four play styles
 
 The supplied band photo appears on the menu and selection screen. Left to right:
@@ -323,6 +357,7 @@ drunkard/
     *-sprites.provenance.json
     concepts/
     intro/
+    encores/
     sources/
   generated-assets.json
   src/
@@ -336,6 +371,7 @@ drunkard/
     simulation.js
     input.js
     intro.js
+    encores.js
     renderer.js
     audio.js
     save.js
@@ -346,6 +382,7 @@ drunkard/
   tests/sprites.test.js
   tests/input.test.js
   tests/intro.test.js
+  tests/encores.test.js
   tests/villain-loading.test.js
   tests/assists.test.js
   tests/assist-assets.test.js
@@ -388,6 +425,7 @@ To reproduce the accepted runtime PNGs without paid generation:
 
 ```powershell
 python tools\process-intro.py --source-dir public\assets\generated\sources\intro --project .
+python tools\process-intro.py --source-dir public\assets\generated\sources\encores --project . --encores
 python tools\process-assists.py --source-dir public\assets\generated\sources --project .
 python -m unittest discover -s tools -p "test_process_*.py"
 ```

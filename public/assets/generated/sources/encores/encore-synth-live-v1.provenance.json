@@ -1,0 +1,33 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE NEON BOULEVARD SYNTH-POP VENUE. Cinematic wide view from just behind the adult crowd toward the four Drunkard musicians LIVE on stage: denim guitarist Orestis front left, bandana sunglasses leather guitarist John front right, bald very long-bearded Savvas on bass between them, bald plaid Sakis actively drumming at a complete drum kit clearly visible behind. Four unique bandmates only. Adult SYNTH-POP fans in sharp silver/cyan jackets, asymmetrical colorful hair, geometric outfits and white boots CHEER, clap and raise their hands, won over by the heavy metal band. Angular cyan stage frames, silver panels, city lights through windows. Energized joyous cross-genre celebration, natural anatomy, no violence, no phones covering faces, no logos or text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: VICTORY CONCERT INSIDE NEON BOULEVARD SYNTH-POP VENUE. Cinematic wide view from just behind the adult crowd toward the four Drunkard musicians LIVE on stage: denim guitarist Orestis front left, bandana sunglasses leather guitarist John front right, bald very long-bearded Savvas on bass between them, bald plaid Sakis actively drumming at a complete drum kit clearly visible behind. Four unique bandmates only. Adult SYNTH-POP fans in sharp silver/cyan jackets, asymmetrical colorful hair, geometric outfits and white boots CHEER, clap and raise their hands, won over by the heavy metal band. Angular cyan stage frames, silver panels, city lights through windows. Energized joyous cross-genre celebration, natural anatomy, no violence, no phones covering faces, no logos or text.",
+    "seed": 68603,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+    ],
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "16:9"
+  },
+  "seed": 68603,
+  "requestId": "01a27ee5-ee3b-7331-b968-60fcadb947b7",
+  "generatedAt": "2026-12-16T12:49:07.573Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a744/J0cuEw4MC97MJNFhEmtA7_5VkLVzfi.png"
+  ],
+  "files": [
+    "encore-synth-live-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}
