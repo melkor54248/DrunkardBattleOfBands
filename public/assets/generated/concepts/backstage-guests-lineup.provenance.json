@@ -1,0 +1,46 @@
+{
+  "kind": "local-concept-contact-sheet",
+  "sources": [
+    {
+      "file": "ally-riffstorm-concept-v1.png",
+      "sha256": "c55e3dcfbd923aaeb27a22ab5a7272574fa8699ceb35b9b097350367e52f8a21",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27e03-2e57-7c21-8bc7-ca154b000593"
+    },
+    {
+      "file": "ally-bastion-concept-v1.png",
+      "sha256": "e7220c06962f9e00f3867a51befad8115198ebb840093f123bccb312518426ff",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27e03-a683-71c2-a306-4cc2b9a70636"
+    },
+    {
+      "file": "ally-revenants-concept-v1.png",
+      "sha256": "5f7b944617b51017ff194c73be27fe50805d323d3745872b9539656b8e61ec78",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27e04-19fe-7172-9783-8d4a181dff5d"
+    },
+    {
+      "file": "ally-redline-concept-v1.png",
+      "sha256": "3c963d16e6e2b07a7e172624f2d81b00c61967971792e8b5063a8e12b2ea34d0",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27e04-8f41-70a1-b28f-57277e44abf1"
+    },
+    {
+      "file": "ally-requiem-concept-v1.png",
+      "sha256": "0e4dd2956af03402335e2f6bdf04fefbb97bad02047308a0fb62e2ceab0f4d4a",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a27e04-f702-7dd1-9523-7446498396ce"
+    }
+  ],
+  "transformations": [
+    "Resize full generated concepts without cropping",
+    "Arrange five original guests with local labels on an1800x470 canvas"
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

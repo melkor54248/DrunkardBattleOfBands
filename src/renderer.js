@@ -1,6 +1,6 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
-import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT, MOVES } from './animation.js';
-import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
+import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT } from './animation.js';
+import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, drawAssistSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
 
 function blend(a, b, amount) {
   return `color-mix(in srgb, ${a} ${100 - amount}%, ${b} ${amount}%)`;
@@ -525,9 +525,9 @@ export class Renderer {
         text: event.type === 'ko' ? 'K.O.' : '+ HEALTH', life: 0.8, max: 0.8 });
     } else if (event.type === 'land' && !reducedMotion) {
       this.addEffect({ kind: 'dust', x: event.x, y: event.y, vx: 0, vy: 0, life: 0.25, max: 0.25 });
-    } else if (event.type === 'special' || event.type === 'assist') {
-      if (!reducedMotion) this.shake = event.type === 'special' ? 14 : 8;
-      this.addEffect({ kind: event.type === 'assist' ? 'assist' : 'ring', x: event.x, y: event.y,
+    } else if (event.type === 'special') {
+      if (!reducedMotion) this.shake = 14;
+      this.addEffect({ kind: 'ring', x: event.x, y: event.y,
         index: event.index, facing: event.facing, vx: 0, vy: 0, life: 1, max: 1 });
     }
   }
@@ -741,8 +741,20 @@ export class Renderer {
         ctx.fillStyle = c.steel; ctx.fillRect(pickup.x - 5, pickup.y - 34 + bob, 10, 6);
         text(ctx, '+', pickup.x, pickup.y - 10 + bob, 16, c.ink, 'center', 'Consolas');
       }
-      const actors = [...game.enemies, ...game.defeated, game.player].sort((a, b) => a.y - b.y);
-      for (const actor of actors) drawFighter(ctx, actor, c, time, actor === game.player);
+      const actors = [...game.enemies, ...game.defeated, game.player, ...(game.guest ? [game.guest] : [])].sort((a, b) => a.y - b.y);
+      for (const actor of actors) {
+        if (actor === game.guest) {
+          const color = c[ASSISTS[actor.index].color];
+          ctx.save(); ctx.globalAlpha = 0.45;
+          ellipse(ctx, actor.x, actor.y + 3, 38, 10, c.ink);
+          ctx.restore();
+          ellipse(ctx, actor.x, actor.y + 3, 40, 12, null, color, 2);
+          drawAssistSprite(ctx, actor, 1.04, reducedMotion);
+          ctx.fillStyle = c.ink;
+          ctx.fillRect(actor.x - 55, actor.y - 242, 110, 15);
+          text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10, color, 'center', 'Consolas');
+        } else drawFighter(ctx, actor, c, time, actor === game.player);
+      }
       for (const effect of this.effects) {
         effect.life -= dt; effect.x += effect.vx * dt; effect.y += effect.vy * dt;
         ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, effect.life / effect.max * 2));
@@ -753,8 +765,6 @@ export class Renderer {
           ctx.translate(effect.x, effect.y); ctx.rotate(-0.08);
           ctx.strokeStyle = c.ink; ctx.lineWidth = 5; ctx.font = 'italic 900 29px Impact'; ctx.textAlign = 'center';
           ctx.strokeText(effect.text, 0, 0); text(ctx, effect.text, 0, 0, 29, c.warning, 'center');
-        } else if (effect.kind === 'assist') {
-          this.drawAssist(effect);
         } else if (effect.kind === 'dust') {
           ellipse(ctx, effect.x, effect.y, 15 + (1 - effect.life / effect.max) * 32, 7, null, c.steel, 2);
         } else {
@@ -776,30 +786,6 @@ export class Renderer {
     ctx.restore();
   }
 
-  drawAssist(effect) {
-    const ctx = this.ctx, c = this.colors, color = c[ASSISTS[effect.index].color];
-    const progress = 1 - effect.life;
-    if (effect.index === 0) {
-      const direction = effect.facing;
-      const points = [];
-      for (let i = 0; i < 16; i++) points.push([effect.x + direction * i * 48, effect.y - 85 + Math.sin(i * 8) * 24]);
-      line(ctx, points, color, 12); line(ctx, points, c.paper, 3);
-    } else if (effect.index === 1) {
-      ellipse(ctx, effect.x, effect.y - 95, 70, 108, null, color, 5);
-      glow(ctx, effect.x, effect.y - 95, 150, color, 0.35);
-    } else if (effect.index === 3) {
-      for (let i = 0; i < 7; i++) line(ctx, [[effect.x - 170, effect.y - 30 - i * 22],
-        [effect.x + 140, effect.y - 30 - i * 22]], color, 3 - i * 0.3);
-    } else {
-      for (let i = 0; i < 3; i++) ellipse(ctx, effect.x, effect.y, 70 + progress * 500 + i * 24,
-        25 + progress * 150 + i * 10, null, i % 2 ? c.paper : color, 4);
-    }
-    ctx.save(); ctx.translate(effect.x - 110, effect.y + 5); ctx.globalAlpha *= 0.7;
-    drawFighter(ctx, { ...HEROES[(effect.index + 1) % HEROES.length], x: 0, y: 0, facing: effect.facing,
-      action: { move: 'heavy', elapsed: MOVES.heavy.activeAt, duration: MOVES.heavy.duration } }, { ...c, accent: color }, 0, true);
-    ctx.restore();
-    text(ctx, ASSISTS[effect.index].name.toUpperCase(), effect.x, effect.y - 245 - progress * 15, 26, color, 'center');
-  }
 }
 
 export function drawHeroPortrait(canvas, heroId, clip = 'idle', time = 0) {

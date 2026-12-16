@@ -4,7 +4,7 @@ import { Input, wantsTouchControls } from './input.js';
 import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
-import { heroSprites, villainSprites } from './sprites.js';
+import { heroSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
 
 const $ = (id) => document.getElementById(id);
@@ -55,6 +55,7 @@ async function loadArenaRivals() {
   const run = game;
   const genre = ARENAS[run.arena].genre;
   const request = ++rivalLoadRequest;
+  releaseAssistSprites();
   rivalLoadPaused = document.hidden;
   $('rival-retry').hidden = true;
   $('rival-loading-status').textContent = `LOADING ${genre} RIVALS...`;
@@ -62,6 +63,9 @@ async function loadArenaRivals() {
   show('loading');
   try {
     await villainSprites.load(genre);
+    if (request !== rivalLoadRequest || game !== run) return;
+    $('rival-loading-status').textContent = 'LOADING BACKSTAGE GUESTS...';
+    await loadAssistSprites();
     if (request !== rivalLoadRequest || game !== run) return;
     document.documentElement.dataset.villainStatus = 'ready';
     document.documentElement.dataset.villainGenre = genre;
@@ -73,7 +77,7 @@ async function loadArenaRivals() {
     document.documentElement.dataset.villainStatus = 'error';
     $('rival-loading-status').textContent = `${error.message} Retry artwork loading or return to the menu.`;
     $('rival-retry').hidden = false;
-    rivalLoadWarning = `Rival artwork could not load: ${error.message} Combat is paused; use Retry or Main Menu.`;
+    rivalLoadWarning = `Venue artwork could not load: ${error.message} Combat is paused; use Retry or Main Menu.`;
     warn(rivalLoadWarning);
     $('rival-retry').focus({ preventScroll: true });
   }
@@ -197,6 +201,7 @@ function show(next) {
   if (screen === 'loading' && !['loading', 'playing', 'pause'].includes(next)) {
     rivalLoadRequest++;
     villainSprites.cancel();
+    releaseAssistSprites();
     document.documentElement.dataset.villainStatus = villainSprites.state;
     document.documentElement.dataset.villainGenre = villainSprites.genre || '';
   }
@@ -296,7 +301,7 @@ updatePreviewToggle();
 $('start-button').disabled = true;
 $('start-button').textContent = 'LOADING GENERATED ART...';
 document.documentElement.dataset.spriteStatus = 'loading';
-Promise.all([heroSprites.load(), villainSprites.load()]).then(() => {
+Promise.all([heroSprites.load(), villainSprites.load(), loadAssistSprites()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
   document.documentElement.dataset.villainStatus = 'ready';
@@ -321,7 +326,7 @@ function start() {
   renderer.camera = 0;
   renderer.shake = 0;
   hudSnapshot = '';
-  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre) show('playing');
+  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre && assistSprites.state === 'ready') show('playing');
   else void loadArenaRivals();
   updateHud();
 }
@@ -343,7 +348,7 @@ function updateHud() {
   if (!game) return;
   const p = game.player;
   const signature = [p.hp, p.hype, game.score, game.streak, game.arena, game.wave, game.enemies.length, game.cleared,
-    game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive)].join('/');
+    game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive), game.guest?.index, game.guest?.phase].join('/');
   if (signature === hudSnapshot) return;
   hudSnapshot = signature;
   $('hero-name').textContent = p.name;
@@ -371,15 +376,19 @@ function updateHud() {
   $('gate-label').textContent = game.cleared ? 'EXIT OPEN / MOVE RIGHT >>' : 'EXIT LOCKED / CLEAR THE PIT';
   for (const [index, ally] of ASSISTS.entries()) {
     const button = $(`assist-${index + 1}`);
-    const ready = game.assists[index] && game.assistCooldown === 0;
+    const ready = game.assists[index] && game.assistCooldown === 0 && !game.guest;
     button.disabled = !ready;
-    const status = !game.assists[index] ? 'Used until next arena.' :
-      game.assistCooldown > 0 ? `Ready in ${Math.ceil(game.assistCooldown)} seconds.` : 'Ready.';
-    button.querySelector('small').textContent = !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / NEXT ARENA') :
-      game.assistCooldown > 0 ? `${touchControlsEnabled ? '' : 'WAIT '}${Math.ceil(game.assistCooldown)}s` : touchControlsEnabled ? 'READY' : ally.ability;
+    const onStage = game.guest?.index === index;
+    const status = onStage ? 'Guest fighter on stage.' : !game.assists[index] ? 'Used until next arena.' :
+      game.assistCooldown > 0 ? `Ready in ${Math.ceil(game.assistCooldown)} seconds.` : game.guest ? 'Waiting for the guest to exit.' : 'Ready.';
+    button.querySelector('small').textContent = onStage ? 'ON STAGE' :
+      !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / NEXT ARENA') :
+      game.assistCooldown > 0 ? `${touchControlsEnabled ? '' : 'WAIT '}${Math.ceil(game.assistCooldown)}s` :
+      game.guest ? 'ALLY ON STAGE' : touchControlsEnabled ? 'READY' : ally.ability;
     button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${status}`);
   }
-  $('ally-status').textContent = p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'ONE CALL PER BAND / ARENA';
+  $('ally-status').textContent = game.guest ? `${ASSISTS[game.guest.index].name.toUpperCase()} / ON STAGE` :
+    p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'ONE CALL PER ALLIANCE / ARENA';
 }
 
 for (let index = 0; index < ASSISTS.length; index++) {

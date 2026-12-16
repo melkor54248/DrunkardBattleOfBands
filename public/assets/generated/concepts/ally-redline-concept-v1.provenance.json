@@ -1,0 +1,35 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original lean athletic adult male stage mechanic with light olive skin, long silver hair tied in a ponytail, a clean-shaven narrow face, a plain copper-brown sleeveless mechanic vest over a covered dark shirt, dark fitted cargo trousers, crimson ankle boots and red hand wraps; fast boxer stance, empty hands, no hat, no moustache, no badges or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original lean athletic adult male stage mechanic with light olive skin, long silver hair tied in a ponytail, a clean-shaven narrow face, a plain copper-brown sleeveless mechanic vest over a covered dark shirt, dark fitted cargo trousers, crimson ankle boots and red hand wraps; fast boxer stance, empty hands, no hat, no moustache, no badges or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+    "seed": 67504,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/b78c7536279d86df5ae06b0e4c9d3877745af44f/public/assets/generated/concepts/orestis-concept-v1.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 67504,
+  "requestId": "01a27e04-8f41-70a1-b28f-57277e44abf1",
+  "generatedAt": "2026-12-16T08:42:48.291Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a17f/db8sqhiD2mJuJ2iR9kuPF_5YRu5gqb.png"
+  ],
+  "files": [
+    "ally-redline-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/ally-motorhead-concept-v1.png",
+  "sourceSha256": "3c963d16e6e2b07a7e172624f2d81b00c61967971792e8b5063a8e12b2ea34d0",
+  "sha256": "3c963d16e6e2b07a7e172624f2d81b00c61967971792e8b5063a8e12b2ea34d0",
+  "transformations": [
+    "Rename the unchanged concept for the fictional alliance; native receipt retained with source."
+  ]
+}

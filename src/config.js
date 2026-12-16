@@ -31,11 +31,11 @@ export const ARENAS = [
   ] },
 ];
 export const ASSISTS = [
-  { id: 'metallica', name: 'Metallica', ability: 'THUNDER LINE', description: '95 damage in a long forward lane.', color: 'accent' },
-  { id: 'maiden', name: 'Iron Maiden', ability: 'IRON GUARD', description: 'Five seconds of invulnerability.', color: 'link' },
-  { id: 'priest', name: 'Judas Priest', ability: 'STEEL SHOCK', description: 'Nearby enemies take 20 damage and stun for three seconds.', color: 'warning' },
-  { id: 'motorhead', name: 'Motörhead', ability: 'OVERDRIVE', description: 'Six seconds of 55% faster movement and 40% faster attack recovery.', color: 'success' },
-  { id: 'slayer', name: 'Slayer', ability: 'RIFT STORM', description: '42 damage to every active opponent.', color: 'danger' },
+  { id: 'riffstorm', name: 'Riffstorm', ability: 'THUNDER LINE', description: 'A guest charges down your forward lane with a 32/32/31-damage punch, kick and guitar-slam combo per target.', color: 'accent' },
+  { id: 'bastion', name: 'Iron Bastion', ability: 'IRON GUARD', description: 'Five seconds of invulnerability plus a guest uppercut dealing 30 damage to nearby targets.', color: 'link' },
+  { id: 'revenants', name: 'Steel Revenants', ability: 'STEEL SHOCK', description: 'A guest slams nearby targets for 20 damage and three seconds of stun on contact.', color: 'warning' },
+  { id: 'redline', name: 'Redline Riot', ability: 'OVERDRIVE', description: 'A guest delivers a 12/12-damage forward dash combo; six seconds of 55% faster movement and 40% faster attack recovery.', color: 'success' },
+  { id: 'requiem', name: 'Ashen Requiem', ability: 'RIFT STORM', description: 'A guest leaps between current-wave targets with 42-damage spinning strikes.', color: 'danger' },
 ];
 export const ENEMIES = {
   grunt: { hp: 48, speed: 94, damage: 9, windup: 0.7, size: 1, color: 'danger', name: 'SUPPORT ACT' },

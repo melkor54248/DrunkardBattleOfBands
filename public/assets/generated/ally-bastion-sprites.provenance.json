@@ -1,0 +1,210 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional2D arcade brawler GUEST FIGHTER ANIMATION ATLAS of EXACTLY the fictional character in reference: an original athletic adult woman stage guardian with warm tan skin, short swept-back white hair, a fully covered dark blue sleeveless armored stage vest with silver shoulder panels, charcoal trousers, silver forearm guards and practical blue-gray boots, empty fists; human face and normal human anatomy, no helmet, no zombie/skull face, no shield prop and no copyrighted mascot or real musician likeness.\r\nSame face, hairstyle, outfit, build and right-facing three-quarter camera in EVERY drawing. NOT any real musician or copyrighted mascot.\r\nExactly16 SMALL COMPLETE figures in FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256, standing figure about170 pixels tall with feet near y220 of its own cell. At least28 empty pixels around each drawing. Never enlarge crouched, airborne or stretched figures to fill a cell.\r\nThe entire background and gaps between limbs must be PURE UNIFORM MAGENTA RGB255,0,255. No shadows, gradients, checkerboards, glows, text, logos, numbers, watermarks, borders or grid lines. No magenta costume details. Natural adult shoulders, elbows and wrists; two arms, two legs, natural hands; every boot, hand, hair and instrument fully INSIDE its own cell.\r\nPose order left to right then top to bottom:\r\nROW1: neutral ready stance; left-leg passing RUN; right-leg passing RUN; left-foot planted RUN contact.\r\nROW2: right-foot planted RUN contact; arrival braking crouch with feet planted; punch or guitar-strike WINDUP with arms drawn back, NOT extended; fully extended forward punch or guitar jab CONTACT toward RIGHT.\r\nROW3: strong rear-arm cross or horizontal guitar sweep CONTACT toward RIGHT; powerful rising UPPERCUT with one fist high in front of face; HEAVY SLAM WINDUP with BOTH FISTS or held guitar high ABOVE HEAD; HEAVY SLAM CONTACT with BOTH FISTS or held guitar driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked forward LEAP; fully extended sideways SPINNING HEEL KICK CONTACT with one leg stretched to RIGHT and balanced counterposed arms; fast low DASH PUNCH CONTACT with front fist extended toward RIGHT and body leaning into it; running EXIT stride with arms pumping.\r\nFor the guitarist only, keep the same guitar attached by its strap throughout; hands grip its neck/body plausibly during instrument strikes, no floating/disconnected hands. Other four characters have NO instrument or handheld prop.\r\nThese are sixteen SMALL complete drawings with wide clear magenta gutters. Do NOT add cell labels, lines, symbols or text. Prioritize readable run cycles and clearly DIFFERENT windup/contact poses.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional2D arcade brawler GUEST FIGHTER ANIMATION ATLAS of EXACTLY the fictional character in reference: an original athletic adult woman stage guardian with warm tan skin, short swept-back white hair, a fully covered dark blue sleeveless armored stage vest with silver shoulder panels, charcoal trousers, silver forearm guards and practical blue-gray boots, empty fists; human face and normal human anatomy, no helmet, no zombie/skull face, no shield prop and no copyrighted mascot or real musician likeness.\r\nSame face, hairstyle, outfit, build and right-facing three-quarter camera in EVERY drawing. NOT any real musician or copyrighted mascot.\r\nExactly16 SMALL COMPLETE figures in FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256, standing figure about170 pixels tall with feet near y220 of its own cell. At least28 empty pixels around each drawing. Never enlarge crouched, airborne or stretched figures to fill a cell.\r\nThe entire background and gaps between limbs must be PURE UNIFORM MAGENTA RGB255,0,255. No shadows, gradients, checkerboards, glows, text, logos, numbers, watermarks, borders or grid lines. No magenta costume details. Natural adult shoulders, elbows and wrists; two arms, two legs, natural hands; every boot, hand, hair and instrument fully INSIDE its own cell.\r\nPose order left to right then top to bottom:\r\nROW1: neutral ready stance; left-leg passing RUN; right-leg passing RUN; left-foot planted RUN contact.\r\nROW2: right-foot planted RUN contact; arrival braking crouch with feet planted; punch or guitar-strike WINDUP with arms drawn back, NOT extended; fully extended forward punch or guitar jab CONTACT toward RIGHT.\r\nROW3: strong rear-arm cross or horizontal guitar sweep CONTACT toward RIGHT; powerful rising UPPERCUT with one fist high in front of face; HEAVY SLAM WINDUP with BOTH FISTS or held guitar high ABOVE HEAD; HEAVY SLAM CONTACT with BOTH FISTS or held guitar driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked forward LEAP; fully extended sideways SPINNING HEEL KICK CONTACT with one leg stretched to RIGHT and balanced counterposed arms; fast low DASH PUNCH CONTACT with front fist extended toward RIGHT and body leaning into it; running EXIT stride with arms pumping.\r\nFor the guitarist only, keep the same guitar attached by its strap throughout; hands grip its neck/body plausibly during instrument strikes, no floating/disconnected hands. Other four characters have NO instrument or handheld prop.\r\nThese are sixteen SMALL complete drawings with wide clear magenta gutters. Do NOT add cell labels, lines, symbols or text. Prioritize readable run cycles and clearly DIFFERENT windup/contact poses.",
+    "seed": 67502,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6a179/TSg-5VsVjW1uSE0GP-Tof_sMqqEYo8.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 67502,
+  "requestId": "01a27e03-d481-7f40-9a86-ec7c0dd64f0a",
+  "generatedAt": "2026-12-16T08:42:06.569Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a17b/8LHSFFcS8LXnSXSnwNPIb_uUf2LgYe.png"
+  ],
+  "files": [
+    "ally-bastion-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/ally-maiden-atlas-v1.png",
+  "sourceSha256": "6b0dcc7c276df78313a2582cf0cff308edc055840bd9d13ce37b61b9846f781d",
+  "sha256": "a25bb5cbfc55d42aa3a2d82cdfa6affd1a16d9d5d42dcd66f86274b14d30d176",
+  "frameSourceOverrides": {},
+  "additionalSources": [],
+  "transformations": [
+    "Shared magenta matte/spill removal, grid cleanup, padded-cell extraction and baseline normalization.",
+    "Uniformly downsample normalized 320px cells to 256px; clear near-transparent alpha; no new anatomy painted.",
+    "Keep all sixteen custom guest poses, ground pivot128,240; renderer scales1.25 independently of simulation."
+  ],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 4,
+    "pivot": [
+      128,
+      240
+    ],
+    "frames": [
+      {
+        "name": "ready",
+        "index": 0,
+        "contentBox": [
+          79,
+          59,
+          183,
+          241
+        ]
+      },
+      {
+        "name": "run-pass-left",
+        "index": 1,
+        "contentBox": [
+          61,
+          65,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "run-pass-right",
+        "index": 2,
+        "contentBox": [
+          63,
+          66,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "run-contact-left",
+        "index": 3,
+        "contentBox": [
+          62,
+          62,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "run-contact-right",
+        "index": 4,
+        "contentBox": [
+          63,
+          62,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "arrive",
+        "index": 5,
+        "contentBox": [
+          72,
+          77,
+          184,
+          241
+        ]
+      },
+      {
+        "name": "windup",
+        "index": 6,
+        "contentBox": [
+          62,
+          65,
+          184,
+          241
+        ]
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          47,
+          65,
+          205,
+          241
+        ]
+      },
+      {
+        "name": "combo-contact",
+        "index": 8,
+        "contentBox": [
+          57,
+          69,
+          210,
+          241
+        ]
+      },
+      {
+        "name": "uppercut-contact",
+        "index": 9,
+        "contentBox": [
+          77,
+          54,
+          179,
+          241
+        ]
+      },
+      {
+        "name": "slam-windup",
+        "index": 10,
+        "contentBox": [
+          81,
+          52,
+          179,
+          241
+        ]
+      },
+      {
+        "name": "slam-contact",
+        "index": 11,
+        "contentBox": [
+          67,
+          78,
+          177,
+          241
+        ]
+      },
+      {
+        "name": "leap",
+        "index": 12,
+        "contentBox": [
+          84,
+          91,
+          168,
+          241
+        ]
+      },
+      {
+        "name": "spin-contact",
+        "index": 13,
+        "contentBox": [
+          48,
+          57,
+          222,
+          241
+        ]
+      },
+      {
+        "name": "dash-contact",
+        "index": 14,
+        "contentBox": [
+          32,
+          78,
+          217,
+          241
+        ]
+      },
+      {
+        "name": "exit",
+        "index": 15,
+        "contentBox": [
+          54,
+          54,
+          197,
+          241
+        ]
+      }
+    ]
+  }
+}

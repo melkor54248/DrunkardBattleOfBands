@@ -1,13 +1,14 @@
 # Drunkard QA and release record
 
-Date: 2026-12-16. Build: 1.7.0.
+Date: 2026-12-16. Build: 1.8.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the expanded villains.
+Decision: user approved committing, pushing and deploying the animated guests
+and fictional alliance names.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 74 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes 91 tests under Node 26.13.0; project runtime floor is Node 18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -29,6 +30,70 @@ Node 18 itself was not available/tested during this run.
 | C18 | Twelve input regressions, viewport bounds/target measurements, native multi-touch, sliding/cancellation and real combat | Pass locally; physical-device testing pending |
 | C19 | Six-panel content/asset/navigation tests, actual browser reading/completion/skip/replay, responsive bounds, reduced motion and failure recovery | Pass locally; band review pending |
 | C20 | Arena-scoped request/memory bounds, complete-bank swaps, cancellation, retry, focus pause, replay and distinct role designs | Pass locally; real-phone performance review pending |
+| C21 | Five real guest sprites, simulation-owned contact damage, entrances/exits, buff preservation, facing/miss/dead-target guards, loading and pause | Pass locally; band feel/art review pending |
+
+## Version 1.8 animated guests and fictional alliances
+
+- Approved: five original guest fighters with balanced fal.ai art, hard $1.50
+  cap including repairs; all five gain real attacks, retaining the existing
+  immediate defensive/speed buffs. Twelve successful requests (five concepts,
+  five sheets, two repairs) estimate $0.96 at the verified $0.08/image price.
+- User subsequently requested no famous-band alliance labels. Current game
+  labels, IDs, runtime PNGs, callouts, help, credits and canonical docs now use
+  Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem.
+  Renaming required no paid generation. Historical release evidence/native
+  generation receipts retain their original job labels only for audit; those
+  receipts are not embedded into the playable HTML.
+- Five distinct fictional guests: Thunder Roadie, Iron Warden, Steel Rider,
+  Overdrive and Pit Reaper, not portraits or mascot copies. Each has sixteen
+  custom RGBA cells. Steel Rider uses v2 slam art. Thunder Roadie's documented
+  v1/v2 pose compositing retains the guitar during movement, combines generated
+  punch/kick contacts and uses the repaired instrument windup/slam. No new
+  anatomy was manually painted. Original concepts and native receipts survive.
+- New simulation states are enter/approach/attack/recovery/exit, with salute when
+  no targets qualify. No damage occurs on summon. Actual contact totals per
+  eligible healthy target are 95 (32/32/31), 30, 20 + stun, 24 (12/12) and 42.
+  Range snapshots, living-target checks, committed facing/reach and hit cursors
+  prevent remote/backward/double hits or damage to new waves. Gates, death and
+  victory cancel guests; a busy guest blocks another call without wasting it.
+- Browser source-mode fixtures used real simulation/renderer with a stationary
+  1000-HP opponent for readability. All five actual PNGs painted entrance, run,
+  windup, contact, recovery and exit frames. HP changed exactly with rendered
+  frames: Riffstorm7/8/11 ->968/936/905; Iron Bastion9 ->970; Steel Revenants11
+  ->980; Redline Riot14/7 ->988/976; Ashen Requiem13 ->958. Buttons showed
+  ON STAGE. These are isolated fixtures, not a human campaign-clear claim.
+- Pausing froze the live guest object. Reduced-motion emulation preserved the
+  same42 damage while guest rotation measured0; no setting changes were saved.
+  The original translucent borrowed-hero summon effect has been removed.
+- Five guest atlases add20MiB decoded pixels and2,157,126 encoded bytes. Full
+  character catalog:22 atlases /300 cells /10,987,734 encoded bytes /
+  105.9375MiB decoded if every catalog image were held at once. Actual ownership
+  releases guests before old/new villain banks overlap. Final steady
+  hero/rival/guest images are63.75MiB; transitional rival overlap is57.8125MiB,
+  retaining the64MiB live-image gate. Browser/GPU copies, comic and JS strings
+  remain outside these estimates.
+- A delayed venue load exposed an empty/idle guest bank during rival overlap,
+  followed by five ready guest images only after swap. Blocking ally-redline
+  produced a named Venue Artwork warning and frozen retry screen. Retry
+  recovered; cancelling a blocked guest load returned to an empty replacement
+  bank and did not activate stale images. Restart reloaded Disco and all five.
+- Regression coverage includes exact sub-contact/once-only hit times, all five
+  totals, unchanged immediate buffs, busy/charge rejection, dead/new-wave
+  isolation, coarse ticks, facing misses, exits and cleanup. Actual PNG
+  alpha/bounds/baselines, source/derived hashes and new fictional names are
+  tested. Shared PNG decode logic is reused by both character-art suites.
+  Eight Pillow processing tests pass with no new dependencies.
+- Reprocessing retained sources reproduced all twenty-two character PNGs
+  byte-for-byte. The genuine offline build showed all five fictional labels,
+  accepted a native third-finger Ashen Requiem call while movement/strike were
+  held, painted entry/leap/spin/recovery/exit frames and reached score276.
+  ON STAGE feedback and pointer release worked. No test hooks, runtime HTTP
+  requests or page errors were present.
+- At320x568,390x844,568x320 and844x390, the longer fictional names caused no
+  horizontal overflow; all gameplay/header targets stayed on-screen and at
+  least44x44 CSS pixels. The final offline build is approximately24.7MiB.
+- Publication explicitly authorized; user playtest of pacing/entrance visibility, physical-device
+  performance and final guest artwork approval remain acceptance checks.
 
 ## Version 1.7 expanded villains
 

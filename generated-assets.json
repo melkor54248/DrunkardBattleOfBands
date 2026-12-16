@@ -3125,6 +3125,981 @@
           }
         ]
       }
+    },
+    {
+      "id": "ally-riffstorm-sprites",
+      "family": "ally",
+      "path": "public/assets/generated/ally-riffstorm-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/ally-riffstorm-sprites.provenance.json",
+      "source_size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 128,
+          "y": 240
+        },
+        "notes": "Original fictional guest, not a real band member. Simulation owns target/phase/contact damage; sprite drawn at1.25 scale."
+      },
+      "sprite": {
+        "cell": 256,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          128,
+          240
+        ],
+        "frames": [
+          {
+            "name": "ready",
+            "index": 0,
+            "contentBox": [
+              76,
+              60,
+              195,
+              240
+            ]
+          },
+          {
+            "name": "run-pass-left",
+            "index": 1,
+            "contentBox": [
+              70,
+              61,
+              200,
+              240
+            ]
+          },
+          {
+            "name": "run-pass-right",
+            "index": 2,
+            "contentBox": [
+              72,
+              62,
+              206,
+              240
+            ]
+          },
+          {
+            "name": "run-contact-left",
+            "index": 3,
+            "contentBox": [
+              58,
+              68,
+              204,
+              240
+            ]
+          },
+          {
+            "name": "run-contact-right",
+            "index": 4,
+            "contentBox": [
+              71,
+              65,
+              211,
+              240
+            ]
+          },
+          {
+            "name": "arrive",
+            "index": 5,
+            "contentBox": [
+              67,
+              77,
+              204,
+              240
+            ]
+          },
+          {
+            "name": "windup",
+            "index": 6,
+            "contentBox": [
+              61,
+              65,
+              200,
+              240
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              42,
+              75,
+              220,
+              240
+            ]
+          },
+          {
+            "name": "combo-contact",
+            "index": 8,
+            "contentBox": [
+              41,
+              62,
+              220,
+              240
+            ]
+          },
+          {
+            "name": "uppercut-contact",
+            "index": 9,
+            "contentBox": [
+              68,
+              49,
+              198,
+              240
+            ]
+          },
+          {
+            "name": "slam-windup",
+            "index": 10,
+            "contentBox": [
+              71,
+              52,
+              192,
+              240
+            ]
+          },
+          {
+            "name": "slam-contact",
+            "index": 11,
+            "contentBox": [
+              58,
+              91,
+              218,
+              240
+            ]
+          },
+          {
+            "name": "leap",
+            "index": 12,
+            "contentBox": [
+              79,
+              83,
+              198,
+              240
+            ]
+          },
+          {
+            "name": "spin-contact",
+            "index": 13,
+            "contentBox": [
+              41,
+              62,
+              220,
+              240
+            ]
+          },
+          {
+            "name": "dash-contact",
+            "index": 14,
+            "contentBox": [
+              42,
+              75,
+              220,
+              240
+            ]
+          },
+          {
+            "name": "exit",
+            "index": 15,
+            "contentBox": [
+              72,
+              62,
+              206,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-bastion-sprites",
+      "family": "ally",
+      "path": "public/assets/generated/ally-bastion-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/ally-bastion-sprites.provenance.json",
+      "source_size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 128,
+          "y": 240
+        },
+        "notes": "Original fictional guest, not a real band member. Simulation owns target/phase/contact damage; sprite drawn at1.25 scale."
+      },
+      "sprite": {
+        "cell": 256,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          128,
+          240
+        ],
+        "frames": [
+          {
+            "name": "ready",
+            "index": 0,
+            "contentBox": [
+              79,
+              59,
+              183,
+              241
+            ]
+          },
+          {
+            "name": "run-pass-left",
+            "index": 1,
+            "contentBox": [
+              61,
+              65,
+              194,
+              241
+            ]
+          },
+          {
+            "name": "run-pass-right",
+            "index": 2,
+            "contentBox": [
+              63,
+              66,
+              194,
+              241
+            ]
+          },
+          {
+            "name": "run-contact-left",
+            "index": 3,
+            "contentBox": [
+              62,
+              62,
+              194,
+              241
+            ]
+          },
+          {
+            "name": "run-contact-right",
+            "index": 4,
+            "contentBox": [
+              63,
+              62,
+              194,
+              241
+            ]
+          },
+          {
+            "name": "arrive",
+            "index": 5,
+            "contentBox": [
+              72,
+              77,
+              184,
+              241
+            ]
+          },
+          {
+            "name": "windup",
+            "index": 6,
+            "contentBox": [
+              62,
+              65,
+              184,
+              241
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              47,
+              65,
+              205,
+              241
+            ]
+          },
+          {
+            "name": "combo-contact",
+            "index": 8,
+            "contentBox": [
+              57,
+              69,
+              210,
+              241
+            ]
+          },
+          {
+            "name": "uppercut-contact",
+            "index": 9,
+            "contentBox": [
+              77,
+              54,
+              179,
+              241
+            ]
+          },
+          {
+            "name": "slam-windup",
+            "index": 10,
+            "contentBox": [
+              81,
+              52,
+              179,
+              241
+            ]
+          },
+          {
+            "name": "slam-contact",
+            "index": 11,
+            "contentBox": [
+              67,
+              78,
+              177,
+              241
+            ]
+          },
+          {
+            "name": "leap",
+            "index": 12,
+            "contentBox": [
+              84,
+              91,
+              168,
+              241
+            ]
+          },
+          {
+            "name": "spin-contact",
+            "index": 13,
+            "contentBox": [
+              48,
+              57,
+              222,
+              241
+            ]
+          },
+          {
+            "name": "dash-contact",
+            "index": 14,
+            "contentBox": [
+              32,
+              78,
+              217,
+              241
+            ]
+          },
+          {
+            "name": "exit",
+            "index": 15,
+            "contentBox": [
+              54,
+              54,
+              197,
+              241
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-revenants-sprites",
+      "family": "ally",
+      "path": "public/assets/generated/ally-revenants-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/ally-revenants-sprites.provenance.json",
+      "source_size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 128,
+          "y": 240
+        },
+        "notes": "Original fictional guest, not a real band member. Simulation owns target/phase/contact damage; sprite drawn at1.25 scale."
+      },
+      "sprite": {
+        "cell": 256,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          128,
+          240
+        ],
+        "frames": [
+          {
+            "name": "ready",
+            "index": 0,
+            "contentBox": [
+              81,
+              59,
+              186,
+              240
+            ]
+          },
+          {
+            "name": "run-pass-left",
+            "index": 1,
+            "contentBox": [
+              70,
+              63,
+              190,
+              241
+            ]
+          },
+          {
+            "name": "run-pass-right",
+            "index": 2,
+            "contentBox": [
+              66,
+              63,
+              190,
+              240
+            ]
+          },
+          {
+            "name": "run-contact-left",
+            "index": 3,
+            "contentBox": [
+              64,
+              64,
+              184,
+              241
+            ]
+          },
+          {
+            "name": "run-contact-right",
+            "index": 4,
+            "contentBox": [
+              70,
+              70,
+              184,
+              241
+            ]
+          },
+          {
+            "name": "arrive",
+            "index": 5,
+            "contentBox": [
+              77,
+              73,
+              181,
+              241
+            ]
+          },
+          {
+            "name": "windup",
+            "index": 6,
+            "contentBox": [
+              71,
+              71,
+              186,
+              241
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              66,
+              71,
+              210,
+              241
+            ]
+          },
+          {
+            "name": "combo-contact",
+            "index": 8,
+            "contentBox": [
+              70,
+              71,
+              211,
+              241
+            ]
+          },
+          {
+            "name": "uppercut-contact",
+            "index": 9,
+            "contentBox": [
+              73,
+              69,
+              187,
+              241
+            ]
+          },
+          {
+            "name": "slam-windup",
+            "index": 10,
+            "contentBox": [
+              76,
+              53,
+              187,
+              241
+            ]
+          },
+          {
+            "name": "slam-contact",
+            "index": 11,
+            "contentBox": [
+              53,
+              105,
+              190,
+              240
+            ]
+          },
+          {
+            "name": "leap",
+            "index": 12,
+            "contentBox": [
+              81,
+              89,
+              175,
+              240
+            ]
+          },
+          {
+            "name": "spin-contact",
+            "index": 13,
+            "contentBox": [
+              35,
+              67,
+              219,
+              241
+            ]
+          },
+          {
+            "name": "dash-contact",
+            "index": 14,
+            "contentBox": [
+              39,
+              86,
+              224,
+              241
+            ]
+          },
+          {
+            "name": "exit",
+            "index": 15,
+            "contentBox": [
+              55,
+              65,
+              198,
+              241
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-redline-sprites",
+      "family": "ally",
+      "path": "public/assets/generated/ally-redline-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/ally-redline-sprites.provenance.json",
+      "source_size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 128,
+          "y": 240
+        },
+        "notes": "Original fictional guest, not a real band member. Simulation owns target/phase/contact damage; sprite drawn at1.25 scale."
+      },
+      "sprite": {
+        "cell": 256,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          128,
+          240
+        ],
+        "frames": [
+          {
+            "name": "ready",
+            "index": 0,
+            "contentBox": [
+              76,
+              62,
+              181,
+              240
+            ]
+          },
+          {
+            "name": "run-pass-left",
+            "index": 1,
+            "contentBox": [
+              69,
+              64,
+              184,
+              240
+            ]
+          },
+          {
+            "name": "run-pass-right",
+            "index": 2,
+            "contentBox": [
+              66,
+              63,
+              191,
+              240
+            ]
+          },
+          {
+            "name": "run-contact-left",
+            "index": 3,
+            "contentBox": [
+              66,
+              63,
+              176,
+              240
+            ]
+          },
+          {
+            "name": "run-contact-right",
+            "index": 4,
+            "contentBox": [
+              70,
+              62,
+              187,
+              240
+            ]
+          },
+          {
+            "name": "arrive",
+            "index": 5,
+            "contentBox": [
+              74,
+              85,
+              183,
+              240
+            ]
+          },
+          {
+            "name": "windup",
+            "index": 6,
+            "contentBox": [
+              70,
+              66,
+              192,
+              240
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              57,
+              66,
+              205,
+              240
+            ]
+          },
+          {
+            "name": "combo-contact",
+            "index": 8,
+            "contentBox": [
+              66,
+              65,
+              210,
+              240
+            ]
+          },
+          {
+            "name": "uppercut-contact",
+            "index": 9,
+            "contentBox": [
+              75,
+              55,
+              183,
+              240
+            ]
+          },
+          {
+            "name": "slam-windup",
+            "index": 10,
+            "contentBox": [
+              77,
+              43,
+              182,
+              240
+            ]
+          },
+          {
+            "name": "slam-contact",
+            "index": 11,
+            "contentBox": [
+              57,
+              86,
+              183,
+              240
+            ]
+          },
+          {
+            "name": "leap",
+            "index": 12,
+            "contentBox": [
+              32,
+              97,
+              224,
+              240
+            ]
+          },
+          {
+            "name": "spin-contact",
+            "index": 13,
+            "contentBox": [
+              64,
+              63,
+              222,
+              240
+            ]
+          },
+          {
+            "name": "dash-contact",
+            "index": 14,
+            "contentBox": [
+              46,
+              83,
+              219,
+              240
+            ]
+          },
+          {
+            "name": "exit",
+            "index": 15,
+            "contentBox": [
+              55,
+              63,
+              195,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ally-requiem-sprites",
+      "family": "ally",
+      "path": "public/assets/generated/ally-requiem-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/ally-requiem-sprites.provenance.json",
+      "source_size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 128,
+          "y": 240
+        },
+        "notes": "Original fictional guest, not a real band member. Simulation owns target/phase/contact damage; sprite drawn at1.25 scale."
+      },
+      "sprite": {
+        "cell": 256,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          128,
+          240
+        ],
+        "frames": [
+          {
+            "name": "ready",
+            "index": 0,
+            "contentBox": [
+              84,
+              59,
+              193,
+              241
+            ]
+          },
+          {
+            "name": "run-pass-left",
+            "index": 1,
+            "contentBox": [
+              69,
+              63,
+              187,
+              241
+            ]
+          },
+          {
+            "name": "run-pass-right",
+            "index": 2,
+            "contentBox": [
+              61,
+              65,
+              194,
+              241
+            ]
+          },
+          {
+            "name": "run-contact-left",
+            "index": 3,
+            "contentBox": [
+              62,
+              65,
+              189,
+              241
+            ]
+          },
+          {
+            "name": "run-contact-right",
+            "index": 4,
+            "contentBox": [
+              64,
+              63,
+              190,
+              241
+            ]
+          },
+          {
+            "name": "arrive",
+            "index": 5,
+            "contentBox": [
+              77,
+              81,
+              195,
+              241
+            ]
+          },
+          {
+            "name": "windup",
+            "index": 6,
+            "contentBox": [
+              68,
+              62,
+              188,
+              241
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              60,
+              65,
+              207,
+              241
+            ]
+          },
+          {
+            "name": "combo-contact",
+            "index": 8,
+            "contentBox": [
+              60,
+              68,
+              212,
+              241
+            ]
+          },
+          {
+            "name": "uppercut-contact",
+            "index": 9,
+            "contentBox": [
+              73,
+              58,
+              184,
+              241
+            ]
+          },
+          {
+            "name": "slam-windup",
+            "index": 10,
+            "contentBox": [
+              73,
+              52,
+              183,
+              241
+            ]
+          },
+          {
+            "name": "slam-contact",
+            "index": 11,
+            "contentBox": [
+              71,
+              87,
+              178,
+              241
+            ]
+          },
+          {
+            "name": "leap",
+            "index": 12,
+            "contentBox": [
+              82,
+              87,
+              172,
+              241
+            ]
+          },
+          {
+            "name": "spin-contact",
+            "index": 13,
+            "contentBox": [
+              53,
+              58,
+              224,
+              241
+            ]
+          },
+          {
+            "name": "dash-contact",
+            "index": 14,
+            "contentBox": [
+              36,
+              81,
+              216,
+              240
+            ]
+          },
+          {
+            "name": "exit",
+            "index": 15,
+            "contentBox": [
+              40,
+              60,
+              207,
+              240
+            ]
+          }
+        ]
+      }
     }
   ]
 }

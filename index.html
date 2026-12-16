@@ -131,15 +131,17 @@
             <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / MOSH</dt><dd>At 100% Hype, clear the pit in every direction.</dd></dl>
             <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
               Clear both waves, then move right. Four rival genres. One headliner.
-              Keys 1-5 summon Metallica (forward thunder), Iron Maiden (shield),
-              Judas Priest (stun), Motörhead (speed), and Slayer (arena damage).
-              Each band helps once per arena, with five seconds between calls.
+              Keys 1-5 call Riffstorm (combo), Iron Bastion (shield and uppercut),
+              Steel Revenants (stun slam), Redline Riot (speed and dash combo),
+              and Ashen Requiem (spinning strikes). Each original alliance helps
+              once per arena, with five seconds between calls and one guest on
+              stage at a time. Fighters enter, land visible hits, and leave.
               Touch: slide on the eight-way pad and hold STRIKE with another finger.
               Use TOUCH in the header to show or hide controls. Rotate for a wider stage.
               Rotating pauses the fight; resume when ready.</p><button data-back class="primary">GOT IT</button></div>
         </section>
         <section id="credits-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero and villain concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening comic uses separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Allies: Metallica, Iron Maiden, Judas Priest, Motörhead, Slayer. Unofficial fan-game references, not endorsements. Assist figures reuse original game avatars, not portraits of those bands' members.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio. No band recordings or lyrics are used.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
+          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero, villain and guest concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening comic uses separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Backstage alliances: Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. Their five guest fighters are original fictional characters, not real band members. No real band's name, logo, mascot, recording or lyric is used as an alliance identity.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
         </section>
         <section id="result-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
@@ -163,14 +165,14 @@
         <button data-action="special" id="touch-special" aria-label="Mosh. Requires 100 percent Hype." disabled>MOSH<small id="touch-hype">BUILD HYPE</small></button>
       </div>
     </section>
-    <section id="assist-controls" aria-label="Allied band assists" hidden>
-      <div class="ally-caption"><span>BACKSTAGE ALLIANCE</span><small id="ally-status">ONE CALL PER BAND / ARENA</small></div>
+    <section id="assist-controls" aria-label="Backstage alliance assists" hidden>
+      <div class="ally-caption"><span>BACKSTAGE ALLIANCES</span><small id="ally-status">ONE CALL PER ALLIANCE / ARENA</small></div>
       <div class="ally-buttons">
-        <button id="assist-1" data-action="assist1"><kbd>1</kbd><b>Metallica</b><small>THUNDER LINE</small></button>
-        <button id="assist-2" data-action="assist2"><kbd>2</kbd><b>Iron Maiden</b><small>IRON GUARD</small></button>
-        <button id="assist-3" data-action="assist3"><kbd>3</kbd><b>Judas Priest</b><small>STEEL SHOCK</small></button>
-        <button id="assist-4" data-action="assist4"><kbd>4</kbd><b>Motörhead</b><small>OVERDRIVE</small></button>
-        <button id="assist-5" data-action="assist5"><kbd>5</kbd><b>Slayer</b><small>RIFT STORM</small></button>
+        <button id="assist-1" data-action="assist1"><kbd>1</kbd><b>Riffstorm</b><small>THUNDER LINE</small></button>
+        <button id="assist-2" data-action="assist2"><kbd>2</kbd><b>Iron Bastion</b><small>IRON GUARD</small></button>
+        <button id="assist-3" data-action="assist3"><kbd>3</kbd><b>Steel Revenants</b><small>STEEL SHOCK</small></button>
+        <button id="assist-4" data-action="assist4"><kbd>4</kbd><b>Redline Riot</b><small>OVERDRIVE</small></button>
+        <button id="assist-5" data-action="assist5"><kbd>5</kbd><b>Ashen Requiem</b><small>RIFT STORM</small></button>
       </div>
     </section>
     <footer><span class="footer-left">01 <span>/</span> FOUR GENRES. FOUR LEGENDS.</span><span id="footer-controls"><kbd>WASD</kbd> MOVE <kbd>J</kbd> STRIKE <kbd>K</kbd> HEAVY <kbd>1-5</kbd> ALLIES</span><span>PLAY LOUD. FIGHT LOUDER.</span></footer>

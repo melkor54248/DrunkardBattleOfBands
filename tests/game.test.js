@@ -29,6 +29,11 @@ function attack(game, kind) {
   return started;
 }
 
+function finishGuest(game) {
+  for (let frame = 0; frame < 1800 && game.guest; frame++) step(game, {}, 1 / 60);
+  assert.equal(game.guest, null);
+}
+
 test('four photo-inspired heroes are selectable with distinct tuning', () => {
   assert.equal(HEROES.length, 4);
   assert.deepEqual(HEROES.map((hero) => hero.name), ['ORESTIS', 'SAKIS', 'SAVVAS', 'JOHN']);
@@ -329,10 +334,12 @@ test('all four genre factions have explicit visual identities and spawn with the
   assert.equal(ASSISTS.length, 5);
 });
 
-test('Metallica assist is a long directional lane attack with one charge', () => {
+test('Riffstorm assist is a long directional lane attack with one charge', () => {
   const game = isolated(), enemy = game.enemies[0];
   enemy.x = game.player.x + 450;
   assert.equal(summonAssist(game, 0), true);
+  assert.equal(enemy.hp, 1000, 'Summoning must not deal invisible immediate damage.');
+  finishGuest(game);
   assert.equal(enemy.hp, 905);
   assert.equal(game.assists[0], false);
   game.assistCooldown = 0;
@@ -343,7 +350,7 @@ test('Metallica assist is a long directional lane attack with one charge', () =>
   assert.equal(rear.enemies[0].hp, 1000);
 });
 
-test('Iron Maiden shield prevents an impact and decays with simulation time', () => {
+test('Iron Bastion shield prevents an impact and decays with simulation time', () => {
   const game = isolated(), enemy = game.enemies[0];
   summonAssist(game, 1);
   assert.equal(game.player.invulnerable, 5);
@@ -356,16 +363,17 @@ test('Iron Maiden shield prevents an impact and decays with simulation time', ()
   assert.ok(Math.abs(game.player.invulnerable - 4.9) < 0.001);
 });
 
-test('Judas Priest damages and interrupts nearby enemies with a long stun', () => {
+test('Steel Revenants damages and interrupts nearby enemies with a long stun', () => {
   const game = isolated(), enemy = game.enemies[0];
   enemy.windupLeft = 0.7;
   summonAssist(game, 2);
+  for (let frame = 0; frame < 180 && enemy.hp === 1000; frame++) step(game, {}, 1 / 120);
   assert.equal(enemy.hp, 980);
   assert.equal(enemy.windupLeft, 0);
-  assert.equal(enemy.stun, 3);
+  assert.ok(enemy.stun > 2.98 && enemy.stun <= 3);
 });
 
-test('Motörhead boosts movement and attack recovery, then expires', () => {
+test('Redline Riot boosts movement and attack recovery, then expires', () => {
   const game = isolated(), control = isolated();
   summonAssist(game, 3);
   const start = game.player.x;
@@ -379,10 +387,11 @@ test('Motörhead boosts movement and attack recovery, then expires', () => {
   assert.equal(game.player.overdrive, 0);
 });
 
-test('Slayer hits every living opponent regardless of distance or facing', () => {
+test('Ashen Requiem hits every living opponent regardless of distance or facing', () => {
   const game = isolated();
   game.enemies.push({ ...game.enemies[0], id: 100, x: 1400, y: 400 });
   summonAssist(game, 4);
+  finishGuest(game);
   assert.deepEqual(game.enemies.map((enemy) => enemy.hp), [958, 958]);
   assert.ok(game.events.some((event) => event.type === 'assist' && event.index === 4));
 });

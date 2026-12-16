@@ -1,6 +1,8 @@
 import { SPRITE_DATA } from './sprite-data.js';
 import { VILLAIN_DATA } from './villain-data.js';
+import { ASSIST_DATA } from './assist-data.js';
 import { animationState, MOVES, sampleAnimation } from './animation.js';
+import { sampleGuest } from './assists.js';
 
 export class SpriteBank {
   constructor(createImage = () => new Image(), registry = SPRITE_DATA) {
@@ -57,6 +59,37 @@ export class SpriteBank {
 }
 
 export const heroSprites = new SpriteBank();
+export let assistSprites = new SpriteBank(() => new Image(), ASSIST_DATA);
+let assistArtController = new AbortController();
+
+export function loadAssistSprites() {
+  return assistSprites.load(assistArtController.signal);
+}
+
+export function releaseAssistSprites() {
+  assistArtController.abort(new Error('Guest artwork load cancelled.'));
+  for (const image of assistSprites.images.values()) image.src = '';
+  assistSprites.images.clear();
+  assistSprites = new SpriteBank(() => new Image(), ASSIST_DATA);
+  assistArtController = new AbortController();
+}
+
+export function drawAssistSprite(ctx, guest, scale = 1, reducedMotion = false) {
+  const data = ASSIST_DATA[guest.id];
+  if (!data) throw new Error(`Unknown guest sprite: ${guest.id}`);
+  const pose = sampleGuest(guest);
+  const y = guest.y - (reducedMotion ? Math.min(20, pose.hop) : pose.hop);
+  ctx.save();
+  if (!reducedMotion && pose.rotation) {
+    ctx.translate(guest.x, y - 112);
+    ctx.rotate(pose.rotation);
+    ctx.translate(-guest.x, -y + 112);
+  }
+  const frame = paintSprite(ctx, { ...guest, y }, data, assistSprites.get(guest.id),
+    pose.frame, guest.elapsed, scale * 320 / data.cell, false);
+  ctx.restore();
+  return frame;
+}
 export const VILLAIN_CAST = {
   DISCO: { grunt: 'disco', rusher: 'disco-rusher', bruiser: 'disco-bruiser' },
   'SYNTH-POP': { grunt: 'synth', rusher: 'synth-rusher', bruiser: 'synth-bruiser' },

@@ -1,0 +1,35 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original tall athletic adult androgynous human stage acrobat with pale skin, shaved sides and long black hair in a high topknot, a charcoal sleeveless short split-tail coat over a covered dark red shirt, dark trousers, crimson forearm wraps and sturdy black boots; agile martial-arts guard with empty hands; no hood, no skull face, no blades, no logos or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original tall athletic adult androgynous human stage acrobat with pale skin, shaved sides and long black hair in a high topknot, a charcoal sleeveless short split-tail coat over a covered dark red shirt, dark trousers, crimson forearm wraps and sturdy black boots; agile martial-arts guard with empty hands; no hood, no skull face, no blades, no logos or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+    "seed": 67505,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/b78c7536279d86df5ae06b0e4c9d3877745af44f/public/assets/generated/concepts/orestis-concept-v1.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 67505,
+  "requestId": "01a27e04-f702-7dd1-9523-7446498396ce",
+  "generatedAt": "2026-12-16T08:43:18.163Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a182/4wu138j6VnEEX3VFn0lR-_7RyICqyT.png"
+  ],
+  "files": [
+    "ally-requiem-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/ally-slayer-concept-v1.png",
+  "sourceSha256": "0e4dd2956af03402335e2f6bdf04fefbb97bad02047308a0fb62e2ceab0f4d4a",
+  "sha256": "0e4dd2956af03402335e2f6bdf04fefbb97bad02047308a0fb62e2ceab0f4d4a",
+  "transformations": [
+    "Rename the unchanged concept for the fictional alliance; native receipt retained with source."
+  ]
+}

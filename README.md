@@ -152,11 +152,11 @@ The hero batch used balanced Nano Banana 2 generation: 12 image requests
 within the authorized $1.00 cap. The earlier Orestis concept was a separate request.
 No key or paid AI connection is needed to play, test, build, or deploy the game.
 
-All four hero atlases and Disco's three villain atlases load before starting.
+All four hero atlases, Disco's three villain atlases and five guest atlases load before starting.
 A missing or malformed starting atlas shows an explicit warning and disables
 start rather than silently reverting to old art. Later casts load at venue
 gates with frozen combat and explicit retry. The offline release embeds all
-seventeen hero/villain atlases, plus the six optional comic panels.
+twenty-two character atlases, plus the six optional comic panels.
 
 ### Animation timing
 
@@ -216,18 +216,38 @@ the gate. Defeat the Velvet King and the remaining fighters to win.
 
 | Key | Ally | Assist |
 |---|---|---|
-| 1 | Metallica | Thunder Line: 95 damage down a long forward lane |
-| 2 | Iron Maiden | Iron Guard: five-second invulnerability |
-| 3 | Judas Priest | Steel Shock: nearby damage plus three-second stun |
-| 4 | Motörhead | Overdrive: six-second movement and attack-recovery boost |
-| 5 | Slayer | Rift Storm: damage every opponent in the active wave |
+| 1 | Riffstorm | Thunder Roadie runs in with a 32/32/31 punch, kick and guitar-slam combo down your forward lane |
+| 2 | Iron Bastion | Iron Warden uppercuts nearby targets for 30 damage; immediate five-second invulnerability |
+| 3 | Steel Revenants | Steel Rider enters and slams nearby targets for 20 damage and three-second stun |
+| 4 | Redline Riot | Overdrive delivers a 12/12 dash combo; immediate six-second movement/attack-recovery boost |
+| 5 | Ashen Requiem | Pit Reaper leaps between current-wave targets with 42-damage spinning strikes |
 
-Each band can be called once per arena, with five seconds between calls. Charges
+Each alliance can be called once per arena, with five seconds between calls. Charges
 refill at arena gates, not between waves. Buttons show readiness and remaining
-shared cooldown, and support pointer or keyboard activation.
-These are unofficial fan-game references, not endorsements. Summon visuals are
-original stage avatars, not portraits of famous band members. No logos,
+shared cooldown, and support pointer or keyboard activation. Only one guest can
+perform at a time; the called button reads **ON STAGE** until the fighter exits.
+Damage now lands on the visible hit frames, not when you press the button.
+Target IDs are chosen at call time; dead opponents are skipped and new waves
+are not added. Guests enter, approach, attack, recover and run off-screen.
+All five alliance labels are fictional heavy-metal-inspired names, not real
+bands or endorsements. Summon visuals are five original fictional fighters,
+not portraits of famous band members. No logos,
 recordings, lyrics, or signature characters from those bands are included.
+
+Review the [original guest lineup](public/assets/generated/concepts/backstage-guests-lineup.png).
+The approved balanced fal.ai batch used twelve successful image requests
+(five concepts, five sheets, two repairs), approximately **$0.96**, below the
+$1.50 cap. Riffstorm's recorded pose composites preserve the carried guitar
+while combining generated punch/kick and repaired instrument-slam cells.
+
+Each guest has sixteen real-alpha 256px cells, drawn at 1.25 scale. The five
+atlases total 20 MiB decoded. They are released before old/new villain banks
+overlap at a gate and reloaded after the new cast is ready: final steady
+hero/rival/guest images total 63.75 MiB within the existing 64 MiB image budget.
+This is not a GPU/low-end-phone guarantee. The offline HTML still embeds the
+whole catalog (about 25 MiB); no runtime generation or paid connection is used.
+Reduced motion removes the decorative aerial spin and reduces its hop, not
+hit timing or combat results. Pausing freezes the guest with the world.
 
 ## Included
 
@@ -237,7 +257,7 @@ recordings, lyrics, or signature characters from those bands are included.
   invulnerability, telegraphs, score streaks, healing, and a complete win/lose loop.
 - Photo-backed main menu, character selection, how-to-play, credits, pause,
   settings, victory, defeat, replay, and touch controls.
-- Five distinct band assists plus original procedural riffs, drums, and event sounds.
+- Five animated alliance guests plus original procedural riffs, drums, and event sounds.
 - Local best score and audio/accessibility preferences; explicit storage warnings.
 - Theme-aware DOM and Canvas, capped-DPI rendering, and reduced-motion setting.
 
@@ -310,6 +330,8 @@ drunkard/
     animation.js
     sprite-data.js                 (generated)
     villain-data.js                (generated)
+    assist-data.js                 (generated)
+    assists.js
     sprites.js
     simulation.js
     input.js
@@ -325,12 +347,17 @@ drunkard/
   tests/input.test.js
   tests/intro.test.js
   tests/villain-loading.test.js
+  tests/assists.test.js
+  tests/assist-assets.test.js
+  tests/png.js
   tools/build.js
   tools/server.js
   tools/process-sprites.py
   tools/test_process_sprites.py
   tools/process-intro.py
   tools/test_process_intro.py
+  tools/process-assists.py
+  tools/test_process_assists.py
   tools/requirements-art.txt
   dist/index.html                 (generated)
 ```
@@ -361,6 +388,7 @@ To reproduce the accepted runtime PNGs without paid generation:
 
 ```powershell
 python tools\process-intro.py --source-dir public\assets\generated\sources\intro --project .
+python tools\process-assists.py --source-dir public\assets\generated\sources --project .
 python -m unittest discover -s tools -p "test_process_*.py"
 ```
 

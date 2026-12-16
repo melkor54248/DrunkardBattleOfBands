@@ -1,5 +1,6 @@
 import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, clamp } from './config.js';
 import { MOVES } from './animation.js';
+import { createGuest, advanceGuest } from './assists.js';
 
 export function createGame(heroId = 'denim') {
   const hero = HEROES.find((entry) => entry.id === heroId);
@@ -7,7 +8,7 @@ export function createGame(heroId = 'denim') {
   const game = {
     status: 'playing', arena: 0, wave: 0, cleared: false, enemies: [], defeated: [], pickups: [],
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
-    assists: ASSISTS.map(() => true), assistCooldown: 0,
+    assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
     player: { ...hero, hp: hero.maxHp, x: 240, y: 515, facing: 1, cooldown: 0,
       invulnerable: 0, stun: 0, vx: 0, vy: 0, jump: 0, dodge: 0,
       dodgeCooldown: 0, combo: 0, comboTime: 0, hype: 35, action: null, overdrive: 0,
@@ -111,25 +112,13 @@ function updateAttack(game, dt) {
 
 export function summonAssist(game, index) {
   if (!Number.isInteger(index) || index < 0 || index >= ASSISTS.length) throw new RangeError('Unknown assist.');
-  if (game.status !== 'playing' || game.assistCooldown > 0 || !game.assists[index]) return false;
+  if (game.status !== 'playing' || game.assistCooldown > 0 || game.guest || !game.assists[index]) return false;
   const player = game.player;
   game.assists[index] = false;
   game.assistCooldown = 5;
   if (index === 1) player.invulnerable = Math.max(player.invulnerable, 5);
   if (index === 3) player.overdrive = 6;
-  for (const enemy of game.enemies) {
-    if (enemy.hp <= 0) continue;
-    const dx = enemy.x - player.x, dy = Math.abs(enemy.y - player.y);
-    if (index === 0 && dx * player.facing >= -16 && Math.abs(dx) < 720 && dy < 75) {
-      hitEnemy(game, enemy, 95, player.facing, 500);
-    } else if (index === 2 && Math.abs(dx) < 370 && dy < 160) {
-      hitEnemy(game, enemy, 20, dx >= 0 ? 1 : -1, 200);
-      enemy.stun = 3;
-      enemy.hurtDuration = 3;
-    } else if (index === 4) {
-      hitEnemy(game, enemy, 42, dx >= 0 ? 1 : -1, 400);
-    }
-  }
+  game.guest = createGuest(game, index);
   emit(game, 'assist', { index, x: player.x, y: player.y, facing: player.facing,
     text: `${ASSISTS[index].name.toUpperCase()} / ${ASSISTS[index].ability}` });
   return true;
@@ -258,13 +247,21 @@ export function step(game, input, dt) {
     Math.hypot(player.x - previousX, player.y - previousY) > 0.01;
   if (player.moving) player.walkPhase = (player.walkPhase + Math.hypot(player.x - previousX, player.y - previousY) / 22) % (Math.PI * 2);
   updateAttack(game, dt);
+  advanceGuest(game, dt, (enemy, contact, guest) => {
+    hitEnemy(game, enemy, contact.damage, guest.facing, contact.force);
+    if (guest.index === 2 && enemy.hp > 0) {
+      enemy.stun = 3;
+      enemy.hurtDuration = 3;
+    }
+    emit(game, 'assist-contact', { index: guest.index, targetId: enemy.id, frame: contact.frame, damage: contact.damage });
+  });
   for (const enemy of game.enemies) {
     const x = enemy.x, y = enemy.y;
     updateEnemy(game, enemy, dt);
     enemy.moving = enemy.stun === 0 && enemy.windupLeft === 0 && enemy.recovery === 0 &&
       Math.hypot(enemy.x - x, enemy.y - y) > 0.01;
     if (enemy.moving) enemy.walkPhase = (enemy.walkPhase + Math.hypot(enemy.x - x, enemy.y - y) / 22) % (Math.PI * 2);
-    if (game.status !== 'playing') return;
+    if (game.status !== 'playing') { game.guest = null; return; }
   }
   for (const fallen of game.defeated) {
     fallen.deathTime += dt;
@@ -304,6 +301,7 @@ export function step(game, input, dt) {
       emit(game, 'clear', { text: 'ENCORE! MOVE RIGHT >>' });
       if (game.arena === ARENAS.length - 1) {
         game.status = 'won';
+        game.guest = null;
         game.score += Math.ceil(player.hp) * 10;
         emit(game, 'won');
       }
@@ -315,6 +313,7 @@ export function step(game, input, dt) {
     game.cleared = false;
     game.pickups = [];
     game.defeated = [];
+    game.guest = null;
     game.assists.fill(true);
     game.assistCooldown = 0;
     player.hp = Math.min(player.maxHp, player.hp + 30);

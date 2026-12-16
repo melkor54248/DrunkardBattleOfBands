@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original athletic adult woman stage guardian with warm tan skin, short swept-back white hair, a fully covered dark blue sleeveless armored stage vest with silver shoulder panels, charcoal trousers, silver forearm guards and practical blue-gray boots, empty fists; human face and normal human anatomy, no helmet, no zombie/skull face, no shield prop and no copyrighted mascot or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original athletic adult woman stage guardian with warm tan skin, short swept-back white hair, a fully covered dark blue sleeveless armored stage vest with silver shoulder panels, charcoal trousers, silver forearm guards and practical blue-gray boots, empty fists; human face and normal human anatomy, no helmet, no zombie/skull face, no shield prop and no copyrighted mascot or real musician likeness. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+    "seed": 67502,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/b78c7536279d86df5ae06b0e4c9d3877745af44f/public/assets/generated/concepts/orestis-concept-v1.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 67502,
+  "requestId": "01a27e03-a683-71c2-a306-4cc2b9a70636",
+  "generatedAt": "2026-12-16T08:41:48.763Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a179/TSg-5VsVjW1uSE0GP-Tof_sMqqEYo8.png"
+  ],
+  "files": [
+    "ally-maiden-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

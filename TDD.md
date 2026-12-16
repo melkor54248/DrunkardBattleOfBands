@@ -20,6 +20,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | animation | Pure pose sampling, move timing, two-bone arm/leg solving, instrument anchors and preview framing | None |
 | sprite-data / villain-data | Generated atlas layouts, ground pivots, frame names and content bounds | None |
 | sprites | Shared image loader, arena-scoped villain-bank swaps/cancellation, named role mapping and frame drawing | None |
+| assist-data / assists | Generated guest layouts; simulation-owned guest target roster, movement phases, contact schedules and pure pose sampling | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
@@ -122,10 +123,58 @@ bounded list of noncombatant falling bodies lasting 850 ms. Event/particle count
 Enemies separate in depth to avoid exact stacking.
 
 Simulation also owns five per-arena assist charges, a shared five-second cooldown,
-and the timed Overdrive buff. `summonAssist(game,index)` checks readiness, applies
-one distinct ability, and emits an `assist` event. Both named input actions
+the timed buffs and one temporary guest. `summonAssist(game,index)` checks readiness,
+reserves the charge, applies immediate shield/Overdrive if appropriate and creates
+a guest. It emits `assist` for callout/audio, not immediate damage. Both named input actions
 `assist1` through `assist5` and keyboard activation of native assist buttons reach
 that interface. Pointer controls are outside the stage so they never occlude the HUD.
+
+### Guest animation and damage authority
+
+`assists.js` owns `GUEST_MOVES`, `GUEST_TIMING`, `createGuest`, `advanceGuest`
+and pure `sampleGuest`. The state is enter -> approach -> attack/recover ->
+next target -> exit, or enter -> salute -> exit with no eligible targets.
+The call-time nearest-first enemy-ID roster is finite and cannot pick up a new
+wave. Approach tracks the current living target position; contact requires
+melee distance. Each scheduled strike advances its cursor once, including a
+miss, so coarse steps cannot duplicate hits. Simulation's existing `hitEnemy`
+remains the only writer of enemy damage, knockback, score/Hype and K.O. rewards.
+The simulation wrapper applies Steel Revenants' contact stun and emits `assist-contact`
+with target ID, damage and exact frame for verification.
+
+The guest has no collision body, enemy aggro or damageable health. It is
+scripted support, not an autonomous party combatant. Normal world pause/loading
+stops its simulation clock; gate, player death and victory clear it. A live
+guest prevents another summon even if the five-second cooldown has elapsed.
+UI signatures include guest index/phase; ON STAGE and ARIA readiness mirror
+that state. Buff application remains immediate while attack damage is delayed.
+
+Guest PNGs are drawn as depth-sorted actors, not renderer effects. Frames 1-4
+use actual movement distance; attack frames use simulation strike state.
+The five real images replace the old translucent Drunkard-avatar flash.
+Ashen Requiem's aerial turn is presentation only and returns upright on contact;
+reduced motion removes rotation and caps the cosmetic hop at 20px without
+changing the timing/data. Contact sparks, hit sounds and shake use existing
+damage events; no summon-time camera hit pretends an impact already happened.
+
+`tools/process-assists.py` reuses shared matte/grid/cell/baseline processing,
+then uniformly compacts 320px cells to 256px. It keeps all sixteen custom poses,
+pivot128,240; renderer scale1.25 restores the 220-unit nominal figure.
+Steel Revenants uses repaired v2. Riffstorm uses v1 with recorded punch/kick/exit reuse
+and v2 instrument-windup/contact overrides, preserving the carried guitar.
+Source/derived hashes, all native sheets and receipts remain retained. Runtime
+IDs/PNG names use the fictional alliance identities; immutable native generation
+receipts keep historical job names only in source provenance, not shipped UI.
+
+All five guest atlases are 20MiB decoded. `releaseAssistSprites` aborts pending
+requests, clears loaded sources/references and replaces the bank. Venue loading
+releases guests BEFORE villain old/new overlap, awaits the complete rival swap,
+then reloads guests before play. Cancellation/retry invalidates the run request
+and guest controller; late loads cannot refill a replacement bank. Startup waits
+for guests too, so no visible actor falls back to a fake silhouette.
+Live character images peak at 63.75MiB in the final arena; transitional villain
+overlap remains 57.8125MiB with guests absent. These estimates exclude comic,
+JS strings, browser caches/GPU duplication and framebuffers.
 
 Rendering uses outlined curved anatomy, layered material gradients, articulated
 limbs, pose-dependent instruments, and token-derived skin/leather/metal tones.
@@ -255,7 +304,7 @@ keeps the game frozen with named warning/Retry/Menu. Leaving for the menu
 invalidates the run request and cancels pending loads; starting over reloads
 Disco when necessary. No combat state is serialized or advanced during loading.
 
-The self-contained build embeds all seventeen character atlases and optional
+The self-contained build embeds all twenty-two character atlases and optional
 comic PNGs. Source HTTP requests are per arena; the offline file still contains
 the entire encoded catalog. Arena loading reduces application-held decoded
 images, not that file's download/JS-string storage. No provider key or runtime
@@ -273,13 +322,15 @@ source isolation, scale normalization and provenance writing, then compacts
 selected cells. EDM gains a recorded one-pixel neutral contrast rim; it changes
 presentation only. Reprocessing does not regenerate or spend on AI.
 
-The full catalog has 220 cells: 64 hero and 156 villain. It measures 85.9375 MiB
+The hero/rival subset has 220 cells: 64 hero and 156 villain. It measures 85.9375 MiB
 decoded RGBA-equivalent / approximately 8.42 MiB encoded PNG. Catalog-only checks
 allow 96 MiB decoded / 12 MiB encoded; they do not imply all art is resident.
-The live decoded character budget remains 64 MiB: heroes plus one cast use
+Before guest loading, heroes plus one cast use
 39.0625 MiB (43.75 final), and even an old/new venue overlap peaks at 57.8125 MiB.
 These exclude comic art, JS strings, browser caches/GPU duplication and are not
-a universal low-end phone memory guarantee. A renderer smoke pass covers
+a universal low-end phone memory guarantee. The five guest atlases add80 cells
+and20MiB catalog pixels, for300 cells /105.9375MiB across all source families;
+they are not retained during venue-bank overlap. A renderer smoke pass covers
 every faction, each role label, and both boss attack phases; Node tests validate
 the actual pixels, generated metadata and primary-source hashes.
 

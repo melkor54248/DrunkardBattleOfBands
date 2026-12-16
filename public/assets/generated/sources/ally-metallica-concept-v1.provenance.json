@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original powerful adult Black woman stage roadie with short tightly curled dark hair, a plain crimson sleeveless utility vest over a charcoal rolled-sleeve work shirt, dark blue jeans, heavy dark boots, wrist wraps and a solid red double-cutaway electric guitar strapped across her body; confident grounded athletic build and determined face; this is a fictional roadie, absolutely not a real band member. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use reference ONLY for inked arcade illustration style, NOT face, person, clothing or body. Create an original powerful adult Black woman stage roadie with short tightly curled dark hair, a plain crimson sleeveless utility vest over a charcoal rolled-sleeve work shirt, dark blue jeans, heavy dark boots, wrist wraps and a solid red double-cutaway electric guitar strapped across her body; confident grounded athletic build and determined face; this is a fictional roadie, absolutely not a real band member. One entirely new original character only, full body with boots, hands and hair fully inside canvas and at least12percent margin. Grounded adult proportions about six heads tall, strong anatomical shoulders, natural continuous elbows/wrists and five-finger hands, right-facing three-quarter camera. Detailed hand-inked comic shading matching the game. Simple opaque charcoal studio background, soft floor shadow. Absolutely no text, logos, lettering, badges, watermark, UI or copyrighted characters. No magenta/pink costume details.",
+    "seed": 67501,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/b78c7536279d86df5ae06b0e4c9d3877745af44f/public/assets/generated/concepts/orestis-concept-v1.png"
+    ],
+    "resolution": "1K"
+  },
+  "seed": 67501,
+  "requestId": "01a27e03-2e57-7c21-8bc7-ca154b000593",
+  "generatedAt": "2026-12-16T08:41:17.942Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6a176/7DsohKpO6HlnZizBosy4o_LbLoyc9Q.png"
+  ],
+  "files": [
+    "ally-metallica-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

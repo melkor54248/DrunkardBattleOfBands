@@ -37,13 +37,14 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C11 | Audio | Original procedural menu riff, heavier fight riff, impact/jump/dodge/pickup/special/result cues. Separate master/music/effects controls and mute persist. |
 | C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
-| C14 | Allied assists | Keys 1-5 or pointer/keyboard-accessible buttons summon Metallica, Iron Maiden, Judas Priest, Motörhead, and Slayer respectively. Each has one use per arena; all share a five-second recovery. No real logos, songs, or band-member portraits. |
+| C14 | Allied assists | Keys 1-5 or accessible buttons call Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. One charge per alliance/arena; five-second shared cooldown and one active guest. Guests run in, approach targets, visibly attack and exit; damage lands at contact, not summon. All identities and fighters are fictional. |
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 | C17 | Generated rivals | Thirteen fictional designs: a distinct grunt, rusher and bruiser per genre plus the Velvet King, each with a twelve-frame transparent atlas. Existing sizes/speeds, attack timing and campaign counts remain unchanged. Backed names/role labels distinguish characters; windup/contact, recoil and K.O. use distinct poses. |
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 | C20 | Arena art loading | Start waits for four heroes and three Disco designs. Venue gates freeze the world while the next complete cast loads; final venue also loads the boss. Failures name the asset with Retry/Menu controls. Old banks release after successful swaps; menu cancellation and replay must never activate stale venue art. |
+| C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/death/victory cancels guests. |
 
 ### Villain identity / role ownership
 
@@ -61,16 +62,33 @@ by `src/sprites.js`; `src/config.js` still owns all mechanical tuning.
 
 ### Ally abilities
 
-- Metallica / Thunder Line: 95 damage, forward 720-unit lane, 75-unit depth reach.
-- Iron Maiden / Iron Guard: five seconds of invulnerability.
-- Judas Priest / Steel Shock: 20 damage and three-second stun, within 370 horizontal
-  and 160 depth units; interrupts windups.
-- Motörhead / Overdrive: six seconds of 55% faster movement and 40% faster attack recovery.
-- Slayer / Rift Storm: 42 damage to every living opponent in the active wave.
+- Riffstorm / Thunder Line / Thunder Roadie: forward 720-unit lane, 75-unit depth;
+  up to 95 damage per target through a 32/32/31 punch, kick and guitar slam.
+- Iron Bastion / Iron Guard / Iron Warden: immediate five-second invulnerability;
+  a 30-damage uppercut for targets within 280 horizontal / 150 depth units.
+- Steel Revenants / Steel Shock / Steel Rider: nearby targets within 370 horizontal /
+  160 depth units take 20 damage and three-second stun on the visible ground slam.
+- Redline Riot / Overdrive: immediate six-second 55% movement / 40% attack-recovery
+  boost, plus a 12/12-damage dash combo in a forward 600-unit / 110-depth lane.
+- Ashen Requiem / Rift Storm / Pit Reaper: leap/spinning strike for 42 damage to each
+  living opponent in the current wave when called.
+
+Eligible IDs are snapshotted at the call and visited nearest-first. Guests run
+in from off-screen, approach each still-living target and attack within melee
+reach; they do not remotely apply damage. Entrance takes 0.34s and exit 0.42s;
+target distance adds approach time. Once in range, move contacts occur at local
+0.22/0.36/0.49s, 0.23s, 0.28s, 0.18/0.30s and 0.25s respectively.
+Dead targets are skipped, not scored twice; a newly spawned wave is not silently
+added to the call. A call without eligible targets still has an arrival/salute/
+exit and spends its charge. Guests are invulnerable scripted support, not new
+enemy AI targets or controllable party members. They never obstruct movement.
 
 Assists are intentionally strong but finite. Wave changes do not refill them;
-crossing an arena gate does. They are unofficial fan-game references, not endorsements.
-Their brief visual summons are original stage avatars, not specific celebrity likenesses.
+crossing an arena gate does. Alliance labels are fictional heavy-metal-inspired
+names, not famous bands; fighters are not specific celebrity likenesses.
+This intentionally changes the old instant-damage summons: stun and damage now
+wait for visible contact, while shield/Overdrive remain immediate. Score/Hype
+follow actual hits; Riffstorm and Redline Riot can generate separate combo hits.
 
 ## Input and UI flow
 

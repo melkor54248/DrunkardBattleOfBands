@@ -1,0 +1,171 @@
+{
+  "cell": 256,
+  "columns": 4,
+  "rows": 4,
+  "pivot": [
+    128,
+    240
+  ],
+  "frames": [
+    {
+      "name": "ready",
+      "index": 0,
+      "contentBox": [
+        76,
+        62,
+        181,
+        240
+      ]
+    },
+    {
+      "name": "run-pass-left",
+      "index": 1,
+      "contentBox": [
+        69,
+        64,
+        184,
+        240
+      ]
+    },
+    {
+      "name": "run-pass-right",
+      "index": 2,
+      "contentBox": [
+        66,
+        63,
+        191,
+        240
+      ]
+    },
+    {
+      "name": "run-contact-left",
+      "index": 3,
+      "contentBox": [
+        66,
+        63,
+        176,
+        240
+      ]
+    },
+    {
+      "name": "run-contact-right",
+      "index": 4,
+      "contentBox": [
+        70,
+        62,
+        187,
+        240
+      ]
+    },
+    {
+      "name": "arrive",
+      "index": 5,
+      "contentBox": [
+        74,
+        85,
+        183,
+        240
+      ]
+    },
+    {
+      "name": "windup",
+      "index": 6,
+      "contentBox": [
+        70,
+        66,
+        192,
+        240
+      ]
+    },
+    {
+      "name": "jab-contact",
+      "index": 7,
+      "contentBox": [
+        57,
+        66,
+        205,
+        240
+      ]
+    },
+    {
+      "name": "combo-contact",
+      "index": 8,
+      "contentBox": [
+        66,
+        65,
+        210,
+        240
+      ]
+    },
+    {
+      "name": "uppercut-contact",
+      "index": 9,
+      "contentBox": [
+        75,
+        55,
+        183,
+        240
+      ]
+    },
+    {
+      "name": "slam-windup",
+      "index": 10,
+      "contentBox": [
+        77,
+        43,
+        182,
+        240
+      ]
+    },
+    {
+      "name": "slam-contact",
+      "index": 11,
+      "contentBox": [
+        57,
+        86,
+        183,
+        240
+      ]
+    },
+    {
+      "name": "leap",
+      "index": 12,
+      "contentBox": [
+        32,
+        97,
+        224,
+        240
+      ]
+    },
+    {
+      "name": "spin-contact",
+      "index": 13,
+      "contentBox": [
+        64,
+        63,
+        222,
+        240
+      ]
+    },
+    {
+      "name": "dash-contact",
+      "index": 14,
+      "contentBox": [
+        46,
+        83,
+        219,
+        240
+      ]
+    },
+    {
+      "name": "exit",
+      "index": 15,
+      "contentBox": [
+        55,
+        63,
+        195,
+        240
+      ]
+    }
+  ]
+}
