@@ -3,36 +3,37 @@
   "model": "fal-ai/nano-banana-2/edit",
   "quality": "balanced",
   "type": "image",
-  "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE SYNTH-POP VICTORY, WALKING TOWARD THE EDM BUNKER. Four Drunkard bandmates outside at night with their closed instrument cases: Orestis denim, John bandana sunglasses leather, bald long-bearded Savvas bass case, bald plaid Sakis drumstick bag. The four walk together toward RIGHT, laughing and exchanging confident looks. Behind on left a cyan geometric synth club has adult silver-jacket fans applauding their departure. Ahead on right a sunken concrete electronic dance venue with black-and-lime LED equalizer stacks, round speaker grilles, lime entrance light and an adult crowd wearing technical streetwear/headphones. Strong wide cinematic perspective, distinguish the two venues visually, no lettering/logos.",
+  "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
   "input": {
     "image_size": "square",
     "num_images": 1,
-    "prompt": "Create one original polished GRAPHIC NOVEL cinematic illustration, opaque full-bleed16:9 landscape.\r\nThe first FOUR references define FOUR DISTINCT adult Drunkard bandmates, in order: Orestis short dark hair/beard denim vest guitarist; Sakis bald plaid-shirt drummer; Savvas bald VERY LONG dark beard leather-vest bassist; John bandana sunglasses leather-jacket angular guitarist. The FIFTH reference defines their existing comic style. Keep exact identities, grounded six-head adult proportions, natural hands, continuous shoulder-elbow-wrist anatomy.\r\nBold confident black ink, rich crosshatching and subtle halftone print texture, cinematic dramatic lighting, distressed paper finish, detailed original music-comic aesthetic. Dynamic composition with ALL FOUR faces identifiable and important content inside central85percent.\r\nNO readable text ANYWHERE. No speech balloons, captions, numbers, watermark, UI or panel dividers. All instrument headstocks, drum heads, amp plates, cases, vests and patches must be COMPLETELY BLANK solid surfaces, no logos, emblems or pseudo-lettering. Background signage is blank geometric architecture, not typography. Do not copy real artists, mascots, band logos or existing comic characters. This is friendly musical victory, never violence against fans.\nSCENE: AFTER THE SYNTH-POP VICTORY, WALKING TOWARD THE EDM BUNKER. Four Drunkard bandmates outside at night with their closed instrument cases: Orestis denim, John bandana sunglasses leather, bald long-bearded Savvas bass case, bald plaid Sakis drumstick bag. The four walk together toward RIGHT, laughing and exchanging confident looks. Behind on left a cyan geometric synth club has adult silver-jacket fans applauding their departure. Ahead on right a sunken concrete electronic dance venue with black-and-lime LED equalizer stacks, round speaker grilles, lime entrance light and an adult crowd wearing technical streetwear/headphones. Strong wide cinematic perspective, distinguish the two venues visually, no lettering/logos.",
-    "seed": 68604,
+    "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
+    "seed": 71911,
     "image_urls": [
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/orestis-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/plaid-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/beard-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/concepts/bandana-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/24d34788b4b6a8a5d11f3ec2d79ce601291ad002/public/assets/generated/intro/intro-03-last-straw-v1.png"
+      "https://v3b.fal.media/files/b/0ab6a747/2JG1bxXdU5wATsTaou93s_KQe4uiJf.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
     ],
-    "output_format": "png",
+    "aspect_ratio": "16:9",
     "resolution": "1K",
-    "aspect_ratio": "16:9"
+    "output_format": "png"
   },
-  "seed": 68604,
-  "requestId": "01a27ee6-40e3-7140-ba5c-3583b0817efb",
-  "generatedAt": "2026-12-16T12:49:23.261Z",
+  "seed": 71911,
+  "requestId": "01a283ed-bbed-77d2-a87b-c08ff8b44ca7",
+  "generatedAt": "2026-12-17T12:15:42.538Z",
   "sourceUrls": [
-    "https://v3b.fal.media/files/b/0ab6a747/2JG1bxXdU5wATsTaou93s_KQe4uiJf.png"
+    "https://v3b.fal.media/files/b/0ab6c83c/vWfhOyXyHWixJMA6pqbFT_MCxnSKgL.png"
   ],
   "files": [
     "encore-synth-to-edm-v1.png"
   ],
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
-  "sourceFile": "../sources/encores/encore-synth-to-edm-v1.png",
-  "sourceSha256": "9f6b91484082d1ee4260de64697054b1f664d674201115b6a457994bd58c53c1",
-  "sha256": "c78cb5dbdfc8ac765a405f433cb1ea0b223818aa246b1cfb4c5b8c781665eff3",
+  "characterDesign": {
+    "id": "john-fuller-build-v2",
+    "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+  },
+  "sourceFile": "../sources/encores/encore-synth-to-edm-v2.png",
+  "sourceSha256": "c2fc90307cdc5f84234db3ae07bcb1899e45745a84f20677c4c32adf1a51b517",
+  "sha256": "d1c0051cbc5a1d88eb8077bfa66dea7839ccb249812797ae1fefe03d674e0596",
   "processing": {
     "tool": "tools/process-intro.py",
     "pillow": "12.1.1",

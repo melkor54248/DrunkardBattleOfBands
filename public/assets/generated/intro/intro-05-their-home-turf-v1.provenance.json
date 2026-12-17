@@ -3,32 +3,37 @@
   "model": "fal-ai/nano-banana-2/edit",
   "quality": "balanced",
   "type": "image",
-  "prompt": "Edit this original graphic-novel panel. Preserve the exact scene, composition, four characters, faces, clothes, anatomy, poses, warm lighting, ink contours, halftone and 16:9 framing. Only remove ALL lettering, logos and emblems from the entire picture. Every amplifier brand label must become a plain blank dark rectangular plate. Every jacket or denim vest patch must become plain solid dark fabric, with NO artwork, emblems, skulls or words. Every wall poster must become an abstract unlettered geometric print, NO text. Any street sign must become a plain blank panel. Keep believable fabric folds, stitching and surface lighting. No replacement letters, pseudo-writing or watermarks. The result is a clean professional cinematic illustration with absolutely no typography or brand markings anywhere. Keep every person and instrument exactly as shown; do not redesign them.",
+  "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.\nTOP PRIORITY REPAIR: EXACTLY ONE bandana/sunglasses character: JOHN is the RIGHTMOST man only. From left to right: Orestis denim; Sakis BALD plaid; SAVVAS is THIRD and MUST REMAIN BALD with a VERY LONG BEARD in SLEEVELESS BLACK VEST, no sunglasses or bandana; John RIGHTMOST bandana/sunglasses/leather with fuller belly. Never turn Savvas into John. Restore Image1 third man untouched, edit only fourth.",
   "input": {
     "image_size": "square",
     "num_images": 1,
-    "prompt": "Edit this original graphic-novel panel. Preserve the exact scene, composition, four characters, faces, clothes, anatomy, poses, warm lighting, ink contours, halftone and 16:9 framing. Only remove ALL lettering, logos and emblems from the entire picture. Every amplifier brand label must become a plain blank dark rectangular plate. Every jacket or denim vest patch must become plain solid dark fabric, with NO artwork, emblems, skulls or words. Every wall poster must become an abstract unlettered geometric print, NO text. Any street sign must become a plain blank panel. Keep believable fabric folds, stitching and surface lighting. No replacement letters, pseudo-writing or watermarks. The result is a clean professional cinematic illustration with absolutely no typography or brand markings anywhere. Keep every person and instrument exactly as shown; do not redesign them.",
-    "seed": 65305,
-    "output_format": "png",
-    "aspect_ratio": "16:9",
+    "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.\nTOP PRIORITY REPAIR: EXACTLY ONE bandana/sunglasses character: JOHN is the RIGHTMOST man only. From left to right: Orestis denim; Sakis BALD plaid; SAVVAS is THIRD and MUST REMAIN BALD with a VERY LONG BEARD in SLEEVELESS BLACK VEST, no sunglasses or bandana; John RIGHTMOST bandana/sunglasses/leather with fuller belly. Never turn Savvas into John. Restore Image1 third man untouched, edit only fourth.",
+    "seed": 71901,
     "image_urls": [
-      "https://v3b.fal.media/files/b/0ab68fcd/m75RM_sGwwGEe2_MC_dgI_Iw9lIsHc.png"
+      "https://v3b.fal.media/files/b/0ab68fde/kd6wUvBmnWdvINhijD9yY_xlGTOUVX.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
     ],
-    "resolution": "1K"
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
   },
-  "seed": 65305,
-  "requestId": "01a27b53-cd54-75f3-ae65-353a5f5eab02",
-  "generatedAt": "2026-12-15T20:10:33.277Z",
+  "seed": 71901,
+  "requestId": "01a283f2-a627-7883-9ed4-1c498a372d4b",
+  "generatedAt": "2026-12-17T12:21:04.384Z",
   "sourceUrls": [
-    "https://v3b.fal.media/files/b/0ab68fde/kd6wUvBmnWdvINhijD9yY_xlGTOUVX.png"
+    "https://v3b.fal.media/files/b/0ab6c85c/iuRp3e1c_SBzPY2eN8jFn_NamxNG7l.png"
   ],
   "files": [
     "intro-05-their-home-turf-v1.png"
   ],
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
-  "sourceFile": "../sources/intro/intro-05-their-home-turf-v2.png",
-  "sourceSha256": "a10ce77906f74ce966fb515af2e3b8d8c7c8eeecda4c3d32a79c81ced39f144e",
-  "sha256": "260ed4347650fc10730ceb4f7e25c8fa9701684a12105b4c8095df8afa2aa131",
+  "characterDesign": {
+    "id": "john-fuller-build-v2",
+    "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+  },
+  "sourceFile": "../sources/intro/intro-05-their-home-turf-v4.png",
+  "sourceSha256": "487d3584830f16839a29ed29e6c7a9a35f2f8e15c3ee34d1954382f3f537f663",
+  "sha256": "0342051838a9ca9a8a2dcb012e96c58d0b409a345ed1b4951808f1234dc6a5cc",
   "processing": {
     "tool": "tools/process-intro.py",
     "pillow": "12.1.1",

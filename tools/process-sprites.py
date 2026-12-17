@@ -40,8 +40,14 @@ FRAME_NAMES = (
 )
 CELL = 320
 PIVOT = (160, 300)
-SOURCE_VERSIONS = {"denim": "v3", "plaid": "v2", "beard": "v1", "bandana": "v2"}
+SOURCE_VERSIONS = {"denim": "v3", "plaid": "v2", "beard": "v1", "bandana": "v4"}
 PADDING = 12
+
+
+def needs_grid_cleanup(source_path: Path) -> bool:
+    campaign = any(source_path.name.startswith(f"{name}-atlas-") for name in CAMPAIGN_VILLAINS)
+    john_refresh = source_path.name.startswith("bandana-atlas-") and source_path.stem.rsplit("-", 1)[-1] not in ("v1", "v2")
+    return campaign or john_refresh
 
 
 def remove_matte(source: Image.Image) -> Image.Image:
@@ -127,7 +133,7 @@ def load_sheet(source_path: Path, gray: bool = False) -> Image.Image:
         ImageDraw.floodfill(rgba, (0, 0), (0, 0, 0, 0), thresh=24)
         return rgba
     pixels = source.load()
-    campaign = any(source_path.name.startswith(f"{name}-atlas-") for name in CAMPAIGN_VILLAINS)
+    campaign = needs_grid_cleanup(source_path)
     is_matte = lambda color: min(color[0], color[2]) - color[1] > 140
     vertical = []
     horizontal = []
@@ -154,7 +160,7 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
     if not frame_indices or len(frame_indices) % 4 or len(set(frame_indices)) != len(frame_indices) or not set(range(6)).issubset(frame_indices) or any(index < 0 or index >= 16 for index in frame_indices):
         raise ValueError("Selected frames must form full four-column rows including all six standing poses.")
     source = load_sheet(source_path)
-    campaign = any(source_path.name.startswith(f"{name}-atlas-") for name in CAMPAIGN_VILLAINS)
+    campaign = needs_grid_cleanup(source_path)
     working_indices = frame_indices if campaign else tuple(range(16))
     gray_sources = {}
     for index, path in (overrides or {}).items():
@@ -240,6 +246,12 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
     if not provenance.get("requestId") or provenance.get("provider") != "fal":
         raise ValueError(f"{hero}: source has no valid generation provenance")
+    design = {}
+    if hero == "bandana" and version not in ("v1", "v2"):
+        contract = json.loads((output_dir / "john-design.json").read_text(encoding="utf-8"))
+        if contract["approvedConceptUrl"] not in provenance["input"]["image_urls"]:
+            raise ValueError("John source does not reference the user-approved fuller-build concept.")
+        design = {"characterDesign": {"id": contract["designId"], "conceptSha256": contract["conceptSha256"]}}
     overrides = {12: source_dir / "denim-atlas-v2.png", 14: source_dir / "denim-atlas-v2.png"} if hero == "denim" else {}
     shared_legs = (8, 10, 11) if hero == "plaid" else ()
     atlas, metadata = process_sheet(source_path, overrides, shared_legs, VILLAIN_FRAMES if villain else tuple(range(16)))
@@ -285,6 +297,7 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
     digest = hashlib.sha256(atlas_path.read_bytes()).hexdigest()
     derived = {
         **provenance,
+        **design,
         "files": [atlas_path.name],
         "sourceFile": f"sources/{source_path.name}",
         "sourceSha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
@@ -313,6 +326,7 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
     return {
         "id": f"{hero}-sprites",
         "family": "villain" if villain else "hero",
+        **design,
         "path": f"public/assets/generated/{atlas_path.name}",
         "background_policy": "transparent",
         "corner_alpha_policy": "all-zero",

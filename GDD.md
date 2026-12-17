@@ -216,7 +216,12 @@ Version 1.2 takes inspiration from the grounded proportions and emphatic combat
 poses of classic arcade brawlers, including the user's Final Fight reference,
 without copying sprites, characters, logos, or stages. Heads are smaller relative
 to the torso and legs; Savvas has the broadest stance, Sakis a lighter silhouette,
-and John a stockier jacket. Orestis carries a double-cutaway guitar, Savvas an
+and John a fuller, rounded waist/abdomen beneath his open leather jacket.
+John's user-approved fuller-build concept is canonical across all16 gameplay/
+preview poses and every opening/victory comic panel. It is an appearance change,
+not a change to his height, hitboxes, power/speed/health or identity. Bandana,
+sunglasses, beard and V guitar remain; real band photographs are not retouched.
+Orestis carries a double-cutaway guitar, Savvas an
 angular long-neck bass, John a V-shaped guitar, and Sakis separate drumsticks.
 Hands use wrist-oriented palms, thumbs, knuckles, and instrument-specific grips.
 The elbow bends outward rather than folding across the chest unnaturally.

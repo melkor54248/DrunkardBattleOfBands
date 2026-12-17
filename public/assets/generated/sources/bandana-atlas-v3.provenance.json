@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is John's existing 4x4 animation sheet. Keep EXACTLY the same sixteen cells/poses, camera, scale, hand and instrument grip positions, baseline and right-facing orientation, but REDRAW THE TORSO AND CLOTHING FIT in EVERY pose to consistently use the full round body in Image2, including attacks, crouch, recoil and prone body. Two arms, two legs, natural hands and complete boots/instrument.\nOutput exactly1024x1024 with FOUR EQUAL COLUMNS and FOUR EQUAL ROWS,256x256 per source cell. Figures SMALL with at least28px EMPTY margin and standing height about170px, feet near local y220. Background and gaps PURE UNIFORM MAGENTA RGB255,0,255; NO grid lines, shadows, text or decorative effects.\nPose order: row1 idleA,idleB,walk passingL,walk passingR; row2 walk contactL,walk contactR,jab WINDUP,jab CONTACT; row3 cross CONTACT,kick CONTACT,heavy WINDUP instrument HIGH ABOVE HEAD,heavy CONTACT instrument driven DOWN/FORWARD; row4 knees-tucked jump,low dodge,hurt leaning BACK,full body LYING HORIZONTALLY knocked out. Keep the approved belly visibly full even while turning/bending; do not make contact and anticipation the same pose. The prone body must fit completely inside its cell without enlargement.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is John's existing 4x4 animation sheet. Keep EXACTLY the same sixteen cells/poses, camera, scale, hand and instrument grip positions, baseline and right-facing orientation, but REDRAW THE TORSO AND CLOTHING FIT in EVERY pose to consistently use the full round body in Image2, including attacks, crouch, recoil and prone body. Two arms, two legs, natural hands and complete boots/instrument.\nOutput exactly1024x1024 with FOUR EQUAL COLUMNS and FOUR EQUAL ROWS,256x256 per source cell. Figures SMALL with at least28px EMPTY margin and standing height about170px, feet near local y220. Background and gaps PURE UNIFORM MAGENTA RGB255,0,255; NO grid lines, shadows, text or decorative effects.\nPose order: row1 idleA,idleB,walk passingL,walk passingR; row2 walk contactL,walk contactR,jab WINDUP,jab CONTACT; row3 cross CONTACT,kick CONTACT,heavy WINDUP instrument HIGH ABOVE HEAD,heavy CONTACT instrument driven DOWN/FORWARD; row4 knees-tucked jump,low dodge,hurt leaning BACK,full body LYING HORIZONTALLY knocked out. Keep the approved belly visibly full even while turning/bending; do not make contact and anticipation the same pose. The prone body must fit completely inside its cell without enlargement.",
+    "seed": 71901,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6845e/CFJyNgcdFrn0lId_A9BVq_1sCmutb4.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 71901,
+  "requestId": "01a283ea-f623-70c3-93bd-b11b146b266e",
+  "generatedAt": "2026-12-17T12:12:40.345Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c82a/mDpxflaBl1RzhmklDMvzK_lHwQgaO2.png"
+  ],
+  "files": [
+    "bandana-atlas-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

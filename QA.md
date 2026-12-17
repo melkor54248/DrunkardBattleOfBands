@@ -1,14 +1,14 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.10.1.
+Date: 2026-12-17. Build: 1.10.2.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the credits redesign.
-Campaign issue1 remains open for human pacing playtesting.
+Decision: user approved committing, pushing and deploying John's appearance
+refresh. Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes103 tests under Node26.13.0; project runtime floor is Node18.
+`npm test` passes106 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -33,6 +33,58 @@ Node 18 itself was not available/tested during this run.
 | C21 | Five real guest sprites, simulation-owned contact damage, entrances/exits, buff preservation, facing/miss/dead-target guards, loading and pause | Pass locally; band feel/art review pending |
 | C22 | Four two-panel venue chapters, gate/final routing, frozen campaign state, shared navigation, mobile bounds, art failures and offline flow | Pass locally; user narrative/art review pending |
 | C23 | Expanded area/encounter roster, guards/flankers, four mini-bosses, four phased headliners, door rewards/cast loading and all-hero completion | Pass locally; target human pacing not yet certified |
+
+## Version 1.10.2 approved John appearance
+
+- The user approved john-photo-build-v2 as the fuller-build concept and asked
+  for it everywhere. Approved scope: one16-pose atlas plus14 comic edits at
+  balanced quality, hard$2.00 cap including repairs. Nineteen successful image
+  requests estimate$1.52 at the verified$0.08/image price, separate from the
+  earlier review-only concept requests. No additional generation is needed.
+- Current concept is concepts/bandana-concept-v2.png, byte-identical to the
+  approved image. Native seed/model/request ID is retained. The private user's
+  photo crop data URI was explicitly redacted to a SHA-256 reference in exported
+  concept/source receipts; raw photo pixels stay outside the project. Real band
+  photographs are not retouched.
+- Every gameplay/selection pose uses bandana-atlas-v4, with round waist/abdomen
+  in idle, run, attacks, jump, crouch, recoil and prone body. v3's heavy contact
+  remained overhead, so it was rejected in favor of a separate lowered contact.
+  New-sheet grid cleanup removes detached border flecks without repainting
+  anatomy. Shared shoulders/IK, move timing, logical size and hitboxes are intact.
+- Six intro panels use current v3 sources except their-home-turf v4.
+  Eight encore panels use v2 except edm-to-greek/final-encore v3. Early edits
+  duplicated John in place of Savvas or placed the fuller build on the wrong
+  bandmate; those candidates were rejected/repaired. All four identities and
+  the intended staging/instruments/crowds were reviewed after correction.
+  Minor generated ink/detail variation is not claimed to be pixel-identical
+  inside re-authored panels.
+- The runtime review lineup for venue concerts was regenerated. The loading-
+  preview fallback has a fuller jacket/torso/belt, rather than a global image
+  stretch or moved shoulder sockets. Name/costume/instrument remain John/
+  bandana/sunglasses/leather/V guitar. Current selection description says
+  Stocky build. Mechanics remain health130/speed235/power1.25.
+- john-design.json records one approved design hash and37 unaffected image/
+  photo hashes. All36 other hero/rival/guest PNGs and the public band photo are
+  byte-identical. The15 refreshed acceptance/provenance records reference the
+  same approved concept; old native source art remains preserved as history.
+- Three added Node regressions verify exact approved concept, no raw photo
+  data URI in public receipts, unchanged tuning/assets and design consistency
+  across all16 atlas cells/14 comic mappings. Existing actual-alpha, bounds,
+  baseline, contact-timing, memory and all-four-hero completion tests still pass.
+  Twelve Pillow processing tests pass, now including new-John grid cleanup.
+- Source-mode browser fixture viewed all14 actual comic PNGs, selected John
+  with updated description, painted walking/heavy windup/contact frames4/10/11,
+  and carried John through the normal victory comic/result flow. No gameplay
+  errors captured; fixture gate shortcuts are not a human campaign-clear claim.
+- All15 refreshed runtime images reproduced byte-for-byte from retained
+  sources. The genuine unmodified offline build selected John, rendered all16
+  accepted frames across the eight selection previews and normal combat,
+  and passed native two-finger movement/heavy attacks. John reached first-area
+  set3 with score1910 and130/130HP before a separate combo smoke check.
+  No stale fixture, stuck pointers, horizontal overflow, runtime HTTP requests
+  or browser page errors were captured on the successful offline path.
+- Publication explicitly authorized. Further likeness/feel review and real-device
+  performance remain user acceptance checks.
 
 ## Version 1.10.1 compact creator credits
 

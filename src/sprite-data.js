@@ -531,7 +531,7 @@ export const SPRITE_DATA = {
       160,
       300
     ],
-    "scale": 0.9503239740820735,
+    "scale": 0.946236559139785,
     "standingHeight": 220.0,
     "frames": [
       {
@@ -539,7 +539,7 @@ export const SPRITE_DATA = {
         "index": 0,
         "contentBox": [
           86,
-          77,
+          75,
           244,
           300
         ]
@@ -548,7 +548,7 @@ export const SPRITE_DATA = {
         "name": "idle-b",
         "index": 1,
         "contentBox": [
-          81,
+          82,
           75,
           240,
           300
@@ -558,7 +558,7 @@ export const SPRITE_DATA = {
         "name": "walk-pass-left",
         "index": 2,
         "contentBox": [
-          98,
+          97,
           80,
           259,
           300
@@ -568,9 +568,9 @@ export const SPRITE_DATA = {
         "name": "walk-pass-right",
         "index": 3,
         "contentBox": [
-          94,
+          95,
           79,
-          254,
+          255,
           300
         ]
       },
@@ -579,8 +579,8 @@ export const SPRITE_DATA = {
         "index": 4,
         "contentBox": [
           86,
-          81,
-          245,
+          80,
+          246,
           300
         ]
       },
@@ -588,9 +588,9 @@ export const SPRITE_DATA = {
         "name": "walk-contact-right",
         "index": 5,
         "contentBox": [
-          85,
+          84,
           80,
-          244,
+          245,
           300
         ]
       },
@@ -598,8 +598,8 @@ export const SPRITE_DATA = {
         "name": "jab-windup",
         "index": 6,
         "contentBox": [
-          81,
-          80,
+          82,
+          79,
           243,
           300
         ]
@@ -608,9 +608,9 @@ export const SPRITE_DATA = {
         "name": "jab-contact",
         "index": 7,
         "contentBox": [
-          74,
-          81,
-          248,
+          75,
+          79,
+          249,
           300
         ]
       },
@@ -619,7 +619,7 @@ export const SPRITE_DATA = {
         "index": 8,
         "contentBox": [
           76,
-          86,
+          83,
           246,
           300
         ]
@@ -628,8 +628,8 @@ export const SPRITE_DATA = {
         "name": "kick-contact",
         "index": 9,
         "contentBox": [
-          70,
-          86,
+          71,
+          83,
           263,
           300
         ]
@@ -638,9 +638,9 @@ export const SPRITE_DATA = {
         "name": "heavy-windup",
         "index": 10,
         "contentBox": [
-          80,
-          54,
-          236,
+          81,
+          67,
+          237,
           300
         ]
       },
@@ -648,9 +648,9 @@ export const SPRITE_DATA = {
         "name": "heavy-contact",
         "index": 11,
         "contentBox": [
-          83,
-          61,
-          216,
+          82,
+          113,
+          259,
           300
         ]
       },
@@ -660,8 +660,8 @@ export const SPRITE_DATA = {
         "contentBox": [
           89,
           117,
-          252,
-          300
+          254,
+          301
         ]
       },
       {
@@ -669,8 +669,8 @@ export const SPRITE_DATA = {
         "index": 13,
         "contentBox": [
           66,
-          59,
-          271,
+          123,
+          272,
           300
         ]
       },
@@ -679,8 +679,8 @@ export const SPRITE_DATA = {
         "index": 14,
         "contentBox": [
           80,
-          85,
-          240,
+          81,
+          242,
           300
         ]
       },
@@ -689,7 +689,7 @@ export const SPRITE_DATA = {
         "index": 15,
         "contentBox": [
           45,
-          168,
+          167,
           277,
           300
         ]

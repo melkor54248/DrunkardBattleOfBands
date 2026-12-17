@@ -73,12 +73,13 @@ class SpriteProcessingTests(unittest.TestCase):
         draw = ImageDraw.Draw(source)
         draw.line((256, 0, 256, 1023), fill=(245, 245, 245), width=1)
         draw.rectangle((230, 100, 280, 150), fill=(200, 150, 100))
-        with TemporaryDirectory() as folder:
-            path = Path(folder) / "disco-guard-atlas-v1.png"
-            source.save(path)
-            cleaned = processing.load_sheet(path)
-        self.assertEqual(cleaned.getpixel((256, 80))[3], 0)
-        self.assertEqual(cleaned.getpixel((256, 120))[3], 255)
+        for filename in ("disco-guard-atlas-v1.png", "bandana-atlas-v4.png"):
+            with self.subTest(filename=filename), TemporaryDirectory() as folder:
+                path = Path(folder) / filename
+                source.save(path)
+                cleaned = processing.load_sheet(path)
+                self.assertEqual(cleaned.getpixel((256, 80))[3], 0)
+                self.assertEqual(cleaned.getpixel((256, 120))[3], 255)
 
     def test_campaign_detached_grid_fragments_do_not_survive_outside_the_figure(self):
         tile = Image.new("RGBA", (280, 280), (0, 0, 0, 0))

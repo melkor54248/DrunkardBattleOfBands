@@ -590,346 +590,6 @@
       }
     },
     {
-      "id": "bandana-sprites",
-      "path": "public/assets/generated/bandana-sprites.png",
-      "background_policy": "transparent",
-      "corner_alpha_policy": "all-zero",
-      "provenance": "public/assets/generated/bandana-sprites.provenance.json",
-      "source_size": {
-        "width": 1280,
-        "height": 1280
-      },
-      "integration": {
-        "display_size": {
-          "width": 320,
-          "height": 320
-        },
-        "physics_role": "decorative",
-        "anchor": {
-          "x": 160,
-          "y": 300
-        },
-        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
-      },
-      "sprite": {
-        "cell": 320,
-        "columns": 4,
-        "rows": 4,
-        "pivot": [
-          160,
-          300
-        ],
-        "scale": 0.9503239740820735,
-        "standingHeight": 220.0,
-        "frames": [
-          {
-            "name": "idle-a",
-            "index": 0,
-            "contentBox": [
-              86,
-              77,
-              244,
-              300
-            ]
-          },
-          {
-            "name": "idle-b",
-            "index": 1,
-            "contentBox": [
-              81,
-              75,
-              240,
-              300
-            ]
-          },
-          {
-            "name": "walk-pass-left",
-            "index": 2,
-            "contentBox": [
-              98,
-              80,
-              259,
-              300
-            ]
-          },
-          {
-            "name": "walk-pass-right",
-            "index": 3,
-            "contentBox": [
-              94,
-              79,
-              254,
-              300
-            ]
-          },
-          {
-            "name": "walk-contact-left",
-            "index": 4,
-            "contentBox": [
-              86,
-              81,
-              245,
-              300
-            ]
-          },
-          {
-            "name": "walk-contact-right",
-            "index": 5,
-            "contentBox": [
-              85,
-              80,
-              244,
-              300
-            ]
-          },
-          {
-            "name": "jab-windup",
-            "index": 6,
-            "contentBox": [
-              81,
-              80,
-              243,
-              300
-            ]
-          },
-          {
-            "name": "jab-contact",
-            "index": 7,
-            "contentBox": [
-              74,
-              81,
-              248,
-              300
-            ]
-          },
-          {
-            "name": "cross-contact",
-            "index": 8,
-            "contentBox": [
-              76,
-              86,
-              246,
-              300
-            ]
-          },
-          {
-            "name": "kick-contact",
-            "index": 9,
-            "contentBox": [
-              70,
-              86,
-              263,
-              300
-            ]
-          },
-          {
-            "name": "heavy-windup",
-            "index": 10,
-            "contentBox": [
-              80,
-              54,
-              236,
-              300
-            ]
-          },
-          {
-            "name": "heavy-contact",
-            "index": 11,
-            "contentBox": [
-              83,
-              61,
-              216,
-              300
-            ]
-          },
-          {
-            "name": "jump",
-            "index": 12,
-            "contentBox": [
-              89,
-              117,
-              252,
-              300
-            ]
-          },
-          {
-            "name": "dodge",
-            "index": 13,
-            "contentBox": [
-              66,
-              59,
-              271,
-              300
-            ]
-          },
-          {
-            "name": "hurt",
-            "index": 14,
-            "contentBox": [
-              80,
-              85,
-              240,
-              300
-            ]
-          },
-          {
-            "name": "knockdown",
-            "index": 15,
-            "contentBox": [
-              45,
-              168,
-              277,
-              300
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "intro-silence",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-01-silence-v1.png",
-      "provenance": "public/assets/generated/intro/intro-01-silence-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "76eaf79435043821f441daa1b3fa8124855c2ba7a84207abf1eaa68dc9716659",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "intro-not-trending",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-02-not-trending-v1.png",
-      "provenance": "public/assets/generated/intro/intro-02-not-trending-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "04f22a08a2d65a4ea92d61a56d9384188b4a133bfbea92f759273c22a822990f",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
-      }
-    },
-    {
-      "id": "intro-last-straw",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-03-last-straw-v1.png",
-      "provenance": "public/assets/generated/intro/intro-03-last-straw-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "25f3ad2b5de267882190379a9672b8086e17b3cbeaf1937d16c8b19f78b9c074",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "intro-the-plan",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-04-the-plan-v1.png",
-      "provenance": "public/assets/generated/intro/intro-04-the-plan-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "4af41000f0da1ac479c8577e909ddd72b3cf36e82f626330655b05cb1132685d",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "intro-their-home-turf",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-05-their-home-turf-v1.png",
-      "provenance": "public/assets/generated/intro/intro-05-their-home-turf-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "260ed4347650fc10730ceb4f7e25c8fa9701684a12105b4c8095df8afa2aa131",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "intro-first-stage",
-      "family": "intro",
-      "path": "public/assets/generated/intro/intro-06-first-stage-v1.png",
-      "provenance": "public/assets/generated/intro/intro-06-first-stage-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "8b22da7efac3ae19fc8147fd971c0e237a5b20dbe08256fb8d37132a77b1c2c4",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
       "id": "ally-riffstorm-sprites",
       "family": "ally",
       "path": "public/assets/generated/ally-riffstorm-sprites.png",
@@ -1902,198 +1562,6 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "encore-disco-live",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-disco-live-v1.png",
-      "provenance": "public/assets/generated/encores/encore-disco-live-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "3e5d7a2cf5998896c500cd868b1cd03bca3f71bbece5b17528dbbd2386b96622",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-disco-to-synth",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-disco-to-synth-v1.png",
-      "provenance": "public/assets/generated/encores/encore-disco-to-synth-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "78efdab9e753b270edb9a1906ea611886faf942fcb1475501605d77e629eff38",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-synth-live",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-synth-live-v1.png",
-      "provenance": "public/assets/generated/encores/encore-synth-live-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "c89c539e870fcf02284d18e2b0ec13734862486bfacc1032562afcbfcbd20c46",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-synth-to-edm",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-synth-to-edm-v1.png",
-      "provenance": "public/assets/generated/encores/encore-synth-to-edm-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "c78cb5dbdfc8ac765a405f433cb1ea0b223818aa246b1cfb4c5b8c781665eff3",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-edm-live",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-edm-live-v1.png",
-      "provenance": "public/assets/generated/encores/encore-edm-live-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "452562e8ce988d1e5480a33dfec24d9df35c0ffc69999e254b8adba6dde15872",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-edm-to-greek",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-edm-to-greek-v1.png",
-      "provenance": "public/assets/generated/encores/encore-edm-to-greek-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "9ff320e0923eb692c2d1904d7631d98606c22bd6aaccdebb08b869d0a24dd7a5",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-greek-live",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-greek-live-v1.png",
-      "provenance": "public/assets/generated/encores/encore-greek-live-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "5370ddcbb1e6b3dca6e025538595faf6a3297bedf725446ecfa336a7c80c9ce6",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
-      }
-    },
-    {
-      "id": "encore-final-encore",
-      "family": "encore",
-      "path": "public/assets/generated/encores/encore-final-encore-v1.png",
-      "provenance": "public/assets/generated/encores/encore-final-encore-v1.provenance.json",
-      "background_policy": "full-bleed",
-      "source_size": {
-        "width": 1024,
-        "height": 572
-      },
-      "sha256": "093a81ef69372f7fc6602cf0f48365def5ee0b7a7cee63c8c757e544dc01975e",
-      "integration": {
-        "display_size": {
-          "width": 1280,
-          "height": 720
-        },
-        "physics_role": "decorative",
-        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
-      },
-      "review": {
-        "status": "accepted",
-        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
       }
     },
     {
@@ -6826,6 +6294,599 @@
             "sourceIndex": 15
           }
         ]
+      }
+    },
+    {
+      "id": "bandana-sprites",
+      "family": "hero",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/bandana-sprites.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/bandana-sprites.provenance.json",
+      "source_size": {
+        "width": 1280,
+        "height": 1280
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 320
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 300
+        },
+        "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement."
+      },
+      "sprite": {
+        "cell": 320,
+        "columns": 4,
+        "rows": 4,
+        "pivot": [
+          160,
+          300
+        ],
+        "scale": 0.946236559139785,
+        "standingHeight": 220.0,
+        "frames": [
+          {
+            "name": "idle-a",
+            "index": 0,
+            "contentBox": [
+              86,
+              75,
+              244,
+              300
+            ]
+          },
+          {
+            "name": "idle-b",
+            "index": 1,
+            "contentBox": [
+              82,
+              75,
+              240,
+              300
+            ]
+          },
+          {
+            "name": "walk-pass-left",
+            "index": 2,
+            "contentBox": [
+              97,
+              80,
+              259,
+              300
+            ]
+          },
+          {
+            "name": "walk-pass-right",
+            "index": 3,
+            "contentBox": [
+              95,
+              79,
+              255,
+              300
+            ]
+          },
+          {
+            "name": "walk-contact-left",
+            "index": 4,
+            "contentBox": [
+              86,
+              80,
+              246,
+              300
+            ]
+          },
+          {
+            "name": "walk-contact-right",
+            "index": 5,
+            "contentBox": [
+              84,
+              80,
+              245,
+              300
+            ]
+          },
+          {
+            "name": "jab-windup",
+            "index": 6,
+            "contentBox": [
+              82,
+              79,
+              243,
+              300
+            ]
+          },
+          {
+            "name": "jab-contact",
+            "index": 7,
+            "contentBox": [
+              75,
+              79,
+              249,
+              300
+            ]
+          },
+          {
+            "name": "cross-contact",
+            "index": 8,
+            "contentBox": [
+              76,
+              83,
+              246,
+              300
+            ]
+          },
+          {
+            "name": "kick-contact",
+            "index": 9,
+            "contentBox": [
+              71,
+              83,
+              263,
+              300
+            ]
+          },
+          {
+            "name": "heavy-windup",
+            "index": 10,
+            "contentBox": [
+              81,
+              67,
+              237,
+              300
+            ]
+          },
+          {
+            "name": "heavy-contact",
+            "index": 11,
+            "contentBox": [
+              82,
+              113,
+              259,
+              300
+            ]
+          },
+          {
+            "name": "jump",
+            "index": 12,
+            "contentBox": [
+              89,
+              117,
+              254,
+              301
+            ]
+          },
+          {
+            "name": "dodge",
+            "index": 13,
+            "contentBox": [
+              66,
+              123,
+              272,
+              300
+            ]
+          },
+          {
+            "name": "hurt",
+            "index": 14,
+            "contentBox": [
+              80,
+              81,
+              242,
+              300
+            ]
+          },
+          {
+            "name": "knockdown",
+            "index": 15,
+            "contentBox": [
+              45,
+              167,
+              277,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "intro-silence",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-01-silence-v1.png",
+      "provenance": "public/assets/generated/intro/intro-01-silence-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "a9c6c6e5d2e0b0a035455bdfca93aae3dabb2a0a5608d8d38148871c46cb4ee0",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "intro-not-trending",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-02-not-trending-v1.png",
+      "provenance": "public/assets/generated/intro/intro-02-not-trending-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "3ab4166e01779c07aed30f221479ae8e9cfde55d859acd01c4271779e48802ce",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged. Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
+      }
+    },
+    {
+      "id": "intro-last-straw",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-03-last-straw-v1.png",
+      "provenance": "public/assets/generated/intro/intro-03-last-straw-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "8522d21479e992caa63ea9c33ebd683685a36b4d7aa55d582a0c0ef4d44b06dc",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "intro-the-plan",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-04-the-plan-v1.png",
+      "provenance": "public/assets/generated/intro/intro-04-the-plan-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "8a8da4a39cc765a9a22da27dc8eaaf6b6198f5fbd121323bc39118e9170b6f27",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "intro-their-home-turf",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-05-their-home-turf-v1.png",
+      "provenance": "public/assets/generated/intro/intro-05-their-home-turf-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "0342051838a9ca9a8a2dcb012e96c58d0b409a345ed1b4951808f1234dc6a5cc",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "intro-first-stage",
+      "family": "intro",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/intro/intro-06-first-stage-v1.png",
+      "provenance": "public/assets/generated/intro/intro-06-first-stage-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "91568fbc5062f8e6d88735080a632bdf5154ef4e2debc4f1b04872831a8d7b73",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-disco-live",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-disco-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-disco-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "9c5f99a7a508d7873aa5236e90b1d775740d15883dd6c730f97953e05fb007e2",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-disco-to-synth",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-disco-to-synth-v1.png",
+      "provenance": "public/assets/generated/encores/encore-disco-to-synth-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "38017dd54a418b28d5b2826d1d55bae65e537d9a2f41862f6e0fdc0fc00f17f5",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-synth-live",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-synth-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-synth-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "62db7136eaebb8f1980c09193c5cc75a2274456c266b1de9ace11213c89b286e",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-synth-to-edm",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-synth-to-edm-v1.png",
+      "provenance": "public/assets/generated/encores/encore-synth-to-edm-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "d1c0051cbc5a1d88eb8077bfa66dea7839ccb249812797ae1fefe03d674e0596",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-edm-live",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-edm-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-edm-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "dbc143de868875f000714ddf8798f9a1e5cde8a18215cbf2a15260f7267cb37f",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-edm-to-greek",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-edm-to-greek-v1.png",
+      "provenance": "public/assets/generated/encores/encore-edm-to-greek-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "f777a3a2430f2f5114ded9262c85343af91559186dd8beec9580757c5f982558",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-greek-live",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-greek-live-v1.png",
+      "provenance": "public/assets/generated/encores/encore-greek-live-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "a48a4ef6ed05367639b86ed0b8238d47a1adc18313cae598482c9c1c25b38926",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
+      }
+    },
+    {
+      "id": "encore-final-encore",
+      "family": "encore",
+      "characterDesign": {
+        "id": "john-fuller-build-v2",
+        "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+      },
+      "path": "public/assets/generated/encores/encore-final-encore-v1.png",
+      "provenance": "public/assets/generated/encores/encore-final-encore-v1.provenance.json",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 1024,
+        "height": 572
+      },
+      "sha256": "bccc26c5708d698c00766e3fedb400c1bf989e5759efdf1a8796457a2aebaf10",
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Comic-only; contain the entire picture in its viewport. No hitboxes, cropping, baked dialogue or runtime provider calls."
+      },
+      "review": {
+        "status": "accepted",
+        "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
       }
     }
   ]

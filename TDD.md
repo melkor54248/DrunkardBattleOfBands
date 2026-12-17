@@ -74,12 +74,37 @@ This optional presentation failure must not disable HIT THE STAGE.
 `tools/process-intro.py` preserves original/repaired provider PNGs and receipts,
 downsizes accepted art to width 1024 with Lanczos (aspect preserved, no crop),
 and records source/derived SHA-256, processing and review in the existing raster
-manifest. Four source panels use v2 cleanup; office/entrance use v1. Runtime
+manifest. John's refreshed appearance uses six current intro sources and eight
+current encore sources, with exact versions selected in the processor. Earlier
+sources remain in history rather than being overwritten. Runtime
 PNGs are 1024x572 because the provider's 1K landscape is 1376x768, slightly wider
 than exact 16:9. Use contain, not stretch. Six panels have separate limits of
 12 MiB encoded / 32 MiB decoded RGBA; character atlas limits remain unchanged.
 The build inlines accepted images from both families, compiles the assembled
 module namespace and embeds no source/provenance/credential requests.
+
+### John's approved appearance
+
+`public/assets/generated/john-design.json` owns the approved concept hash,
+design ID and unchanged mechanical values; the published concept is
+`concepts/bandana-concept-v2.png`. Its native request/seed/model record remains
+available, but the private user-photo data URI is explicitly redacted to a
+SHA-256 reference before any receipt enters the project. Original real photos
+and other actors' sprite bytes remain unchanged and have preservation hashes.
+
+The current John source sheet and all14 comic sources must reference the same
+approved concept URL/hash. Character-design metadata is attached to derived
+provenance and raster acceptance records, independently of sprite layout or
+collision data. Runtime asset URLs stay stable, so gameplay, hero previews,
+comic viewer and the offline embed all receive the new pixels without alternate
+character IDs or hidden scaling hacks. The procedural loading-preview fallback
+has a fuller torso/jacket/belt only; fixed shoulder sockets/IK and leg/head scale
+are not moved to simulate a wider body.
+
+The art refresh has its own user-approved $2.00 cap; it is not permission for
+unlimited retries or automatic publication. A design-reference test plus actual
+PNG alpha/bounds/baseline/source-hash tests guard accepted output. All other
+36 character atlases and the public band photograph must remain byte-identical.
 
 ### Venue concert/travel chapters
 

@@ -1,0 +1,43 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "DRAW A FRESH full-body original arcade comic character concept of JOHN using Image1 as the PRIMARY BODY AND PERSON REFERENCE. Do NOT make a conservative near-copy of Image2.\nImage1 is a cropped authorized photograph of the correct man: a bandana-and-sunglasses metal guitarist in a black leather jacket. Image2 is his older game illustration and is supplied ONLY for drawing style, recognizable outfit and V-shaped guitar design. Image2's LEAN BODY SHAPE IS WRONG and must NOT be copied.\nJohn should be NOTICEABLY CHUBBY / HEAVIER-SET, with a round, full stomach, a broad soft waist roughly as wide as his chest, fuller hips and upper thighs, and a relaxed substantial build. There is NO athletic inverted-V torso taper and NO narrow pinched waist. In three-quarter side view his belly projects forward in a clear convex curve from lower ribs to belt. His fully covering plain black T-shirt hangs over his rounded abdomen; the open leather jacket splays naturally around that broader waist. No bare belly, no exaggerated caricature, no extreme obesity. He is a believable middle-aged heavier-set metal guitarist, not a muscular bodybuilder.\nMake the body difference immediately obvious at thumbnail size compared with Image2. DO NOT merely widen the shoulders, increase muscle bulk or stretch the entire picture. Keep normal adult height, natural adult head size and leg lengths. Slightly fuller cheeks/neck may follow Image1, while retaining his bandana, dark sunglasses, short beard and dark hair.\nKeep the black leather biker jacket, plain dark T-shirt, black jeans, dark lace-up boots, strapped dark angular V guitar and original inked arcade/graphic-novel style with warm rim lighting. A comfortable grounded right-facing three-quarter stance is fine; it need not duplicate Image2's exact pose. Hold the guitar slightly higher and to his left so the rounded lower torso and jacket fit remain VISIBLE, with plausible fretting/strumming grips, normal five-finger hands and continuous shoulder-elbow-wrist anatomy.\nOne full-body man only, entire boots/hair/guitar visible inside square1024x1024 canvas with generous margin. Simple opaque charcoal studio background and soft floor shadow. No text, captions, logos, band patches, brand lettering, watermark or UI. This is a physique concept for user review, NOT a sprite atlas. Prioritize Image1's naturally round torso over Image2's slim silhouette.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "DRAW A FRESH full-body original arcade comic character concept of JOHN using Image1 as the PRIMARY BODY AND PERSON REFERENCE. Do NOT make a conservative near-copy of Image2.\nImage1 is a cropped authorized photograph of the correct man: a bandana-and-sunglasses metal guitarist in a black leather jacket. Image2 is his older game illustration and is supplied ONLY for drawing style, recognizable outfit and V-shaped guitar design. Image2's LEAN BODY SHAPE IS WRONG and must NOT be copied.\nJohn should be NOTICEABLY CHUBBY / HEAVIER-SET, with a round, full stomach, a broad soft waist roughly as wide as his chest, fuller hips and upper thighs, and a relaxed substantial build. There is NO athletic inverted-V torso taper and NO narrow pinched waist. In three-quarter side view his belly projects forward in a clear convex curve from lower ribs to belt. His fully covering plain black T-shirt hangs over his rounded abdomen; the open leather jacket splays naturally around that broader waist. No bare belly, no exaggerated caricature, no extreme obesity. He is a believable middle-aged heavier-set metal guitarist, not a muscular bodybuilder.\nMake the body difference immediately obvious at thumbnail size compared with Image2. DO NOT merely widen the shoulders, increase muscle bulk or stretch the entire picture. Keep normal adult height, natural adult head size and leg lengths. Slightly fuller cheeks/neck may follow Image1, while retaining his bandana, dark sunglasses, short beard and dark hair.\nKeep the black leather biker jacket, plain dark T-shirt, black jeans, dark lace-up boots, strapped dark angular V guitar and original inked arcade/graphic-novel style with warm rim lighting. A comfortable grounded right-facing three-quarter stance is fine; it need not duplicate Image2's exact pose. Hold the guitar slightly higher and to his left so the rounded lower torso and jacket fit remain VISIBLE, with plausible fretting/strumming grips, normal five-finger hands and continuous shoulder-elbow-wrist anatomy.\nOne full-body man only, entire boots/hair/guitar visible inside square1024x1024 canvas with generous margin. Simple opaque charcoal studio background and soft floor shadow. No text, captions, logos, band patches, brand lettering, watermark or UI. This is a physique concept for user review, NOT a sprite atlas. Prioritize Image1's naturally round torso over Image2's slim silhouette.",
+    "seed": 70803,
+    "image_urls": [
+      "[private user-authorized photo reference; sha256:78054fa309c9417c1c43b571a867dc4a6cf4da13b7b75712209aa1ae13db9ab3]",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/7a9487be92ff9281896a14a9f7c7f481a92c2489/public/assets/generated/concepts/bandana-concept-v1.png"
+    ],
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 70803,
+  "requestId": "01a283e5-94d4-7f40-a7bc-8b7492eef7e9",
+  "generatedAt": "2026-12-17T12:06:44.999Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+  ],
+  "files": [
+    "bandana-concept-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "redactedReferences": [
+    {
+      "field": "input.image_urls[0]",
+      "sha256": "78054fa309c9417c1c43b571a867dc4a6cf4da13b7b75712209aa1ae13db9ab3",
+      "reason": "User reference photograph is private; raw photo bytes are not exported with game provenance."
+    }
+  ],
+  "sourceFile": "../sources/john-photo-build-v2.png",
+  "sourceSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b",
+  "sha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b",
+  "transformations": [
+    "Rename unchanged user-approved concept to the canonical John design; retain native job/seed/request ID. Private reference-photo bytes are redacted explicitly."
+  ]
+}

@@ -3,35 +3,37 @@
   "model": "fal-ai/nano-banana-2/edit",
   "quality": "balanced",
   "type": "image",
-  "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Low-angle heroic view from inside a lavish disco club toward its open entrance. The four metal bandmates enter together carrying their own instruments: Orestis denim vest with red electric guitar at center left, bald Sakis plaid shirt with two drumsticks, bald long-bearded Savvas leather vest with angular bass, John bandana sunglasses leather jacket with V guitar. Gold mirrorball overhead, warm amber spotlights, adult disco fans in flared outfits turn to look with curious surprise, not fear. Four heroes grounded and defiant, natural hands attached to shoulders, entire heads visible. The beginning of a musical challenge to win the crowd, not violence against the audience. No posters, logos or text.",
+  "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
   "input": {
     "image_size": "square",
     "num_images": 1,
-    "prompt": "Create one original premium-looking GRAPHIC NOVEL cinematic illustration, full-bleed 16:9 landscape.\r\nUse the FOUR supplied character illustrations for character identity and costume continuity.\r\nReference order: Orestis = short dark hair/beard, denim vest, guitar; Sakis = bald clean-shaven or short stubble, plaid shirt, drummer; Savvas = bald with very long dark beard, black leather vest, bassist; John = bandana, sunglasses, leather jacket, angular V guitar.\r\nThese are EXACTLY FOUR different adult friends, never duplicate or merge them. Keep adult grounded anatomy, consistent faces, connected shoulder-elbow-wrist chains and plausible hands.\r\nDetailed confident black ink contours, crosshatching, halftone print texture, cinematic dramatic lighting, painterly distressed paper finish, restrained charcoal and warm amber with crimson accents, strong readable silhouettes. Mature music-comic aesthetic matching the supplied arcade artwork. No copied comic characters, real celebrity managers or licensed logos.\r\nNo readable text whatsoever, no speech bubbles, no captions, no sound effect lettering, no typography, no watermark, no frame or panel dividers. All story text will be added in-game. Fill the image with an intentional composition; keep all important faces in the central 80 percent and no face cut by image edges.\nSCENE: Low-angle heroic view from inside a lavish disco club toward its open entrance. The four metal bandmates enter together carrying their own instruments: Orestis denim vest with red electric guitar at center left, bald Sakis plaid shirt with two drumsticks, bald long-bearded Savvas leather vest with angular bass, John bandana sunglasses leather jacket with V guitar. Gold mirrorball overhead, warm amber spotlights, adult disco fans in flared outfits turn to look with curious surprise, not fear. Four heroes grounded and defiant, natural hands attached to shoulders, entire heads visible. The beginning of a musical challenge to win the crowd, not violence against the audience. No posters, logos or text.",
-    "seed": 65206,
-    "output_format": "png",
+    "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
+    "seed": 71907,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab68fcf/AoTnCtkjEKi2JKZsMAxrr_cRL5mQ0x.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
     "aspect_ratio": "16:9",
     "resolution": "1K",
-    "image_urls": [
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/orestis-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/plaid-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/beard-concept-v1.png",
-      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a3867dd7e1824a7c1b2a252831f14347bdd52732/public/assets/generated/concepts/bandana-concept-v1.png"
-    ]
+    "output_format": "png"
   },
-  "seed": 65206,
-  "requestId": "01a27b51-9e32-70d3-b7bc-057f3c67be74",
-  "generatedAt": "2026-12-15T20:08:12.698Z",
+  "seed": 71907,
+  "requestId": "01a283ec-a434-7323-9d62-56bb3bf01ba0",
+  "generatedAt": "2026-12-17T12:14:30.576Z",
   "sourceUrls": [
-    "https://v3b.fal.media/files/b/0ab68fcf/AoTnCtkjEKi2JKZsMAxrr_cRL5mQ0x.png"
+    "https://v3b.fal.media/files/b/0ab6c835/4NkDp1kgTKYxf2tqcJYA__jZ2pj39L.png"
   ],
   "files": [
     "intro-06-first-stage-v1.png"
   ],
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
-  "sourceFile": "../sources/intro/intro-06-first-stage-v1.png",
-  "sourceSha256": "96886ee891ad83bb40371aa90e0b66969fe65223bc63e212e5037be87652cc08",
-  "sha256": "8b22da7efac3ae19fc8147fd971c0e237a5b20dbe08256fb8d37132a77b1c2c4",
+  "characterDesign": {
+    "id": "john-fuller-build-v2",
+    "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+  },
+  "sourceFile": "../sources/intro/intro-06-first-stage-v3.png",
+  "sourceSha256": "fc58a1c454e41e84cf76c9b578227629ac091242092db2117149744708eae6ff",
+  "sha256": "91568fbc5062f8e6d88735080a632bdf5154ef4e2debc4f1b04872831a8d7b73",
   "processing": {
     "tool": "tools/process-intro.py",
     "pillow": "12.1.1",

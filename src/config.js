@@ -13,7 +13,7 @@ export const HEROES = [
   { id: 'beard', name: 'SAVVAS', nickname: 'THE LOW END', role: 'BASS / TANK', look: 'Bald head. Epic beard. Earth-shaking bass.',
     maxHp: 180, speed: 215, power: 1.08, special: 'SUBSONIC DOOM', color: 'success', instrument: 'bass', hair: 'beard',
     stats: [4, 2, 5], tagline: 'Built like a speaker stack. Hit like one falling over.' },
-  { id: 'bandana', name: 'JOHN', nickname: 'THE OUTLAW', role: 'GUITAR / POWER', look: 'Bandana. Shades. Leather. Maximum volume.',
+  { id: 'bandana', name: 'JOHN', nickname: 'THE OUTLAW', role: 'GUITAR / POWER', look: 'Bandana. Shades. Stocky build. Maximum volume.',
     maxHp: 130, speed: 235, power: 1.25, special: 'WALL OF DEATH', color: 'link', instrument: 'guitar', hair: 'bandana',
     stats: [5, 3, 2], tagline: 'Every swing is a headline act. Make it count.' },
 ];

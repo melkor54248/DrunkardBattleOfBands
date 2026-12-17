@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "designId": "john-fuller-build-v2",
+  "heroId": "bandana",
+  "concept": "public/assets/generated/concepts/bandana-concept-v2.png",
+  "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b",
+  "approvedConceptUrl": "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png",
+  "approval": "User approved this concept and requested application across gameplay, previews and all fourteen comic panels.",
+  "photoPolicy": "Real band photographs remain unchanged; attached live photograph is not published or embedded in provenance.",
+  "mechanics": {
+    "maxHp": 130,
+    "speed": 235,
+    "power": 1.25
+  },
+  "preservedAssets": [
+    {
+      "path": "public/assets/generated/denim-sprites.png",
+      "sha256": "620382e710b669fd9556be9c32104d6298d314b23401fb93553a866e3a8b7769"
+    },
+    {
+      "path": "public/assets/generated/plaid-sprites.png",
+      "sha256": "54824425ad3022319013e8a0f382c695b4b6f9d3212f4042dd570879d2a45900"
+    },
+    {
+      "path": "public/assets/generated/beard-sprites.png",
+      "sha256": "ccbaaaa63074600e9f29259e7bbb0aeee955559a621cd32d546896b8d9703424"
+    },
+    {
+      "path": "public/assets/generated/ally-riffstorm-sprites.png",
+      "sha256": "5395e4071f5f85e68dad37bd361e534481973a88467520fad313e9d360735d7c"
+    },
+    {
+      "path": "public/assets/generated/ally-bastion-sprites.png",
+      "sha256": "a25bb5cbfc55d42aa3a2d82cdfa6affd1a16d9d5d42dcd66f86274b14d30d176"
+    },
+    {
+      "path": "public/assets/generated/ally-revenants-sprites.png",
+      "sha256": "c38fd0bbab2ab63734a7842e9f21662fd42b9569d2dc40ac7b2c7f92b696d662"
+    },
+    {
+      "path": "public/assets/generated/ally-redline-sprites.png",
+      "sha256": "ae2c8b78063224e0fd7f12a8554299a355bcf1b2ec69f293c47b658dfa77e59d"
+    },
+    {
+      "path": "public/assets/generated/ally-requiem-sprites.png",
+      "sha256": "aa135718ce391faad7b4bf4fff14c3e964ef06b3450f3a9a480120873cbc4c7f"
+    },
+    {
+      "path": "public/assets/generated/disco-sprites.png",
+      "sha256": "978718e0c3aab3e7b8bc75d21d6cccc549e1ccb3d06e2de999622e2cd06dbcb8"
+    },
+    {
+      "path": "public/assets/generated/synth-sprites.png",
+      "sha256": "f2132923f6085f20cdc678a4fc7a41257bc10d7207d6ca7e6c2d01ef211017c1"
+    },
+    {
+      "path": "public/assets/generated/edm-sprites.png",
+      "sha256": "8b560571531d90ccf47dd3296d1bf985437b556aefcb6d58a1e0ad2be8ee0263"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-sprites.png",
+      "sha256": "7513f06387647ea27cb383d9ec2352b3af2e5f8d46214ef8850283111994eed6"
+    },
+    {
+      "path": "public/assets/generated/velvet-king-sprites.png",
+      "sha256": "6a761861ea3767778773b4affea0e2450d25728a32c5e6f7caa2aa347e997c63"
+    },
+    {
+      "path": "public/assets/generated/disco-rusher-sprites.png",
+      "sha256": "a335d3f48b1bbff57b3f90f8595b3e72d68149e6ec1a75bb5777802f67d4503e"
+    },
+    {
+      "path": "public/assets/generated/disco-bruiser-sprites.png",
+      "sha256": "9dd9f411830911f02140a948e9cb9831967902ffed0e99985c26726a2f4e211c"
+    },
+    {
+      "path": "public/assets/generated/synth-rusher-sprites.png",
+      "sha256": "af8dc9b3db162a05a48f4ba28874619e55043f4d5affc11f9551800ea0516650"
+    },
+    {
+      "path": "public/assets/generated/synth-bruiser-sprites.png",
+      "sha256": "d895e9572a4338f87f479b4513dfc75a32e5e7ff513e7692d9bb3b77dbce3158"
+    },
+    {
+      "path": "public/assets/generated/edm-rusher-sprites.png",
+      "sha256": "819198e043dd82285b62c60ee957c55782611b2c0104aa4f3e37498150aea54d"
+    },
+    {
+      "path": "public/assets/generated/edm-bruiser-sprites.png",
+      "sha256": "5c40f609d9f27c8a93dd21f0083313e569e39c6c355849bd2b47ee999a6c4c72"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-rusher-sprites.png",
+      "sha256": "202994b96d8962138c087d8469ba69e0813c402ba616ae3509071e878620b1b6"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-bruiser-sprites.png",
+      "sha256": "03e9c085c0cbc8f6ad6511f8e80484a4e3840a44643ff60070e5fb4f99b98139"
+    },
+    {
+      "path": "public/assets/generated/disco-guard-sprites.png",
+      "sha256": "a381ac65e423f3d1e4f284ee0b3b594ba0486447514461d711c347cb40d09035"
+    },
+    {
+      "path": "public/assets/generated/disco-flanker-sprites.png",
+      "sha256": "b882a60f44cfa6e3c7d6ab1e6f5f9efa91dca23f2ff6aa8e2415126d26dae2b9"
+    },
+    {
+      "path": "public/assets/generated/disco-miniboss-sprites.png",
+      "sha256": "d5040342744f08b84a4cec9d7824f1b8abc7578969432bcc4a34807edb2eb302"
+    },
+    {
+      "path": "public/assets/generated/disco-boss-sprites.png",
+      "sha256": "eee8fb1612ef1da9219fef5b173c7d1c7cef99ba4d7caeafb1c412e573f47f9e"
+    },
+    {
+      "path": "public/assets/generated/synth-guard-sprites.png",
+      "sha256": "d6980e98087fe2d96748d0559dcc3a5a0f0d3fad26db3a3631ed3a0f719a7038"
+    },
+    {
+      "path": "public/assets/generated/synth-flanker-sprites.png",
+      "sha256": "d62e872a72f875b40c35d7309f7f8e427efa87a6fb019db8fa55a62f8b2a9fa5"
+    },
+    {
+      "path": "public/assets/generated/synth-miniboss-sprites.png",
+      "sha256": "3bd2bbf43bb827158a5d16862462b0ebd15ffb407a1e88c87e87c3f3a4100dd9"
+    },
+    {
+      "path": "public/assets/generated/synth-boss-sprites.png",
+      "sha256": "b37fdad210397199a6e24d1e43c7bf5c70fa4bae4537ef12a40df8aafe27c408"
+    },
+    {
+      "path": "public/assets/generated/edm-guard-sprites.png",
+      "sha256": "68be18cead45c9632b69c5b8a0356877f5ed8d37bd7dd658a244e645a8dd568d"
+    },
+    {
+      "path": "public/assets/generated/edm-flanker-sprites.png",
+      "sha256": "e27a1b9158a76fa46772044e2ee357494346a5bf3e6485c7a73eac8c49adfe11"
+    },
+    {
+      "path": "public/assets/generated/edm-miniboss-sprites.png",
+      "sha256": "185d04236eae0583211aeb54d3be0a2801183787ad2d5e1da113550f7265e4f0"
+    },
+    {
+      "path": "public/assets/generated/edm-boss-sprites.png",
+      "sha256": "f80a82e64ea2fbd3031c9ba74d14e805ba73fc893a7b7b7ef0fcb1cd4cc7a8ba"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-guard-sprites.png",
+      "sha256": "a0d908d2f52f368f82b3f176d019343067844551b472e2cc04d5419a64102f2c"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-flanker-sprites.png",
+      "sha256": "b0236f4d22ac232fa1deb08f1bb71105bf6a4560f87ec8ef6465556363141d04"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-miniboss-sprites.png",
+      "sha256": "020724380fe748957a65119e7a3d62d4221ce7a74ed3068f94ea39ed1c6af6ff"
+    },
+    {
+      "path": "public/assets/drunkard-band.jpg",
+      "sha256": "318f1536d6529f5dbcafb81f8e0cd0c78524c25ded36bef05979e8e19a5b5229"
+    }
+  ]
+}

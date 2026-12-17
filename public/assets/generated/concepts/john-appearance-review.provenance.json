@@ -1,0 +1,75 @@
+{
+  "kind": "local-character-consistency-contact-sheet",
+  "design": "john-fuller-build-v2",
+  "sources": [
+    {
+      "file": "bandana-concept-v2.png",
+      "sha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+    },
+    {
+      "file": "../bandana-sprites.png",
+      "sha256": "de1d22a3b3fee52fb4dc21ccf2ef9b32a8dfb12fbf81032d3948a0885ef368a9"
+    },
+    {
+      "file": "../intro/intro-01-silence-v1.png",
+      "sha256": "a9c6c6e5d2e0b0a035455bdfca93aae3dabb2a0a5608d8d38148871c46cb4ee0"
+    },
+    {
+      "file": "../intro/intro-02-not-trending-v1.png",
+      "sha256": "3ab4166e01779c07aed30f221479ae8e9cfde55d859acd01c4271779e48802ce"
+    },
+    {
+      "file": "../intro/intro-03-last-straw-v1.png",
+      "sha256": "8522d21479e992caa63ea9c33ebd683685a36b4d7aa55d582a0c0ef4d44b06dc"
+    },
+    {
+      "file": "../intro/intro-04-the-plan-v1.png",
+      "sha256": "8a8da4a39cc765a9a22da27dc8eaaf6b6198f5fbd121323bc39118e9170b6f27"
+    },
+    {
+      "file": "../intro/intro-05-their-home-turf-v1.png",
+      "sha256": "0342051838a9ca9a8a2dcb012e96c58d0b409a345ed1b4951808f1234dc6a5cc"
+    },
+    {
+      "file": "../intro/intro-06-first-stage-v1.png",
+      "sha256": "91568fbc5062f8e6d88735080a632bdf5154ef4e2debc4f1b04872831a8d7b73"
+    },
+    {
+      "file": "../encores/encore-disco-live-v1.png",
+      "sha256": "9c5f99a7a508d7873aa5236e90b1d775740d15883dd6c730f97953e05fb007e2"
+    },
+    {
+      "file": "../encores/encore-disco-to-synth-v1.png",
+      "sha256": "38017dd54a418b28d5b2826d1d55bae65e537d9a2f41862f6e0fdc0fc00f17f5"
+    },
+    {
+      "file": "../encores/encore-synth-live-v1.png",
+      "sha256": "62db7136eaebb8f1980c09193c5cc75a2274456c266b1de9ace11213c89b286e"
+    },
+    {
+      "file": "../encores/encore-synth-to-edm-v1.png",
+      "sha256": "d1c0051cbc5a1d88eb8077bfa66dea7839ccb249812797ae1fefe03d674e0596"
+    },
+    {
+      "file": "../encores/encore-edm-live-v1.png",
+      "sha256": "dbc143de868875f000714ddf8798f9a1e5cde8a18215cbf2a15260f7267cb37f"
+    },
+    {
+      "file": "../encores/encore-edm-to-greek-v1.png",
+      "sha256": "f777a3a2430f2f5114ded9262c85343af91559186dd8beec9580757c5f982558"
+    },
+    {
+      "file": "../encores/encore-greek-live-v1.png",
+      "sha256": "a48a4ef6ed05367639b86ed0b8238d47a1adc18313cae598482c9c1c25b38926"
+    },
+    {
+      "file": "../encores/encore-final-encore-v1.png",
+      "sha256": "bccc26c5708d698c00766e3fedb400c1bf989e5759efdf1a8796457a2aebaf10"
+    }
+  ],
+  "transformations": [
+    "Resize full approved concept, exact accepted atlas cell crops and full comic frames for review only; no source art altered."
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

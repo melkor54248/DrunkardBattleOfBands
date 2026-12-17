@@ -384,10 +384,11 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
       !hero && actor.genre === 'DISCO' ? blend(c.paper, c.warning, 23) :
         !hero && actor.genre === 'GREEK POP' ? c.paper : c.leather;
   const [backX, backY] = backArm.shoulder, [frontX, frontY] = arms.front.shoulder;
+  const fullerJohn = hero && actor.id === 'bandana';
   ctx.beginPath(); ctx.moveTo(-13, -178); ctx.lineTo(backX - 4, backY - 5);
-  ctx.bezierCurveTo(backX - 7, backY + 11, -29, -137, -24, -125);
-  ctx.lineTo(-23, -95); ctx.quadraticCurveTo(0, -88, 25, -96);
-  ctx.lineTo(23, -125); ctx.bezierCurveTo(32, -142, frontX + 8, frontY + 5, frontX + 3, frontY - 6);
+  ctx.bezierCurveTo(backX - 7, backY + 11, fullerJohn ? -39 : -29, -137, fullerJohn ? -36 : -24, -125);
+  ctx.lineTo(fullerJohn ? -32 : -23, -95); ctx.quadraticCurveTo(0, -88, fullerJohn ? 34 : 25, -96);
+  ctx.lineTo(fullerJohn ? 38 : 23, -125); ctx.bezierCurveTo(fullerJohn ? 43 : 32, -142, frontX + 8, frontY + 5, frontX + 3, frontY - 6);
   ctx.lineTo(12, -178); ctx.closePath();
   ctx.fillStyle = material(ctx, -33, -174, 66, 83, jacket, blend(jacket, c.ink, 40));
   ctx.fill(); ctx.strokeStyle = c.ink; ctx.lineWidth = 2.5; ctx.stroke();
@@ -401,7 +402,13 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
     for (let y = -159; y < -93; y += 12) ellipse(ctx, 5, y, 1.3, 1.3, c.paper);
     polygon(ctx, [[-24, -155], [-9, -155], [-9, -140], [-23, -140]], null, c.steel);
   } else {
-    polygon(ctx, [[-8, -174], [9, -174], [14, -96], [-13, -96]], c.ink);
+    if (fullerJohn) {
+      ctx.beginPath(); ctx.moveTo(-8, -174); ctx.lineTo(9, -174);
+      ctx.bezierCurveTo(19, -145, 33, -120, 25, -96);
+      ctx.quadraticCurveTo(0, -88, -24, -96);
+      ctx.bezierCurveTo(-31, -122, -18, -149, -8, -174);
+      ctx.fillStyle = c.ink; ctx.fill();
+    } else polygon(ctx, [[-8, -174], [9, -174], [14, -96], [-13, -96]], c.ink);
     polygon(ctx, [[-26, -171], [-8, -174], [-15, -141], [-23, -155]], blend(jacket, c.paper, 25), c.ink);
     polygon(ctx, [[25, -171], [9, -174], [16, -142], [25, -156]], blend(jacket, c.paper, 20), c.ink);
     text(ctx, hero ? 'D/R' : actor.genre === 'DISCO' ? '77' : 'VIP', 0, -134, 11, accent, 'center', 'Consolas');
@@ -418,7 +425,7 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
   }
   line(ctx, [[-17, -118], [-7, -113]], blend(jacket, c.ink, 50), 1.5);
   line(ctx, [[17, -109], [8, -102]], c.steel, 0.8);
-  ctx.fillStyle = c.leather; ctx.fillRect(-24, -100, 49, 7);
+  ctx.fillStyle = c.leather; ctx.fillRect(fullerJohn ? -33 : -24, -100, fullerJohn ? 68 : 49, 7);
   ctx.strokeStyle = c.steel; ctx.lineWidth = 2; ctx.strokeRect(-3, -101, 10, 8);
   ctx.beginPath(); ctx.moveTo(20, -96); ctx.bezierCurveTo(42, -78, 35, -64, 18, -76);
   ctx.strokeStyle = c.steel; ctx.lineWidth = 1.5; ctx.stroke();

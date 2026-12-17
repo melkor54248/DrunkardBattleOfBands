@@ -9,18 +9,18 @@ from PIL import Image, __version__ as pillow_version
 
 
 INTRO_SOURCES = (
-    ("01-silence", "v2"),
-    ("02-not-trending", "v1"),
-    ("03-last-straw", "v2"),
-    ("04-the-plan", "v2"),
-    ("05-their-home-turf", "v2"),
-    ("06-first-stage", "v1"),
+    ("01-silence", "v3"),
+    ("02-not-trending", "v3"),
+    ("03-last-straw", "v3"),
+    ("04-the-plan", "v3"),
+    ("05-their-home-turf", "v4"),
+    ("06-first-stage", "v3"),
 )
 ENCORE_SOURCES = (
-    ("disco-live", "v1"), ("disco-to-synth", "v1"),
-    ("synth-live", "v1"), ("synth-to-edm", "v1"),
-    ("edm-live", "v1"), ("edm-to-greek", "v1"),
-    ("greek-live", "v1"), ("final-encore", "v1"),
+    ("disco-live", "v2"), ("disco-to-synth", "v2"),
+    ("synth-live", "v2"), ("synth-to-edm", "v2"),
+    ("edm-live", "v2"), ("edm-to-greek", "v3"),
+    ("greek-live", "v2"), ("final-encore", "v3"),
 )
 
 
@@ -56,6 +56,13 @@ def process_intro(source_dir: Path, project: Path, encores: bool = False) -> Non
         provider = json.loads(receipt.read_text(encoding="utf-8"))
         if not provider.get("requestId"):
             raise ValueError(f"Missing provider request provenance: {receipt}")
+        design = {}
+        design_path = project / "public" / "assets" / "generated" / "john-design.json"
+        if design_path.exists():
+            contract = json.loads(design_path.read_text(encoding="utf-8"))
+            if contract["approvedConceptUrl"] not in provider.get("input", {}).get("image_urls", []):
+                raise ValueError(f"{source_name}: current comics must reference John's approved design.")
+            design = {"characterDesign": {"id": contract["designId"], "conceptSha256": contract["conceptSha256"]}}
         with Image.open(source) as image:
             prepared = prepare_panel(image)
         name = f"{family}-{identifier}-v1.png"
@@ -64,6 +71,7 @@ def process_intro(source_dir: Path, project: Path, encores: bool = False) -> Non
         digest = hashlib.sha256(output.read_bytes()).hexdigest()
         provenance = {
             **provider,
+            **design,
             "files": [name],
             "sourceFile": f"../sources/{folder}/{source_name}",
             "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -78,11 +86,14 @@ def process_intro(source_dir: Path, project: Path, encores: bool = False) -> Non
         }
         output.with_suffix(".provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         notes = "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed."
+        if design:
+            notes += " John uses the user-approved fuller torso/waist design; source photograph is unchanged."
         if identifier == "02-not-trending":
             notes += " Accepted exception: generic POP/DANCE environmental posters remain; no story dialogue or real artist branding."
         assets.append({
             "id": f"{family}-{identifier if encores else identifier[3:]}",
             "family": family,
+            **design,
             "path": output.relative_to(project).as_posix(),
             "provenance": output.with_suffix(".provenance.json").relative_to(project).as_posix(),
             "background_policy": "full-bleed",

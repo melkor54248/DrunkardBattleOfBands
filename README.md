@@ -155,9 +155,16 @@ The supplied band photo appears on the menu and selection screen. Left to right:
 | Denim vest, short hair, beard, guitar | Orestis / The Shredder | All-rounder | 140 | 245 | x1.00 |
 | Bald, plaid shirt, drumsticks | Sakis / The Engine | Speed | 120 | 285 | x0.90 |
 | Bald, long beard, leather vest, bass | Savvas / The Low End | Tank | 180 | 215 | x1.08 |
-| Bandana, sunglasses, leather jacket, guitar | John / The Outlaw | Power | 130 | 235 | x1.25 |
+| Bandana, sunglasses, fuller build, leather jacket, guitar | John / The Outlaw | Power | 130 | 235 | x1.25 |
 
 Member names were supplied by the user. Class subtitles are game nicknames.
+John's current appearance follows the
+[approved fuller-build concept](public/assets/generated/concepts/bandana-concept-v2.png):
+a rounder waist/abdomen beneath the open leather jacket, with his original face,
+bandana, sunglasses and V guitar. The same design is used in all16 gameplay/
+selection poses and all14 opening/victory comic panels. This is visual only:
+health130, speed235, damage multiplier1.25, move timing and hitboxes are unchanged.
+Real band photographs remain untouched. Earlier source art is retained as history.
 Hero art is original stylized illustration inspired by the photo, not
 photorealistic likenesses. Version 1.1 replaces the block figures with detailed
 faces, layered shading, stitched outfits, instrument hardware, larger
