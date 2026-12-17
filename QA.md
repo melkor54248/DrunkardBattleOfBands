@@ -1,10 +1,43 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.13.0.
+Date: 2026-12-17. Build: 1.13.1.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying controllers and remapping.
+Decision: user supplied the Drunkard artwork and requested implementation, commit, push and deployment.
 Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
+
+## Version 1.13.1 / supplied Drunkard branding
+
+- The user supplied the horned gas-mask / Inhale the Inferno image and explicitly
+  requested its logo, matching start-screen coloring and publication.
+  The original attachment was never edited; the imported768x768 PNG has SHA-256
+  `97b619479f487c9e27a70936f669c59c8756991016fbcb715a5714299301fd54`.
+- A526x151 wordmark/tagline crop at(140,566) is used in the unchanged accessible
+  home link. Three new branding tests verify original file identity, every
+  cropped RGBA row, wiring, native menu entry points and correct offline MIME
+  handling. No image generation, provider request or added cost.
+- Menu-only charcoal, stone text and aged-gold roles derive from existing
+  theme variables. Global light/dark palette values, gameplay, original band
+  photograph and all accepted fighters/comics remain unchanged. The full cover
+  uses contain-fit, not stretch/cropping; credits distinguish band-supplied art.
+- Browser visual review covered wide desktop and portrait phone. Layout checks
+  covered1440x1100,1024x768,390x844,320x568,844x390 and568x320 in both themes:
+  all five menu actions remained in view/hit-testable, at least44px high,
+  without horizontal overflow. Measured primary-button text contrast was
+  11.88:1 dark /11.30:1 light. Compact menus use available viewport height;
+  portrait stacks the full artwork above actions.
+- How to Play, Controls, Settings and Credits all opened and returned via the
+  image home link. Start -> intro -> character selection -> gameplay and pause
+  worked on the phone viewport; the cropped header remained loaded, no overflow,
+  and the global dark gameplay accent remained unchanged at its original value.
+  No browser exceptions occurred.
+- Actual unmodified file:// HTML loaded both embedded PNGs and the original
+  selection JPEG with the correct data MIME types, zero HTTP requests and no
+  external script. Controls, intro/selection/game entry and image-home navigation
+  worked offline. The static builder embeds branding alongside the old JPEG.
+- Full runtime regression gate:169 Node tests, including the three branding
+  cases; offline build succeeds. Existing character/photo hash tests protect
+  against unintended changes. This is a visual patch, not a balance/input change.
 
 ## Version 1.13.0 / issue3 controllers and remapping
 
@@ -201,7 +234,7 @@ not implemented by this issue.
 
 ## Automated evidence
 
-`npm test` passes166 tests under Node26.13.0; project runtime floor is Node18.
+`npm test` passes169 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -211,6 +244,7 @@ Node 18 itself was not available/tested during this run.
 | C4 | Dodge timing/distance/invulnerability; jump evasion and one jump per press | Pass |
 | C5/C25 | Per-hero geometry/contact timing, drink-first cost/cancellation, no self-recharge, guard break, animation/audio and offline/mobile/co-op wiring | Pass locally; user feel review pending |
 | C26 | Binding/conflict/reset/persistence tests, analog intent, all-hero controller tours, source/offline menu/confirm/capture/reconnect and mobile/accessibility preservation | Pass locally with emulated controllers; physical hardware pending |
+| C27 | Exact original/cropped logo pixels, source/offline wiring, light/dark contrast, responsive native menu actions and gameplay entry | Pass locally |
 | C6 | Snapshot windups, lane evasion, damage grace, boss radial hit and interruption | Pass |
 | C7-C8 | All eight waves / 27 opponents, locked gates, next-arena healing, pickups, final victory | Pass |
 | C9 | Multiplier, streak timeout, dead-target scoring, versioned save round trip | Pass |

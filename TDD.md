@@ -6,6 +6,29 @@ The assistant owns design, implementation, and initial QA in this small project.
 [GDD.md](GDD.md) owns player rules; this document owns technical boundaries.
 The next responsible role is the user as playtester and balance reviewer.
 
+## Supplied branding assets
+
+`public/assets/drunkard-cover.png` is a byte-identical copy of the user's768px
+square image. `drunkard-logo.png` is a lossless526x151 crop at(140,566), preserving
+the original textured background, wordmark and tagline. The source remains
+immutable; no provider call, image synthesis, recoloring or gameplay asset
+replacement is involved. `drunkard-branding.json` owns source/crop hashes and
+acceptance. Tests compare all cropped RGBA rows directly with the original.
+
+HTML uses a real image inside the unchanged accessible home link and a complete
+contain-fit cover in the start screen. The semantic title includes Drunkard /
+Battle of the Bands; the existing buttons, IDs and action routes remain intact.
+Charcoal/aged-gold menu aliases derive only from existing cp theme variables,
+scoped to the menu rather than mutating global renderer palette values.
+Portrait grid and compact full-height menu styles do not apply to gameplay.
+
+The offline builder iterates explicit static filename/MIME pairs for the old
+band JPEG and both new PNGs, replacing HTML/CSS references with correct data
+URLs. New assets are user-provided, not entries in the generated-fighter
+provider manifest. The existing band photo and generated-art hashes remain
+unchanged. Branding adds roughly2.55MiB decoded UI pixels, separate from the
+unchanged64MiB character-bank budget.
+
 ## Architecture
 
 Zero runtime dependencies; native ES modules and Canvas 2D. No framework is

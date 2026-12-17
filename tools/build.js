@@ -22,12 +22,15 @@ for (const asset of acceptedAssets.assets) {
   javascript = javascript.replaceAll(JSON.stringify(relativeUrl), JSON.stringify(`data:image/png;base64,${data.toString('base64')}`));
 }
 new Script(javascript, { filename: 'drunkard-runtime.js' });
-const image = await readFile(resolve(root, 'public/assets/drunkard-band.jpg'));
-const imageUrl = `data:image/jpeg;base64,${image.toString('base64')}`;
-const css = (await read('src/style.css')).replaceAll('../public/assets/drunkard-band.jpg', imageUrl);
+let css = await read('src/style.css');
 let html = await read('index.html');
+for (const [filename, mime] of [['drunkard-band.jpg', 'image/jpeg'], ['drunkard-cover.png', 'image/png'], ['drunkard-logo.png', 'image/png']]) {
+  const image = await readFile(resolve(root, `public/assets/${filename}`));
+  const imageUrl = `data:${mime};base64,${image.toString('base64')}`;
+  css = css.replaceAll(`../public/assets/${filename}`, imageUrl);
+  html = html.replaceAll(`./public/assets/${filename}`, imageUrl);
+}
 html = html.replace('<link rel="stylesheet" href="./src/style.css">', `<style>${css}</style>`);
-html = html.replaceAll('./public/assets/drunkard-band.jpg', imageUrl);
 html = html.replace('<script type="module" src="./src/main.js"></script>',
   `<script type="module">\n${javascript.replaceAll('</script', '<\\/script')}\n</script>`);
 if (/(?:src|href)="\.\/(?:src|public)\//.test(html)) throw new Error('Release contains unresolved local assets.');
