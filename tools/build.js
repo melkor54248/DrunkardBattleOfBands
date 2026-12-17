@@ -5,7 +5,7 @@ import { Script } from 'node:vm';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['config', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'sprites', 'assists', 'simulation', 'input', 'coop-input', 'save', 'audio', 'renderer', 'intro', 'encores', 'main'];
+const modules = ['signatures', 'config', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'coop-input', 'save', 'audio', 'renderer', 'intro', 'encores', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);

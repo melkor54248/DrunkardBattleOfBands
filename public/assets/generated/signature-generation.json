@@ -1,0 +1,199 @@
+{
+  "budgetUsd": 1,
+  "unitPriceUsd": 0.08,
+  "estimatedTotalUsd": 0.8,
+  "selectedVersions": {
+    "denim": "v4",
+    "plaid": "v1",
+    "beard": "v2",
+    "bandana": "v2"
+  },
+  "additionalSelectedSources": {
+    "denim": [
+      "denim-drink-v5.png"
+    ]
+  },
+  "attempts": [
+    {
+      "budgetUsd": 1,
+      "runtimeContract": {
+        "alpha": "real transparent",
+        "pivot": [
+          64,
+          150
+        ],
+        "decodedCatalogBytes": 655360,
+        "frames": 2,
+        "cellWidth": 128,
+        "cellHeight": 160,
+        "standingHeight": 140,
+        "role": "presentation only"
+      },
+      "name": "bandana-drink-v1",
+      "reservedUsd": 0.08
+    },
+    {
+      "budgetUsd": 1,
+      "reservedUsd": 0.08,
+      "name": "bandana-drink-v2",
+      "runtimeContract": {
+        "cellWidth": 128,
+        "frames": 2,
+        "standingHeight": 140,
+        "role": "presentation only",
+        "cellHeight": 160,
+        "decodedCatalogBytes": 655360,
+        "pivot": [
+          64,
+          150
+        ],
+        "alpha": "real transparent"
+      }
+    },
+    {
+      "budgetUsd": 1,
+      "runtimeContract": {
+        "alpha": "real transparent",
+        "pivot": [
+          64,
+          150
+        ],
+        "decodedCatalogBytes": 655360,
+        "frames": 2,
+        "cellWidth": 128,
+        "cellHeight": 160,
+        "standingHeight": 140,
+        "role": "presentation only"
+      },
+      "name": "beard-drink-v1",
+      "reservedUsd": 0.08
+    },
+    {
+      "budgetUsd": 1,
+      "reservedUsd": 0.08,
+      "name": "beard-drink-v2",
+      "runtimeContract": {
+        "cellWidth": 128,
+        "frames": 2,
+        "standingHeight": 140,
+        "role": "presentation only",
+        "cellHeight": 160,
+        "decodedCatalogBytes": 655360,
+        "pivot": [
+          64,
+          150
+        ],
+        "alpha": "real transparent"
+      }
+    },
+    {
+      "budgetUsd": 1,
+      "runtimeContract": {
+        "alpha": "real transparent",
+        "pivot": [
+          64,
+          150
+        ],
+        "decodedCatalogBytes": 655360,
+        "frames": 2,
+        "cellWidth": 128,
+        "cellHeight": 160,
+        "standingHeight": 140,
+        "role": "presentation only"
+      },
+      "name": "denim-drink-v1",
+      "reservedUsd": 0.08
+    },
+    {
+      "budgetUsd": 1,
+      "reservedUsd": 0.08,
+      "name": "denim-drink-v2",
+      "runtimeContract": {
+        "cellWidth": 128,
+        "frames": 2,
+        "standingHeight": 140,
+        "role": "presentation only",
+        "cellHeight": 160,
+        "decodedCatalogBytes": 655360,
+        "pivot": [
+          64,
+          150
+        ],
+        "alpha": "real transparent"
+      }
+    },
+    {
+      "runtimeContract": {
+        "frames": 2,
+        "pivot": [
+          64,
+          150
+        ],
+        "role": "presentation only",
+        "standingHeight": 140,
+        "cellHeight": 160,
+        "alpha": "real transparent",
+        "cellWidth": 128,
+        "decodedCatalogBytes": 655360
+      },
+      "reservedUsd": 0.08,
+      "budgetUsd": 1,
+      "name": "denim-drink-v3"
+    },
+    {
+      "budgetUsd": 1,
+      "reservedUsd": 0.08,
+      "runtimeContract": {
+        "cellWidth": 128,
+        "pivot": [
+          64,
+          150
+        ],
+        "frames": 2,
+        "standingHeight": 140,
+        "cellHeight": 160,
+        "role": "presentation only",
+        "decodedCatalogBytes": 655360,
+        "alpha": "real transparent"
+      },
+      "name": "denim-drink-v4"
+    },
+    {
+      "budgetUsd": 1,
+      "reservedUsd": 0.08,
+      "runtimeContract": {
+        "cellWidth": 128,
+        "pivot": [
+          64,
+          150
+        ],
+        "frames": 2,
+        "standingHeight": 140,
+        "cellHeight": 160,
+        "role": "presentation only",
+        "decodedCatalogBytes": 655360,
+        "alpha": "real transparent"
+      },
+      "name": "denim-drink-v5"
+    },
+    {
+      "budgetUsd": 1,
+      "runtimeContract": {
+        "alpha": "real transparent",
+        "pivot": [
+          64,
+          150
+        ],
+        "decodedCatalogBytes": 655360,
+        "frames": 2,
+        "cellWidth": 128,
+        "cellHeight": 160,
+        "standingHeight": 140,
+        "role": "presentation only"
+      },
+      "name": "plaid-drink-v1",
+      "reservedUsd": 0.08
+    }
+  ],
+  "decodedCatalogBytes": 655360
+}

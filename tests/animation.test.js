@@ -30,7 +30,8 @@ test('attack damage occurs once at the contact frame, never at button acceptance
     assert.ok(enemy.hp < 1000);
     const hp = enemy.hp;
     assert.ok(sampleAnimation(game.player).trail > 0.8);
-    assert.ok(poseBefore.trail > 0.8);
+    if (move === 'special') assert.equal(poseBefore.trail, 0, 'Signature anticipation must not display an early impact');
+    else assert.ok(poseBefore.trail > 0.8);
     for (let i = 0; i < 50; i++) step(game, {}, 1 / 60);
     assert.equal(enemy.hp, hp);
     assert.equal(game.player.action, null);

@@ -6888,6 +6888,238 @@
         "status": "accepted",
         "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
       }
+    },
+    {
+      "id": "denim-drink",
+      "family": "drink",
+      "path": "public/assets/generated/denim-drink.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/denim-drink.provenance.json",
+      "source_size": {
+        "width": 256,
+        "height": 160
+      },
+      "drinking": {
+        "cell": 160,
+        "cellWidth": 128,
+        "columns": 2,
+        "rows": 1,
+        "pivot": [
+          11,
+          150
+        ],
+        "standingHeight": 140.0,
+        "drawScale": 1.5714285714285714,
+        "frames": [
+          {
+            "name": "bottle-raised",
+            "index": 0,
+            "contentBox": [
+              5,
+              10,
+              101,
+              150
+            ]
+          },
+          {
+            "name": "retsina-sip",
+            "index": 1,
+            "contentBox": [
+              5,
+              10,
+              101,
+              150
+            ]
+          }
+        ]
+      },
+      "integration": {
+        "display_size": {
+          "width": 128,
+          "height": 160
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 11,
+          "y": 150
+        },
+        "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
+      }
+    },
+    {
+      "id": "plaid-drink",
+      "family": "drink",
+      "path": "public/assets/generated/plaid-drink.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/plaid-drink.provenance.json",
+      "source_size": {
+        "width": 256,
+        "height": 160
+      },
+      "drinking": {
+        "cell": 160,
+        "cellWidth": 128,
+        "columns": 2,
+        "rows": 1,
+        "pivot": [
+          25,
+          150
+        ],
+        "standingHeight": 140.0,
+        "drawScale": 1.5714285714285714,
+        "frames": [
+          {
+            "name": "bottle-raised",
+            "index": 0,
+            "contentBox": [
+              14,
+              10,
+              79,
+              150
+            ]
+          },
+          {
+            "name": "retsina-sip",
+            "index": 1,
+            "contentBox": [
+              14,
+              10,
+              77,
+              150
+            ]
+          }
+        ]
+      },
+      "integration": {
+        "display_size": {
+          "width": 128,
+          "height": 160
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 25,
+          "y": 150
+        },
+        "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
+      }
+    },
+    {
+      "id": "beard-drink",
+      "family": "drink",
+      "path": "public/assets/generated/beard-drink.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/beard-drink.provenance.json",
+      "source_size": {
+        "width": 256,
+        "height": 160
+      },
+      "drinking": {
+        "cell": 160,
+        "cellWidth": 128,
+        "columns": 2,
+        "rows": 1,
+        "pivot": [
+          12,
+          150
+        ],
+        "standingHeight": 140.0,
+        "drawScale": 1.5714285714285714,
+        "frames": [
+          {
+            "name": "bottle-raised",
+            "index": 0,
+            "contentBox": [
+              6,
+              11,
+              99,
+              150
+            ]
+          },
+          {
+            "name": "retsina-sip",
+            "index": 1,
+            "contentBox": [
+              6,
+              10,
+              96,
+              150
+            ]
+          }
+        ]
+      },
+      "integration": {
+        "display_size": {
+          "width": 128,
+          "height": 160
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 12,
+          "y": 150
+        },
+        "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
+      }
+    },
+    {
+      "id": "bandana-drink",
+      "family": "drink",
+      "path": "public/assets/generated/bandana-drink.png",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/bandana-drink.provenance.json",
+      "source_size": {
+        "width": 256,
+        "height": 160
+      },
+      "drinking": {
+        "cell": 160,
+        "cellWidth": 128,
+        "columns": 2,
+        "rows": 1,
+        "pivot": [
+          17,
+          150
+        ],
+        "standingHeight": 140.0,
+        "drawScale": 1.5714285714285714,
+        "frames": [
+          {
+            "name": "bottle-raised",
+            "index": 0,
+            "contentBox": [
+              7,
+              11,
+              106,
+              150
+            ]
+          },
+          {
+            "name": "retsina-sip",
+            "index": 1,
+            "contentBox": [
+              6,
+              10,
+              104,
+              150
+            ]
+          }
+        ]
+      },
+      "integration": {
+        "display_size": {
+          "width": 128,
+          "height": 160
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 17,
+          "y": 150
+        },
+        "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
+      }
     }
   ]
 }

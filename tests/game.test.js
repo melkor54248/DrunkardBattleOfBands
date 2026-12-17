@@ -18,7 +18,7 @@ function isolated(hero = 'denim') {
 }
 
 function advanceContact(game) {
-  for (let frame = 0; frame < 60 && game.player.action && !game.player.action.resolved; frame++) {
+  for (let frame = 0; frame < 120 && game.player.action && !game.player.action.resolved; frame++) {
     step(game, {}, 1 / 60);
   }
 }
@@ -86,15 +86,15 @@ test('heavy hits multiple targets, but never repeatedly during cooldown', () => 
   assert.equal(game.player.hype, 57);
 });
 
-test('special requires full Hype and hits opponents behind the player', () => {
-  const game = isolated();
+test('Savvas signature requires full Hype and hits behind without recharging its own Hype', () => {
+  const game = isolated('beard');
   game.enemies[0].x = game.player.x - 170;
   assert.equal(attack(game, 'special'), false);
   game.player.hype = 100;
   assert.equal(attack(game, 'special'), true);
-  assert.equal(game.enemies[0].hp, 940);
-  assert.ok(game.enemies[0].vx < -650 && game.enemies[0].vx >= -800);
-  assert.equal(game.player.hype, 11);
+  assert.equal(game.enemies[0].hp, 961);
+  assert.ok(game.enemies[0].vx < -550 && game.enemies[0].vx >= -650);
+  assert.equal(game.player.hype, 0);
   assert.ok(game.player.invulnerable > 0);
 });
 
@@ -274,7 +274,7 @@ test('zero health loses exactly once and terminal state freezes simulation', () 
 for (const hero of HEROES) {
   test(`${hero.name} can finish the campaign using only legal actions`, () => {
     const game = createGame(hero.id);
-    for (let tick = 0; tick < 18000 && game.status === 'playing'; tick++) {
+    for (let tick = 0; tick < 21600 && game.status === 'playing'; tick++) {
       const p = game.player;
       const target = [...game.enemies].sort((a, b) =>
         Math.hypot(a.x - p.x, (a.y - p.y) * 2) - Math.hypot(b.x - p.x, (b.y - p.y) * 2))[0];

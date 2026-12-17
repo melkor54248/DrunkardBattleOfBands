@@ -14,7 +14,7 @@ the title is a band name, not an alcohol mechanic. All music and characters are 
 
 Read the crowd, move along the depth axis to line up opponents, commit to a
 directional combo, then dodge the counterattack. Risk getting surrounded to build
-Hype and cash it in with a crowd-clearing Mosh special.
+Hype and cash it in with a retsina-first, member-specific signature.
 
 Every 20-40 seconds: approach a pack, group opponents, attack, evade a telegraph,
 collect a recovery pickup, clear the gate, and move right. Pacing target:
@@ -30,7 +30,7 @@ certification; the aggressive legal-input benchmark clears faster.
 | C2 | Combo | J chains a jab, cross, and kick while held or tapped; the kick has extra damage and knockback. Contact occurs at 50/50/70 ms, with 240/260/340 ms total durations. Facing commits until recovery. Jumping adds damage. |
 | C3 | Heavy | K winds up an instrument-powered heavy strike; contact at 140 ms, recovery completes at 580 ms. Guitarists swing, Sakis strikes with sticks, and Savvas calls a forward bass slam. It hits multiple enemies and knocks them back. Dodging or taking damage before contact cancels the pending blow. |
 | C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
-| C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E starts a radial Mosh blast with contact at 100 ms and 700 ms total duration; it knocks back nearby enemies and grants brief invulnerability. |
+| C5 | Signatures | Normal player/guest hits build personal Hype. At100 Hype, grounded E/touch or co-op R/O/RT spends100 and starts a0.60s retsina sip, then a hero-specific attack. No healing or self-recharge/refund. Damage/dodge can interrupt;0.16s protection starts at contact. See C25 and the signature tuning table. |
 | C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
 | C7 | Campaign | Four venues, each with three distinct subareas and four mixed encounter sets per area:48 sets and176 opponents. Set8 has a themed mini-boss; set12 a phased venue boss. Walk through cleared area doors; only the final door plays the venue concert/travel comic. Final Velvet King encounter completes the tour. |
 | C8 | Recovery | Start at hero maximum health120-180 and35Hype. Every third knockout drops28-health water. Interior doors heal18 and restore the first spent alliance charge; venue exits heal30 and refill all alliances. No repeated healing from an already-used door. Zero health loses in solo; co-op uses C24 down/revive rules. |
@@ -43,13 +43,31 @@ certification; the aggressive legal-input benchmark clears faster.
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. Enemy K.O. bodies remain noncombatants for at most850ms; a downed co-op hero remains visible until revival or tour end. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 | C17 | Generated rivals | Twenty-eight original designs: grunt, rusher, bruiser, guard, flanker, mini-boss and boss for every genre. Twelve-frame transparent atlases, distinct names/roles, visible windup/contact/recoil/K.O. Fifteen new designs use compact256px cells; physics never derives from image size. |
-| C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
+| C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from320x568 /568x320 with at least44x44 CSS-pixel targets and a16:9 stage. TOUCH overrides automatic visibility; the named signature button reflects Hype and grounded readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 | C20 | Area art loading | Start waits for four heroes, guests and entrance cast. Every interior/venue doorway freezes play while the next area's complete cast loads; guests release before overlapping rival banks. Failure/Retry/Menu, cancellation, stale-load protection and replay to entrance all work. Live application-owned character pixels stay within64MiB. |
 | C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/party defeat/victory cancels guests; a single downed co-op hero does not. |
 | C22 | Venue victory comics | Three two-panel live-concert/travel chapters appear at completed venue exits. Final victory shows a Greek-pop concert and mixed-scene encore before results. Reuse intro Next/Back/Skip/Escape, no timers. Preserve campaign state and exactly-once gate bonuses; no combat or new-venue rendering under the comic. Missing optional art cannot block progress. |
 | C23 | Expanded opposition | Frontal guards block light attacks and telegraph counters; heavy/rear/special/guest attacks bypass or break guard. Flankers take depth routes; synth/EDM variants commit to marked lunges. All eight leaders unlock three readable attack patterns over health phases, snapshot attacks, and expose recovery. No invulnerable boss waiting phases. |
 | C24 | PC local co-op | Exactly two different heroes, independent keyboard/controller streams and health/Hype, shared screen/score/streak/charges, no friendly fire. Two-second nearby uninterrupted revival restores35% health with2s grace. Damage/distance/release interrupts revival; both down loses.800-unit motion-only tether keeps a downed teammate reachable. Both alive at doors, exactly-once per-member healing and shared refills; final boss victory needs one survivor. Dual named HUDs, P1/P2 markers, separate co-op best, deliberate resume after focus/device loss, full offline support and unchanged solo touch. No mobile or online co-op. |
+| C25 | Distinct retsina-first signatures | Orestis forward fan, Sakis three close-lane beats, Savvas low-damage radial push/stun, John charged narrow long-range power wave. Every activation raises/sips/lowers a retsina bottle before any contact; no extra healing/inventory/buff system. Tuning and timestamps central, real drinking art and actual contact effects/SFX, informative selection/previews/HUD/help/touch, owner-safe co-op, interruptible commitment, exactly-once hits, no Hype loop, preserved likeness/offline/art budget and every-hero campaign completion. |
+
+### Member signatures / issue6
+
+User approved the four proposed move roles and added an obligatory retsina sip
+before every signature. Inputs/resource/counterplay were approved before coding;
+new art was separately approved with a hard$1 cap including repairs.
+`src/signatures.js` owns the current authored values, summarized in the
+[README signature table](README.md#retsina-first-signatures--issue6).
+Windup =0.60s sip plus the member's authored anticipation; recovery ends at the
+listed attack duration after the sip. Raise0-.18s, mouth contact.18-.46s, lower
+.46-.60s. The sip does not skip under Overdrive. Only actual attack contacts
+damage targets; the visual footprint matches fan/line/ellipse geometry.
+Vulnerability makes placement matter; existing shields remain valid. All moves
+break guards. Sakis's first two beats barely push, final beat pushes harder;
+only Savvas covers rear targets. Long John startup/recovery trades safety for
+damage/reach. No additional key, alcohol-stat simulation or collectible bottle.
+Subjective balance remains a human playtest responsibility.
 
 ### PC co-op rules / issue12
 
@@ -141,7 +159,7 @@ follow actual hits; Riffstorm and Redline Riot can generate separate combo hits.
 
 ## Input and UI flow
 
-Keyboard: WASD/arrows move; J strike; K guitar; L dodge; Space jump; E Mosh;
+Keyboard: WASD/arrows move; J strike; K guitar; L dodge; Space jump; E signature;
 Escape/P pause. On-screen pointer controls offer the same gameplay actions.
 Touch-capable devices, hybrids, and narrow windows show them automatically;
 TOUCH in the header toggles them for the current page session. Slide to change
@@ -249,8 +267,8 @@ Both upper arms stay joined to the outfit's shoulder sockets in every pose;
 crosses and heavy swings reposition the hands/weapon rather than detaching an
 arm root. Shaded deltoid contours blend the upper arms into those sockets.
 
-Character selection includes stance, walk, combo, heavy, jump, dodge, hit, and
-K.O. previews, with a pause control. Reduced motion starts previews paused.
+Character selection includes stance, walk, combo, heavy, retsina/signature, jump,
+dodge, hit and K.O. previews, with a pause control. Reduced motion starts previews paused.
 Preview framing fits long weapon arcs and falling bodies inside each card;
 gameplay world scale and collision envelopes do not change between moves.
 
@@ -259,7 +277,8 @@ generated raster poses, cleaned and assembled into transparent 4x4 atlases.
 Each member has two idle poses, four walking poses, jab anticipation/contact,
 cross contact, kick, heavy anticipation/contact, jump, dodge, recoil, and K.O.
 The source poses are limited-frame arcade animation, not continuously generated
-motion. Specials reuse the heavy poses with the existing Mosh effects. Savvas's
+motion. Signatures now add dedicated raise/sip art before member-specific
+heavy or three-beat contacts and matching directional/radial effects. Savvas's
 heavy poses are a bass-powered fist/slam gesture with a forward sonic arc, not a
 literal overhead bass swing. Environments retain procedural art.
 The earlier mathematical arm rig remains for those drawings/loading previews;

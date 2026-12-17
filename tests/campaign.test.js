@@ -99,7 +99,9 @@ test('unprotected rear attacks and specials bypass a guard and synth duelists vi
   assert.ok(rear.enemy.hp < ENEMIES.guard.hp);
   const special = fighter('guard');
   special.game.player.hype = 100;
-  attack(special.game, 'special'); step(special.game, {}, 0.1);
+  attack(special.game, 'special');
+  const contact = special.game.player.action.activeAt;
+  for (let elapsed = 0; elapsed < contact + 0.02; elapsed += 1 / 60) step(special.game, {}, 1 / 60);
   assert.ok(special.enemy.hp < ENEMIES.guard.hp);
   const synth = fighter('guard', 'SYNTH-POP');
   synth.enemy.speed = 87; synth.enemy.cooldown = 1.2;

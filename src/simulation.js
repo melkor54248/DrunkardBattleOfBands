@@ -1,6 +1,7 @@
 import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex, clamp } from './config.js';
 import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
+import { signatureFor, signatureAction, signatureHits, SIGNATURE_DRINK_SECONDS, SIGNATURE_SIP_AT } from './signatures.js';
 
 export const PARTY_TETHER = 800;
 export const REVIVE_SECONDS = 2;
@@ -54,7 +55,7 @@ function keepInArena(game, actor) {
   actor.y = clamp(actor.y, BELT.top + 10, BELT.bottom);
 }
 
-function hitEnemy(game, enemy, damage, direction, force, owner = game.player) {
+function hitEnemy(game, enemy, damage, direction, force, owner = game.player, gainHype = true) {
   if (enemy.hp <= 0) return;
   enemy.hp -= damage;
   enemy.stun = 0.4;
@@ -68,14 +69,14 @@ function hitEnemy(game, enemy, damage, direction, force, owner = game.player) {
   game.streak++;
   game.streakTime = 2.5;
   game.score += Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6)));
-  owner.hype = Math.min(100, owner.hype + 11);
+  if (gainHype) owner.hype = Math.min(100, owner.hype + 11);
   emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300 });
   if (enemy.hp <= 0) {
     game.kills++;
     if (game.defeated.length < 10) game.defeated.push({ ...enemy, dead: true, deathTime: 0,
       stun: 0, windupLeft: 0, recovery: 0, vx: direction * Math.min(force, 320) });
     game.score += enemy.kind === 'boss' ? 1200 : 150;
-    owner.hype = Math.min(100, owner.hype + 12);
+    if (gainHype) owner.hype = Math.min(100, owner.hype + 12);
     emit(game, 'ko', { x: enemy.x, y: enemy.y - 70 });
     if (game.kills % 3 === 0) game.pickups.push({ x: enemy.x, y: enemy.y, age: 0 });
   }
@@ -85,7 +86,7 @@ export function attack(game, kind, player = game.player) {
   if (!['light', 'heavy', 'special'].includes(kind)) throw new TypeError(`Unknown attack: ${kind}`);
   if (!partyPlayers(game).includes(player)) throw new RangeError('Attack owner is not in this party.');
   if (game.status !== 'playing' || player.hp <= 0 || player.cooldown > 0 || player.stun > 0 || player.dodge > 0) return false;
-  if (kind === 'special' && player.hype < 100) return false;
+  if (kind === 'special' && (player.hype < signatureFor(player.id).cost || player.jump > 0)) return false;
   const special = kind === 'special';
   const heavy = kind === 'heavy';
   player.combo = kind === 'light' ? (player.comboTime > 0 ? player.combo % 3 + 1 : 1) : 0;
@@ -93,20 +94,53 @@ export function attack(game, kind, player = game.player) {
   const move = special ? 'special' : heavy ? 'heavy' : ['jab', 'cross', 'kick'][player.combo - 1];
   const tuning = MOVES[move];
   const speed = player.overdrive > 0 ? 0.6 : 1;
+  if (special) {
+    const spec = signatureFor(player.id);
+    player.action = signatureAction(player, speed);
+    player.cooldown = player.action.duration;
+    player.hype -= spec.cost;
+    emit(game, 'drink', { x: player.x, y: player.y, slot: player.slot, text: `${player.name} / RETSINA THEN ${spec.name}` });
+    return true;
+  }
   player.cooldown = tuning.duration * speed;
   player.action = { move, elapsed: 0, duration: tuning.duration * speed, activeAt: tuning.activeAt * speed,
     resolved: false, facing: player.facing, damage: Math.round(tuning.damage * player.power + (player.jump > 0 ? 8 : 0)) };
-  if (special) {
-    player.hype = 0;
-    player.invulnerable = Math.max(player.invulnerable, 0.8);
-  }
   return true;
+}
+
+function updateSignature(game, player, action) {
+  const spec = signatureFor(action.signatureId);
+  if (!action.sipped && action.elapsed + 1e-9 >= SIGNATURE_SIP_AT) {
+    action.sipped = true;
+    emit(game, 'sip', { x: player.x, y: player.y, slot: player.slot });
+  }
+  while (action.nextContact < action.contacts.length && action.elapsed + 1e-9 >= action.contacts[action.nextContact].at) {
+    const contact = action.contacts[action.nextContact++];
+    player.invulnerable = Math.max(player.invulnerable, spec.protection);
+    emit(game, 'special', { x: player.x, y: player.y, facing: action.facing, signatureId: action.signatureId,
+      reach: spec.reach, lane: spec.lane, shape: spec.shape, text: spec.name, heavy: true, move: 'special' });
+    for (const enemy of game.enemies) {
+      if (enemy.hp <= 0 || !signatureHits(spec, enemy.x - player.x, enemy.y - player.y, action.facing)) continue;
+      if (enemy.kind === 'guard') enemy.guardBroken = spec.guardBreak;
+      const direction = spec.shape === 'radial' ? (enemy.x >= player.x ? 1 : -1) : action.facing;
+      const previousStun = enemy.stun;
+      hitEnemy(game, enemy, contact.damage, direction, contact.force, player, false);
+      enemy.stun = Math.max(previousStun, contact.stun);
+      enemy.hurtDuration = enemy.stun;
+    }
+    action.resolved = action.nextContact === action.contacts.length;
+  }
 }
 
 function updateAttack(game, dt, player = game.player) {
   const action = player.action;
   if (!action) return;
   action.elapsed = Math.min(action.duration, action.elapsed + dt);
+  if (action.signatureId) {
+    updateSignature(game, player, action);
+    if (action.elapsed + 1e-9 >= action.duration) player.action = null;
+    return;
+  }
   if (!action.resolved && action.elapsed + 1e-9 >= action.activeAt) {
     action.resolved = true;
     const tuning = MOVES[action.move];
@@ -294,7 +328,8 @@ function updatePlayer(game, player, input, dt) {
     player.y += player.dodgeY * 430 * dt;
   } else if (player.stun === 0 && !input.revive) {
     if (moveX && !player.action) player.facing = Math.sign(moveX);
-    const speed = (player.action ? 0.45 : 1) * (player.overdrive > 0 ? 1.55 : 1);
+    const drinking = player.action?.signatureId && player.action.elapsed < SIGNATURE_DRINK_SECONDS;
+    const speed = (drinking ? 0 : player.action ? 0.45 : 1) * (player.overdrive > 0 ? 1.55 : 1);
     player.x += moveX / length * player.speed * speed * dt;
     player.y += moveY / length * player.speed * 0.7 * speed * dt;
     if (input.dodge && player.dodgeCooldown === 0) {
@@ -309,7 +344,7 @@ function updatePlayer(game, player, input, dt) {
       player.invulnerable = Math.max(player.invulnerable, 0.34);
       emit(game, 'dodge', { x: player.x, y: player.y });
     }
-    if (jumpPressed && player.jump === 0) {
+    if (jumpPressed && player.jump === 0 && !player.action?.signatureId) {
       player.jump = 0.7;
       emit(game, 'jump');
     }

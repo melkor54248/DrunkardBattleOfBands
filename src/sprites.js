@@ -1,6 +1,8 @@
 import { SPRITE_DATA } from './sprite-data.js';
 import { VILLAIN_DATA } from './villain-data.js';
 import { ASSIST_DATA } from './assist-data.js';
+import { DRINK_DATA } from './drink-data.js';
+import { signatureFor, signatureVisual } from './signatures.js';
 import { animationState, MOVES, sampleAnimation } from './animation.js';
 import { sampleGuest } from './assists.js';
 import { areaRoles } from './config.js';
@@ -33,7 +35,7 @@ export class SpriteBank {
       image.decoding = 'async';
       image.onload = () => {
         cleanup();
-        if (image.naturalWidth !== data.cell * data.columns || image.naturalHeight !== data.cell * data.rows) {
+        if (image.naturalWidth !== (data.cellWidth ?? data.cell) * data.columns || image.naturalHeight !== data.cell * data.rows) {
           image.src = '';
           reject(new Error(`Invalid sprite atlas dimensions for ${id}.`));
           return;
@@ -44,7 +46,8 @@ export class SpriteBank {
       image.onerror = () => {
         cleanup();
         image.src = '';
-        reject(new Error(`Cannot load generated artwork for ${id} (${id}-sprites.png).`));
+        const filename = data.url.startsWith('data:') ? id : data.url.split('/').pop();
+        reject(new Error(`Cannot load generated artwork for ${id} (${filename}).`));
       };
       signal?.addEventListener('abort', cancel, { once: true });
       image.src = data.url;
@@ -62,6 +65,7 @@ export class SpriteBank {
 }
 
 export const heroSprites = new SpriteBank();
+export const drinkSprites = new SpriteBank(() => new Image(), DRINK_DATA);
 export let assistSprites = new SpriteBank(() => new Image(), ASSIST_DATA);
 let assistArtController = new AbortController();
 
@@ -224,8 +228,15 @@ export function selectSpriteFrame(actor, time = 0) {
   if (state === 'knockdown') return (actor.deathTime || 0) < 0.1 ? 14 : 15;
   if (state === 'hurt') return 14;
   if (state === 'dodge' || actor.landing > 0) return 13;
+  if (state === 'drink') return signatureVisual(actor.action).frame;
   if (actor.action) {
     const action = actor.action, timing = MOVES[action.move];
+    if (action.signatureId) {
+      const visual = signatureVisual(action);
+      if (visual.phase === 'recovery' && visual.progress > 0.8) return 0;
+      const move = signatureFor(action.signatureId).poses[visual.index];
+      return (visual.phase === 'anticipation' ? { jab: 6, cross: 6, kick: 12, heavy: 10 } : { jab: 7, cross: 8, kick: 9, heavy: 11 })[move];
+    }
     if (!timing) throw new Error(`No sprite animation for move ${action.move}.`);
     const contact = action.activeAt ?? timing.activeAt * action.duration / timing.duration;
     const anticipation = { jab: 6, cross: 6, kick: 12, heavy: 10, special: 10 }[action.move];
@@ -243,11 +254,12 @@ export function selectSpriteFrame(actor, time = 0) {
 }
 
 export function drawHeroSprite(ctx, actor, time, scale = 1, portrait = false) {
-  const data = SPRITE_DATA[actor.id];
+  const drinking = animationState(actor) === 'drink';
+  const data = (drinking ? DRINK_DATA : SPRITE_DATA)[actor.id];
   if (!data) throw new Error(`Unknown generated hero: ${actor.id}`);
-  const image = heroSprites.get(actor.id);
+  const image = (drinking ? drinkSprites : heroSprites).get(actor.id);
   const index = selectSpriteFrame(actor, time);
-  return paintSprite(ctx, actor, data, image, index, time, scale, portrait);
+  return paintSprite(ctx, actor, data, image, index, time, scale * (data.drawScale || 1), portrait);
 }
 
 export function drawVillainSprite(ctx, actor, time, scale = 1) {
@@ -261,7 +273,7 @@ function paintSprite(ctx, actor, data, image, index, time, scale, portrait, widt
   const box = data.frames[index].contentBox;
   let x = actor.x, y = actor.y - pose.jumpHeight;
   if (portrait) {
-    scale = Math.min(1.05, 238 / (box[2] - box[0]), 260 / (box[3] - box[1] + Math.min(pose.jumpHeight, 40)));
+    scale = Math.min(1.05 * (data.drawScale || 1), 238 / (box[2] - box[0]), 260 / (box[3] - box[1] + Math.min(pose.jumpHeight, 40)));
     x = 130 - ((box[0] + box[2]) / 2 - data.pivot[0]) * scale;
     y = 286 - Math.min(pose.jumpHeight, 40);
   }
@@ -270,8 +282,9 @@ function paintSprite(ctx, actor, data, image, index, time, scale, portrait, widt
   ctx.translate(x, y);
   ctx.scale(scale * (actor.facing || 1) * widthScale, scale);
   ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(image, index % data.columns * data.cell, Math.floor(index / data.columns) * data.cell,
-    data.cell, data.cell, -data.pivot[0], -data.pivot[1], data.cell, data.cell);
+  const cellWidth = data.cellWidth ?? data.cell;
+  ctx.drawImage(image, index % data.columns * cellWidth, Math.floor(index / data.columns) * data.cell,
+    cellWidth, data.cell, -data.pivot[0], -data.pivot[1], cellWidth, data.cell);
   ctx.restore();
   return index;
 }

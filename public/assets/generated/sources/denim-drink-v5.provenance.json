@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the reference image IN PLACE. Keep exactly ONE full-body Orestis, same face, short hair, beard, denim vest, guitar, jeans, boots, physique and right-facing camera. Change his front arm so he can take a sip from one green glass retsina wine bottle, with the neck touching his actual lips and the bottle base tilted upward, elbow bent. His guitar hangs from its strap and his other hand rests naturally on it. Complete body, boots, fingers and entire guitar fully visible with wide margins. Bottle has a plain cream RETSINA label, no real brand. Same hand-inked comic style. Replace the entire background with pure flat magenta RGB(255,0,255), including gaps between limbs. One single isolated character, no duplicate person, no sprite grid, no shadows, no additional text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the reference image IN PLACE. Keep exactly ONE full-body Orestis, same face, short hair, beard, denim vest, guitar, jeans, boots, physique and right-facing camera. Change his front arm so he can take a sip from one green glass retsina wine bottle, with the neck touching his actual lips and the bottle base tilted upward, elbow bent. His guitar hangs from its strap and his other hand rests naturally on it. Complete body, boots, fingers and entire guitar fully visible with wide margins. Bottle has a plain cream RETSINA label, no real brand. Same hand-inked comic style. Replace the entire background with pure flat magenta RGB(255,0,255), including gaps between limbs. One single isolated character, no duplicate person, no sprite grid, no shadows, no additional text.",
+    "seed": 6601,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/main/public/assets/generated/concepts/orestis-concept-v1.png"
+    ]
+  },
+  "seed": 6601,
+  "requestId": "01a284a8-03c6-79e1-927b-2233b6d96a3b",
+  "generatedAt": "2026-12-17T15:39:04.020Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6cd01/4CdtUhWO2rOc55wAUYlWg_mlD1FKbn.png"
+  ],
+  "files": [
+    "denim-drink-v5.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

@@ -35,7 +35,7 @@
           <div class="hud-portrait" id="hud-avatar" aria-hidden="true">D</div>
           <div class="health-block"><b id="hero-name">ORESTIS</b><span id="health-label"></span>
             <div class="meter" role="progressbar" aria-label="Health" id="health-meter"><div id="health-fill"></div></div>
-            <div class="hype-line"><small>HYPE / <span id="hype-label">0</span>%</small><span id="special-label">E - MOSH</span></div>
+            <div class="hype-line"><small>HYPE / <span id="hype-label">0</span>%</small><span id="special-label">E - SIGNATURE</span></div>
             <div class="meter hype" role="progressbar" aria-label="Hype" id="hype-meter"><div id="hype-fill"></div></div>
           </div>
         </div>
@@ -96,6 +96,7 @@
             <button id="select-p2" class="secondary" aria-pressed="false">P2</button>
           </div>
           <p id="party-selection" class="coop-note" role="status" hidden></p>
+          <p id="signature-notes" class="signature-notes" role="status"></p>
           <div id="hero-grid" class="hero-grid" role="group" aria-label="Choose a band member"></div>
           <div class="sprite-preview">
             <span>ANIMATION PREVIEW</span>
@@ -104,6 +105,7 @@
               <button data-preview="walk" aria-pressed="false">WALK</button>
               <button data-preview="combo" aria-pressed="false">COMBO</button>
               <button data-preview="heavy" aria-pressed="false">HEAVY</button>
+              <button data-preview="special" aria-pressed="false" disabled>RETSINA / SIGNATURE</button>
               <button data-preview="jump" aria-pressed="false">JUMP</button>
               <button data-preview="dodge" aria-pressed="false">DODGE</button>
               <button data-preview="hurt" aria-pressed="false">HIT</button>
@@ -126,9 +128,10 @@
             </div>
             <p id="coop-device-message" role="status" aria-live="polite"></p>
             <dl class="controls-list">
-              <dt>P1 KEYBOARD</dt><dd>WASD move. F strike, G heavy, H dodge. Space jump, R Mosh, T revive. 1-5 alliances.</dd>
-              <dt>P2 KEYBOARD</dt><dd>Arrows move. J strike, K heavy, L dodge. Enter jump, O Mosh, Right Shift revive. 6-0 alliances.</dd>
-              <dt>CONTROLLER</dt><dd>Standard browser mapping: left stick / D-pad move. A jump, B dodge, X strike, Y heavy. RT Mosh, hold LT revive. LB cycles alliance; RB calls it. Start pauses.</dd>
+              <dt>P1 KEYBOARD</dt><dd>WASD move. F strike, G heavy, H dodge. Space jump, R signature, T revive. 1-5 alliances.</dd>
+              <dt>P2 KEYBOARD</dt><dd>Arrows move. J strike, K heavy, L dodge. Enter jump, O signature, Right Shift revive. 6-0 alliances.</dd>
+              <dt>CONTROLLER</dt><dd>Standard browser mapping: left stick / D-pad move. A jump, B dodge, X strike, Y heavy. RT signature, hold LT revive. LB cycles alliance; RB calls it. Start pauses.</dd>
+              <dt>SIGNATURES</dt><dd>100 personal Hype, grounded only. Each hero takes a retsina sip, then uses their own attack. Vulnerable windup; no Hype refund on interruption and no self-recharge or healing. Orestis: forward fan. Sakis: three short-lane beats. Savvas: low-damage radial push/stun. John: charged narrow shockwave. Check RETSINA / SIGNATURE in character previews.</dd>
               <dt>MENUS</dt><dd>D-pad changes focus; A activates, B backs out. Left/right changes device selections. Start resumes from pause. Escape / P pauses on keyboard.</dd>
               <dt>TEAM RULES</dt><dd>No friendly fire. Separate health and Hype; shared score and alliance charges. Hold revive beside a downed teammate for 2 uninterrupted seconds. Both must reach doors alive. Stay together: the camera never drags a teammate.</dd>
             </dl>
@@ -158,7 +161,11 @@
         </section>
         <section id="help-screen" class="screen modal-screen" hidden>
           <div class="modal help"><p class="eyebrow">SURVIVE THE SUPPORT ACTS</p><h2>PIT <em>RULES.</em></h2>
-            <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / MOSH</dt><dd>At 100% Hype, clear the pit in every direction.</dd></dl>
+            <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / SIGNATURE</dt><dd>100 personal Hype, grounded only. Take a retsina sip first, then unleash your member's move. The sip stops movement and can be interrupted; no healing, Hype refund or self-recharge. Brief protection begins on attack contact, not during the sip.</dd>
+            <dt>ORESTIS</dt><dd>Feedback Frenzy: medium-range forward fan, broad knockback. No rear coverage.</dd>
+            <dt>SAKIS</dt><dd>Blast Beat: three fast strikes in a short, narrow lane. Stay close for all three beats.</dd>
+            <dt>SAVVAS</dt><dd>Subsonic Doom: wide radial bass slam, huge knockback and long stun. Low damage, slow recovery.</dd>
+            <dt>JOHN</dt><dd>Wall of Death: high-damage forward shockwave. Long reach, narrow lane and the longest vulnerable commitment.</dd></dl>
             <p>These are solo controls. PC local co-op has its own Keys / Controllers screen before the tour and while paused. No mobile or online co-op.</p>
             <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
               Clear four encounter sets, then move right to the next area.
@@ -214,7 +221,7 @@
         <button data-action="heavy" aria-label="Heavy attack">HEAVY</button>
         <button data-action="jump" aria-label="Jump">JUMP</button>
         <button data-action="dodge" aria-label="Dodge">DODGE</button>
-        <button data-action="special" id="touch-special" aria-label="Mosh. Requires 100 percent Hype." disabled>MOSH<small id="touch-hype">BUILD HYPE</small></button>
+        <button data-action="special" id="touch-special" aria-label="Signature. Requires 100 Hype and a grounded retsina sip." disabled><span id="touch-special-name">SIGNATURE</span><small id="touch-hype">BUILD HYPE</small></button>
       </div>
     </section>
     <section id="assist-controls" aria-label="Backstage alliance assists" hidden>

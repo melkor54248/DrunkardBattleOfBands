@@ -1,0 +1,73 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the reference image IN PLACE. Keep exactly ONE full-body Orestis, same face, short hair, beard, denim vest, guitar, jeans, boots, physique and right-facing camera. Change his front arm so he can hold one green glass retsina wine bottle at chest height in his front hand, preparing to drink. His guitar hangs from its strap and his other hand rests naturally on it. Complete body, boots, fingers and entire guitar fully visible with wide margins. Bottle has a plain cream RETSINA label, no real brand. Same hand-inked comic style. Replace the entire background with pure flat magenta RGB(255,0,255), including gaps between limbs. One single isolated character, no duplicate person, no sprite grid, no shadows, no additional text.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the reference image IN PLACE. Keep exactly ONE full-body Orestis, same face, short hair, beard, denim vest, guitar, jeans, boots, physique and right-facing camera. Change his front arm so he can hold one green glass retsina wine bottle at chest height in his front hand, preparing to drink. His guitar hangs from its strap and his other hand rests naturally on it. Complete body, boots, fingers and entire guitar fully visible with wide margins. Bottle has a plain cream RETSINA label, no real brand. Same hand-inked comic style. Replace the entire background with pure flat magenta RGB(255,0,255), including gaps between limbs. One single isolated character, no duplicate person, no sprite grid, no shadows, no additional text.",
+    "seed": 6501,
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/main/public/assets/generated/concepts/orestis-concept-v1.png"
+    ]
+  },
+  "seed": 6501,
+  "requestId": "01a284a7-ca1a-7671-885b-7a580b3414ee",
+  "generatedAt": "2026-12-17T15:38:52.159Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6ccff/aATiiKoLOndXPfW4fmMiq_4dBn5RIF.png"
+  ],
+  "files": [
+    "denim-drink-v4.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/denim-drink-v4.png",
+  "sourceSha256": "ccb7a7bdf2defd0746b5249c33940b52095937f13f41b9a9f012c31b2befdbca",
+  "sha256": "61986a548fab8c69943454d00c7995e193964dfe5073b6dde63799677d29639d",
+  "drinking": {
+    "cell": 160,
+    "cellWidth": 128,
+    "columns": 2,
+    "rows": 1,
+    "pivot": [
+      11,
+      150
+    ],
+    "standingHeight": 140.0,
+    "drawScale": 1.5714285714285714,
+    "frames": [
+      {
+        "name": "bottle-raised",
+        "index": 0,
+        "contentBox": [
+          5,
+          10,
+          101,
+          150
+        ]
+      },
+      {
+        "name": "retsina-sip",
+        "index": 1,
+        "contentBox": [
+          5,
+          10,
+          101,
+          150
+        ]
+      }
+    ]
+  },
+  "additionalSources": [
+    {
+      "sourceFile": "sources/denim-drink-v5.png",
+      "sourceSha256": "fd54ed40a4e4546373dfb9d3dc4a775c08295d1079bc8346cd1a7de314338449",
+      "provenanceFile": "sources/denim-drink-v5.provenance.json"
+    }
+  ]
+}

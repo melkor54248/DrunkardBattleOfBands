@@ -1,6 +1,17 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, areaIndex, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT } from './animation.js';
 import { partyPlayers, PARTY_TETHER, REVIVE_SECONDS } from './simulation.js';
+import { signatureFor, signatureVisual } from './signatures.js';
+
+function drawSignatureShape(ctx, x, y, spec, facing, color, filled = false) {
+  if (spec.shape === 'radial') {
+    ellipse(ctx, x, y, spec.reach, spec.lane, filled ? color : null, color, 3);
+    return;
+  }
+  const near = spec.shape === 'fan' ? spec.lane / 2 : spec.lane;
+  polygon(ctx, [[x, y - near], [x + facing * spec.reach, y - spec.lane],
+    [x + facing * spec.reach, y + spec.lane], [x, y + near]], filled ? color : null, color, 3);
+}
 import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, drawAssistSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
 
 function blend(a, b, amount) {
@@ -544,8 +555,8 @@ export class Renderer {
       this.addEffect({ kind: 'dust', x: event.x, y: event.y, vx: 0, vy: 0, life: 0.25, max: 0.25 });
     } else if (event.type === 'special') {
       if (!reducedMotion) this.shake = 14;
-      this.addEffect({ kind: 'ring', x: event.x, y: event.y,
-        index: event.index, facing: event.facing, vx: 0, vy: 0, life: 1, max: 1 });
+      this.addEffect({ kind: 'signature', x: event.x, y: event.y, signatureId: event.signatureId,
+        facing: event.facing, vx: 0, vy: 0, life: 0.23, max: 0.23 });
     }
   }
 
@@ -891,6 +902,17 @@ export class Renderer {
       line(ctx, [[end, 400], [end, 635]], gateColor, 3);
       for (let y = 410; y < 630; y += 35) text(ctx, game.cleared ? '>>' : '//', end - 32, y, 24, gateColor);
       ctx.restore();
+      for (const player of players) {
+        if (!player.action?.signatureId) continue;
+        const phase = signatureVisual(player.action).phase;
+        if (phase === 'drink') {
+          text(ctx, 'RETSINA / SIP FIRST', player.x, player.y - 255, 12, c.warning, 'center', 'Consolas');
+        } else if (phase === 'anticipation') {
+          ctx.save(); ctx.globalAlpha = 0.3;
+          drawSignatureShape(ctx, player.x, player.y, signatureFor(player.id), player.action.facing, c[player.color]);
+          ctx.restore();
+        }
+      }
       for (const enemy of game.enemies) {
         if (enemy.windupLeft <= 0) continue;
         const progress = 1 - enemy.windupLeft / (enemy.windupDuration || enemy.windup);
@@ -960,6 +982,10 @@ export class Renderer {
           ctx.strokeText(effect.text, 0, 0); text(ctx, effect.text, 0, 0, 29, c.warning, 'center');
         } else if (effect.kind === 'dust') {
           ellipse(ctx, effect.x, effect.y, 15 + (1 - effect.life / effect.max) * 32, 7, null, c.steel, 2);
+        } else if (effect.kind === 'signature') {
+          ctx.globalAlpha *= 0.32;
+          drawSignatureShape(ctx, effect.x, effect.y, signatureFor(effect.signatureId), effect.facing,
+            c[HEROES.find((hero) => hero.id === effect.signatureId).color], true);
         } else {
           const progress = 1 - effect.life / effect.max;
           ellipse(ctx, effect.x, effect.y, 280 * progress, 125 * progress, null, c.accent, 9 * effect.life);
@@ -1001,5 +1027,7 @@ export function drawHeroPortrait(canvas, heroId, clip = 'idle', time = 0) {
     drawFighter(ctx, frame.actor, c, time, true, true, false, frame.scale);
   }
   ctx.fillStyle = c.ink; ctx.fillRect(0, 290, 260, 20);
-  text(ctx, hero.nickname, 130, 304, 9, accent, 'center', 'Consolas');
+  const phase = actor.action?.signatureId ? signatureVisual(actor.action).phase.toUpperCase() : '';
+  text(ctx, clip === 'special' ? phase === 'DRINK' ? 'RETSINA / RAISE - SIP - LOWER' : `${hero.special} / ${phase || 'READY'}` :
+    hero.nickname, 130, 304, 8, accent, 'center', 'Consolas');
 }

@@ -1,11 +1,12 @@
 import { clamp } from './config.js';
+import { SIGNATURES, SIGNATURE_DRINK_SECONDS, signatureFor, signatureAction, signatureVisual } from './signatures.js';
 
 export const MOVES = {
   jab: { duration: 0.24, activeAt: 0.05, damage: 16, reach: 105, lane: 44, force: 150 },
   cross: { duration: 0.26, activeAt: 0.05, damage: 16, reach: 105, lane: 44, force: 180 },
   kick: { duration: 0.34, activeAt: 0.07, damage: 28, reach: 120, lane: 44, force: 430 },
   heavy: { duration: 0.58, activeAt: 0.14, damage: 34, reach: 135, lane: 58, force: 430 },
-  special: { duration: 0.7, activeAt: 0.1, damage: 60, reach: 255, lane: 145, force: 800 },
+  special: SIGNATURES.denim,
 };
 export const GUITAR_TILT = 0.62;
 export const SHOULDERS = Object.freeze({
@@ -60,6 +61,7 @@ export function animationState(actor) {
   if (actor.dead || actor.hp <= 0) return 'knockdown';
   if (actor.stun > 0) return 'hurt';
   if (actor.dodge > 0) return 'dodge';
+  if (actor.action?.signatureId && actor.action.elapsed < SIGNATURE_DRINK_SECONDS) return 'drink';
   if (actor.action) return actor.action.move;
   if (actor.windupLeft > 0) return 'windup';
   if (actor.recovery > 0) return 'enemy-strike';
@@ -98,6 +100,16 @@ export function sampleAnimation(actor, time = 0, still = false) {
     pose.frontHandX -= walk * 6;
     pose.backHandX += walk * 8;
     pose.guitarAngle += Math.sin(phase + 0.4) * 0.06;
+  } else if (state === 'drink') {
+    const sip = signatureVisual(actor.action).frame === 1;
+    pose.frontHandX = sip ? 32 : 45; pose.frontHandY = sip ? -208 : -140;
+    pose.backHandX = 0; pose.backHandY = -110; pose.headTilt = sip ? -0.12 : 0;
+  } else if (actor.action?.signatureId) {
+    const visual = signatureVisual(actor.action);
+    const move = signatureFor(actor.action.signatureId).poses[visual.index];
+    const key = visual.phase === 'anticipation' ? 0 : visual.phase === 'contact' ? 1 : 2;
+    const target = { ...base, ...FRAMES[move][key] };
+    pose = interpolatePose(target, base, visual.phase === 'recovery' ? visual.progress : 0);
   } else if (FRAMES[state] && actor.action) {
     const move = MOVES[state];
     const contact = move.activeAt / move.duration;
@@ -204,7 +216,11 @@ export function armRig(actor, pose) {
 
 export function previewActor(hero, clip, time) {
   const actor = { ...hero, hp: hero.maxHp, x: 113, y: 286, facing: 1, walkPhase: time * 8 };
-  if (clip === 'walk') actor.moving = true;
+  if (clip === 'special') {
+    const action = signatureAction(actor);
+    const section = time % (action.duration + 0.5);
+    if (section < action.duration) actor.action = { ...action, elapsed: section };
+  } else if (clip === 'walk') actor.moving = true;
   else if (clip === 'combo' || MOVES[clip]) {
     const moves = clip === 'combo' ? ['jab', 'cross', 'kick'] : [clip];
     const section = time % (moves.length * 0.6 + 0.4);

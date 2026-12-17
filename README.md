@@ -50,7 +50,7 @@ laptops remain supported; a narrow PC window does not change the mode.
 |---|---|---|---|
 | Move | WASD | Arrows | Left stick / D-pad |
 | Strike / heavy / dodge | F / G / H | J / K / L | X / Y / B |
-| Jump / Mosh | Space / R | Enter / O | A / RT |
+| Jump / signature | Space / R | Enter / O | A / RT |
 | Hold to revive nearby teammate | T | Right Shift | LT |
 | Alliances | 1-5 | 6, 7, 8, 9, 0 | LB cycles, RB calls; selection shown below stage |
 | Pause | Escape / P | Escape / P | Start |
@@ -168,7 +168,7 @@ a mini-boss, and headline area with a three-phase boss:
 Fifteen new original character designs bring the villain roster to **28**.
 Every genre gains a counter guard and a circling/lunging flanker, not just
 palette swaps. Frontal light hits bounce off a ready guard: break it with HEAVY,
-attack from behind, or use Mosh/allies. Watch the marked lanes for committed
+attack from behind, or use your signature/allies. Watch the marked lanes for committed
 charges. Mini-bosses/headliners add sweep, charge or pulse patterns below68%
 and35% health, with visible windups and recovery windows.
 
@@ -225,8 +225,62 @@ Hero art is original stylized illustration inspired by the photo, not
 photorealistic likenesses. Version 1.1 replaces the block figures with detailed
 faces, layered shading, stitched outfits, instrument hardware, larger
 high-DPI selection portraits, and photo-cropped HUD portraits.
-Each hero has a different special-callout name; all use the same radial Mosh
-mechanic, scaled by the hero's damage.
+Each hero now has a mechanically distinct signature; the shared radial Mosh
+has been replaced as described below.
+
+### Retsina-first signatures / issue6
+
+At100 personal Hype, press the existing special input: solo **E** or the named
+touch button; co-op **R / O / RT**. The hero must be grounded. Every activation
+first raises a retsina bottle, takes a sip, then lowers it before attacking.
+The sip lasts0.60s and stops movement; it is cosmetic, never heals, requires no
+inventory item and costs no additional resource. Normal hero appearances and
+John's approved fuller build are preserved.
+
+| Member / signature | Shape and role | Base damage | Contact after sip | Attack duration after sip |
+|---|---|---|---|---|
+| Orestis / Feedback Frenzy | Forward fan, reach210, half-depth45-90; broad knockback380 |58 |0.14s |0.72s |
+| Sakis / Blast Beat | Three forward strikes, reach115, half-depth45; stay close |18 per beat |0.08 /0.22 /0.36s |0.68s |
+| Savvas / Subsonic Doom | Radial ellipse240x135; push650 and1.1s stun |36 |0.28s |1.00s |
+| John / Wall of Death | Narrow forward wave, reach320, half-depth55; push780 |92 |0.42s |1.10s |
+
+Base damage uses each hero's existing power multiplier:58,16x3,39 and115
+actual damage. Facing commits until recovery. Only Savvas reaches behind.
+All signatures break guards, but the vulnerable sip/windup can be interrupted
+by damage or dodge, cancelling unresolved contacts. Hype is spent immediately
+and never refunded; signature hits/KOs cannot recharge their own Hype.
+Brief0.16s protection begins at each actual contact, not at activation.
+Iron Bastion's existing shield can still protect a sip. Overdrive speeds the
+attack/recovery to60% duration but preserves the full readable0.60s sip.
+Player/guest attacks still generate Hype normally; co-op ownership stays personal.
+
+Choose **RETSINA / SIGNATURE** in character previews to watch each full sequence.
+Selection notes, help, dual HUDs and the named touch button describe the chosen
+move; inputs and all five backstage alliance identities remain unchanged.
+Damage, ranges, shapes, contacts, stun, cost and recovery live centrally in
+`src/signatures.js`, independent of image size and frame rate.
+
+Four accepted two-frame drinking strips use original approved-art references
+and real alpha. Ten generation requests, including rejected layouts/repairs,
+estimate **$0.80**, under the approved **$1 cap**. Orestis's two poses were
+generated separately after three invalid collage layouts. No private photos
+were uploaded. The four resident atlases add only0.625MiB decoded, keeping the
+largest steady character set at64MiB. Sources, receipts and the ledger live in
+the existing generated-art folders; `tools/process-drinks.py` reproduces imports.
+The offline HTML embeds every new asset and uses no runtime AI/network.
+
+Reproduce the accepted drinking imports without making any provider requests:
+
+```powershell
+python tools\process-drinks.py --source public\assets\generated\sources
+```
+
+The aggressive legal-input solo benchmark now clears all176 opponents in
+approximately273-331 simulated seconds versus215-233 before signatures.
+The extra sip, vulnerable commitment and no self-recharge deliberately slow
+that controller. Savvas needed a360s test ceiling instead of the old300s limit.
+These are repeatable bot observations, not proof of typical human duration or
+final subjective balance; real-player and physical-controller review is pending.
 
 ### Original expanded villain roster / version 1.7
 
@@ -333,7 +387,7 @@ locally alone does not publish a new version.
 | Heavy instrument strike / bass slam | K | HEAVY |
 | Jump / airborne strike | Space, then attack | JUMP, then STRIKE |
 | Invulnerable dodge | L + direction | DODGE + direction |
-| Mosh crowd clear | E at 100 Hype | MOSH |
+| Hero signature, retsina sip first | E at100 Hype, grounded | Named signature button |
 | Allied band assists | 1-5 | Named ally buttons below stage |
 | Pause | Escape / P | Header PAUSE |
 
@@ -346,13 +400,13 @@ direction; its center and the area outside it stop movement.
 During touch play, controls fit the viewport: below the stage in portrait,
 beside it in landscape, with all five allies along the bottom. Targets are at
 least 44 CSS pixels, safe-area insets are respected, and the stage stays 16:9.
-Landscape is recommended for a larger stage. MOSH shows current Hype and is
-disabled until full. Rotating pauses the fight; focus loss also pauses and clears
+Landscape is recommended for a larger stage. The signature button shows current Hype and is
+disabled until full and grounded. Rotating pauses the fight; focus loss also pauses and clears
 held controls. Desktop keyboard bindings and combat rules are unchanged.
 
 Line up on the depth axis before attacking. Windup areas show where an enemy
 will strike. Heavy blows interrupt attacks and push groups back. Land hits to
-build Hype; use Mosh when surrounded. Green water pickups restore health.
+build Hype; create a safe opening to sip and use your member's signature. Green water pickups restore health.
 The floor ring shows dodge recharge. Clear four encounter sets, then move right through
 the gate. Defeat the Velvet King and the remaining fighters to win.
 
@@ -480,10 +534,12 @@ drunkard/
   generated-assets.json
   src/
     config.js
+    signatures.js
     animation.js
     sprite-data.js                 (generated)
     villain-data.js                (generated)
     assist-data.js                 (generated)
+    drink-data.js                  (generated)
     assists.js
     sprites.js
     simulation.js
@@ -501,6 +557,7 @@ drunkard/
   tests/sprites.test.js
   tests/input.test.js
   tests/coop.test.js
+  tests/signatures.test.js
   tests/intro.test.js
   tests/encores.test.js
   tests/campaign.test.js

@@ -1,10 +1,79 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.11.0.
+Date: 2026-12-17. Build: 1.12.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying PC local co-op.
+Decision: user approved committing, pushing and deploying retsina-first signatures.
 Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
+
+## Version 1.12.0 / issue6 retsina-first signatures
+
+The user approved the four proposed distinct signatures and required a retsina
+sip before each one. Separate approval capped new pose generation at$1 total,
+including repairs. The user reviewed the local implementation and approved
+publication. Issue6 stays open for remaining feel/hardware review.
+GDD C5/C25 own rules; signatures.js owns tuning.
+
+- `npm test`:141 passing Node tests, including16 new signature cases; all four
+  solo hero campaigns and both co-op party campaigns still clear176 opponents
+  using legal inputs. Twelve existing Pillow authoring tests pass. No dependency
+  install, networking backend or paid audio generation was required.
+- Contact tests verify raise/sip/lower before damage for every hero, authored
+  per-contact timestamps, facing/range/depth/fan/ellipse boundaries, guard break,
+  interruption before or between beats, no duplicate KO/hits, no self-Hype or
+  refunds/healing, grounded requirement, movement/jump lock while sipping,
+  Overdrive's unscaled sip and scaled contacts, coarse-step safety, independent
+  co-op ownership/no friendly fire, previews and authored sound selection.
+- Asset tests verify four real-alpha two-frame atlases, distinct complete poses,
+  stable foot baselines, source/runtime hashes, extra Orestis source provenance,
+  approved John concept reference, rectangular loading/error paths, the$1 budget
+  and every area's steady/overlapping decoded-pixel budget. Existing John/core
+  hero/rival/guest/comic/photo byte-preservation tests remain green.
+- Ten successful image calls at verified$0.08/image estimate$0.80. Invalid
+  Orestis collage candidates were rejected three times; his final raised/sip
+  poses were authored separately. Savvas/John needed layout/facing repairs.
+  Selected sources: denim v4+v5, plaid v1, beard v2, bandana v2. Each accepted
+  pose was visually inspected, including bottle-to-mouth contact, anatomy,
+  instrument completeness and John's retained rounded waist. All references
+  were existing public approved character concepts, not private photographs.
+- Running process-drinks.py against the preserved project sources reproduces
+  all four runtime PNGs byte-for-byte, using the persisted budget ledger. No
+  session-only file is needed to reproduce accepted imports. The sources and
+  derived metadata are persistent; no raw provider credential is saved.
+- Source-browser E input, one hero at a time: no damage during the sip, then
+  Orestis58, Sakis16+16+16, Savvas39 and John115 damage. Observed contact elapsed
+  times were0.750;0.683/0.833/0.967;0.883;1.033s, respectively, within the60Hz
+  tick of their authored times. Hype remained0 after impacts. Sip cue appeared
+  at0.183s, and both bottle frames were observed for all four selection previews.
+  Pause froze the sip rather than skipping it or triggering damage.
+- Co-op keyboard R/O simultaneously showed both sipping with independent0 Hype,
+  then applied the expected total163 damage for Sakis+John without friendly fire.
+  Two emulated controller RT inputs also began both signatures; disconnecting
+  P2 during the sip paused everyone, froze timers and disabled Resume.
+  Physical controllers remain a manual acceptance task.
+- Native Android-like touch activated John's named WALL OF DEATH button at100
+  Hype, showed an undamaging sip, then115 damage with0 Hype afterward. All13
+  touch targets remain in view, at least44x44 CSS pixels, with no horizontal
+  overflow at320x568,390x844 and844x390. This is emulation, not real-phone QA.
+- Deliberately missing beard-drink.png kept Start/signature preview disabled and
+  reported the actual filename with Reload guidance. Removing the fault and
+  reloading restored every bank; no silent fallback to an unrelated pose.
+- Live middle-area residency measured exactly64MiB:4 core heroes,4 drinking
+  strips,5 rivals and5 guest atlases. Seven-fighter warm draw sampling (120
+  measured submissions) observed0.5ms median/0.8ms p95 CPU submission time.
+  This is not GPU time or a hardware/FPS guarantee.
+- Actual unmodified file:// HTML: all four embedded drinking images displayed
+  both source cells in the full signature previews; no HTTP requests, external
+  scripts or fixture hook. Legal keyboard combat with Sakis earned100 Hype and
+  score667; E spent it and entered the retsina sip. No browser exceptions.
+- Repeatable aggressive solo benchmark: Orestis299s, Sakis297s, Savvas331s,
+  John273s, all176 opponents and full HP at the end. Former benchmark was215-233s.
+  Drinking/vulnerability/no self-recharge intentionally lengthen that controller;
+  the campaign regression ceiling is now360s instead of300s. These fixtures
+  are not typical human-duration or subjective balance certification.
+
+Next responsible role: user for real-player signature/animation feel, two-person
+balance, physical-controller verification and approval before publication.
 
 ## Version 1.11.0 / issue12 PC local co-op
 
@@ -68,7 +137,7 @@ not implemented by this issue.
 
 ## Automated evidence
 
-`npm test` passes125 tests under Node26.13.0; project runtime floor is Node18.
+`npm test` passes141 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -76,7 +145,7 @@ Node 18 itself was not available/tested during this run.
 | C1 | Facing, lane misses, normalized movement, arena/belt clamps, delta validation | Pass |
 | C2-C3 | Three-hit finisher damage, heavy multi-hit, attack cooldown, jump damage | Pass |
 | C4 | Dodge timing/distance/invulnerability; jump evasion and one jump per press | Pass |
-| C5 | Full-Hype requirement, radial rear hit, knockback, consumption and hit recharge | Pass |
+| C5/C25 | Per-hero geometry/contact timing, drink-first cost/cancellation, no self-recharge, guard break, animation/audio and offline/mobile/co-op wiring | Pass locally; user feel review pending |
 | C6 | Snapshot windups, lane evasion, damage grace, boss radial hit and interruption | Pass |
 | C7-C8 | All eight waves / 27 opponents, locked gates, next-arena healing, pickups, final victory | Pass |
 | C9 | Multiplier, streak timeout, dead-target scoring, versioned save round trip | Pass |

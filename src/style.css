@@ -129,12 +129,16 @@ em { font-style: italic; color: var(--cp-accent); }
 .coop-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
 .coop-toolbar [aria-pressed="true"] { border-color: var(--cp-accent); background: var(--cp-accent-soft); }
 .coop-note { font-size: 11px; line-height: 1.6; color: var(--cp-text-soft); }
+.signature-notes { margin: 12px 0; padding: 12px; border-left: 3px solid var(--cp-accent); background: var(--cp-accent-soft); color: var(--cp-text); font-size: 11px; line-height: 1.6; }
+#touch-special-name { display: block; font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; }
+.hype-line > span { text-align: right; overflow-wrap: anywhere; }
 .coop-controls { width: min(760px, 100%); }
 .coop-devices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .coop-devices label { display: grid; gap: 8px; font-size: 12px; font-weight: 800; }
 .coop-devices select { width: 100%; padding: 12px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); font: inherit; }
 select:focus-visible { outline: 3px solid var(--cp-warning); outline-offset: 4px; }
 #controls-screen { align-items: start; }
+#help-screen { align-items: start; }
 #coop-device-message { min-height: 22px; color: var(--cp-accent); }
 .hero-card[data-owner="P1"][aria-pressed]::after, .hero-card[data-owner="P2"][aria-pressed]::after { content: attr(data-owner); position: absolute; right: 16px; top: 42px; padding: 5px 8px; background: var(--cp-accent); color: var(--cp-accent-fg); border-radius: 3px; font: 800 10px "Segoe UI", sans-serif; }
 .hero-card[data-owner="P2"][aria-pressed]::after { background: var(--cp-link); color: var(--cp-surface); }

@@ -1,0 +1,66 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a TWO-POSE animation sprite sheet of EXACTLY the adult fictional band member in the reference: SAKIS: the same adult bald plaid-shirt drummer, exact face, sunglasses and costume; drumsticks safely stowed at belt during the drink.\r\nSame hand-inked arcade comic illustration, anatomical adult proportions, colors and likeness. Never change identity, weight, instrument or outfit.\r\nEXACTLY TWO equal columns and ONE row on a1024x1024 SQUARE canvas. Each cell512x1024. ONE complete full-body drawing per cell, same character twice. Small figures about650 pixels tall, boots on y900 in both cells. Entire hair, fingers, bottle and boots visible inside each cell with very wide empty gutters. Same grounded stance and right-facing three-quarter camera in both poses. Guitars/bass hang from their strap against the lower torso, leaving one hand free.\r\nLEFT CELL: the character has raised one green glass RETSINA WINE bottle to chest height in his front/right hand, preparing to drink. One original plain bottle with cream paper label and the word RETSINA, no real brand. Hand wraps naturally around the bottle, connected wrist/elbow/shoulder.\r\nRIGHT CELL: the SAME character ACTUALLY TAKING A SIP from the SAME bottle: bottle neck pressed to his lips, bottle base lifted and tilted upward, head tipped back slightly, arm bent naturally with elbow lifted. The bottle must touch the actual mouth, not the beard, nose, sunglasses or chest. One bottle, two arms, two legs, correct hands. Retain all original instruments and body mass.\r\nBackground is PURE UNIFORM MAGENTA RGB(255,0,255) everywhere, including between limbs. No shadows, floor, gridlines, captions, labels outside the bottle, numbers, borders, extra people, duplicated arms or floating props. No magenta costume details. This is a practical two-frame full-body drinking animation, not a poster, not a close-up.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a TWO-POSE animation sprite sheet of EXACTLY the adult fictional band member in the reference: SAKIS: the same adult bald plaid-shirt drummer, exact face, sunglasses and costume; drumsticks safely stowed at belt during the drink.\r\nSame hand-inked arcade comic illustration, anatomical adult proportions, colors and likeness. Never change identity, weight, instrument or outfit.\r\nEXACTLY TWO equal columns and ONE row on a1024x1024 SQUARE canvas. Each cell512x1024. ONE complete full-body drawing per cell, same character twice. Small figures about650 pixels tall, boots on y900 in both cells. Entire hair, fingers, bottle and boots visible inside each cell with very wide empty gutters. Same grounded stance and right-facing three-quarter camera in both poses. Guitars/bass hang from their strap against the lower torso, leaving one hand free.\r\nLEFT CELL: the character has raised one green glass RETSINA WINE bottle to chest height in his front/right hand, preparing to drink. One original plain bottle with cream paper label and the word RETSINA, no real brand. Hand wraps naturally around the bottle, connected wrist/elbow/shoulder.\r\nRIGHT CELL: the SAME character ACTUALLY TAKING A SIP from the SAME bottle: bottle neck pressed to his lips, bottle base lifted and tilted upward, head tipped back slightly, arm bent naturally with elbow lifted. The bottle must touch the actual mouth, not the beard, nose, sunglasses or chest. One bottle, two arms, two legs, correct hands. Retain all original instruments and body mass.\r\nBackground is PURE UNIFORM MAGENTA RGB(255,0,255) everywhere, including between limbs. No shadows, floor, gridlines, captions, labels outside the bottle, numbers, borders, extra people, duplicated arms or floating props. No magenta costume details. This is a practical two-frame full-body drinking animation, not a poster, not a close-up.",
+    "seed": 6202,
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/main/public/assets/generated/concepts/plaid-concept-v1.png"
+    ],
+    "output_format": "png"
+  },
+  "seed": 6202,
+  "requestId": "01a284a2-1699-7272-9b8d-2d183a38eb82",
+  "generatedAt": "2026-12-17T15:32:38.536Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6ccda/UW2bbkp74dzD15NuAVd95_9RrxSz4Y.png"
+  ],
+  "files": [
+    "plaid-drink-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/plaid-drink-v1.png",
+  "sourceSha256": "1176b299c34b68dc80037bd9fcf489e6fd3e7a30b252ee96f9e5550c9920a762",
+  "sha256": "9579b90895108f9bab09058e8aa833e7179a5072cbb6b21047f434797e415a87",
+  "drinking": {
+    "cell": 160,
+    "cellWidth": 128,
+    "columns": 2,
+    "rows": 1,
+    "pivot": [
+      25,
+      150
+    ],
+    "standingHeight": 140.0,
+    "drawScale": 1.5714285714285714,
+    "frames": [
+      {
+        "name": "bottle-raised",
+        "index": 0,
+        "contentBox": [
+          14,
+          10,
+          79,
+          150
+        ]
+      },
+      {
+        "name": "retsina-sip",
+        "index": 1,
+        "contentBox": [
+          14,
+          10,
+          77,
+          150
+        ]
+      }
+    ]
+  }
+}

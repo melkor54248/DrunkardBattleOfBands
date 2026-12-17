@@ -5,7 +5,8 @@ import { CoopInput, supportsLocalCoop } from './coop-input.js';
 import { AudioEngine } from './audio.js';
 import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
-import { heroSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
+import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
+import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
 import { encoreForProgress } from './encores.js';
 
@@ -434,6 +435,11 @@ function chooseHero(id) {
     button.setAttribute('aria-pressed', String(button.dataset.hero === (selectingSlot === 1 && selectedMode === 'coop' ? selectedPartner : selectedHero)));
   }
   $('hero-tagline').textContent = HEROES.find((hero) => hero.id === id).tagline;
+  const chosen = selectedMode === 'coop' ? [selectedHero, selectedPartner] : [selectedHero];
+  $('signature-notes').textContent = chosen.map((heroId, slot) => {
+    const hero = HEROES.find((member) => member.id === heroId), spec = signatureFor(heroId);
+    return `${selectedMode === 'coop' ? `P${slot + 1} / ` : ''}${hero.name}: ${spec.name}. ${spec.description}`;
+  }).join(' | ') + ' Each costs 100 Hype: stand still for a retsina sip first, then strike. No healing or self-recharge; windup can be interrupted.';
   $('party-selection').textContent = `P1: ${HEROES.find((hero) => hero.id === selectedHero).name} / P2: ${HEROES.find((hero) => hero.id === selectedPartner).name}. Choosing P${selectingSlot + 1}; choosing an occupied hero swaps players.`;
 }
 
@@ -466,7 +472,7 @@ for (const [index, hero] of HEROES.entries()) {
   button.className = 'hero-card';
   button.dataset.hero = hero.id;
   button.setAttribute('aria-pressed', 'false');
-  button.setAttribute('aria-label', `${hero.name}, ${hero.role}. ${hero.look}`);
+  button.setAttribute('aria-label', `${hero.name}, ${hero.role}. ${hero.look} Signature: ${hero.special}. ${signatureFor(hero.id).description} Drink retsina first. Costs 100 personal Hype.`);
   const number = document.createElement('small');
   number.textContent = `MEMBER 0${index + 1} / ${hero.role.split(' / ')[0]}`;
   const portrait = document.createElement('canvas');
@@ -522,7 +528,7 @@ updatePreviewToggle();
 $('start-button').disabled = true;
 $('start-button').textContent = 'LOADING GENERATED ART...';
 document.documentElement.dataset.spriteStatus = 'loading';
-Promise.all([heroSprites.load(), villainSprites.load(), loadAssistSprites()]).then(() => {
+Promise.all([heroSprites.load(), drinkSprites.load(), villainSprites.load(), loadAssistSprites()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
   document.documentElement.dataset.villainStatus = 'ready';
@@ -530,6 +536,7 @@ Promise.all([heroSprites.load(), villainSprites.load(), loadAssistSprites()]).th
   document.documentElement.dataset.area = '0';
   refreshDeviceStatus();
   $('start-button').textContent = 'HIT THE STAGE ↗';
+  document.querySelector('[data-preview="special"]').disabled = false;
   drawPreviews();
 }).catch((error) => {
   document.documentElement.dataset.spriteStatus = 'error';
@@ -566,7 +573,7 @@ function result() {
   $('result-kicker').textContent = `${game.mode === 'coop' ? 'PC CO-OP / SHARED SCORE / ' : ''}${won ? 'FOUR SCENES. ONE UNFORGETTABLE ENCORE.' : 'THE TOUR IS NOT OVER'}`;
   $('result-title').textContent = won ? 'CROWD WON OVER.' : 'DOWN. NOT OUT.';
   $('result-copy').textContent = won ? `${game.players.map((member) => member.name).join(' & ')} and Drunkard won the crowd on every rival's home turf. Metal never needed permission.` :
-    'Watch the windups, dodge through the crowd, and save your Mosh for when you are surrounded.';
+    'Watch the windups, dodge through the crowd, and choose a safe moment for your retsina sip and signature.';
   $('result-score').textContent = String(game.score).padStart(6, '0');
   $('result-kills').textContent = game.kills;
   show(game.status);
@@ -576,7 +583,8 @@ function updateHud() {
   if (!game) return;
   const p = game.player;
   const signature = [p.hp, p.hype, game.score, game.streak, game.arena, game.wave, game.enemies.length, game.cleared,
-    ...game.players.flatMap((member) => [member.hp, member.hype, member.downed, Math.floor(member.reviveProgress * 50)]),
+    ...game.players.flatMap((member) => [member.hp, member.hype, member.downed, member.jump > 0,
+      member.action?.signatureId ? signatureVisual(member.action).phase : '', Math.floor(member.reviveProgress * 50)]),
     allyOwner, coopInput.selectedAllies.join(), game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive), game.guest?.index, game.guest?.phase].join('/');
   if (signature === hudSnapshot) return;
   hudSnapshot = signature;
@@ -598,11 +606,14 @@ function updateHud() {
     element('hype-meter').setAttribute('aria-valuemax', 100);
     element('hype-label').textContent = member.hype;
     const key = game.mode !== 'coop' ? 'E' : selectedDevices[slot] !== 'keyboard' ? 'RT' : slot ? 'O' : 'R';
-    element('special-label').textContent = member.downed ? 'TEAMMATE: HOLD REVIVE NEARBY' : `${key} - ${member.hype === 100 ? 'MOSH READY!' : 'BUILD THE PIT'}`;
+    const phase = member.action?.signatureId ? signatureVisual(member.action).phase : '';
+    element('special-label').textContent = member.downed ? 'TEAMMATE: HOLD REVIVE NEARBY' :
+      phase === 'drink' ? 'RETSINA / SIP FIRST' : `${key} - ${member.special}${member.hype === 100 ? ' READY' : ''}`;
   }
-  $('touch-special').disabled = p.hype < 100;
+  $('touch-special').disabled = p.hype < 100 || p.jump > 0;
+  $('touch-special-name').textContent = p.special;
   $('touch-hype').textContent = p.hype === 100 ? 'READY!' : `${p.hype}% HYPE`;
-  $('touch-special').setAttribute('aria-label', p.hype === 100 ? 'Mosh ready. Clear the pit.' : `Mosh unavailable. ${p.hype} of 100 percent Hype.`);
+  $('touch-special').setAttribute('aria-label', `${p.special}. ${signatureFor(p.id).description} Drink retsina first; stand on the ground. ${p.hype} of 100 Hype.`);
   $('score').textContent = String(game.score).padStart(6, '0');
   $('combo').textContent = game.streak > 1 ? `${game.streak} HITS / x${Math.min(5, 1 + Math.floor(game.streak / 6))}` : 'MAKE SOME NOISE';
   $('arena-number').textContent = `SIDE A / TRACK 0${game.arena + 1}`;
@@ -749,9 +760,9 @@ function frame(now) {
       step(game, actions, 1 / 60);
       accumulator -= 1 / 60;
       for (const event of game.events) {
-        audio.play(event.type);
+        audio.play(event.type, event.signatureId);
         renderer.event(event, settings.reducedMotion);
-        if (['wave', 'clear', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
+        if (['wave', 'clear', 'drink', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
           $('announcement').textContent = event.text;
           announcementTimer = 2;
         }
