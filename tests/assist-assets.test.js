@@ -26,8 +26,8 @@ test('all five original guests have complete true-alpha custom atlases, real pro
   const manifest = guestReadJson(resolve(guestProject, 'generated-assets.json'));
   assert.equal(manifest.assets.filter((asset) => asset.family === 'ally').length, 5);
   const catalog = manifest.assets.filter((asset) => asset.sprite);
-  assert.ok(catalog.reduce((sum, asset) => sum + readFileSync(resolve(guestProject, asset.path)).length, 0) <= 12 * 1024 * 1024);
-  assert.ok(catalog.reduce((sum, asset) => sum + asset.source_size.width * asset.source_size.height * 4, 0) <= 128 * 1024 * 1024);
+  assert.ok(catalog.reduce((sum, asset) => sum + readFileSync(resolve(guestProject, asset.path)).length, 0) <= 24 * 1024 * 1024);
+  assert.ok(catalog.reduce((sum, asset) => sum + asset.source_size.width * asset.source_size.height * 4, 0) <= 160 * 1024 * 1024);
   let bytes = 0;
   for (const [id, data] of Object.entries(ASSIST_DATA)) {
     const asset = manifest.assets.find((entry) => entry.id === `${id}-sprites`);
@@ -84,11 +84,11 @@ test('guests plus a ready final arena fit 64 MiB, and dropping guests before are
   const heroes = Object.values(SPRITE_DATA).reduce((sum, data) => sum + size(data), 0);
   const guests = Object.values(ASSIST_DATA).reduce((sum, data) => sum + size(data), 0);
   assert.equal(guests, 20 * 1024 * 1024);
-  for (const current of ARENAS) {
-    const rivals = villainIdsForGenre(current.genre).reduce((sum, id) => sum + size(VILLAIN_DATA[id]), 0);
+  for (const current of ARENAS) for (let area = 0; area < 3; area++) {
+    const rivals = villainIdsForGenre(current.genre, area).reduce((sum, id) => sum + size(VILLAIN_DATA[id]), 0);
     assert.ok(heroes + rivals + guests <= 64 * 1024 * 1024);
-    for (const next of ARENAS) {
-      const pair = new Set([...villainIdsForGenre(current.genre), ...villainIdsForGenre(next.genre)]);
+    for (const next of ARENAS) for (let nextArea = 0; nextArea < 3; nextArea++) {
+      const pair = new Set([...villainIdsForGenre(current.genre, area), ...villainIdsForGenre(next.genre, nextArea)]);
       assert.ok([...pair].reduce((sum, id) => sum + size(VILLAIN_DATA[id]), heroes) <= 64 * 1024 * 1024);
     }
   }

@@ -1,4 +1,4 @@
-import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, clamp } from './config.js';
+import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex, clamp } from './config.js';
 import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
 
@@ -30,9 +30,10 @@ function spawnWave(game) {
       x: start + 650 + index * 155, y: 425 + (index * 67) % 190,
       facing: -1, cooldown: 1 + index * 0.3, stun: 0, vx: 0, vy: 0,
       windupLeft: 0, attackX: 0, attackY: 0, attackFacing: -1, flash: 0,
-      recovery: 0, moving: false, walkPhase: 0 };
+      recovery: 0, moving: false, walkPhase: 0, phase: 1, attackCount: 0, pattern: kind === 'boss' || kind === 'miniboss' ? 'radial' : 'jab',
+      guardBroken: 0, counter: 0, dashLeft: 0, dashX: 0, dashY: 0 };
   });
-  emit(game, 'wave', { text: `${ARENAS[game.arena].name} / WAVE ${game.wave + 1}` });
+  emit(game, 'wave', { text: `${ARENAS[game.arena].areas[areaIndex(game)].name} / SET ${game.wave % WAVES_PER_AREA + 1}` });
 }
 
 function keepInArena(game, actor) {
@@ -47,6 +48,7 @@ function hitEnemy(game, enemy, damage, direction, force) {
   enemy.hurtDuration = 0.4;
   enemy.windupLeft = 0;
   enemy.recovery = 0;
+  enemy.dashLeft = 0;
   enemy.cooldown = Math.max(enemy.cooldown, 0.6);
   enemy.vx = direction * force;
   enemy.flash = 0.14;
@@ -103,6 +105,16 @@ function updateAttack(game, dt) {
       const dx = enemy.x - player.x;
       if (Math.abs(dx) <= tuning.reach && Math.abs(enemy.y - player.y) <= tuning.lane &&
           (special || dx * action.facing >= -16)) {
+        const blocked = enemy.kind === 'guard' && !special && action.move !== 'heavy' &&
+          enemy.guardBroken <= 0 && enemy.windupLeft <= 0 && enemy.stun <= 0 &&
+          (player.x - enemy.x) * enemy.facing >= 0;
+        if (blocked) {
+          enemy.counter = 1.2;
+          enemy.cooldown = 0;
+          emit(game, 'block', { x: enemy.x, y: enemy.y - 90, text: 'GUARD / USE HEAVY' });
+          continue;
+        }
+        if (enemy.kind === 'guard' && (special || action.move === 'heavy')) enemy.guardBroken = 2.4;
         hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force);
       }
     }
@@ -149,6 +161,10 @@ function updateEnemy(game, enemy, dt) {
   enemy.stun = Math.max(0, enemy.stun - dt);
   enemy.flash = Math.max(0, enemy.flash - dt);
   enemy.recovery = Math.max(0, enemy.recovery - dt);
+  enemy.guardBroken = Math.max(0, (enemy.guardBroken || 0) - dt);
+  enemy.counter = Math.max(0, (enemy.counter || 0) - dt);
+  const leader = enemy.kind === 'boss' || enemy.kind === 'miniboss';
+  enemy.phase = leader ? (enemy.hp / enemy.maxHp < 0.35 ? 3 : enemy.hp / enemy.maxHp < 0.68 ? 2 : 1) : 1;
   enemy.x += enemy.vx * dt;
   enemy.vx *= Math.exp(-7 * dt);
   keepInArena(game, enemy);
@@ -156,33 +172,65 @@ function updateEnemy(game, enemy, dt) {
   const player = game.player;
   const dx = player.x - enemy.x;
   const dy = player.y - enemy.y;
+  if (enemy.dashLeft > 0) {
+    enemy.dashLeft = Math.max(0, enemy.dashLeft - dt);
+    enemy.x += enemy.dashX * dt;
+    enemy.y += enemy.dashY * dt;
+    keepInArena(game, enemy);
+    if ((player.x - enemy.x) * enemy.attackFacing >= -15 &&
+        Math.abs(player.x - enemy.x) < 70 && Math.abs(player.y - enemy.y) < 42) damagePlayer(game, enemy);
+    if (!enemy.dashLeft) { enemy.recovery = 0.55; enemy.cooldown = 1.3; }
+    return;
+  }
   if (enemy.windupLeft > 0) {
     enemy.windupLeft = Math.max(0, enemy.windupLeft - dt);
     if (enemy.windupLeft === 0) {
-      const hit = enemy.kind === 'boss'
-        ? Math.hypot((player.x - enemy.attackX) / 1.2, (player.y - enemy.attackY) * 1.4) < 160
+      const radial = leader && (enemy.pattern === 'radial' || enemy.pattern === 'pulse');
+      const hit = radial
+        ? Math.hypot((player.x - enemy.attackX) / 1.2, (player.y - enemy.attackY) * 1.4) < (enemy.pattern === 'pulse' ? 210 : 160)
         : (player.x - enemy.attackX) * enemy.attackFacing >= -15 &&
-          (player.x - enemy.attackX) * enemy.attackFacing < 100 && Math.abs(player.y - enemy.attackY) < 40;
+          (player.x - enemy.attackX) * enemy.attackFacing < (enemy.pattern === 'sweep' ? 230 : 100) &&
+          Math.abs(player.y - enemy.attackY) < (enemy.pattern === 'sweep' ? 85 : 40);
       emit(game, 'enemy-swing', { x: enemy.attackX, y: enemy.attackY, boss: enemy.kind === 'boss' });
-      enemy.recovery = 0.3;
-      if (hit) damagePlayer(game, enemy);
-      enemy.cooldown = enemy.kind === 'rusher' ? 0.9 : 1.35;
+      if (enemy.pattern === 'charge') {
+        enemy.dashLeft = 0.38;
+        enemy.dashX = enemy.attackFacing * (leader ? 760 : 580);
+        enemy.dashY = 0;
+      } else {
+        enemy.recovery = leader ? 0.65 : 0.3;
+        if (hit) damagePlayer(game, enemy);
+      }
+      enemy.attackCount = (enemy.attackCount || 0) + 1;
+      enemy.cooldown = enemy.kind === 'rusher' || enemy.kind === 'flanker' ? 1.0 : leader ? 1.7 - enemy.phase * 0.12 : 1.35;
     }
     return;
   }
   enemy.facing = dx >= 0 ? 1 : -1;
-  const reach = enemy.kind === 'boss' ? 155 : 77;
-  if (Math.abs(dx) < reach && Math.abs(dy) < (enemy.kind === 'boss' ? 100 : 30)) {
+  const lunge = enemy.kind === 'flanker' && ['SYNTH-POP', 'EDM'].includes(enemy.genre);
+  const reach = leader ? 155 : lunge ? 260 : 77;
+  const aligned = Math.abs(dy) < (leader ? 100 : 30);
+  if (Math.abs(dx) < reach && aligned) {
     if (enemy.cooldown === 0) {
-      enemy.windupLeft = enemy.windup;
+      const patterns = { DISCO: ['radial', 'sweep', 'charge'], 'SYNTH-POP': ['radial', 'charge', 'sweep'],
+        EDM: ['radial', 'pulse', 'charge'], 'GREEK POP': ['radial', 'sweep', 'pulse'] };
+      enemy.pattern = leader ? patterns[enemy.genre][(enemy.attackCount || 0) % enemy.phase] : lunge ? 'charge' : 'jab';
+      enemy.windupLeft = enemy.windup * (enemy.counter > 0 ? 0.7 : 1);
+      enemy.windupDuration = enemy.windupLeft;
       enemy.attackX = enemy.x;
       enemy.attackY = enemy.y;
       enemy.attackFacing = enemy.facing;
+      enemy.targetY = player.y;
     }
   } else {
-    const length = Math.hypot(dx, dy * 1.4) || 1;
-    enemy.x += dx / length * enemy.speed * dt;
-    enemy.y += dy / length * enemy.speed * dt;
+    let targetY = player.y;
+    if (enemy.kind === 'flanker' && Math.abs(dx) > 160) {
+      targetY = clamp(player.y + (enemy.id % 2 ? 110 : -110), BELT.top + 10, BELT.bottom);
+    }
+    const retreat = enemy.kind === 'guard' && enemy.genre === 'SYNTH-POP' && enemy.cooldown > 0.7 && Math.abs(dx) < 135;
+    const mx = retreat ? -dx : dx, my = targetY - enemy.y;
+    const length = Math.hypot(mx, my * 1.4) || 1;
+    enemy.x += mx / length * enemy.speed * dt;
+    enemy.y += my / length * enemy.speed * dt;
   }
 }
 
@@ -293,13 +341,14 @@ export function step(game, input, dt) {
   }
   game.pickups = game.pickups.filter((pickup) => !pickup.collected);
   if (!game.enemies.length && !game.cleared) {
-    if (game.wave + 1 < ARENAS[game.arena].waves.length) {
+    if ((game.wave + 1) % WAVES_PER_AREA !== 0) {
       game.wave++;
       spawnWave(game);
     } else {
       game.cleared = true;
-      emit(game, 'clear', { text: 'ENCORE! MOVE RIGHT >>' });
-      if (game.arena === ARENAS.length - 1) {
+      const venueComplete = game.wave === ARENAS[game.arena].waves.length - 1;
+      emit(game, 'clear', { text: venueComplete ? 'ENCORE! MOVE RIGHT >>' : 'AREA CLEAR / NEXT DOOR >>' });
+      if (venueComplete && game.arena === ARENAS.length - 1) {
         game.status = 'won';
         game.guest = null;
         game.score += Math.ceil(player.hp) * 10;
@@ -308,16 +357,25 @@ export function step(game, input, dt) {
     }
   }
   if (game.cleared && game.status === 'playing' && player.x > (game.arena + 1) * ARENA_WIDTH - 115) {
-    game.arena++;
-    game.wave = 0;
+    const nextArea = game.wave < ARENAS[game.arena].waves.length - 1;
+    if (nextArea) game.wave++;
+    else { game.arena++; game.wave = 0; }
     game.cleared = false;
     game.pickups = [];
     game.defeated = [];
     game.guest = null;
-    game.assists.fill(true);
+    if (nextArea) {
+      const firstUsed = game.assists.indexOf(false);
+      if (firstUsed >= 0) game.assists[firstUsed] = true;
+    } else game.assists.fill(true);
     game.assistCooldown = 0;
-    player.hp = Math.min(player.maxHp, player.hp + 30);
+    player.hp = Math.min(player.maxHp, player.hp + (nextArea ? 18 : 30));
     player.x = game.arena * ARENA_WIDTH + 150;
+    player.action = null;
+    player.cooldown = 0;
+    player.vx = 0;
+    player.dodge = 0;
+    player.jump = 0;
     spawnWave(game);
   }
 }

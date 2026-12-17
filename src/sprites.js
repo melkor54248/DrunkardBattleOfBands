@@ -3,6 +3,7 @@ import { VILLAIN_DATA } from './villain-data.js';
 import { ASSIST_DATA } from './assist-data.js';
 import { animationState, MOVES, sampleAnimation } from './animation.js';
 import { sampleGuest } from './assists.js';
+import { areaRoles } from './config.js';
 
 export class SpriteBank {
   constructor(createImage = () => new Image(), registry = SPRITE_DATA) {
@@ -33,6 +34,7 @@ export class SpriteBank {
       image.onload = () => {
         cleanup();
         if (image.naturalWidth !== data.cell * data.columns || image.naturalHeight !== data.cell * data.rows) {
+          image.src = '';
           reject(new Error(`Invalid sprite atlas dimensions for ${id}.`));
           return;
         }
@@ -41,6 +43,7 @@ export class SpriteBank {
       };
       image.onerror = () => {
         cleanup();
+        image.src = '';
         reject(new Error(`Cannot load generated artwork for ${id} (${id}-sprites.png).`));
       };
       signal?.addEventListener('abort', cancel, { once: true });
@@ -91,10 +94,10 @@ export function drawAssistSprite(ctx, guest, scale = 1, reducedMotion = false) {
   return frame;
 }
 export const VILLAIN_CAST = {
-  DISCO: { grunt: 'disco', rusher: 'disco-rusher', bruiser: 'disco-bruiser' },
-  'SYNTH-POP': { grunt: 'synth', rusher: 'synth-rusher', bruiser: 'synth-bruiser' },
-  EDM: { grunt: 'edm', rusher: 'edm-rusher', bruiser: 'edm-bruiser' },
-  'GREEK POP': { grunt: 'greek-pop', rusher: 'greek-pop-rusher', bruiser: 'greek-pop-bruiser' },
+  DISCO: { grunt: 'disco', rusher: 'disco-rusher', bruiser: 'disco-bruiser', guard: 'disco-guard', flanker: 'disco-flanker', miniboss: 'disco-miniboss', boss: 'disco-boss' },
+  'SYNTH-POP': { grunt: 'synth', rusher: 'synth-rusher', bruiser: 'synth-bruiser', guard: 'synth-guard', flanker: 'synth-flanker', miniboss: 'synth-miniboss', boss: 'synth-boss' },
+  EDM: { grunt: 'edm', rusher: 'edm-rusher', bruiser: 'edm-bruiser', guard: 'edm-guard', flanker: 'edm-flanker', miniboss: 'edm-miniboss', boss: 'edm-boss' },
+  'GREEK POP': { grunt: 'greek-pop', rusher: 'greek-pop-rusher', bruiser: 'greek-pop-bruiser', guard: 'greek-pop-guard', flanker: 'greek-pop-flanker', miniboss: 'greek-pop-miniboss', boss: 'velvet-king' },
 };
 export const VILLAIN_NAMES = {
   disco: 'MIRRORBALL', 'disco-rusher': 'STARLIGHT', 'disco-bruiser': 'GOLD STANDARD',
@@ -102,11 +105,15 @@ export const VILLAIN_NAMES = {
   edm: 'DROP UNIT', 'edm-rusher': 'GLITCH', 'edm-bruiser': 'BASSWALL',
   'greek-pop': 'VELVET ENCORE', 'greek-pop-rusher': 'SPOTLIGHT', 'greek-pop-bruiser': 'VELVET ROPE',
   'velvet-king': 'THE VELVET KING',
+  'disco-guard': 'GROOVE GUARD', 'disco-flanker': 'SPOTLIGHT FLANKER', 'disco-miniboss': 'PLATFORM TITAN', 'disco-boss': 'MIRRORBALL MONARCH',
+  'synth-guard': 'ECHO DUELIST', 'synth-flanker': 'PULSE STRIKER', 'synth-miniboss': 'PRISM SENTINEL', 'synth-boss': 'NEON REGENT',
+  'edm-guard': 'SUBWOOFER GUARD', 'edm-flanker': 'DROP DASHER', 'edm-miniboss': 'STACKBREAKER', 'edm-boss': 'CIRCUIT SOVEREIGN',
+  'greek-pop-guard': 'ENCORE DUELIST', 'greek-pop-flanker': 'VELVET FLANKER', 'greek-pop-miniboss': 'GOLDEN MAESTRO',
 };
 
-export function villainIdsForGenre(genre) {
+export function villainIdsForGenre(genre, area = 0) {
   if (!Object.hasOwn(VILLAIN_CAST, genre)) throw new Error(`Unknown villain genre: ${genre}`);
-  return [...Object.values(VILLAIN_CAST[genre]), ...(genre === 'GREEK POP' ? ['velvet-king'] : [])];
+  return areaRoles(genre, area).map((role) => VILLAIN_CAST[genre][role]);
 }
 
 export class ArenaSpriteBank {
@@ -115,14 +122,15 @@ export class ArenaSpriteBank {
     this.current = null;
     this.pending = null;
     this.genre = null;
+    this.area = null;
     this.state = 'idle';
   }
 
-  load(genre = 'DISCO') {
-    const ids = villainIdsForGenre(genre);
-    if (this.pending?.genre === genre) return this.pending.promise;
+  load(genre = 'DISCO', area = 0) {
+    const ids = villainIdsForGenre(genre, area);
+    if (this.pending?.genre === genre && this.pending.area === area) return this.pending.promise;
     this.cancel();
-    if (this.genre === genre && this.current?.state === 'ready') {
+    if (this.genre === genre && this.area === area && this.current?.state === 'ready') {
       this.state = 'ready';
       return Promise.resolve();
     }
@@ -132,7 +140,7 @@ export class ArenaSpriteBank {
     }));
     const bank = new SpriteBank(this.createImage, registry);
     const controller = new AbortController();
-    const pending = { genre, bank, controller, promise: null };
+    const pending = { genre, area, bank, controller, promise: null };
     this.pending = pending;
     this.state = 'loading';
     pending.promise = bank.load(controller.signal).then(() => {
@@ -140,6 +148,7 @@ export class ArenaSpriteBank {
       const previous = this.current;
       this.current = bank;
       this.genre = genre;
+      this.area = area;
       this.pending = null;
       this.state = 'ready';
       if (previous) {
@@ -180,12 +189,14 @@ export const VILLAIN_ROLES = {
   grunt: { label: 'GRUNT', width: 1 },
   rusher: { label: 'RUSHER', width: 0.9 },
   bruiser: { label: 'BRUISER', width: 1.12 },
+  guard: { label: 'GUARD', width: 1 },
+  flanker: { label: 'FLANKER', width: 0.94 },
+  miniboss: { label: 'MINI-BOSS', width: 1.08 },
   boss: { label: 'BOSS', width: 1.06 },
 };
 
 export function villainSpriteId(actor) {
   if (!Object.hasOwn(VILLAIN_ROLES, actor.kind)) throw new Error(`Unknown villain role: ${actor.kind}`);
-  if (actor.kind === 'boss') return 'velvet-king';
   if (!Object.hasOwn(VILLAIN_CAST, actor.genre)) throw new Error(`Unknown villain genre: ${actor.genre}`);
   const key = VILLAIN_CAST[actor.genre][actor.kind];
   if (!key || !VILLAIN_DATA[key]) throw new Error(`Unknown villain genre: ${actor.genre}`);
@@ -196,14 +207,14 @@ export function selectVillainFrame(actor, time = 0) {
   if (!Object.hasOwn(VILLAIN_ROLES, actor.kind)) throw new Error(`Unknown villain role: ${actor.kind}`);
   if (actor.dead || actor.hp <= 0) return (actor.deathTime || 0) < 0.1 ? 10 : 11;
   if (actor.stun > 0) return 10;
-  const heavy = actor.kind === 'bruiser' || actor.kind === 'boss';
+  const heavy = ['bruiser', 'miniboss', 'boss'].includes(actor.kind);
   if (actor.windupLeft > 0) return heavy ? 8 : 6;
-  if (actor.recovery > 0) return heavy ? 9 : 7;
+  if (actor.recovery > 0 || actor.dashLeft > 0) return heavy ? 9 : 7;
   if (actor.moving) {
     const phase = ((actor.walkPhase || 0) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
     return [4, 2, 5, 3][Math.min(3, Math.floor(phase / (Math.PI * 2) * 4))];
   }
-  const rate = { grunt: 2.5, rusher: 3.4, bruiser: 1.8, boss: 1.6 }[actor.kind];
+  const rate = { grunt: 2.5, rusher: 3.4, bruiser: 1.8, guard: 2, flanker: 3.6, miniboss: 1.8, boss: 1.6 }[actor.kind];
   if (!rate) throw new Error(`Unknown villain animation role: ${actor.kind}`);
   return Math.floor(time * rate) % 2;
 }
@@ -242,7 +253,7 @@ export function drawHeroSprite(ctx, actor, time, scale = 1, portrait = false) {
 export function drawVillainSprite(ctx, actor, time, scale = 1) {
   const id = villainSpriteId(actor);
   return paintSprite(ctx, actor, VILLAIN_DATA[id], villainSprites.get(id), selectVillainFrame(actor, time),
-    time, scale, false, VILLAIN_ROLES[actor.kind].width);
+    time, scale * 320 / VILLAIN_DATA[id].cell, false, VILLAIN_ROLES[actor.kind].width);
 }
 
 function paintSprite(ctx, actor, data, image, index, time, scale, portrait, widthScale = 1) {

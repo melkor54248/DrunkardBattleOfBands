@@ -1,13 +1,14 @@
 {
   "name": "drunkard",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "private": true,
   "type": "module",
   "description": "A complete offline-capable heavy-metal belt-scrolling beat 'em up.",
   "scripts": {
     "dev": "node tools/server.js",
-    "test": "node --test tests/game.test.js tests/animation.test.js tests/sprites.test.js tests/input.test.js tests/intro.test.js tests/villain-loading.test.js tests/assists.test.js tests/assist-assets.test.js tests/encores.test.js",
+    "test": "node --test tests/game.test.js tests/animation.test.js tests/sprites.test.js tests/input.test.js tests/intro.test.js tests/villain-loading.test.js tests/assists.test.js tests/assist-assets.test.js tests/encores.test.js tests/campaign.test.js",
     "validate:assets": "node --test tests/sprites.test.js tests/intro.test.js tests/villain-loading.test.js tests/assist-assets.test.js",
+    "measure:campaign": "node tools/measure-campaign.js",
     "build": "node tools/build.js",
     "preview": "node tools/server.js --dist"
   },

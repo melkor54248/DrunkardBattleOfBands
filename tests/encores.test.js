@@ -47,6 +47,7 @@ test('normal waves and a cleared room do not interrupt play; crossing each actua
     step(game, {}, 1 / 60);
     assert.equal(game.wave, 1);
     assert.equal(encoreForProgress(arena, game), null);
+    game.wave = ARENAS[arena].waves.length - 1;
     game.enemies = [];
     step(game, {}, 1 / 60);
     assert.equal(game.cleared, true);
@@ -70,7 +71,7 @@ test('normal waves and a cleared room do not interrupt play; crossing each actua
 test('final victory selects the final concert before results and leaves the terminal score unchanged', () => {
   const game = createGame();
   game.arena = 3;
-  game.wave = 1;
+  game.wave = ARENAS[3].waves.length - 1;
   game.enemies = [];
   game.score = 456;
   step(game, {}, 1 / 60);

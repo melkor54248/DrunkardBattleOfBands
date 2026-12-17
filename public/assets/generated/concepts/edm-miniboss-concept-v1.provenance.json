@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original huge stocky adult woman EDM stage captain with tan skin, long dark braided hair, heavy charcoal padded vest with lime rectangular panels over a fully covered gray work shirt, dark gray cargo trousers and massive black boots, human arms and face, empty hands, no robotic parts. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original huge stocky adult woman EDM stage captain with tan skin, long dark braided hair, heavy charcoal padded vest with lime rectangular panels over a fully covered gray work shirt, dark gray cargo trousers and massive black boots, human arms and face, empty hands, no robotic parts. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 69711,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a029b2def42aa2b46519e2a6a66e78caf9c9ff63/public/assets/generated/concepts/edm-concept-v1.png"
+    ],
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  },
+  "seed": 69711,
+  "requestId": "01a28343-5f42-76a0-a66f-f6236717b4df",
+  "generatedAt": "2026-12-17T09:09:33.552Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c3e0/J3woR1Gi76IdoeUJq4GkD_xuZzyUOv.png"
+  ],
+  "files": [
+    "edm-miniboss-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

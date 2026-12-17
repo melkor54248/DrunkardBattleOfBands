@@ -1,0 +1,189 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original muscular adult male EDM defensive technician with olive skin, close-cut dark hair, visible face, charcoal padded short jacket with blue-green speaker grille elbow pads, fully covered lime shirt, black cargo trousers and white heavy sneakers, compact protective stance, empty hands, no helmet.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original muscular adult male EDM defensive technician with olive skin, close-cut dark hair, visible face, charcoal padded short jacket with blue-green speaker grille elbow pads, fully covered lime shirt, black cargo trousers and white heavy sneakers, compact protective stance, empty hands, no helmet.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.",
+    "seed": 69709,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3d9/RcOXanb02I8Li9fuddNpT_kRPYdDQj.png"
+    ],
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  },
+  "seed": 69709,
+  "requestId": "01a28342-8d77-7913-86b4-9f27afff3bbf",
+  "generatedAt": "2026-12-17T09:08:40.056Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c3da/bEa-q3hqnxTSKmzSbZdgK_DWhylGMp.png"
+  ],
+  "files": [
+    "edm-guard-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/edm-guard-atlas-v1.png",
+  "sourceSha256": "669259a20cc441a3e727ea269a76123ac3830005765fd5dac8d9e1f4f3c4a1c1",
+  "sha256": "68be18cead45c9632b69c5b8a0356877f5ed8d37bd7dd658a244e645a8dd568d",
+  "additionalSources": [],
+  "frameSourceOverrides": {},
+  "sharedLowerBodyFrames": [],
+  "transformations": [
+    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+    "Normalize source frames with one uniform scale per character.",
+    "Align feet to shared baseline and preserve horizontal cell registration.",
+    "Pack selected real RGBA frames into four-column rows; no new anatomy is painted.",
+    "Uniformly compact campaign characters to256px cells/pivot128,240 for sub-area image residency; renderer scales1.25.",
+    "Remove detached thin grid remnants outside the primary connected figure; no anatomy is added or repainted."
+  ],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      128,
+      240
+    ],
+    "scale": 0.7787610619469026,
+    "standingHeight": 176.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          74,
+          67,
+          197,
+          241
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          74,
+          68,
+          194,
+          241
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          77,
+          63,
+          180,
+          241
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          78,
+          64,
+          179,
+          241
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          77,
+          64,
+          180,
+          241
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          74,
+          64,
+          182,
+          241
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          69,
+          63,
+          188,
+          241
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          68,
+          63,
+          208,
+          241
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          66,
+          49,
+          191,
+          241
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          56,
+          73,
+          188,
+          241
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          55,
+          60,
+          202,
+          240
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          32,
+          192,
+          224,
+          240
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  }
+}

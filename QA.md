@@ -1,13 +1,14 @@
 # Drunkard QA and release record
 
-Date: 2026-12-16. Build: 1.9.0.
+Date: 2026-12-17. Build: 1.10.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the venue victory comics.
+Decision: user approved committing, pushing and deploying the issue1 expansion.
+The commit references issue1 without auto-closing it; human pacing still needs playtesting.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
 
-`npm test` passes 97 tests under Node 26.13.0; project runtime floor is Node 18.
+`npm test` passes103 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -31,6 +32,90 @@ Node 18 itself was not available/tested during this run.
 | C20 | Arena-scoped request/memory bounds, complete-bank swaps, cancellation, retry, focus pause, replay and distinct role designs | Pass locally; real-phone performance review pending |
 | C21 | Five real guest sprites, simulation-owned contact damage, entrances/exits, buff preservation, facing/miss/dead-target guards, loading and pause | Pass locally; band feel/art review pending |
 | C22 | Four two-panel venue chapters, gate/final routing, frozen campaign state, shared navigation, mobile bounds, art failures and offline flow | Pass locally; user narrative/art review pending |
+| C23 | Expanded area/encounter roster, guards/flankers, four mini-bosses, four phased headliners, door rewards/cast loading and all-hero completion | Pass locally; target human pacing not yet certified |
+
+## Version 1.10 issue1 campaign expansion
+
+- Source request: melkor54248/DrunkardBattleOfBands#1. User chose three areas per
+  venue, a3-4min/venue target and generated new art, then approved the15-character
+  roster at balanced quality with a hard$3.20 cap. Forty successful image calls
+  (15concepts,15initial sheets,10repairs) estimate$3.20 at verified$0.08/image.
+  No paid scenery, voice or additional cutscenes; no further generation.
+- Scope now:12 named subareas,48 mixed encounter sets,176 total opponents and
+ 28villain identities. Two new regular archetypes per genre (guard/flanker),
+  one captain per venue and a phased end boss per venue. Velvet King remains
+  final boss; new headliners are Mirrorball Monarch, Neon Regent and Circuit
+  Sovereign. At most four concurrent opponents, preserving mobile readability.
+- Each area has four authored compositions of enemy roles. Entrance introduces
+  guards, middle introduces flankers before a mixed mini-boss set, headline
+  mixes bruisers/flankers before its leader. This expands content rather than
+  adding forced timers or multiplying every enemy's health.
+- Behavior tests prove frontal ready-guard light blocks with no score/Hype,
+  telegraphed counter, heavy guard break, rear/special bypass, synth backsteps,
+  depth flanking, committed synth/EDM lane charges and interruption. All eight
+  leaders expose three health phases and three distinct venue-specific patterns
+  with snapshot origin/facing, conservative visible telegraphs and recovery.
+  No hidden invulnerable boss phase was added.
+- Interior doors heal18HP and restore the first spent alliance charge once;
+  venue exits still heal30HP/refill all. Actions, dash, velocity, guest, bodies
+  and pickups clear between rooms. Existing comics trigger only at complete
+  venue exits/final victory, never interior doors; no save-schema change.
+- Fifteen new compact twelve-frame atlases add180 cells. Full catalog:
+ 37atlases /480cells /16,048,872 encoded PNG bytes /150.9375MiB decoded pixels
+  if all held. New cells256px/pivot128,240 draw at1.25, maintaining logical
+  standing size independent of hitboxes. Source matte/cell handling rejects
+  clipped runtime poses; two sheets neededv3. Campaign-only white-grid cleanup
+  and detached-neighbor rules are tested; unused jump/dodge cells are not
+  acceptance proxies for the12 runtime enemy poses. Native concepts, rejected/
+  accepted sheets, receipts, hashes and exact chosen versions are retained.
+- Regenerating all28 villain atlases reproduced all37 accepted hero/rival/guest
+  PNGs byte-for-byte, preserving prior artwork. The12 Pillow tests cover the
+  shared matte and baseline pipeline, custom guests, comics, new grid cleanup
+  and runtime-only pose selection. No new dependencies were installed.
+- Source-mode main-module fixture advanced all48 sets and11 room/venue doors
+  through the real loop/loading path (not a human full-campaign clear).
+  All12 scene canvases produced different hashes; cache remained exactly one.
+  Every room loaded only its three-to-five necessary cast, all28 actual PNGs
+  were observed in gameplay drawing, and all eight leader names appeared.
+  Final victory selected final-encore and results; no gameplay errors captured.
+- Area0->1 failure injection blocked disco-miniboss. World JSON stayed frozen,
+  the old entrance bank remained intact, guest bank was empty, and a named
+  warning/Retry appeared. Removing fault/retrying loaded the five-person middle
+  cast and five guests, cleared the warning and resumed the same run.
+  Tests cover same-venue stale cancellation, atomic swaps, retry, return to old
+  ready area and replay into area0; failed images now also release their src.
+- Exact application-owned decoded-image maxima: steady room+heroes+guests
+ 63.375MiB; any distinct old/new room cast+heroes with guests absent61.75MiB,
+  below the unchanged64MiB live gate. Catalog limits are160MiB decoded /
+ 24MiB encoded; those are not residency budgets. Comic, browser/GPU copies,
+  JS strings and framebuffers remain outside these estimates.
+- At320x568,390x844,568x320 and844x390 the expanded area/set HUD and all buttons
+  fit without horizontal overflow or undersized/off-screen targets. Entrance
+  scene was visually reviewed with native world actors, marquee/buildings,
+  doorway, rain and floor reflection layers. Full physical-phone performance,
+  screen-reader checks and band likeness approval remain user acceptance.
+- Pacing evidence is deliberately qualified: the identical aggressive legal-
+  input controller cleared tracked1.9 in44.2-51.7 simulated seconds/27kills;
+  current campaign clears in215-233s/176kills, all four heroes victorious with
+  no allies, no invulnerability/health cheats and no inserted waits. This is
+  roughly4.4-5.0x longer for that controller, not proof of human3-4min venues.
+  Twelve-to-sixteen-minute first-time-human pacing remains a playtest target.
+  `npm run measure:campaign` reproduces the lower-bound benchmark.
+- Final decoded/alpha validation also caught detached white source-grid flecks
+  on one new sheet. Campaign-only cleanup now removes thin disconnected grid
+  pieces outside the connected figure; a regression test preserves the actual
+  body. Legacy PNGs remain unchanged. The final source/metadata/hash contract
+  was regenerated and validated after cleanup.
+- A compiled offline gate fixture completed all12 areas/48 sets, with cast sizes
+ 3/5/4 per venue and five ready guest images after every door, then showed final
+  results with no duplicate score bonus. Captured HTTP requests/page errors
+  were zero. The genuine unmodified offline HTML then passed native two-finger
+  Savvas movement/heavy combat: score2495, first-area set3,77 compact new-rival
+  draw calls, no leaked fixture, no stuck controls, no page overflow/errors or
+  runtime network requests. Temporary fixtures are not production content.
+- Existing all-hero legal-input, assist hit timing, comic state/score,
+  storage, alpha/provenance and reduced-motion tests remain passing. Publication
+  is explicitly authorized; issue closure awaits human pacing acceptance.
 
 ## Version 1.9 venue victory comics
 

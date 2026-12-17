@@ -1,4 +1,4 @@
-import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, clamp } from './config.js';
+import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, areaIndex, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT } from './animation.js';
 import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, drawAssistSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
 
@@ -282,19 +282,24 @@ function drawEnemyHealth(ctx, actor, c, scale, accent) {
   if (actor.dead) return;
   const role = VILLAIN_ROLES[actor.kind];
   if (!Object.hasOwn(VILLAIN_ROLES, actor.kind)) throw new Error(`Unknown enemy health-bar role: ${actor.kind}`);
-  const barWidth = actor.kind === 'boss' ? 110 : 52;
+  const leader = actor.kind === 'boss' || actor.kind === 'miniboss';
+  const barWidth = leader ? 110 : 52;
   const by = Math.max(145, actor.y - 229 * scale);
   ctx.fillStyle = c.ink; ctx.fillRect(actor.x - barWidth / 2 - 1, by - 1, barWidth + 2, 6);
   ctx.fillStyle = accent; ctx.fillRect(actor.x - barWidth / 2, by, barWidth * Math.max(0, actor.hp / actor.maxHp), 3);
   ctx.fillStyle = c.ink;
   ctx.fillRect(actor.x - role.label.length * 3.2, by - 17, role.label.length * 6.4, 12);
   text(ctx, role.label, actor.x, by - 5, 9, c.paper, 'center', 'Consolas');
-  if (actor.kind === 'boss') text(ctx, 'THE VELVET KING', actor.x, by - 18, 13, c.warning, 'center');
+  if (leader) {
+    text(ctx, VILLAIN_NAMES[villainSpriteId(actor)], actor.x, by - 20, 12, c.warning, 'center');
+    text(ctx, `PHASE ${actor.phase || 1} / ${(actor.pattern || 'radial').toUpperCase()}`, actor.x, by + 15, 8, c.warning, 'center', 'Consolas');
+  }
   else {
     const name = VILLAIN_NAMES[villainSpriteId(actor)];
     ctx.fillStyle = c.ink;
     ctx.fillRect(actor.x - name.length * 2.7 - 3, by - 32, name.length * 5.4 + 6, 12);
     text(ctx, name, actor.x, by - 22, 8, c.paper, 'center', 'Consolas');
+    if (actor.kind === 'guard' && actor.guardBroken <= 0 && actor.stun <= 0) text(ctx, 'GUARD / HEAVY BREAKS', actor.x, by + 15, 8, c.link, 'center');
   }
 }
 
@@ -520,6 +525,9 @@ export class Renderer {
         vx: Math.cos(i * 1.8) * (110 + i * 19), vy: Math.sin(i * 1.8) * 140 - 80, life: 0.28, max: 0.28 });
       this.addEffect({ kind: 'text', x: event.x, y: event.y - 70, vy: -60, vx: 0,
         text: event.type === 'hurt' ? 'OUCH!' : event.heavy ? 'KRRANG!' : `${event.damage}`, life: 0.65, max: 0.65 });
+    } else if (event.type === 'block') {
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 20, vy: -25, vx: 0,
+        text: 'GUARD! / USE HEAVY', life: 0.6, max: 0.6 });
     } else if (['ko', 'pickup'].includes(event.type)) {
       this.addEffect({ kind: 'text', x: event.x, y: event.y - 50, vy: -50, vx: 0,
         text: event.type === 'ko' ? 'K.O.' : '+ HEALTH', life: 0.8, max: 0.8 });
@@ -536,7 +544,7 @@ export class Renderer {
     if (this.effects.length < 100) this.effects.push(effect);
   }
 
-  makeBackdrop(arenaIndex) {
+  makeBackdrop(arenaIndex, area = 0) {
     const canvas = document.createElement('canvas');
     canvas.width = ARENA_WIDTH; canvas.height = HEIGHT;
     const ctx = canvas.getContext('2d'), c = this.colors, arena = ARENAS[arenaIndex];
@@ -673,14 +681,156 @@ export class Renderer {
     ctx.strokeStyle = c.ink; ctx.lineWidth = 4; ctx.stroke();
     for (let x = 0; x < ARENA_WIDTH; x += 45) polygon(ctx, [[x, 662], [x + 20, 662], [x + 1, 677], [x - 20, 677]], blend(c.ink, c.warning, 55));
     text(ctx, 'D R U N K A R D', 740, 627, 42, blend(c.ink, c.steel, 18), 'center');
+    this.areaScenery(ctx, arenaIndex, area);
     return canvas;
   }
 
-  background(time, arenaIndex, reducedMotion) {
+  areaScenery(ctx, venue, area) {
+    const c = this.colors, arena = ARENAS[venue], accent = c[arena.color];
+    if (area === 0) {
+      ctx.fillStyle = c.ink; ctx.fillRect(0, 100, ARENA_WIDTH, 295);
+      for (let i = 0; i < 22; i++) {
+        const x = i * 75, top = 140 + i * 37 % 110;
+        ctx.fillStyle = blend(c.ink, c.steel, 16 + i % 3 * 5);
+        ctx.fillRect(x, top, 68, 395 - top);
+        for (let y = top + 15; y < 360; y += 24) {
+          ctx.fillStyle = blend(c.ink, accent, 40);
+          ctx.fillRect(x + 13, y, 9, 7); ctx.fillRect(x + 42, y, 9, 7);
+        }
+      }
+      ctx.fillStyle = c.leather; ctx.fillRect(440, 145, 600, 255);
+      if (venue === 0) {
+        ctx.fillStyle = accent; ctx.fillRect(460, 155, 560, 55);
+        text(ctx, 'DISCO INFERNO', 740, 191, 32, c.ink, 'center');
+        for (let x = 485; x < 1010; x += 38) ellipse(ctx, x, 161, 4, 4, c.paper);
+        for (const x of [300, 1120]) {
+          line(ctx, [[x, 330], [x, 420]], c.steel, 8);
+          ellipse(ctx, x, 320, 13, 13, c.warning);
+        }
+        line(ctx, [[300, 345], [500, 372]], accent, 7);
+      } else if (venue === 1) {
+        for (const x of [260, 1040]) {
+          polygon(ctx, [[x, 390], [x + 25, 235], [x + 110, 235], [x + 135, 390]], c.leather, c.steel, 3);
+          ctx.fillStyle = c.ink; ctx.fillRect(x + 25, 255, 85, 65);
+          text(ctx, '+ + +', x + 67, 292, 22, accent, 'center');
+        }
+        polygon(ctx, [[470, 340], [740, 140], [1010, 340]], null, c.link, 7);
+      } else if (venue === 2) {
+        for (let x = 60; x < 400; x += 110) {
+          ctx.fillStyle = c.leather; ctx.fillRect(x, 285, 96, 110);
+          ctx.strokeStyle = c.steel; ctx.strokeRect(x, 285, 96, 110);
+          line(ctx, [[x, 285], [x + 96, 395]], c.steel, 2);
+        }
+        for (let x = 480; x < 1000; x += 24) line(ctx, [[x, 210], [x, 390]], c.steel, 3);
+        text(ctx, 'LOAD IN / LIVE', 740, 186, 26, c.success, 'center');
+      } else {
+        for (const x of [300, 1080]) {
+          ctx.fillStyle = c.steel; ctx.fillRect(x, 185, 70, 215);
+          ctx.fillStyle = c.warning; ctx.fillRect(x - 10, 178, 90, 15);
+        }
+        ellipse(ctx, 200, 397, 100, 17, c.steel, c.paper);
+        for (let i = 0; i < 6; i++) line(ctx, [[170 + i * 12, 394], [195 + i * 3, 300]], c.link, 2);
+        ctx.fillStyle = c.accent; ctx.fillRect(500, 235, 480, 160);
+      }
+      ctx.fillStyle = c.ink; ctx.fillRect(635, 240, 210, 160);
+      ctx.strokeStyle = accent; ctx.lineWidth = 3; ctx.strokeRect(635, 240, 210, 160);
+      text(ctx, 'ENTRY', 740, 270, 15, accent, 'center', 'Consolas');
+      for (const x of [790, 815]) ellipse(ctx, x, 328, 4, 4, c.paper);
+      for (let i = 0; i < 17; i++) {
+        ctx.save(); ctx.globalAlpha = 0.14;
+        ellipse(ctx, 40 + i * 88, 440 + i % 3 * 55, 55, 3, accent); ctx.restore();
+      }
+    } else if (area === 1) {
+      if (venue === 0) {
+        for (let x = 310; x < 1200; x += 90) for (let y = 410; y < 610; y += 52) {
+          ctx.fillStyle = blend(c.ink, (x + y) % 4 ? c.warning : c.accent, 15);
+          ctx.fillRect(x, y, 84, 45);
+        }
+        for (const x of [300, 1110]) {
+          line(ctx, [[x, 140], [x, 220]], c.steel, 2);
+          ellipse(ctx, x, 240, 30, 30, c.steel, c.paper);
+        }
+      } else if (venue === 1) {
+        for (const x of [320, 1080]) {
+          polygon(ctx, [[x, 165], [x + 90, 235], [x + 20, 365], [x - 55, 245]], c.ink, c.link, 6);
+          polygon(ctx, [[x + 10, 188], [x + 62, 237], [x + 18, 330]], null, c.paper, 2);
+        }
+      } else if (venue === 2) {
+        for (const x of [270, 1040]) {
+          ctx.fillStyle = c.leather; ctx.fillRect(x, 165, 165, 225);
+          for (let y = 185; y < 370; y += 32) {
+            ctx.fillStyle = c.steel; ctx.fillRect(x + 15, y, 135, 22);
+            ellipse(ctx, x + 135, y + 11, 5, 5, c.success);
+          }
+          line(ctx, [[x + 80, 165], [x + 80, 125], [x + 240, 125]], c.steel, 10);
+        }
+      } else {
+        for (const x of [370, 1110]) {
+          line(ctx, [[x, 125], [x, 185]], c.warning, 4);
+          ellipse(ctx, x, 202, 80, 12, null, c.warning, 5);
+          for (let j = -2; j <= 2; j++) {
+            line(ctx, [[x + j * 24, 200], [x + j * 24, 235]], c.steel, 2);
+            ellipse(ctx, x + j * 24, 240, 4, 6, c.paper);
+          }
+        }
+      }
+    } else {
+      ctx.fillStyle = blend(c.ink, accent, 12); ctx.fillRect(270, 354, 970, 48);
+      for (let x = 290; x < 1220; x += 95) {
+        ctx.fillStyle = c.steel; ctx.fillRect(x, 390, 80, 9);
+      }
+      for (const x of [290, 1110]) {
+        speaker(ctx, x, 380, 0.95, c); speaker(ctx, x, 215, 0.95, c);
+      }
+      if (venue === 1) {
+        ctx.fillStyle = c.ink; ctx.fillRect(310, 160, 900, 185);
+        for (let i = 0; i < 24; i++) {
+          const x = 320 + i * 38, h = 40 + i * 47 % 130;
+          ctx.fillStyle = blend(c.ink, c.link, 22); ctx.fillRect(x, 345 - h, 30, h);
+          for (let y = 330; y > 345 - h; y -= 18) { ctx.fillStyle = c.warning; ctx.fillRect(x + 5, y, 5, 5); }
+        }
+      } else if (venue === 2) {
+        for (let x = 470; x < 1060; x += 45) {
+          ctx.fillStyle = c.success; ctx.fillRect(x, 180, 20, 170 - (x % 60));
+          ctx.fillStyle = c.ink; ctx.fillRect(x + 2, 190, 16, 8);
+        }
+      } else if (venue === 3) {
+        for (const x of [370, 1080]) {
+          ctx.fillStyle = c.steel; ctx.fillRect(x, 155, 60, 220);
+          ctx.fillStyle = c.warning; ctx.fillRect(x - 10, 150, 80, 15);
+        }
+      }
+    }
+    ctx.fillStyle = c.ink; ctx.fillRect(430, 298, 620, 48);
+    text(ctx, arena.areas[area].name, 740, 329, 27, accent, 'center');
+    text(ctx, `${area + 1} / 3`, 1380, 625, 22, accent, 'right', 'Consolas');
+  }
+
+  background(time, arenaIndex, reducedMotion, area = 0) {
     const ctx = this.ctx, c = this.colors, accent = c[ARENAS[arenaIndex].color];
-    if (!this.backdrops.has(arenaIndex)) this.backdrops.set(arenaIndex, this.makeBackdrop(arenaIndex));
+    const key = `${arenaIndex}:${area}`;
+    if (!this.backdrops.has(key)) {
+      this.backdrops.clear();
+      this.backdrops.set(key, this.makeBackdrop(arenaIndex, area));
+    }
     const localCamera = clamp(this.camera - arenaIndex * ARENA_WIDTH, 0, ARENA_WIDTH - WIDTH);
-    ctx.drawImage(this.backdrops.get(arenaIndex), -localCamera, 0);
+    ctx.drawImage(this.backdrops.get(key), -localCamera, 0);
+    if (area === 0) {
+      ctx.save(); ctx.globalAlpha = 0.2; ctx.strokeStyle = c.link; ctx.lineWidth = 1;
+      for (let i = 0; i < 60; i++) {
+        const x = (i * 43 - localCamera * 0.35 + (reducedMotion ? 0 : time * 90)) % 1400;
+        const y = 140 + (i * 61 + (reducedMotion ? 0 : time * 250)) % 495;
+        line(ctx, [[x, y], [x - 7, y + 20]], c.link, 1);
+      }
+      ctx.restore();
+    } else if (area === 2) {
+      ctx.save(); ctx.globalAlpha = 0.12;
+      for (let i = 0; i < 8; i++) {
+        const x = i * 190 - localCamera * 0.7;
+        polygon(ctx, [[x, 135], [x + 100, 145], [x + 40, 390]], accent);
+      }
+      ctx.restore();
+    }
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 5; i++) {
@@ -713,10 +863,18 @@ export class Renderer {
     ctx.save();
     if (!reducedMotion && this.shake > 0.1) ctx.translate(Math.sin(time * 120) * this.shake, Math.cos(time * 90) * this.shake * 0.4);
     this.shake *= Math.exp(-12 * dt);
-    this.background(time, arena, reducedMotion);
+    this.background(time, arena, reducedMotion, game ? areaIndex(game) : 0);
     if (game) {
       ctx.save(); ctx.translate(-this.camera, 0);
       const end = (arena + 1) * ARENA_WIDTH - 65;
+      ctx.fillStyle = c.leather;
+      ctx.fillRect(end - 58, 366, 116, 270);
+      ctx.strokeStyle = c.steel; ctx.lineWidth = 6;
+      ctx.strokeRect(end - 58, 366, 116, 270);
+      ctx.fillStyle = c.ink;
+      ctx.fillRect(end - 48, 376, 96, 250);
+      const nextRoom = ARENAS[arena].areas[areaIndex(game) + 1]?.name;
+      text(ctx, nextRoom || 'NEXT VENUE', end - 65, 350, 10, c.paper, 'right', 'Consolas');
       ctx.save(); ctx.globalAlpha = game.cleared ? 0.65 : 0.2;
       const gateColor = game.cleared ? c.success : c.danger;
       line(ctx, [[end, 400], [end, 635]], gateColor, 3);
@@ -724,11 +882,17 @@ export class Renderer {
       ctx.restore();
       for (const enemy of game.enemies) {
         if (enemy.windupLeft <= 0) continue;
-        const progress = 1 - enemy.windupLeft / enemy.windup;
+        const progress = 1 - enemy.windupLeft / (enemy.windupDuration || enemy.windup);
         ctx.save(); ctx.globalAlpha = 0.12 + progress * 0.23;
-        if (enemy.kind === 'boss') ellipse(ctx, enemy.attackX, enemy.attackY, 190, 113, c.danger, c.danger, 3);
-        else polygon(ctx, [[enemy.attackX, enemy.attackY - 38], [enemy.attackX + enemy.attackFacing * 100, enemy.attackY - 38],
-          [enemy.attackX + enemy.attackFacing * 100, enemy.attackY + 38], [enemy.attackX, enemy.attackY + 38]], c.danger, c.danger, 2);
+        if (['radial', 'pulse'].includes(enemy.pattern)) {
+          const radius = enemy.pattern === 'pulse' ? 252 : 192;
+          ellipse(ctx, enemy.attackX, enemy.attackY, radius, radius / 1.68, c.danger, c.danger, 3);
+        } else {
+          const reach = enemy.pattern === 'charge' ? 380 : enemy.pattern === 'sweep' ? 230 : 100;
+          const lane = enemy.pattern === 'sweep' ? 85 : enemy.pattern === 'charge' ? 42 : 40;
+          polygon(ctx, [[enemy.attackX, enemy.attackY - lane], [enemy.attackX + enemy.attackFacing * reach, enemy.attackY - lane],
+            [enemy.attackX + enemy.attackFacing * reach, enemy.attackY + lane], [enemy.attackX, enemy.attackY + lane]], c.danger, c.danger, 2);
+        }
         ctx.restore();
         text(ctx, '!', enemy.x, enemy.y - enemy.size * 205, 30, c.warning, 'center');
       }

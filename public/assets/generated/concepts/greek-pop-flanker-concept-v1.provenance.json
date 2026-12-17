@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original lean athletic adult man Greek-pop lounge fighter with tan skin, dark swept-back hair and no beard, a crimson satin bomber jacket over a covered ivory shirt, charcoal suit trousers and ivory sneakers, agile circling boxer stance, empty hands, no microphone. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original lean athletic adult man Greek-pop lounge fighter with tan skin, dark swept-back hair and no beard, a crimson satin bomber jacket over a covered ivory shirt, charcoal suit trousers and ivory sneakers, agile circling boxer stance, empty hands, no microphone. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 69714,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a029b2def42aa2b46519e2a6a66e78caf9c9ff63/public/assets/generated/concepts/greek-pop-concept-v1.png"
+    ],
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  },
+  "seed": 69714,
+  "requestId": "01a28344-c6ea-7792-9410-04d6f2822f9d",
+  "generatedAt": "2026-12-17T09:11:02.505Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c3e9/IR55njhzTZmYiuhSDVfXk_sYVExTn0.png"
+  ],
+  "files": [
+    "greek-pop-flanker-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

@@ -55,6 +55,41 @@ class SpriteProcessingTests(unittest.TestCase):
         self.assertEqual(metadata["frames"][10]["name"], "hurt")
         self.assertEqual(metadata["frames"][11]["name"], "knockdown")
 
+    def test_unused_villain_poses_do_not_block_the_runtime_subset(self):
+        source = Image.new("RGB", (1024, 1024), (255, 0, 255))
+        draw = ImageDraw.Draw(source)
+        for index in processing.VILLAIN_FRAMES:
+            x, y = index % 4 * 256, index // 4 * 256
+            draw.rectangle((x + 96, y + 40, x + 160, y + 219), fill=(200, 150, 100))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "disco-guard-atlas-v1.png"
+            source.save(path)
+            atlas, data = processing.process_sheet(path, frame_indices=processing.VILLAIN_FRAMES)
+        self.assertEqual(atlas.size, (1280, 960))
+        self.assertEqual(len(data["frames"]), 12)
+
+    def test_campaign_white_grid_cleanup_only_erases_matte_surrounded_line_pixels(self):
+        source = Image.new("RGB", (1024, 1024), (255, 0, 255))
+        draw = ImageDraw.Draw(source)
+        draw.line((256, 0, 256, 1023), fill=(245, 245, 245), width=1)
+        draw.rectangle((230, 100, 280, 150), fill=(200, 150, 100))
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "disco-guard-atlas-v1.png"
+            source.save(path)
+            cleaned = processing.load_sheet(path)
+        self.assertEqual(cleaned.getpixel((256, 80))[3], 0)
+        self.assertEqual(cleaned.getpixel((256, 120))[3], 255)
+
+    def test_campaign_detached_grid_fragments_do_not_survive_outside_the_figure(self):
+        tile = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(tile)
+        draw.rectangle((90, 60, 170, 250), fill=(200, 150, 100, 255))
+        draw.rectangle((100, 20, 130, 21), fill=(240, 240, 240, 255))
+        cleaned = isolate_cell(tile, campaign=True)
+        self.assertEqual(bounds(cleaned), (90, 60, 171, 251))
+        self.assertEqual(cleaned.getpixel((110, 20))[3], 0)
+        self.assertEqual(cleaned.getpixel((110, 100))[3], 255)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,145 @@
+{
+  "cell": 256,
+  "columns": 4,
+  "rows": 3,
+  "pivot": [
+    128,
+    240
+  ],
+  "scale": 0.7839643652561248,
+  "standingHeight": 176.0,
+  "frames": [
+    {
+      "name": "idle-a",
+      "index": 0,
+      "contentBox": [
+        77,
+        64,
+        181,
+        240
+      ],
+      "sourceIndex": 0
+    },
+    {
+      "name": "idle-b",
+      "index": 1,
+      "contentBox": [
+        77,
+        64,
+        181,
+        240
+      ],
+      "sourceIndex": 1
+    },
+    {
+      "name": "walk-pass-left",
+      "index": 2,
+      "contentBox": [
+        83,
+        63,
+        175,
+        240
+      ],
+      "sourceIndex": 2
+    },
+    {
+      "name": "walk-pass-right",
+      "index": 3,
+      "contentBox": [
+        81,
+        63,
+        176,
+        240
+      ],
+      "sourceIndex": 3
+    },
+    {
+      "name": "walk-contact-left",
+      "index": 4,
+      "contentBox": [
+        83,
+        64,
+        175,
+        240
+      ],
+      "sourceIndex": 4
+    },
+    {
+      "name": "walk-contact-right",
+      "index": 5,
+      "contentBox": [
+        82,
+        63,
+        174,
+        240
+      ],
+      "sourceIndex": 5
+    },
+    {
+      "name": "jab-windup",
+      "index": 6,
+      "contentBox": [
+        76,
+        61,
+        181,
+        240
+      ],
+      "sourceIndex": 6
+    },
+    {
+      "name": "jab-contact",
+      "index": 7,
+      "contentBox": [
+        70,
+        61,
+        204,
+        240
+      ],
+      "sourceIndex": 7
+    },
+    {
+      "name": "heavy-windup",
+      "index": 8,
+      "contentBox": [
+        70,
+        56,
+        189,
+        240
+      ],
+      "sourceIndex": 10
+    },
+    {
+      "name": "heavy-contact",
+      "index": 9,
+      "contentBox": [
+        64,
+        79,
+        192,
+        240
+      ],
+      "sourceIndex": 11
+    },
+    {
+      "name": "hurt",
+      "index": 10,
+      "contentBox": [
+        76,
+        58,
+        185,
+        240
+      ],
+      "sourceIndex": 14
+    },
+    {
+      "name": "knockdown",
+      "index": 11,
+      "contentBox": [
+        31,
+        176,
+        223,
+        240
+      ],
+      "sourceIndex": 15
+    }
+  ]
+}

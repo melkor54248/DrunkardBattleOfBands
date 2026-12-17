@@ -214,8 +214,8 @@ releases guests BEFORE villain old/new overlap, awaits the complete rival swap,
 then reloads guests before play. Cancellation/retry invalidates the run request
 and guest controller; late loads cannot refill a replacement bank. Startup waits
 for guests too, so no visible actor falls back to a fake silhouette.
-Live character images peak at 63.75MiB in the final arena; transitional villain
-overlap remains 57.8125MiB with guests absent. These estimates exclude comic,
+Live character images peak at63.375MiB in the expanded campaign; transitional
+rival overlap remains61.75MiB with guests absent. These estimates exclude comic,
 JS strings, browser caches/GPU duplication and framebuffers.
 
 Rendering uses outlined curved anatomy, layered material gradients, articulated
@@ -315,17 +315,59 @@ but excluded from the shipped single-HTML payload. Generated concepts and sheets
 are prototype candidates; provider terms and likeness approval still require
 human review before commercial use.
 
+## Expanded venues / issue one
+
+`WAVES_PER_AREA=4` and each venue's12 encounter arrays are the authoritative
+layout. `areaIndex(game)` derives0/1/2 from global-in-venue wave index; no second
+mutable room counter can drift. Existing world coordinates use a1480px room at
+`arena*ARENA_WIDTH`; interior doors explicitly reset to its left edge and swap
+environment/cast, rather than stretching one repeated backdrop across a corridor.
+The12 generated scene compositions have separate area names, props, weather/
+lighting and geometry. `Renderer.backdrops` retains only the current scene canvas.
+
+After an area's fourth encounter, `cleared` opens its right door. On crossing,
+simulation either advances wave into the next area or resets wave/advances venue.
+It clears bodies, pickups, guest and temporary player movement/action, applies
+one18HP/one-spent-charge interior reward or30HP/all-charges venue reward, then
+spawns the next set. Main detects area OR genre changes and freezes into the
+existing explicit loading screen before drawing any new-cast actor. Victory
+comics continue to key only on venue changes or final `won`, never interior
+doors. A failure/cancel/retry cannot repeat a simulation door reward.
+
+Guards block frontal light attacks only while ready; Heavy/Special break guard
+for2.4s and guest/rear hits remain valid. Blocks emit an explicit backed text
+event without score/Hype or success-shaped damage. The counter keeps a readable
+0.7x windup rather than instant retaliation. Echo Duelists backstep on cooldown;
+flankers route around the player's depth axis, with synth/EDM variants winding
+up a snapshot charge. Stun/damage cancels a charge and committed attacks retain
+attack origin/facing/target lane. Charge motion is bounded by the room.
+
+Both leader kinds have health-driven phases at68%/35%, an attack counter and
+genre-specific pattern cycle. Phase1 radial; phase2 adds sweep/charge/pulse;
+phase3 uses all three. Every windup snapshots the attack, uses its authored
+duration for telegraph progress and exposes recovery. Radial/pulse ellipses and
+sweep/charge lanes use pattern-specific extents. Phase changes do not cancel
+or retarget an attack already winding up. No projectiles, invulnerable waiting
+phases, fake timers or new player controls were introduced.
+
+`tools/measure-campaign.js` measures all four heroes with the same aggressive
+deterministic legal-input controller (no allies or state cheats). Its215-233s
+whole-tour clears are a lower-bound repeatability measure, not human pacing
+certification. The3-4min/venue goal needs first-time-player timing; the expansion
+adds sixfold encounter content and varied behavior instead of forcing timeouts.
+
 ## Generated villains / expanded role roster
 
-The five original faction/boss designs now have eight additional role-specific
-characters. `villain-data.js` is generated from accepted records alongside hero
-data. `VILLAIN_CAST` maps each genre's grunt to its original design and its rusher/
-bruiser to independent `*-rusher` / `*-bruiser` atlases. `VILLAIN_NAMES` owns the
-backed display names; `kind === boss` always selects `velvet-king`. Unknown roles/
+Twenty-eight villain designs include the original thirteen plus15 new guards,
+flankers, captains and headliners. `villain-data.js` is generated from acceptance
+records. `VILLAIN_CAST` maps genre AND role, including independent mini-bosses
+and three new bosses; only Greek-pop's boss selects `velvet-king`. `VILLAIN_NAMES` owns
+backed display names. Unknown roles/
 genres fail explicitly rather than quietly drawing a different faction.
 
-Villain atlases are compact 1280x960 RGBA images with twelve 320x320 cells,
-the same `(160,300)` pivot and nominal 220-pixel standing height. Source indices
+Legacy atlases are1280x960RGBA, twelve320px cells/pivot160,300. New campaign
+atlases are1024x768RGBA, twelve256px cells/pivot128,240. Drawing multiplies by
+320/cell so both preserve nominal220 logical standing height. Source indices
 `0,1,2,3,4,5,6,7,10,11,14,15` retain idle, four-phase walking, short windup/contact,
 heavy windup/contact, recoil and K.O. Only useful enemy poses ship. Source
 sixteen-pose sheets and real provider provenance remain preserved.
@@ -338,15 +380,18 @@ Failure rejects explicitly, cancels remaining partial loads, and permits retry
 with a fresh candidate. Superseding/cancelling aborts old requests so late
 completion cannot overwrite a newer cast.
 
-Startup waits for four heroes plus Disco's three designs. After `step` changes
-the arena, main immediately enters `loading`, clears input, stops subsequent
+Startup waits for four heroes, five guests and Disco's entrance cast. After `step` changes
+area OR arena, main immediately enters `loading`, clears input, stops subsequent
 simulation steps and skips drawing the not-yet-ready new world. A successful
 cast resumes play, or pause if focus/orientation changed while loading. Failure
 keeps the game frozen with named warning/Retry/Menu. Leaving for the menu
 invalidates the run request and cancels pending loads; starting over reloads
-Disco when necessary. No combat state is serialized or advanced during loading.
+Disco area0 when necessary. Bank identity and request deduplication both include
+genre/area, so a same-venue room change cannot reuse a wrong cast. `areaRoles`
+derives its three-to-five needed designs from actual encounter arrays.
+No combat state is serialized or advanced during loading.
 
-The self-contained build embeds all twenty-two character atlases and optional
+The self-contained build embeds all thirty-seven character atlases and optional
 comic PNGs. Source HTTP requests are per arena; the offline file still contains
 the entire encoded catalog. Arena loading reduces application-held decoded
 images, not that file's download/JS-string storage. No provider key or runtime
@@ -364,15 +409,13 @@ source isolation, scale normalization and provenance writing, then compacts
 selected cells. EDM gains a recorded one-pixel neutral contrast rim; it changes
 presentation only. Reprocessing does not regenerate or spend on AI.
 
-The hero/rival subset has 220 cells: 64 hero and 156 villain. It measures 85.9375 MiB
-decoded RGBA-equivalent / approximately 8.42 MiB encoded PNG. Catalog-only checks
-allow 96 MiB decoded / 12 MiB encoded; they do not imply all art is resident.
-Before guest loading, heroes plus one cast use
-39.0625 MiB (43.75 final), and even an old/new venue overlap peaks at 57.8125 MiB.
-These exclude comic art, JS strings, browser caches/GPU duplication and are not
-a universal low-end phone memory guarantee. The five guest atlases add80 cells
-and20MiB catalog pixels, for300 cells /105.9375MiB across all source families;
-they are not retained during venue-bank overlap. A renderer smoke pass covers
+The complete catalog has480 cells:64hero +336villain +80guest, with150.9375MiB
+decoded RGBA-equivalent /16,048,872 PNG bytes. Full-catalog limits are160MiB /
+24MiB; they do not imply all art is resident. With guests released during rival
+swaps, any old/new area overlap peaks at61.75MiB; steady hero/cast/guest images
+peak at63.375MiB, retaining the64MiB live-image gate. Comic, strings, caches,
+framebuffers and GPU duplication are excluded: this is not physical-phone
+memory certification. A renderer smoke pass covers
 every faction, each role label, and both boss attack phases; Node tests validate
 the actual pixels, generated metadata and primary-source hashes.
 

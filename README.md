@@ -1,6 +1,6 @@
 # DRUNKARD / Battle of the Bands
 
-A complete short belt-scrolling beat 'em up for the web. Choose one of the four
+A complete belt-scrolling beat 'em up for the web. Choose one of the four
 photo-inspired Drunkard heroes and win over four rival music scenes on their own
 home turf after managers dismiss metal as yesterday's trend.
 
@@ -92,6 +92,56 @@ The eight runtime panels add about 9.8 MiB of PNGs. The offline HTML embeds all
 fourteen comic panels and all character art (about 38 MiB total); this is not a
 download-size optimization. Source HTTP loads only the current comic image.
 
+## Expanded campaign / issue 1
+
+The four music venues now have **12 subareas, 48 encounter sets and176 opponents**,
+up from eight waves/27 opponents. Each venue has an entrance, main floor with
+a mini-boss, and headline area with a three-phase boss:
+
+| Venue | Areas | Mini-boss | Headliner |
+|---|---|---|---|
+| Disco Inferno | Golden Queue -> Mirrorball Floor -> Midnight Showroom | Platform Titan | Mirrorball Monarch |
+| Neon Boulevard | Neon Arcade -> Prism Gallery -> Rooftop Transmission | Prism Sentinel | Neon Regent |
+| Bassline Bunker | Loading Dock -> Generator Hall -> Reactor Stage | Stackbreaker | Circuit Sovereign |
+| Bouzoukia Royale | Velvet Terrace -> Gilded Ballroom -> Royal Headline | Golden Maestro | Velvet King |
+
+Fifteen new original character designs bring the villain roster to **28**.
+Every genre gains a counter guard and a circling/lunging flanker, not just
+palette swaps. Frontal light hits bounce off a ready guard: break it with HEAVY,
+attack from behind, or use Mosh/allies. Watch the marked lanes for committed
+charges. Mini-bosses/headliners add sweep, charge or pulse patterns below68%
+and35% health, with visible windups and recovery windows.
+
+Each area has four mixed fights, with at most four opponents on screen. Clear
+them, then move right through the marked doorway. Interior doors restore18
+health and the first spent alliance charge; venue exits still restore30 health
+and all charges. Concert/travel comics play only after the whole venue, not
+between its rooms. Your hero, score, Hype and settings carry through.
+
+The12 procedural environments add marquee alleys, wet loading docks, a fountain
+terrace, glass/city frontage, mirrorball dance tiles, prism fixtures, generator
+racks, chandeliers, a rooftop skyline and headline-stage risers/LEDs. Rain,
+reflections and layered lights are cosmetic and respect reduced motion.
+One background canvas is cached; only the area's needed enemy art is loaded.
+
+Pacing intent is **3–4 minutes per venue /12–16 minutes total for a first-time
+player**, not forced waiting or inflated health alone. Human timing still needs
+playtesting. The repeatable aggressive legal-input bot clears all176 opponents
+with all four heroes in215–233 simulated seconds total, excluding comic reading;
+that is a speedrun/lower-bound benchmark, not proof of typical human duration.
+Run `node tools\measure-campaign.js` to reproduce it.
+
+The approved fal.ai batch used40 successful requests (15 concepts,15 original
+sheets,10 repairs), approximately **$3.20**, reaching the approved cap.
+All accepted/rejected sheets and provider receipts remain retained; old artwork
+is unchanged. [Review the15 new characters](public/assets/generated/concepts/campaign-expansion-lineup.png).
+New twelve-frame atlases use256px cells and a128,240 pivot, drawn at1.25 scale
+without changing hitboxes. The37 character atlases measure about15.3MiB PNG /
+150.9375MiB catalog pixels, but subarea loading keeps steady character images
+at most63.375MiB and rival-bank overlap at most61.75MiB with guests released.
+These estimates exclude browser/GPU duplicate allocations. The offline HTML
+contains all art and is roughly44MiB; source HTTP defers later-area images.
+
 ## Four members, four play styles
 
 The supplied band photo appears on the menu and selection screen. Left to right:
@@ -111,7 +161,7 @@ high-DPI selection portraits, and photo-cropped HUD portraits.
 Each hero has a different special-callout name; all use the same radial Mosh
 mechanic, scaled by the hero's damage.
 
-### Expanded villain roster
+### Original expanded villain roster / version 1.7
 
 Each genre now has a different grunt, rusher and bruiser design instead of one
 character stretched across all three roles. Eight new villains bring the roster
@@ -126,7 +176,7 @@ to **thirteen**, including the existing Velvet King:
 
 New silhouettes, outfits, faces and animation sheets are original artwork, not
 palette swaps or real celebrity portraits. Backed names appear above role/health
-labels. Stats, hitboxes, timing, eight waves and 27 opponents remain unchanged;
+labels. In version1.7, stats, hitboxes, timing, eight waves and27 opponents were unchanged;
 Starlight's skates are visual character design, not new movement physics.
 
 Review the [eight-character lineup](public/assets/generated/concepts/villain-variety-lineup.png).
@@ -135,13 +185,13 @@ two attack-pose repairs), approximately **$1.44** at the verified $0.08/image
 price, below the approved $2.00 cap.
 
 For mobile memory, only the current arena's three villains load (four in the
-final arena including the boss). Gate transitions freeze combat while the next
+final arena including the boss). In that version, gate transitions froze combat while the next
 cast loads, then swap complete banks and release old image references. Failure
 shows the exact asset with **RETRY ARTWORK / MAIN MENU**; replay loads Disco again.
 Leaving a loading screen cancels its requests; losing focus keeps the resumed
 venue paused until you explicitly continue.
 
-The offline HTML still embeds the complete catalog and comic (about 22 MiB);
+That version's offline HTML embedded the complete catalog and comic (about22MiB);
 arena loading limits decoded images, not that single file's download size.
 Source-mode HTTP also defers later venues' image requests.
 
@@ -186,11 +236,11 @@ The hero batch used balanced Nano Banana 2 generation: 12 image requests
 within the authorized $1.00 cap. The earlier Orestis concept was a separate request.
 No key or paid AI connection is needed to play, test, build, or deploy the game.
 
-All four hero atlases, Disco's three villain atlases and five guest atlases load before starting.
+All four hero atlases, Disco's entrance cast and five guest atlases load before starting.
 A missing or malformed starting atlas shows an explicit warning and disables
-start rather than silently reverting to old art. Later casts load at venue
-gates with frozen combat and explicit retry. The offline release embeds all
-twenty-two character atlases, plus the six optional comic panels.
+start rather than silently reverting to old art. Later casts load at every area
+door with frozen combat and explicit retry. The offline release embeds all
+thirty-seven character atlases and fourteen comic panels.
 
 ### Animation timing
 
@@ -236,7 +286,7 @@ held controls. Desktop keyboard bindings and combat rules are unchanged.
 Line up on the depth axis before attacking. Windup areas show where an enemy
 will strike. Heavy blows interrupt attacks and push groups back. Land hits to
 build Hype; use Mosh when surrounded. Green water pickups restore health.
-The floor ring shows dodge recharge. Clear two waves, then move right through
+The floor ring shows dodge recharge. Clear four encounter sets, then move right through
 the gate. Defeat the Velvet King and the remaining fighters to win.
 
 ## Genre war and backstage allies
@@ -256,8 +306,9 @@ the gate. Defeat the Velvet King and the remaining fighters to win.
 | 4 | Redline Riot | Overdrive delivers a 12/12 dash combo; immediate six-second movement/attack-recovery boost |
 | 5 | Ashen Requiem | Pit Reaper leaps between current-wave targets with 42-damage spinning strikes |
 
-Each alliance can be called once per arena, with five seconds between calls. Charges
-refill at arena gates, not between waves. Buttons show readiness and remaining
+Each alliance holds one charge, with five seconds between calls. Interior doors
+restore the first spent charge; venue exits refill all, never between encounter
+sets. Buttons show readiness and remaining
 shared cooldown, and support pointer or keyboard activation. Only one guest can
 perform at a time; the called button reads **ON STAGE** until the fighter exits.
 Damage now lands on the visible hit frames, not when you press the button.
@@ -277,16 +328,16 @@ while combining generated punch/kick and repaired instrument-slam cells.
 Each guest has sixteen real-alpha 256px cells, drawn at 1.25 scale. The five
 atlases total 20 MiB decoded. They are released before old/new villain banks
 overlap at a gate and reloaded after the new cast is ready: final steady
-hero/rival/guest images total 63.75 MiB within the existing 64 MiB image budget.
+hero/rival/guest images peak at63.375MiB in the expanded campaign, within the64MiB image budget.
 This is not a GPU/low-end-phone guarantee. The offline HTML still embeds the
-whole catalog (about 25 MiB); no runtime generation or paid connection is used.
+whole catalog (about44MiB with the campaign/comic expansions); no runtime generation or paid connection is used.
 Reduced motion removes the decorative aerial spin and reduces its hop, not
 hit timing or combat results. Pausing freezes the guest with the world.
 
 ## Included
 
-- Four genre-specific venues; eight waves and 27 opponents.
-- Four playable members, three regular enemy roles, and a radial-slam boss.
+- Four genre-specific venues, twelve subareas,48 mixed encounters and176 opponents.
+- Four playable members, five regular enemy roles, four mini-bosses and four phased headliners.
 - Directional combos, multi-target heavy swings, knockback, jump attacks,
   invulnerability, telegraphs, score streaks, healing, and a complete win/lose loop.
 - Photo-backed main menu, character selection, how-to-play, credits, pause,
@@ -383,12 +434,14 @@ drunkard/
   tests/input.test.js
   tests/intro.test.js
   tests/encores.test.js
+  tests/campaign.test.js
   tests/villain-loading.test.js
   tests/assists.test.js
   tests/assist-assets.test.js
   tests/png.js
   tools/build.js
   tools/server.js
+  tools/measure-campaign.js
   tools/process-sprites.py
   tools/test_process_sprites.py
   tools/process-intro.py

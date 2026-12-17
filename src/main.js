@@ -1,4 +1,4 @@
-import { ARENAS, HEROES, ASSISTS } from './config.js';
+import { ARENAS, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex } from './config.js';
 import { createGame, step } from './simulation.js';
 import { Input, wantsTouchControls } from './input.js';
 import { AudioEngine } from './audio.js';
@@ -60,21 +60,23 @@ let rivalLoadWarning = '';
 async function loadArenaRivals(pauseOnReady = false) {
   const run = game;
   const genre = ARENAS[run.arena].genre;
+  const area = areaIndex(run);
   const request = ++rivalLoadRequest;
   releaseAssistSprites();
   rivalLoadPaused = document.hidden || pauseOnReady;
   $('rival-retry').hidden = true;
-  $('rival-loading-status').textContent = `LOADING ${genre} RIVALS...`;
+  $('rival-loading-status').textContent = `ENTERING ${ARENAS[run.arena].areas[area].name} / LOADING ${genre} RIVALS...`;
   document.documentElement.dataset.villainStatus = 'loading';
   show('loading');
   try {
-    await villainSprites.load(genre);
+    await villainSprites.load(genre, area);
     if (request !== rivalLoadRequest || game !== run) return;
     $('rival-loading-status').textContent = 'LOADING BACKSTAGE GUESTS...';
     await loadAssistSprites();
     if (request !== rivalLoadRequest || game !== run) return;
     document.documentElement.dataset.villainStatus = 'ready';
     document.documentElement.dataset.villainGenre = genre;
+    document.documentElement.dataset.area = String(area);
     if (rivalLoadWarning && $('warning').textContent === rivalLoadWarning) $('warning').hidden = true;
     rivalLoadWarning = '';
     show(rivalLoadPaused ? 'pause' : 'playing');
@@ -257,6 +259,7 @@ function show(next) {
     releaseAssistSprites();
     document.documentElement.dataset.villainStatus = villainSprites.state;
     document.documentElement.dataset.villainGenre = villainSprites.genre || '';
+    document.documentElement.dataset.area = String(villainSprites.area ?? 0);
   }
   if (screen === 'intro' && next !== 'intro') {
     introImageRequest++;
@@ -368,6 +371,7 @@ Promise.all([heroSprites.load(), villainSprites.load(), loadAssistSprites()]).th
   document.documentElement.dataset.spriteStatus = 'ready';
   document.documentElement.dataset.villainStatus = 'ready';
   document.documentElement.dataset.villainGenre = 'DISCO';
+  document.documentElement.dataset.area = '0';
   $('start-button').disabled = false;
   $('start-button').textContent = 'HIT THE STAGE ↗';
   drawPreviews();
@@ -388,7 +392,7 @@ function start() {
   renderer.camera = 0;
   renderer.shake = 0;
   hudSnapshot = '';
-  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre && assistSprites.state === 'ready') show('playing');
+  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre && villainSprites.area === 0 && assistSprites.state === 'ready') show('playing');
   else void loadArenaRivals();
   updateHud();
 }
@@ -434,23 +438,24 @@ function updateHud() {
   $('combo').textContent = game.streak > 1 ? `${game.streak} HITS / x${Math.min(5, 1 + Math.floor(game.streak / 6))}` : 'MAKE SOME NOISE';
   $('arena-number').textContent = `SIDE A / TRACK 0${game.arena + 1}`;
   $('arena-name').textContent = ARENAS[game.arena].name;
-  $('wave-label').textContent = `${ARENAS[game.arena].band} / WAVE ${game.wave + 1} / ${game.enemies.length} LEFT`;
-  $('gate-label').textContent = game.cleared ? 'EXIT OPEN / MOVE RIGHT >>' : 'EXIT LOCKED / CLEAR THE PIT';
+  const area = areaIndex(game);
+  $('wave-label').textContent = `AREA ${area + 1}/3: ${ARENAS[game.arena].areas[area].name} / SET ${game.wave % WAVES_PER_AREA + 1}/${WAVES_PER_AREA} / ${game.enemies.length} LEFT`;
+  $('gate-label').textContent = game.cleared ? (area < 2 ? 'NEXT AREA / MOVE RIGHT >>' : 'VENUE WON / MOVE RIGHT >>') : 'EXIT LOCKED / CLEAR THE PIT';
   for (const [index, ally] of ASSISTS.entries()) {
     const button = $(`assist-${index + 1}`);
     const ready = game.assists[index] && game.assistCooldown === 0 && !game.guest;
     button.disabled = !ready;
     const onStage = game.guest?.index === index;
-    const status = onStage ? 'Guest fighter on stage.' : !game.assists[index] ? 'Used until next arena.' :
+    const status = onStage ? 'Guest fighter on stage.' : !game.assists[index] ? 'Used. Interior doors restore one spent alliance; venue exits restore all.' :
       game.assistCooldown > 0 ? `Ready in ${Math.ceil(game.assistCooldown)} seconds.` : game.guest ? 'Waiting for the guest to exit.' : 'Ready.';
     button.querySelector('small').textContent = onStage ? 'ON STAGE' :
-      !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / NEXT ARENA') :
+      !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / REFILL AT DOOR') :
       game.assistCooldown > 0 ? `${touchControlsEnabled ? '' : 'WAIT '}${Math.ceil(game.assistCooldown)}s` :
       game.guest ? 'ALLY ON STAGE' : touchControlsEnabled ? 'READY' : ally.ability;
     button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${status}`);
   }
   $('ally-status').textContent = game.guest ? `${ASSISTS[game.guest.index].name.toUpperCase()} / ON STAGE` :
-    p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'ONE CALL PER ALLIANCE / ARENA';
+    p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'DOORS REFILL ONE / VENUES REFILL ALL';
 }
 
 for (let index = 0; index < ASSISTS.length; index++) {
@@ -565,7 +570,7 @@ function frame(now) {
       const chapter = encoreForProgress(previousArena, game);
       if (chapter) beginEncore(chapter);
       else if (game.status !== 'playing') result();
-      else if (villainSprites.genre !== ARENAS[game.arena].genre) void loadArenaRivals();
+      else if (villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) void loadArenaRivals();
     }
     updateHud();
   } else accumulator = 0;

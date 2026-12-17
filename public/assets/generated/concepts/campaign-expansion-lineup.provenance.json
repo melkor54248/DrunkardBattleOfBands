@@ -1,0 +1,116 @@
+{
+  "kind": "local-concept-contact-sheet",
+  "sources": [
+    {
+      "file": "disco-guard-concept-v1.png",
+      "sha256": "b3e647e7b8830728128091c2fd5a6fdb4fbc9874bb1f965d18aefb2f96eea82f",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a2833e-ae20-7862-a14e-642e1f9c700d"
+    },
+    {
+      "file": "disco-flanker-concept-v1.png",
+      "sha256": "1d17e5e71d26fcb8fc343ea7aa4c7097e492728f4369a45ac907d3f1beb1e6a3",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a2833f-2ef4-7400-8fd9-0eb607c9222a"
+    },
+    {
+      "file": "disco-miniboss-concept-v1.png",
+      "sha256": "c41b4e30a33f374d4d4a9c51bad1b275a942189df58a4352be064105899a8325",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a2833f-bb1b-7b40-95ff-cccf1d167fbb"
+    },
+    {
+      "file": "disco-boss-concept-v1.png",
+      "sha256": "cdc1f0a68b1674ffb3412c4824a42b49102a3ac7ee24b362491856a101455655",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28340-2624-7e31-831a-7bb8bd15bf66"
+    },
+    {
+      "file": "synth-guard-concept-v1.png",
+      "sha256": "57aa4b29c1e5079d80efc0cbb3f6462c15ea3fb1bb6613b1508aec911c9b1f14",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28340-a8a2-7b31-8db3-ce1c289ad045"
+    },
+    {
+      "file": "synth-flanker-concept-v1.png",
+      "sha256": "6b0dcb3fc0987bd9319d885a619372d8e5a638585d435185580d2c60cfbd4be6",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28341-1267-7741-9c5c-075a98a3b80f"
+    },
+    {
+      "file": "synth-miniboss-concept-v1.png",
+      "sha256": "b94a1983988cdd0737b05d2ccb0bcce1be05a9bd9af6eb8bcb7b88dddff56a8b",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28341-8582-7023-a776-87a4f81d3172"
+    },
+    {
+      "file": "synth-boss-concept-v1.png",
+      "sha256": "f8f4e26c9d6fdec98f1f0ab0fc060edf5962caa5d8817af532dfc1af7d570bfc",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28341-e082-7f83-b3bd-c4e042a42a1c"
+    },
+    {
+      "file": "edm-guard-concept-v1.png",
+      "sha256": "20f4ee7efbead8054433a038d78ddf0f1cee46eaec87a2636c7f2882f0caec32",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28342-5371-7262-8cbc-b027a7a091bf"
+    },
+    {
+      "file": "edm-flanker-concept-v1.png",
+      "sha256": "db80eb23adce4972da68422db9cfeef4ddd463715a6b9c9b7ca6e0dbaa51ecfa",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28342-c843-7dc3-8655-a4fff98bf4e6"
+    },
+    {
+      "file": "edm-miniboss-concept-v1.png",
+      "sha256": "d1e8b87ed758c96493024dafa40e24c31df816bd32123fc105b7ce90f4985514",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28343-5f42-76a0-a66f-f6236717b4df"
+    },
+    {
+      "file": "edm-boss-concept-v1.png",
+      "sha256": "53e42f3f98fcce664a93e0ce3f0b91ffa0481ad8af07498c9ed00847bb61d06e",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28343-d711-7253-9229-045128abffbd"
+    },
+    {
+      "file": "greek-pop-guard-concept-v1.png",
+      "sha256": "127d48ad65ba1683b97b950d65a04033f2bd03c6bb1396053e3227db1437e002",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28344-52ea-7890-abc6-2a8cfa7bbb91"
+    },
+    {
+      "file": "greek-pop-flanker-concept-v1.png",
+      "sha256": "c95c334696ad9afcfc64ec0ca73bd9e46c9f06a16d18b09a9923adf61fe90bc8",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28344-c6ea-7792-9410-04d6f2822f9d"
+    },
+    {
+      "file": "greek-pop-miniboss-concept-v1.png",
+      "sha256": "2091979b04f0e67ff950a126ed207d76d8b950fcd5e95522ed25a5ad8f70a6f9",
+      "provider": "fal",
+      "model": "fal-ai/nano-banana-2/edit",
+      "requestId": "01a28345-2dde-76f1-8908-dd1809505b4e"
+    }
+  ],
+  "transformations": [
+    "Resize full generated concepts without cropping",
+    "Arrange fifteen concepts and labels on1280x1640"
+  ],
+  "additionalGenerationCostUsd": 0,
+  "acceptedForRuntime": false
+}

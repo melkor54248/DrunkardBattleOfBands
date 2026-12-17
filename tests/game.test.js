@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ARENA_WIDTH, ARENAS, HEROES, ENEMIES, BELT, ASSISTS } from '../src/config.js';
+import { ARENA_WIDTH, ARENAS, HEROES, ENEMIES, BELT, ASSISTS, CAMPAIGN_ENEMIES } from '../src/config.js';
 import { createGame, step, attack as beginAttack, summonAssist } from '../src/simulation.js';
 import { KEY_ACTIONS } from '../src/input.js';
 import { DEFAULT_SAVE, SAVE_KEY, loadSave, writeSave, validSave } from '../src/save.js';
@@ -237,6 +237,10 @@ test('all waves and gates progress into a genuine final victory', () => {
         }
       }
       step(game, {}, 1 / 60);
+      if (game.cleared && wave + 1 < ARENAS[arena].waves.length) {
+        game.player.x = (arena + 1) * ARENA_WIDTH - 100;
+        step(game, { right: true }, 1 / 60);
+      }
     }
     if (arena < ARENAS.length - 1) {
       assert.equal(game.cleared, true);
@@ -248,7 +252,7 @@ test('all waves and gates progress into a genuine final victory', () => {
   }
   assert.equal(game.status, 'won');
   assert.equal(game.kills, total);
-  assert.equal(total, 27);
+  assert.equal(total, CAMPAIGN_ENEMIES);
   assert.ok(game.score > 4000);
 });
 
@@ -290,7 +294,7 @@ for (const hero of HEROES) {
       game.events.length = 0;
     }
     assert.equal(game.status, 'won');
-    assert.equal(game.kills, 27);
+    assert.equal(game.kills, CAMPAIGN_ENEMIES);
     assert.ok(game.player.hp > 0);
     assert.ok(game.score > 4000);
   });
@@ -402,6 +406,7 @@ test('assists share five-second recovery, refill at arena gates, and freeze in t
   assert.equal(game.assists[1], false);
   assert.equal(summonAssist(game, 2), false);
   game.cleared = true;
+  game.wave = ARENAS[0].waves.length - 1;
   game.enemies = [];
   game.player.x = ARENA_WIDTH - 100;
   step(game, { right: true }, 1 / 60);

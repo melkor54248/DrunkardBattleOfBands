@@ -16,9 +16,9 @@ const spriteProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('all generated hero and villain atlases have real alpha, complete frames, provenance and stable baselines', () => {
   assert.deepEqual(Object.keys(SPRITE_DATA).sort(), HEROES.map((hero) => hero.id).sort());
-  assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), [...Object.values(VILLAIN_CAST).flatMap(Object.values), 'velvet-king'].sort());
+  assert.deepEqual(Object.keys(VILLAIN_DATA).sort(), Object.values(VILLAIN_CAST).flatMap(Object.values).sort());
   const manifest = JSON.parse(readFileSync(resolve(spriteProject, 'generated-assets.json'), 'utf8'));
-  assert.equal(manifest.assets.filter((asset) => asset.sprite && asset.family !== 'ally').length, 17);
+  assert.equal(manifest.assets.filter((asset) => asset.sprite && asset.family !== 'ally').length, 32);
   let decodedBytes = 0, payloadBytes = 0;
   for (const [id, data] of Object.entries({ ...SPRITE_DATA, ...VILLAIN_DATA })) {
     const count = id in SPRITE_DATA ? 16 : 12;
@@ -28,7 +28,9 @@ test('all generated hero and villain atlases have real alpha, complete frames, p
     assert.equal(url, `./${accepted.path}`);
     assert.deepEqual(accepted.sprite, layout);
     assert.equal(data.frames.length, count);
-    assert.deepEqual(data.pivot, [160, 300]);
+    const compact = data.cell === 256;
+    const pivot = compact ? [128, 240] : [160, 300];
+    assert.deepEqual(data.pivot, pivot);
     const path = resolve(spriteProject, data.url);
     const png = decodeRgba(path);
     assert.equal(png.width, data.cell * data.columns);
@@ -63,13 +65,13 @@ test('all generated hero and villain atlases have real alpha, complete frames, p
       hashes.add(hash.digest('hex'));
       assert.ok(occupied > 600);
       assert.deepEqual([left, top, right, bottom], data.frames[frame].contentBox);
-      assert.ok(Math.abs(bottom - 300) <= 3);
-      assert.ok(Math.min(left, top, data.cell - right, data.cell - bottom) >= 8);
+      assert.ok(Math.abs(bottom - pivot[1]) <= 3);
+      assert.ok(Math.min(left, top, data.cell - right, data.cell - bottom) >= (compact ? 6 : 8));
     }
     assert.ok(hashes.size >= count - 2, `${id}: poses must not be repeated static images`);
   }
-  assert.ok(decodedBytes <= 96 * 1024 * 1024, 'Hero/rival catalog budget is 96 MiB decoded; guests and live residency are tested separately.');
-  assert.ok(payloadBytes <= 12 * 1024 * 1024, 'Hero/rival PNG download budget is 12 MiB.');
+  assert.ok(decodedBytes <= 140 * 1024 * 1024, 'Hero/rival catalog budget is140MiB; live residency is tested per subarea.');
+  assert.ok(payloadBytes <= 20 * 1024 * 1024, 'Hero/rival PNG download budget is20MiB.');
 });
 
 test('raster contact frames agree exactly with simulation move timing including Overdrive', () => {
@@ -134,13 +136,13 @@ test('broken or incorrectly sized generated artwork rejects rather than pretendi
   class BadImage {
     naturalWidth = 32;
     naturalHeight = 32;
-    set src(value) { this.url = value; queueMicrotask(() => this.onload()); }
+    set src(value) { this.url = value; if (value) queueMicrotask(() => this.onload?.()); }
   }
   const badSize = new SpriteBank(() => new BadImage());
   await assert.rejects(badSize.load(), /dimensions/);
   assert.equal(badSize.state, 'error');
   assert.throws(() => badSize.get('denim'), /not ready/);
-  const missing = new SpriteBank(() => ({ set src(value) { this.url = value; queueMicrotask(() => this.onerror()); } }));
+  const missing = new SpriteBank(() => ({ set src(value) { this.url = value; if (value) queueMicrotask(() => this.onerror?.()); } }));
   await assert.rejects(missing.load(), /Cannot load/);
   assert.equal(missing.state, 'error');
 });
@@ -151,7 +153,7 @@ test('each genre selects its own villain and the final boss always uses the dist
     for (const kind of ['grunt', 'rusher', 'bruiser']) {
       assert.equal(villainSpriteId({ kind, genre: ARENAS[index].genre }), kind === 'grunt' ? expected[index] : `${expected[index]}-${kind}`);
     }
-    assert.equal(villainSpriteId({ kind: 'boss', genre: ARENAS[index].genre }), 'velvet-king');
+    assert.equal(villainSpriteId({ kind: 'boss', genre: ARENAS[index].genre }), index === 3 ? 'velvet-king' : `${expected[index]}-boss`);
   }
   assert.throws(() => villainSpriteId({ kind: 'grunt', genre: 'UNKNOWN' }), /Unknown villain genre/);
   assert.throws(() => villainSpriteId({ kind: 'unknown', genre: 'DISCO' }), /Unknown villain role/);
@@ -159,7 +161,7 @@ test('each genre selects its own villain and the final boss always uses the dist
   assert.throws(() => selectVillainFrame({ kind: '__proto__' }), /Unknown villain role/);
   assert.ok(VILLAIN_ROLES.rusher.width < VILLAIN_ROLES.grunt.width);
   assert.ok(VILLAIN_ROLES.bruiser.width > VILLAIN_ROLES.grunt.width);
-  assert.equal(new Set(Object.values(VILLAIN_ROLES).map((role) => role.label)).size, 4);
+  assert.equal(new Set(Object.values(VILLAIN_ROLES).map((role) => role.label)).size, 7);
 });
 
 test('villain windup and contact frames match actual simulation impacts for every combat role', () => {
@@ -168,7 +170,7 @@ test('villain windup and contact frames match actual simulation impacts for ever
     Object.assign(enemy, ENEMIES[kind], { kind, x: game.player.x + 50, y: game.player.y, cooldown: 0 });
     game.enemies = [enemy];
     step(game, {}, 1 / 60);
-    const heavy = kind === 'bruiser' || kind === 'boss';
+    const heavy = ['bruiser', 'miniboss', 'boss'].includes(kind);
     assert.equal(selectVillainFrame(enemy), heavy ? 8 : 6);
     const hp = game.player.hp;
     enemy.windupLeft = 0.001;
@@ -194,14 +196,19 @@ test('villain walk frames follow ground phase while idle pacing distinguishes ro
   assert.equal(selectVillainFrame({ kind: 'grunt', moving: true, stun: 1 }), 10);
 });
 
-test('full-catalog validation checks compact dimensions for all thirteen villain images', async () => {
+test('full-catalog validation checks atlas dimensions for all28 villain images', async () => {
   let count = 0;
   const bank = new SpriteBank(() => ({
     naturalWidth: 1280, naturalHeight: 960,
-    set src(value) { this.url = value; queueMicrotask(() => { count++; this.onload(); }); },
+    set src(value) {
+      const data = Object.values(VILLAIN_DATA).find((entry) => entry.url === value);
+      this.naturalWidth = data.cell * data.columns;
+      this.naturalHeight = data.cell * data.rows;
+      this.url = value; queueMicrotask(() => { count++; this.onload(); });
+    },
   }), VILLAIN_DATA);
   await bank.load();
-  assert.equal(count, 13);
+  assert.equal(count, 28);
   assert.equal(bank.state, 'ready');
   assert.ok(bank.get('edm').url.endsWith('edm-sprites.png'));
 });

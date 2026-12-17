@@ -10,15 +10,27 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 
 HEROES = ("denim", "plaid", "beard", "bandana")
-VILLAINS = (
+LEGACY_VILLAINS = (
     "disco", "synth", "edm", "greek-pop", "velvet-king",
     "disco-rusher", "disco-bruiser", "synth-rusher", "synth-bruiser",
     "edm-rusher", "edm-bruiser", "greek-pop-rusher", "greek-pop-bruiser",
 )
+CAMPAIGN_VILLAINS = tuple(
+    f"{genre}-{role}"
+    for genre in ("disco", "synth", "edm", "greek-pop")
+    for role in ("guard", "flanker", "miniboss", "boss")
+    if not (genre == "greek-pop" and role == "boss")
+)
+VILLAINS = LEGACY_VILLAINS + CAMPAIGN_VILLAINS
 VILLAIN_VERSIONS = {villain: "v1" for villain in VILLAINS}
 VILLAIN_VERSIONS["edm"] = "v2"
 VILLAIN_VERSIONS["edm-bruiser"] = "v2"
 VILLAIN_VERSIONS["disco-rusher"] = "v2"
+for _repaired in ("disco-guard", "disco-flanker", "disco-miniboss", "synth-miniboss", "synth-boss",
+                  "edm-miniboss", "edm-boss", "greek-pop-miniboss"):
+    VILLAIN_VERSIONS[_repaired] = "v2"
+VILLAIN_VERSIONS["disco-flanker"] = "v3"
+VILLAIN_VERSIONS["synth-miniboss"] = "v3"
 VILLAIN_FRAMES = (0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 14, 15)
 FRAME_NAMES = (
     "idle-a", "idle-b", "walk-pass-left", "walk-pass-right",
@@ -56,7 +68,7 @@ def remove_matte(source: Image.Image) -> Image.Image:
 def bounds(image: Image.Image) -> tuple[int, int, int, int] | None:
     return image.getchannel("A").point(lambda value: 255 if value > 32 else 0).getbbox()
 
-def isolate_cell(tile: Image.Image) -> Image.Image:
+def isolate_cell(tile: Image.Image, campaign: bool = False) -> Image.Image:
     width, height = tile.size
     alpha = bytearray(value if value >= 32 else 0 for value in tile.getchannel("A").tobytes())
     visited = bytearray(len(alpha))
@@ -82,8 +94,22 @@ def isolate_cell(tile: Image.Image) -> Image.Image:
                         queue.append(neighbor)
         components.append((component, touches_edge))
     largest = max((len(component) for component, _ in components), default=0)
+    primary = max((component for component, _ in components), key=len, default=[])
+    primary_box = (
+        min((index % width for index in primary), default=0),
+        min((index // width for index in primary), default=0),
+        max((index % width for index in primary), default=width),
+        max((index // width for index in primary), default=height),
+    )
     for component, touches_edge in components:
-        if len(component) <= 24 or touches_edge and len(component) < largest * 0.25:
+        grid_fragment = False
+        if campaign and len(component) < largest:
+            xs = [index % width for index in component]
+            ys = [index // width for index in component]
+            span = (max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+            outside_body = max(xs) < primary_box[0] - 2 or min(xs) > primary_box[2] + 2 or max(ys) < primary_box[1] - 2 or min(ys) > primary_box[3] + 2
+            grid_fragment = min(span) <= 4 and (max(span) > 200 or outside_body)
+        if len(component) <= 24 or grid_fragment or touches_edge and len(component) < largest * (0.5 if campaign else 0.25):
             for index in component:
                 alpha[index] = 0
     tile.putalpha(Image.frombytes("L", tile.size, bytes(alpha)))
@@ -101,17 +127,18 @@ def load_sheet(source_path: Path, gray: bool = False) -> Image.Image:
         ImageDraw.floodfill(rgba, (0, 0), (0, 0, 0, 0), thresh=24)
         return rgba
     pixels = source.load()
+    campaign = any(source_path.name.startswith(f"{name}-atlas-") for name in CAMPAIGN_VILLAINS)
+    is_matte = lambda color: min(color[0], color[2]) - color[1] > 140
     vertical = []
     horizontal = []
     for position in range(254, 771):
         if min(abs(position - boundary) for boundary in (256, 512, 768)) > 2:
             continue
-        if sum(max(pixels[position, y]) < 90 for y in range(1024)) > 819:
+        if sum((not is_matte(pixels[position, y])) if campaign else max(pixels[position, y]) < 90 for y in range(1024)) > 819:
             vertical.append(position)
-        if sum(max(pixels[x, position]) < 90 for x in range(1024)) > 819:
+        if sum((not is_matte(pixels[x, position])) if campaign else max(pixels[x, position]) < 90 for x in range(1024)) > 819:
             horizontal.append(position)
     original = source.copy().load()
-    is_matte = lambda color: min(color[0], color[2]) - color[1] > 140
     for x in vertical:
         for y in range(1024):
             if is_matte(original[max(0, x - 5), y]) and is_matte(original[min(1023, x + 5), y]):
@@ -124,16 +151,21 @@ def load_sheet(source_path: Path, gray: bool = False) -> Image.Image:
 
 
 def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, shared_legs: tuple[int, ...] = (), frame_indices: tuple[int, ...] = tuple(range(16))) -> tuple[Image.Image, dict]:
+    if not frame_indices or len(frame_indices) % 4 or len(set(frame_indices)) != len(frame_indices) or not set(range(6)).issubset(frame_indices) or any(index < 0 or index >= 16 for index in frame_indices):
+        raise ValueError("Selected frames must form full four-column rows including all six standing poses.")
     source = load_sheet(source_path)
+    campaign = any(source_path.name.startswith(f"{name}-atlas-") for name in CAMPAIGN_VILLAINS)
+    working_indices = frame_indices if campaign else tuple(range(16))
     gray_sources = {}
     for index, path in (overrides or {}).items():
         gray_sources[index] = load_sheet(path, gray=True)
-    tiles = []
-    boxes = []
-    for index, name in enumerate(FRAME_NAMES):
+    tiles = {}
+    boxes = {}
+    for index in working_indices:
+        name = FRAME_NAMES[index]
         x, y = index % 4 * 256, index // 4 * 256
         sheet = gray_sources.get(index, source)
-        tile = isolate_cell(sheet.crop((x - PADDING, y - PADDING, x + 256 + PADDING, y + 256 + PADDING)))
+        tile = isolate_cell(sheet.crop((x - PADDING, y - PADDING, x + 256 + PADDING, y + 256 + PADDING)), campaign)
         box = bounds(tile)
         if box is None:
             raise ValueError(f"{source_path.name}/{name}: empty sprite")
@@ -142,19 +174,20 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
             raise ValueError(f"{source_path.name}/{name}: artwork touches a cell edge: {box}")
         if (box[2] - box[0]) * (box[3] - box[1]) < 600:
             raise ValueError(f"{source_path.name}/{name}: implausibly small sprite")
-        tiles.append(tile)
-        boxes.append(box)
+        tiles[index] = tile
+        boxes[index] = box
     standing_height = statistics.median(boxes[i][3] - boxes[i][1] for i in range(6))
     scale = 220 / standing_height
-    for box in boxes:
+    for box in boxes.values():
         half_span = max(abs(box[0] - 128 - PADDING), abs(box[2] - 128 - PADDING))
         scale = min(scale, 150 / max(1, half_span), 288 / (box[3] - box[1]))
     if standing_height * scale < 175:
         raise ValueError(f"{source_path.name}: frame layout forces unreadably small runtime art")
     atlas = Image.new("RGBA", (CELL * 4, CELL * 4), (0, 0, 0, 0))
-    frames = []
-    rendered_frames = []
-    for index, (tile, box) in enumerate(zip(tiles, boxes)):
+    frames = {}
+    rendered_frames = {}
+    for index in working_indices:
+        tile, box = tiles[index], boxes[index]
         size = round((256 + PADDING * 2) * scale)
         scaled = tile.resize((size, size), Image.Resampling.LANCZOS)
         frame = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
@@ -168,8 +201,8 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
         if abs(frame_box[3] - PIVOT[1]) > 3:
             raise ValueError(f"{source_path.name}/{FRAME_NAMES[index]}: inconsistent baseline")
         atlas.alpha_composite(frame, (index % 4 * CELL, index // 4 * CELL))
-        rendered_frames.append(frame)
-        frames.append({"name": FRAME_NAMES[index], "index": index, "contentBox": list(frame_box)})
+        rendered_frames[index] = frame
+        frames[index] = {"name": FRAME_NAMES[index], "index": index, "contentBox": list(frame_box)}
     for index in shared_legs:
         frame = rendered_frames[index]
         lower_body = isolate_cell(rendered_frames[0].crop((0, 204, CELL, CELL)))
@@ -177,8 +210,6 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
         frame.alpha_composite(lower_body, (0, 204))
         frames[index]["contentBox"] = list(bounds(frame))
         atlas.paste(frame, (index % 4 * CELL, index // 4 * CELL))
-    if not frame_indices or len(frame_indices) % 4 or any(index < 0 or index >= 16 for index in frame_indices):
-        raise ValueError("Selected frames must form complete four-column rows from the source sheet")
     if frame_indices != tuple(range(16)):
         compact = Image.new("RGBA", (CELL * 4, CELL * (len(frame_indices) // 4)), (0, 0, 0, 0))
         selected = []
@@ -187,6 +218,8 @@ def process_sheet(source_path: Path, overrides: dict[int, Path] | None = None, s
             compact.paste(atlas.crop((x, y, x + CELL, y + CELL)), (index % 4 * CELL, index // 4 * CELL))
             selected.append({**frames[source_index], "index": index, "sourceIndex": source_index})
         atlas, frames = compact, selected
+    else:
+        frames = [frames[index] for index in frame_indices]
     return atlas, {
         "cell": CELL, "columns": 4, "rows": len(frame_indices) // 4, "pivot": list(PIVOT),
         "scale": scale, "standingHeight": standing_height * scale, "frames": frames,
@@ -223,6 +256,19 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
             if box is None or min(box[0], box[1], CELL - box[2], CELL - box[3]) < 8 or abs(box[3] - PIVOT[1]) > 3:
                 raise ValueError(f"{hero}/{frame['name']}: contrast rim violates frame bounds")
             frame["contentBox"] = list(box)
+    if villain and hero in CAMPAIGN_VILLAINS:
+        atlas = atlas.resize((1024, 768), Image.Resampling.LANCZOS)
+        atlas.putalpha(atlas.getchannel("A").point(lambda value: 0 if value < 8 else value))
+        metadata["cell"] = 256
+        metadata["pivot"] = [128, 240]
+        metadata["scale"] *= 0.8
+        metadata["standingHeight"] *= 0.8
+        for index, frame in enumerate(metadata["frames"]):
+            x, y = index % 4 * 256, index // 4 * 256
+            box = bounds(atlas.crop((x, y, x + 256, y + 256)))
+            if box is None or min(box[0], box[1], 256 - box[2], 256 - box[3]) < 6 or abs(box[3] - 240) > 3:
+                raise ValueError(f"{hero}/{frame['name']}: compact frame violates bounds")
+            frame["contentBox"] = list(box)
     output_dir.mkdir(parents=True, exist_ok=True)
     source_output = output_dir / "sources"
     source_output.mkdir(exist_ok=True)
@@ -252,6 +298,8 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
             "Normalize source frames with one uniform scale per character.",
             "Align feet to shared baseline and preserve horizontal cell registration.",
             "Pack selected real RGBA frames into four-column rows; no new anatomy is painted.",
+            *(["Uniformly compact campaign characters to256px cells/pivot128,240 for sub-area image residency; renderer scales1.25."] if hero in CAMPAIGN_VILLAINS else []),
+            *(["Remove detached thin grid remnants outside the primary connected figure; no anatomy is added or repainted."] if hero in CAMPAIGN_VILLAINS else []),
             *(
                 ["For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion."]
                 if shared_legs else []
@@ -269,11 +317,11 @@ def process_character(hero: str, source_dir: Path, output_dir: Path, version: st
         "background_policy": "transparent",
         "corner_alpha_policy": "all-zero",
         "provenance": f"public/assets/generated/{hero}-sprites.provenance.json",
-        "source_size": {"width": CELL * 4, "height": CELL * metadata["rows"]},
+        "source_size": {"width": atlas.width, "height": atlas.height},
         "integration": {
             "display_size": {"width": CELL, "height": CELL},
             "physics_role": "decorative",
-            "anchor": {"x": PIVOT[0], "y": PIVOT[1]},
+            "anchor": {"x": metadata["pivot"][0], "y": metadata["pivot"][1]},
             "notes": "Animated fighter presentation only. Existing simulation owns hitboxes, lane tests, reach and movement.",
         },
         "sprite": metadata,
@@ -314,7 +362,7 @@ def main() -> None:
             source += f"export const {export_name} = " + json.dumps(runtime, indent=2) + ";\n"
             (args.project / "src" / filename).write_text(source, encoding="utf-8")
     for asset in assets:
-        print(f"PASS {asset['id']}: {len(asset['sprite']['frames'])} RGBA frames; standing height {asset['sprite']['standingHeight']:.1f}; shared baseline {PIVOT[1]}")
+        print(f"PASS {asset['id']}: {len(asset['sprite']['frames'])} RGBA frames; standing height {asset['sprite']['standingHeight']:.1f}; baseline {asset['sprite']['pivot'][1]}")
 
 
 if __name__ == "__main__":

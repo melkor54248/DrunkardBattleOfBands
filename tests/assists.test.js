@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, step, summonAssist } from '../src/simulation.js';
 import { GUEST_MOVES, createGuest, sampleGuest } from '../src/assists.js';
-import { ARENA_WIDTH } from '../src/config.js';
+import { ARENA_WIDTH, ARENAS } from '../src/config.js';
 
 function guestFixture() {
   const game = createGame();
@@ -117,6 +117,7 @@ test('gate and lethal interruption clean up the guest so it cannot strike the ne
   summonAssist(game, 0);
   game.enemies = [];
   game.cleared = true;
+  game.wave = ARENAS[0].waves.length - 1;
   game.player.x = ARENA_WIDTH - 100;
   step(game, {}, 1 / 60);
   assert.equal(game.arena, 1);

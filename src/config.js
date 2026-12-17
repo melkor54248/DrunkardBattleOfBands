@@ -2,6 +2,7 @@ export const WIDTH = 1280;
 export const HEIGHT = 720;
 export const ARENA_WIDTH = 1480;
 export const BELT = { top: 390, bottom: 625 };
+export const WAVES_PER_AREA = 4;
 export const HEROES = [
   { id: 'denim', name: 'ORESTIS', nickname: 'THE SHREDDER', role: 'GUITAR / ALL-ROUNDER', look: 'Denim vest. Short hair. No compromises.',
     maxHp: 140, speed: 245, power: 1, special: 'FEEDBACK FRENZY', color: 'accent', instrument: 'guitar', hair: 'short',
@@ -17,19 +18,45 @@ export const HEROES = [
     stats: [5, 3, 2], tagline: 'Every swing is a headline act. Make it count.' },
 ];
 export const ARENAS = [
-  { name: 'DISCO INFERNO', genre: 'DISCO', band: 'THE MIRRORBALL MOB', color: 'warning', subtitle: 'Your last dance starts here.', waves: [
-    ['grunt', 'grunt', 'rusher'], ['grunt', 'bruiser', 'rusher', 'grunt'],
-  ] },
-  { name: 'NEON BOULEVARD', genre: 'SYNTH-POP', band: 'THE VELVET SIGNAL', color: 'accent', subtitle: 'Too much gloss. Not enough distortion.', waves: [
-    ['rusher', 'rusher', 'bruiser', 'grunt'], ['bruiser', 'grunt', 'rusher', 'bruiser'],
-  ] },
-  { name: 'BASSLINE BUNKER', genre: 'EDM', band: 'DROP SYNDICATE', color: 'success', subtitle: 'Drop the bass. Then drop the DJ.', waves: [
-    ['bruiser', 'rusher', 'grunt'], ['bruiser', 'grunt', 'rusher'],
-  ] },
-  { name: 'BOUZOUKIA ROYALE', genre: 'GREEK POP', band: 'THE VELVET ENCORE', color: 'warning', subtitle: 'The final headline. No playback allowed.', waves: [
-    ['grunt', 'rusher', 'bruiser'], ['boss', 'grunt', 'rusher'],
-  ] },
+  { name: 'DISCO INFERNO', genre: 'DISCO', band: 'THE MIRRORBALL MOB', color: 'warning', subtitle: 'Your last dance starts here.',
+    areas: [{ name: 'GOLDEN QUEUE', mood: 'rain', detail: 'Marquee alley / rain on the pavement' },
+      { name: 'MIRRORBALL FLOOR', mood: 'dance', detail: 'Amber dancefloor / Platform Titan guards the door' },
+      { name: 'MIDNIGHT SHOWROOM', mood: 'headline', detail: 'Gold risers / Mirrorball Monarch headlines' }] },
+  { name: 'NEON BOULEVARD', genre: 'SYNTH-POP', band: 'THE VELVET SIGNAL', color: 'accent', subtitle: 'Too much gloss. Not enough distortion.',
+    areas: [{ name: 'NEON ARCADE', mood: 'rain', detail: 'City dusk / glass frontage and arcade cabinets' },
+      { name: 'PRISM GALLERY', mood: 'dance', detail: 'Cold geometry / Prism Sentinel stands watch' },
+      { name: 'ROOFTOP TRANSMISSION', mood: 'headline', detail: 'Night skyline / Neon Regent broadcasts live' }] },
+  { name: 'BASSLINE BUNKER', genre: 'EDM', band: 'DROP SYNDICATE', color: 'success', subtitle: 'Drop the bass. Then drop the DJ.',
+    areas: [{ name: 'LOADING DOCK', mood: 'rain', detail: 'Wet concrete / power cables and delivery crates' },
+      { name: 'GENERATOR HALL', mood: 'dance', detail: 'Industrial green / Stackbreaker owns the grid' },
+      { name: 'REACTOR STAGE', mood: 'headline', detail: 'LED towers / Circuit Sovereign controls the drop' }] },
+  { name: 'BOUZOUKIA ROYALE', genre: 'GREEK POP', band: 'THE VELVET ENCORE', color: 'warning', subtitle: 'The final headline. No playback allowed.',
+    areas: [{ name: 'VELVET TERRACE', mood: 'rain', detail: 'Evening courtyard / fountains and velvet ropes' },
+      { name: 'GILDED BALLROOM', mood: 'dance', detail: 'Chandeliers / Golden Maestro conducts the welcome' },
+      { name: 'ROYAL HEADLINE', mood: 'headline', detail: 'Crimson proscenium / the Velvet King awaits' }] },
 ];
+function campaignWaves(index) {
+  const first = [
+    ['grunt', 'grunt', 'rusher'], ['grunt', 'rusher', 'grunt', 'rusher'],
+    ['grunt', 'guard', 'rusher', 'grunt'], ['guard', 'rusher', 'grunt'],
+    ['guard', 'flanker', 'rusher', 'grunt'], ['flanker', 'guard', 'rusher', 'flanker'],
+    ['guard', 'flanker', 'grunt', 'rusher'], ['miniboss', 'grunt', 'flanker'],
+    ['bruiser', 'flanker', 'grunt', 'grunt'], ['bruiser', 'flanker', 'grunt', 'bruiser'],
+    ['flanker', 'grunt', 'bruiser', 'flanker'], ['boss', 'flanker', 'bruiser'],
+  ];
+  return first.map((wave, waveIndex) => {
+    const shift = (index + waveIndex) % wave.length;
+    return [...wave.slice(shift), ...wave.slice(0, shift)];
+  });
+}
+for (const [index, arena] of ARENAS.entries()) arena.waves = campaignWaves(index);
+export const CAMPAIGN_ENEMIES = ARENAS.reduce((total, arena) => total + arena.waves.reduce((sum, wave) => sum + wave.length, 0), 0);
+export function areaIndex(game) { return Math.floor(game.wave / WAVES_PER_AREA); }
+export function areaRoles(genre, area) {
+  const arena = ARENAS.find((entry) => entry.genre === genre);
+  if (!arena || !Number.isInteger(area) || area < 0 || area >= arena.areas.length) throw new RangeError('Unknown venue sub-area.');
+  return [...new Set(arena.waves.slice(area * WAVES_PER_AREA, (area + 1) * WAVES_PER_AREA).flat())];
+}
 export const ASSISTS = [
   { id: 'riffstorm', name: 'Riffstorm', ability: 'THUNDER LINE', description: 'A guest charges down your forward lane with a 32/32/31-damage punch, kick and guitar-slam combo per target.', color: 'accent' },
   { id: 'bastion', name: 'Iron Bastion', ability: 'IRON GUARD', description: 'Five seconds of invulnerability plus a guest uppercut dealing 30 damage to nearby targets.', color: 'link' },
@@ -41,6 +68,9 @@ export const ENEMIES = {
   grunt: { hp: 48, speed: 94, damage: 9, windup: 0.7, size: 1, color: 'danger', name: 'SUPPORT ACT' },
   rusher: { hp: 38, speed: 145, damage: 7, windup: 0.55, size: 0.9, color: 'warning', name: 'HYPE DANCER' },
   bruiser: { hp: 90, speed: 70, damage: 15, windup: 0.95, size: 1.2, color: 'link', name: 'VIP ENFORCER' },
-  boss: { hp: 310, speed: 83, damage: 20, windup: 1.2, size: 1.55, color: 'accent', name: 'THE VELVET KING' },
+  guard: { hp: 62, speed: 87, damage: 10, windup: 0.85, size: 1.02, color: 'link', name: 'COUNTER GUARD' },
+  flanker: { hp: 44, speed: 135, damage: 9, windup: 0.8, size: 0.96, color: 'warning', name: 'CIRCLING STRIKER' },
+  miniboss: { hp: 210, speed: 85, damage: 15, windup: 1.05, size: 1.28, color: 'warning', name: 'VENUE CAPTAIN' },
+  boss: { hp: 330, speed: 88, damage: 20, windup: 1.2, size: 1.48, color: 'accent', name: 'HEADLINER' },
 };
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value));

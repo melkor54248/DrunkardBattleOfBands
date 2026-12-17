@@ -1,0 +1,189 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original older broad powerful adult male Greek-pop club bandleader, olive skin, bald head with close white side hair, thick white moustache, long gold stage jacket over a fully covered black waistcoat, dark tailored trousers and polished gold-trim boots, empty hands, no baton or cape, clearly different from silver pompadour Velvet King.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: No sparks, flashes or energy drawn into any cell. ROW2 COL3 WINDUP has both fists close to chin/ribs, elbows deeply bent, never extended. ROW2 COL4 CONTACT front arm fully extended right. ROW3 COL3 HEAVY WINDUP both fists HIGH ABOVE CROWN with deeply bent elbows. ROW3 COL4 HEAVY CONTACT both fists driven LOW DOWN/FORWARD together near knee height, torso bent, knees crouched, NOT neutral boxing guard, NOT an extended one-hand horizontal punch. Strong unmistakably DIFFERENT anticipation/contact poses. Natural shoulders/hands. Every figure smaller than176pixels high, wide magenta gutters, no black grid lines. All boots/hands inside cells.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original older broad powerful adult male Greek-pop club bandleader, olive skin, bald head with close white side hair, thick white moustache, long gold stage jacket over a fully covered black waistcoat, dark tailored trousers and polished gold-trim boots, empty hands, no baton or cape, clearly different from silver pompadour Velvet King.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about170 pixels, boots/skates on baseline y220 of each cell. At least28 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: No sparks, flashes or energy drawn into any cell. ROW2 COL3 WINDUP has both fists close to chin/ribs, elbows deeply bent, never extended. ROW2 COL4 CONTACT front arm fully extended right. ROW3 COL3 HEAVY WINDUP both fists HIGH ABOVE CROWN with deeply bent elbows. ROW3 COL4 HEAVY CONTACT both fists driven LOW DOWN/FORWARD together near knee height, torso bent, knees crouched, NOT neutral boxing guard, NOT an extended one-hand horizontal punch. Strong unmistakably DIFFERENT anticipation/contact poses. Natural shoulders/hands. Every figure smaller than176pixels high, wide magenta gutters, no black grid lines. All boots/hands inside cells.",
+    "seed": 69715,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3ec/e4oYBubR-Q3X14k8h1XOC_CgEOTIMh.png"
+    ],
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  },
+  "seed": 69715,
+  "requestId": "01a28349-9000-7a13-993e-9e6c37bcb5fe",
+  "generatedAt": "2026-12-17T09:16:19.292Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c408/tdExbie-o6J2FqoJBbU90_Zwp1sk2N.png"
+  ],
+  "files": [
+    "greek-pop-miniboss-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/greek-pop-miniboss-atlas-v2.png",
+  "sourceSha256": "c8e97edb8f135bec27521349d5819f4a8a723cb9d1298c1089794171d04b3387",
+  "sha256": "020724380fe748957a65119e7a3d62d4221ce7a74ed3068f94ea39ed1c6af6ff",
+  "additionalSources": [],
+  "frameSourceOverrides": {},
+  "sharedLowerBodyFrames": [],
+  "transformations": [
+    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+    "Normalize source frames with one uniform scale per character.",
+    "Align feet to shared baseline and preserve horizontal cell registration.",
+    "Pack selected real RGBA frames into four-column rows; no new anatomy is painted.",
+    "Uniformly compact campaign characters to256px cells/pivot128,240 for sub-area image residency; renderer scales1.25.",
+    "Remove detached thin grid remnants outside the primary connected figure; no anatomy is added or repainted."
+  ],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      128,
+      240
+    ],
+    "scale": 0.7719298245614036,
+    "standingHeight": 176.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          80,
+          63,
+          174,
+          240
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          84,
+          63,
+          174,
+          240
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          83,
+          63,
+          176,
+          240
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          80,
+          63,
+          177,
+          240
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          84,
+          63,
+          177,
+          240
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          80,
+          63,
+          175,
+          240
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          75,
+          65,
+          172,
+          240
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          71,
+          66,
+          197,
+          240
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          77,
+          55,
+          177,
+          240
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          66,
+          86,
+          187,
+          240
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          64,
+          68,
+          193,
+          240
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          31,
+          176,
+          225,
+          240
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  }
+}

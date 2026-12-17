@@ -1,0 +1,189 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original lean adult man disco dancer fighter with tan skin, shoulder-length wavy dark hair, bright teal satin sleeveless vest over a black top, cream flared trousers and dark platform boots, agile low stance; empty hands and no props.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about120 pixels, boots/skates on baseline y220 of each cell. At least60 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: Keep each figure inside a128x128central box of each256x256cell. Frame14hurt must be centered at x640 of whole sheet, not leaning into the second cell. Frame15lying body must have both feet and head inside the final cell with40px empty margin. Whole body smaller, never crop. No lines or borders. Preserve proportions and identity; no duplicated extended windup/contact.\nEvery figure is a TINY thumbnail occupying only the central half of its cell, not a large drawing. All16 figures must be much smaller than the previous reference. Pure uniform magenta with NO white/black grid lines anywhere.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original lean adult man disco dancer fighter with tan skin, shoulder-length wavy dark hair, bright teal satin sleeveless vest over a black top, cream flared trousers and dark platform boots, agile low stance; empty hands and no props.\r\nSame face, hair, outfit, colors, build and right-facing three-quarter camera in EVERY drawing. No real celebrities or copied sprites.\r\nEXACTLY sixteen complete SMALL figures in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS on a1024x1024 canvas. Every cell256x256. Standing height about120 pixels, boots/skates on baseline y220 of each cell. At least60 EMPTY pixels around each drawing. Do not enlarge crouched or prone figures to fill cells.\r\nEntire background and ALL gaps between limbs must be PURE UNIFORM MAGENTA RGB(255,0,255), including inside all small holes. No floor shadows, gradients, checkerboards, glows, text, letters, emblems, brand marks, numbers, labels, borders or grid lines. No magenta costume details. Every limb, boot/skate, hand and hair stays fully inside its own cell. Two arms, two legs, natural hands, continuous shoulder-elbow-wrist chains. Keep figures SMALL to avoid cropped feet.\r\nExactly these poses, left to right then top to bottom:\r\nROW1: neutral fighting guard; slightly different breathing guard; left-leg passing walk; right-leg passing walk.\r\nROW2: left-heel planted walk with other leg back; right-heel planted walk; obvious short punch windup with front fist drawn back; fully extended front-hand punch CONTACT toward RIGHT.\r\nROW3: rear-hand cross punch CONTACT toward RIGHT; front kick CONTACT toward RIGHT with one boot/skate planted; HEAVY ATTACK WINDUP with BOTH FISTS raised high above head and body crouched; HEAVY ATTACK CONTACT with BOTH FISTS driven DOWN AND FORWARD, knees bent, NOT still raised overhead.\r\nROW4: knees-tucked jump; low dodge crouch; hurt recoil leaning BACK with reacting arms; defeated body LYING HORIZONTALLY on the ground, full body visible at natural scale, NOT kneeling.\r\nSmall complete drawings with wide clear magenta gutters are much better than cropped drawings. This is a usable sixteen-pose sprite grid, not a poster/storyboard. Keep all outfit details consistent. No extra props.\nRepair priority: complete small figures with fully visible boots and hands, no cell-edge crop, no gridlines, exact 4x4 equal grid and genuinely distinct attacks/recoil/lying-down pose.\nTOP PRIORITY CORRECTION: Keep each figure inside a128x128central box of each256x256cell. Frame14hurt must be centered at x640 of whole sheet, not leaning into the second cell. Frame15lying body must have both feet and head inside the final cell with40px empty margin. Whole body smaller, never crop. No lines or borders. Preserve proportions and identity; no duplicated extended windup/contact.\nEvery figure is a TINY thumbnail occupying only the central half of its cell, not a large drawing. All16 figures must be much smaller than the previous reference. Pure uniform magenta with NO white/black grid lines anywhere.",
+    "seed": 69702,
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3c4/dlA-9PYwZpkgWpz2qrUe0_NpK24mel.png"
+    ],
+    "output_format": "png"
+  },
+  "seed": 69702,
+  "requestId": "01a28352-4bd1-7ae0-83d0-926e90956ebc",
+  "generatedAt": "2026-12-17T09:25:54.856Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c441/yo4PJrYAceuITkRIw8FUc_QcodspHl.png"
+  ],
+  "files": [
+    "disco-flanker-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/disco-flanker-atlas-v3.png",
+  "sourceSha256": "a228b437e1f72249fcad157241b690db4df509115bf6bf4ed0ed70c76d20b14d",
+  "sha256": "b882a60f44cfa6e3c7d6ab1e6f5f9efa91dca23f2ff6aa8e2415126d26dae2b9",
+  "additionalSources": [],
+  "frameSourceOverrides": {},
+  "sharedLowerBodyFrames": [],
+  "transformations": [
+    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
+    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
+    "Normalize source frames with one uniform scale per character.",
+    "Align feet to shared baseline and preserve horizontal cell registration.",
+    "Pack selected real RGBA frames into four-column rows; no new anatomy is painted.",
+    "Uniformly compact campaign characters to256px cells/pivot128,240 for sub-area image residency; renderer scales1.25.",
+    "Remove detached thin grid remnants outside the primary connected figure; no anatomy is added or repainted."
+  ],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 3,
+    "pivot": [
+      128,
+      240
+    ],
+    "scale": 0.7685589519650655,
+    "standingHeight": 176.0,
+    "frames": [
+      {
+        "name": "idle-a",
+        "index": 0,
+        "contentBox": [
+          78,
+          64,
+          179,
+          240
+        ],
+        "sourceIndex": 0
+      },
+      {
+        "name": "idle-b",
+        "index": 1,
+        "contentBox": [
+          78,
+          66,
+          179,
+          240
+        ],
+        "sourceIndex": 1
+      },
+      {
+        "name": "walk-pass-left",
+        "index": 2,
+        "contentBox": [
+          81,
+          63,
+          184,
+          240
+        ],
+        "sourceIndex": 2
+      },
+      {
+        "name": "walk-pass-right",
+        "index": 3,
+        "contentBox": [
+          77,
+          63,
+          179,
+          240
+        ],
+        "sourceIndex": 3
+      },
+      {
+        "name": "walk-contact-left",
+        "index": 4,
+        "contentBox": [
+          71,
+          60,
+          184,
+          241
+        ],
+        "sourceIndex": 4
+      },
+      {
+        "name": "walk-contact-right",
+        "index": 5,
+        "contentBox": [
+          75,
+          60,
+          170,
+          241
+        ],
+        "sourceIndex": 5
+      },
+      {
+        "name": "jab-windup",
+        "index": 6,
+        "contentBox": [
+          65,
+          62,
+          187,
+          241
+        ],
+        "sourceIndex": 6
+      },
+      {
+        "name": "jab-contact",
+        "index": 7,
+        "contentBox": [
+          60,
+          62,
+          207,
+          241
+        ],
+        "sourceIndex": 7
+      },
+      {
+        "name": "heavy-windup",
+        "index": 8,
+        "contentBox": [
+          68,
+          48,
+          186,
+          241
+        ],
+        "sourceIndex": 10
+      },
+      {
+        "name": "heavy-contact",
+        "index": 9,
+        "contentBox": [
+          56,
+          83,
+          193,
+          240
+        ],
+        "sourceIndex": 11
+      },
+      {
+        "name": "hurt",
+        "index": 10,
+        "contentBox": [
+          66,
+          65,
+          187,
+          241
+        ],
+        "sourceIndex": 14
+      },
+      {
+        "name": "knockdown",
+        "index": 11,
+        "contentBox": [
+          33,
+          175,
+          223,
+          240
+        ],
+        "sourceIndex": 15
+      }
+    ]
+  }
+}

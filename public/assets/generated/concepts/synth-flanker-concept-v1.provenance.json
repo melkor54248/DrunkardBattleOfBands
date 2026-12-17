@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original slender athletic adult woman synth-pop lunge fighter with brown skin, swept-back orange short hair, cropped white geometric jacket over a covered cyan top, charcoal trousers with white knee panels and silver sneakers, forward athletic stance, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Use the reference ONLY for inked arcade illustration style and genre palette, NOT the same person, face, outfit or body. Create an original slender athletic adult woman synth-pop lunge fighter with brown skin, swept-back orange short hair, cropped white geometric jacket over a covered cyan top, charcoal trousers with white knee panels and silver sneakers, forward athletic stance, empty hands. This must be a NEW CHARACTER, not a costume recolor. One full-body original videogame villain, grounded adult proportions about six heads tall, strong anatomical shoulders and natural elbows, wrists and five-finger hands, three-quarter RIGHT-FACING view. Match hand-inked comic shading and readable muscular anatomy. Entire boots or skates, hands and hair inside canvas with at least10 percent empty margin. Plain opaque charcoal background, subtle floor shadow. No text, letters, labels, logos, watermarks, weapons, UI, copied game characters or real celebrities. No magenta/pink clothing. Empty hands.",
+    "seed": 69706,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/a029b2def42aa2b46519e2a6a66e78caf9c9ff63/public/assets/generated/concepts/synth-concept-v1.png"
+    ],
+    "output_format": "png",
+    "aspect_ratio": "1:1",
+    "resolution": "1K"
+  },
+  "seed": 69706,
+  "requestId": "01a28341-1267-7741-9c5c-075a98a3b80f",
+  "generatedAt": "2026-12-17T09:07:02.510Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c3d1/WpuxvqZRM6Psg_3njr1NR_LZpBbPGB.png"
+  ],
+  "files": [
+    "synth-flanker-concept-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

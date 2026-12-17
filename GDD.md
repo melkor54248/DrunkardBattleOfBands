@@ -17,8 +17,10 @@ directional combo, then dodge the counterattack. Risk getting surrounded to buil
 Hype and cash it in with a crowd-clearing Mosh special.
 
 Every 20-40 seconds: approach a pack, group opponents, attack, evade a telegraph,
-collect a recovery pickup, clear the gate, and move right. Target first session:
-1-4 minutes; expert clears can be substantially faster.
+collect a recovery pickup, clear the gate, and move right. Pacing target:
+3-4 minutes per venue / 12-16 minutes per tour for a first-time human player,
+excluding freely paced comic reading. This target needs human playtest
+certification; the aggressive legal-input benchmark clears faster.
 
 ## Concrete rules and acceptance criteria
 
@@ -30,22 +32,49 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
 | C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E starts a radial Mosh blast with contact at 100 ms and 700 ms total duration; it knocks back nearby enemies and grants brief invulnerability. |
 | C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
-| C7 | Campaign | Four arenas: Disco Inferno (Mirrorball Mob), Neon Boulevard (Velvet Signal), Bassline Bunker (Drop Syndicate), Bouzoukia Royale (Velvet Encore). Each has two waves and a locked right exit. There are 27 opponents total. Last wave contains the Velvet King; defeating all final opponents wins. |
-| C8 | Recovery | Start at the chosen hero's maximum health (120-180) and 35 Hype. Every third knockout drops a 28-health water pickup; next arena heals 30. Zero health loses. |
+| C7 | Campaign | Four venues, each with three distinct subareas and four mixed encounter sets per area:48 sets and176 opponents. Set8 has a themed mini-boss; set12 a phased venue boss. Walk through cleared area doors; only the final door plays the venue concert/travel comic. Final Velvet King encounter completes the tour. |
+| C8 | Recovery | Start at hero maximum health120-180 and35Hype. Every third knockout drops28-health water. Interior doors heal18 and restore the first spent alliance charge; venue exits heal30 and refill all alliances. No repeated healing from an already-used door. Zero health loses. |
 | C9 | Scoring | Hits earn damage-based points; knockouts award bonuses; consecutive hits build a multiplier up to x5 and expire after 2.5 seconds. Damage ends the streak. Best score persists. |
 | C10 | Screens | Menu, how-to-play, credits, pause, settings, victory, defeat, and live HUD all work with no external services. Replay resets the campaign. |
 | C11 | Audio | Original procedural menu riff, heavier fight riff, impact/jump/dodge/pickup/special/result cues. Separate master/music/effects controls and mute persist. |
 | C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
-| C14 | Allied assists | Keys 1-5 or accessible buttons call Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. One charge per alliance/arena; five-second shared cooldown and one active guest. Guests run in, approach targets, visibly attack and exit; damage lands at contact, not summon. All identities and fighters are fictional. |
+| C14 | Allied assists | Keys1-5 call the five fictional alliances. One stored charge each; interior doors restore the first spent charge, venue exits restore all. Five-second shared cooldown and one active guest. Guests run in, visibly attack and exit; damage lands at contact, not summon. |
 | C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
-| C17 | Generated rivals | Thirteen fictional designs: a distinct grunt, rusher and bruiser per genre plus the Velvet King, each with a twelve-frame transparent atlas. Existing sizes/speeds, attack timing and campaign counts remain unchanged. Backed names/role labels distinguish characters; windup/contact, recoil and K.O. use distinct poses. |
+| C17 | Generated rivals | Twenty-eight original designs: grunt, rusher, bruiser, guard, flanker, mini-boss and boss for every genre. Twelve-frame transparent atlases, distinct names/roles, visible windup/contact/recoil/K.O. Fifteen new designs use compact256px cells; physics never derives from image size. |
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
-| C20 | Arena art loading | Start waits for four heroes and three Disco designs. Venue gates freeze the world while the next complete cast loads; final venue also loads the boss. Failures name the asset with Retry/Menu controls. Old banks release after successful swaps; menu cancellation and replay must never activate stale venue art. |
+| C20 | Area art loading | Start waits for four heroes, guests and entrance cast. Every interior/venue doorway freezes play while the next area's complete cast loads; guests release before overlapping rival banks. Failure/Retry/Menu, cancellation, stale-load protection and replay to entrance all work. Live application-owned character pixels stay within64MiB. |
 | C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/death/victory cancels guests. |
 | C22 | Venue victory comics | Three two-panel live-concert/travel chapters appear at completed venue exits. Final victory shows a Greek-pop concert and mixed-scene encore before results. Reuse intro Next/Back/Skip/Escape, no timers. Preserve campaign state and exactly-once gate bonuses; no combat or new-venue rendering under the comic. Missing optional art cannot block progress. |
+| C23 | Expanded opposition | Frontal guards block light attacks and telegraph counters; heavy/rear/special/guest attacks bypass or break guard. Flankers take depth routes; synth/EDM variants commit to marked lunges. All eight leaders unlock three readable attack patterns over health phases, snapshot attacks, and expose recovery. No invulnerable boss waiting phases. |
+
+### Three-area venues / issue one
+
+| Venue | Entrance / dusk and rain | Main floor / mid-stage captain | Headline / end boss |
+|---|---|---|---|
+| Disco Inferno | Golden Queue, marquee alley | Mirrorball Floor / Platform Titan | Midnight Showroom / Mirrorball Monarch |
+| Neon Boulevard | Neon Arcade, city frontage | Prism Gallery / Prism Sentinel | Rooftop Transmission / Neon Regent |
+| Bassline Bunker | Loading Dock, wet concrete | Generator Hall / Stackbreaker | Reactor Stage / Circuit Sovereign |
+| Bouzoukia Royale | Velvet Terrace, courtyard | Gilded Ballroom / Golden Maestro | Royal Headline / Velvet King |
+
+Each room teaches, mixes and escalates: entrance introduces a guard amid basic
+rivals; main floor introduces flankers before a mixed mini-boss encounter;
+headline mixes bruisers/flankers and ends with a leader. At most four fighters
+spawn together, keeping mobile readability rather than inflating crowd counts.
+Rooms have distinct silhouettes/props, changing lighting and animated foreground/
+background depth; rain is cosmetic, never a hidden traction or damage modifier.
+Doors explicitly name the destination on the frozen loading screen.
+
+Guards block frontal light attacks only while ready, never while stunned or
+attacking. A block yields no damage/score/Hype; it requests a clearly telegraphed
+counter. Heavy breaks guard for2.4s; rear, special and ally contacts stay valid.
+Echo Duelists retreat during recovery cooldown. Flankers circle above/below the
+player until close; Pulse Striker and Drop Dasher use committed lane charges.
+Leader phases activate below68% and35% HP, adding sweeps, charges or larger
+pulses by venue. Windups remain about one second; only recovery cadence tightens.
+No new controls or mandatory waiting timers are introduced.
 
 ### Villain identity / role ownership
 
@@ -56,9 +85,10 @@ collect a recovery pickup, clear the gate, and move right. Target first session:
 | EDM | Drop Unit - original lime-visored helmet | Glitch - platinum buns, headphones and lime dancewear | Basswall - shoulder-speaker vest and powerful build |
 | Greek pop | Velvet Encore - original ivory blazer | Spotlight - dark ponytail, crimson blazer and gold boots | Velvet Rope - shaved head, moustache and burgundy waistcoat |
 
-The Velvet King remains the independent silver-haired final boss. This is a
-visual roster expansion, not new combat archetypes: no new enemy counts, attack
-rules, reach or balance changes. Names and role mappings are presentation owned
+Additional pairs: Groove Guard/Spotlight Flanker, Echo Duelist/Pulse Striker,
+Subwoofer Guard/Drop Dasher and Encore Duelist/Velvet Flanker. The Velvet King
+remains the independent silver-haired final boss with expanded phases.
+Names and role mappings are presentation owned
 by `src/sprites.js`; `src/config.js` still owns all mechanical tuning.
 
 ### Ally abilities
@@ -84,8 +114,8 @@ added to the call. A call without eligible targets still has an arrival/salute/
 exit and spends its charge. Guests are invulnerable scripted support, not new
 enemy AI targets or controllable party members. They never obstruct movement.
 
-Assists are intentionally strong but finite. Wave changes do not refill them;
-crossing an arena gate does. Alliance labels are fictional heavy-metal-inspired
+Assists are intentionally strong but finite. Encounter changes do not refill them;
+interior doors restore one spent charge and venue exits restore all. Alliance labels are fictional heavy-metal-inspired
 names, not famous bands; fighters are not specific celebrity likenesses.
 This intentionally changes the old instant-damage summons: stun and damage now
 wait for visible contact, while shield/Overdrive remain immediate. Score/Hype
@@ -225,7 +255,7 @@ effects are placeholders, not recordings or imitations of existing songs.
 
 ## Scope and decisions
 
-IN: four complete arenas, five allied assists, four opponent roles including boss, directional
+IN: four three-area venues, five allied assists, seven opponent roles including leaders, directional
 combat, generated character atlases, procedural venues/audio, local best score/settings, desktop and touch.
 OUT: multiplayer, gamepad, online leaderboard, narrative cinematics, inventory,
 licensed music, monetization, real alcohol simulation. The supplied Drunkard
@@ -237,7 +267,7 @@ or recordings are used.
 | Canvas 2D with a belt plane | Low entity count; full control without network dependencies | renderer / simulation | Decided |
 | Lane-based hits | Positioning must matter more than button mashing | attack depth checks | Decided |
 | Telegraph attacks | Give a surrounded player a readable escape | enemy windup / dodge | Decided |
-| Four short genre arenas | Contrast Drunkard with fictional music-scene rivals | arena data / genre renderers | Decided |
+| Four three-area genre venues | Contrast Drunkard with fictional scenes through escalating complete levels | arena data / area renderers | Issue1 expansion |
 | Hybrid asset pipeline | Generated fighter presentation with offline procedural stages and audio | sprite atlases / renderer / audio | Decided |
 
 Assumptions: modern browser, JavaScript enabled, keyboard or touch available.
