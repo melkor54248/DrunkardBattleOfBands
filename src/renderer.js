@@ -1,5 +1,6 @@
 import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, areaIndex, clamp } from './config.js';
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT } from './animation.js';
+import { partyPlayers, PARTY_TETHER, REVIVE_SECONDS } from './simulation.js';
 import { heroSprites, villainSprites, drawHeroSprite, drawVillainSprite, drawAssistSprite, villainSpriteId, VILLAIN_ROLES, VILLAIN_NAMES } from './sprites.js';
 
 function blend(a, b, amount) {
@@ -304,6 +305,7 @@ function drawEnemyHealth(ctx, actor, c, scale, accent) {
 }
 
 export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false, still = false, portraitScale = 1.12) {
+  if (actor.downed) actor = { ...actor, dead: true, deathTime: 0.6, jump: 0 };
   const depth = portrait ? 1 : 0.93 + (actor.y - 390) / 235 * 0.12;
   const scale = portrait ? portraitScale : (hero ? 1.04 : (actor.size || 1) * 0.87) * depth;
   const pose = sampleAnimation(actor, time, still);
@@ -315,7 +317,7 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
     ellipse(ctx, actor.x + 5, actor.y + 3, (pose.fall > 0.5 ? 86 : 34) * scale, 8 * scale, c.ink);
     ctx.restore();
     if (hero && !actor.dead) {
-      ellipse(ctx, actor.x, actor.y + 3, 39, 12, null, c.accent, 2);
+      ellipse(ctx, actor.x, actor.y + 3, 39, 12, null, actor.slot === 1 ? c.link : c.accent, 2);
       if (actor.dodgeCooldown > 0) {
         ctx.beginPath(); ctx.ellipse(actor.x, actor.y + 3, 43, 15, 0, 0, Math.PI * 2 * (1 - actor.dodgeCooldown / 0.95));
         ctx.strokeStyle = c.warning; ctx.lineWidth = 3; ctx.stroke();
@@ -863,7 +865,9 @@ export class Renderer {
     const ctx = this.ctx, c = this.colors;
     const time = game ? game.time : performance.now() / 1000;
     const arena = game?.arena || 0;
-    const target = game ? clamp(game.player.x - 420, arena * ARENA_WIDTH, (arena + 1) * ARENA_WIDTH - WIDTH) : 0;
+    const players = game ? partyPlayers(game) : [];
+    const focus = players.length === 2 ? (players[0].x + players[1].x) / 2 - WIDTH / 2 : game?.player.x - 420;
+    const target = game ? clamp(focus, arena * ARENA_WIDTH, (arena + 1) * ARENA_WIDTH - WIDTH) : 0;
     if (Math.abs(target - this.camera) > 400) this.camera = target;
     else this.camera += (target - this.camera) * Math.min(1, dt * 10);
     ctx.setTransform(this.canvas.width / WIDTH, 0, 0, this.canvas.height / HEIGHT, 0, 0);
@@ -912,7 +916,7 @@ export class Renderer {
         ctx.fillStyle = c.steel; ctx.fillRect(pickup.x - 5, pickup.y - 34 + bob, 10, 6);
         text(ctx, '+', pickup.x, pickup.y - 10 + bob, 16, c.ink, 'center', 'Consolas');
       }
-      const actors = [...game.enemies, ...game.defeated, game.player, ...(game.guest ? [game.guest] : [])].sort((a, b) => a.y - b.y);
+      const actors = [...game.enemies, ...game.defeated, ...players, ...(game.guest ? [game.guest] : [])].sort((a, b) => a.y - b.y);
       for (const actor of actors) {
         if (actor === game.guest) {
           const color = c[ASSISTS[actor.index].color];
@@ -924,7 +928,25 @@ export class Renderer {
           ctx.fillStyle = c.ink;
           ctx.fillRect(actor.x - 55, actor.y - 242, 110, 15);
           text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10, color, 'center', 'Consolas');
-        } else drawFighter(ctx, actor, c, time, actor === game.player);
+        } else {
+          const hero = players.includes(actor);
+          drawFighter(ctx, actor, c, time, hero);
+          if (hero && game.mode === 'coop') {
+            const y = actor.y - (actor.downed ? 82 : 235);
+            const color = actor.slot === 1 ? c.link : c.accent;
+            ctx.fillStyle = c.ink; ctx.fillRect(actor.x - 58, y - 15, 116, 22);
+            text(ctx, `P${actor.slot + 1} / ${actor.downed ? 'DOWN' : actor.name}`, actor.x, y, 12, color, 'center', 'Consolas');
+            if (actor.downed) {
+              ctx.fillStyle = c.ink; ctx.fillRect(actor.x - 58, y + 10, 116, 9);
+              ctx.fillStyle = c.success; ctx.fillRect(actor.x - 58, y + 10, 116 * actor.reviveProgress / REVIVE_SECONDS, 9);
+            }
+          }
+        }
+      }
+      if (game.mode === 'coop' && Math.abs(players[0].x - players[1].x) >= PARTY_TETHER - 50) {
+        const x = (players[0].x + players[1].x) / 2;
+        ctx.fillStyle = c.ink; ctx.fillRect(x - 160, 650, 320, 24);
+        text(ctx, 'STAY TOGETHER / CHECK YOUR TEAMMATE', x, 667, 12, c.warning, 'center', 'Consolas');
       }
       for (const effect of this.effects) {
         effect.life -= dt; effect.x += effect.vx * dt; effect.y += effect.vy * dt;

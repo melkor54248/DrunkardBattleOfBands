@@ -100,6 +100,7 @@ export class AudioEngine {
       dodge: [280, 0.14, 'triangle', 0.12, 70], pickup: [660, 0.25, 'sine', 0.23, 1320],
       special: [55, 0.6, 'sawtooth', 0.35, 330], ko: [220, 0.25, 'square', 0.12, 50],
       assist: [110, 0.8, 'sawtooth', 0.3, 660],
+      revive: [440, 0.5, 'triangle', 0.2, 1320], downed: [110, 0.3, 'square', 0.15, 55],
       wave: [330, 0.25, 'sawtooth', 0.12, 440], clear: [440, 0.4, 'triangle', 0.2, 880],
       won: [220, 1, 'sawtooth', 0.2, 880], lost: [220, 0.8, 'sawtooth', 0.2, 35],
     };

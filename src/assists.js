@@ -16,9 +16,8 @@ export const GUEST_MOVES = [
   { windup: 12, duration: 0.55, contacts: [{ at: 0.25, frame: 13, damage: 42, force: 400 }] },
 ];
 
-export function createGuest(game, index) {
+export function createGuest(game, index, player = game.player) {
   if (!Number.isInteger(index) || !GUEST_MOVES[index]) throw new RangeError('Unknown guest fighter.');
-  const player = game.player;
   const candidates = game.enemies.filter((enemy) => {
     if (enemy.hp <= 0) return false;
     const dx = enemy.x - player.x, dy = Math.abs(enemy.y - player.y);
@@ -29,7 +28,7 @@ export function createGuest(game, index) {
     return true;
   }).sort((a, b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
   return {
-    id: `ally-${ASSISTS[index].id}`, index, arena: game.arena,
+    id: `ally-${ASSISTS[index].id}`, index, arena: game.arena, ownerSlot: player.slot || 0,
     x: player.x - player.facing * 1400, y: player.y, facing: player.facing, entryFacing: player.facing,
     entryX: player.x - player.facing * 100, entryY: player.y,
     phase: 'enter', phaseTime: 0, elapsed: 0, walkPhase: 0, strike: 0,
@@ -100,7 +99,8 @@ export function advanceGuest(game, dt, onContact) {
     }
   } else if (guest.phase === 'exit') {
     guest.facing = guest.entryFacing;
-    moveGuest(guest, game.player.x + guest.entryFacing * 1400, guest.y, 6500, dt);
+    const owner = game.players?.find((member) => member.slot === guest.ownerSlot) || game.player;
+    moveGuest(guest, owner.x + guest.entryFacing * 1400, guest.y, 6500, dt);
     if (guest.phaseTime + 1e-9 >= GUEST_TIMING.exit) game.guest = null;
   } else throw new Error(`Unknown guest phase: ${guest.phase}`);
 }

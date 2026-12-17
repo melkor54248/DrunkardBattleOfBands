@@ -31,7 +31,7 @@
     <section id="game-shell" aria-label="Drunkard game">
       <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Game field. Move with WASD or arrows. J strike, K heavy, L dodge, Space jump, E special."></canvas>
       <div id="hud" hidden>
-        <div class="hero-hud">
+        <div class="hero-hud" id="player-one-hud">
           <div class="hud-portrait" id="hud-avatar" aria-hidden="true">D</div>
           <div class="health-block"><b id="hero-name">ORESTIS</b><span id="health-label"></span>
             <div class="meter" role="progressbar" aria-label="Health" id="health-meter"><div id="health-fill"></div></div>
@@ -54,7 +54,7 @@
             <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
             <button id="play-button" class="primary large">START THE STORY <span aria-hidden="true">&#8599;</span></button>
             <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
-            <div class="best-line">PERSONAL BEST <strong id="best-score">000000</strong><span>NO TICKETS. NO RULES.</span></div>
+            <div class="best-line">SOLO BEST <strong id="best-score">000000</strong><span>CO-OP BEST <strong id="coop-best-score">000000</strong></span></div>
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
           <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
@@ -85,6 +85,17 @@
         <section id="select-screen" class="screen panel-screen" hidden>
           <div class="select-heading"><div><p class="eyebrow">BACKSTAGE / SELECT YOUR FIGHTER</p><h2>CHOOSE YOUR<br><em>WEAPON.</em></h2></div>
             <img class="band-reference" src="./public/assets/drunkard-band.jpg" alt="Drunkard, left to right: Orestis on guitar, Sakis on drums, Savvas on bass, John on guitar."></div>
+          <div class="coop-toolbar" role="group" aria-label="Tour mode">
+            <button id="solo-mode" class="secondary" aria-pressed="true">SOLO TOUR</button>
+            <button id="coop-mode" class="secondary" aria-pressed="false">2 PLAYER / PC LOCAL</button>
+            <button id="open-coop-controls" class="secondary" data-open="controls" hidden>KEYS / CONTROLLERS</button>
+          </div>
+          <p id="coop-platform-note" class="coop-note">Same PC, one screen. Split keyboard, keyboard + controller, or two controllers. No online play.</p>
+          <div id="selecting-slot" class="coop-toolbar" role="group" aria-label="Choose whose hero to select" hidden>
+            <button id="select-p1" class="secondary" aria-pressed="true">P1</button>
+            <button id="select-p2" class="secondary" aria-pressed="false">P2</button>
+          </div>
+          <p id="party-selection" class="coop-note" role="status" hidden></p>
           <div id="hero-grid" class="hero-grid" role="group" aria-label="Choose a band member"></div>
           <div class="sprite-preview">
             <span>ANIMATION PREVIEW</span>
@@ -104,7 +115,26 @@
           <button id="replay-intro" class="secondary">READ INTRO AGAIN</button>
         </section>
         <section id="pause-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p>The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
+          <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p id="pause-reason" role="status">The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button id="pause-coop-controls" data-open="controls" class="secondary" hidden>KEYS / CONTROLLERS</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
+        </section>
+        <section id="controls-screen" class="screen modal-screen" aria-labelledby="coop-controls-title" hidden>
+          <div class="modal coop-controls"><p class="eyebrow">PC COUCH CO-OP / SHARED SCREEN</p><h2 id="coop-controls-title">BRING A <em>BANDMATE.</em></h2>
+            <p>Choose two different heroes before the tour. Players join or leave only between tours. Either player may use menus or skip comics.</p>
+            <div class="coop-devices">
+              <label>P1 device <select id="device-p1" aria-describedby="coop-device-message"></select></label>
+              <label>P2 device <select id="device-p2" aria-describedby="coop-device-message"></select></label>
+            </div>
+            <p id="coop-device-message" role="status" aria-live="polite"></p>
+            <dl class="controls-list">
+              <dt>P1 KEYBOARD</dt><dd>WASD move. F strike, G heavy, H dodge. Space jump, R Mosh, T revive. 1-5 alliances.</dd>
+              <dt>P2 KEYBOARD</dt><dd>Arrows move. J strike, K heavy, L dodge. Enter jump, O Mosh, Right Shift revive. 6-0 alliances.</dd>
+              <dt>CONTROLLER</dt><dd>Standard browser mapping: left stick / D-pad move. A jump, B dodge, X strike, Y heavy. RT Mosh, hold LT revive. LB cycles alliance; RB calls it. Start pauses.</dd>
+              <dt>MENUS</dt><dd>D-pad changes focus; A activates, B backs out. Left/right changes device selections. Start resumes from pause. Escape / P pauses on keyboard.</dd>
+              <dt>TEAM RULES</dt><dd>No friendly fire. Separate health and Hype; shared score and alliance charges. Hold revive beside a downed teammate for 2 uninterrupted seconds. Both must reach doors alive. Stay together: the camera never drags a teammate.</dd>
+            </dl>
+            <p>Controller loss or focus loss pauses everyone. Reconnect and release controls, then resume deliberately. You can change devices here while paused. Shared keyboards may have rollover limits; two controllers are recommended.</p>
+            <button data-back class="primary">DONE / BACK</button>
+          </div>
         </section>
         <section id="loading-screen" class="screen modal-screen" aria-label="Loading rival artwork" hidden>
           <div class="modal">
@@ -129,6 +159,7 @@
         <section id="help-screen" class="screen modal-screen" hidden>
           <div class="modal help"><p class="eyebrow">SURVIVE THE SUPPORT ACTS</p><h2>PIT <em>RULES.</em></h2>
             <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / MOSH</dt><dd>At 100% Hype, clear the pit in every direction.</dd></dl>
+            <p>These are solo controls. PC local co-op has its own Keys / Controllers screen before the tour and while paused. No mobile or online co-op.</p>
             <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
               Clear four encounter sets, then move right to the next area.
               Three areas per venue, with a mini-boss and a phased headliner.
@@ -187,6 +218,11 @@
       </div>
     </section>
     <section id="assist-controls" aria-label="Backstage alliance assists" hidden>
+      <div id="ally-owner-controls" class="coop-toolbar" role="group" aria-label="Whose alliance button to use" hidden>
+        <button id="ally-owner-p1" class="secondary" aria-pressed="true">CALL AS P1</button>
+        <button id="ally-owner-p2" class="secondary" aria-pressed="false">CALL AS P2</button>
+        <span id="coop-alliance-hint" class="coop-note"></span>
+      </div>
       <div class="ally-caption"><span>BACKSTAGE ALLIANCES</span><small id="ally-status">DOORS REFILL ONE / VENUES REFILL ALL</small></div>
       <div class="ally-buttons">
         <button id="assist-1" data-action="assist1"><kbd>1</kbd><b>Riffstorm</b><small>THUNDER LINE</small></button>

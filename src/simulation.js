@@ -2,17 +2,28 @@ import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, ar
 import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
 
-export function createGame(heroId = 'denim') {
+export const PARTY_TETHER = 800;
+export const REVIVE_SECONDS = 2;
+export function partyPlayers(game) { return game.players || [game.player]; }
+
+export function createGame(heroId = 'denim', partnerId = null) {
   const hero = HEROES.find((entry) => entry.id === heroId);
   if (!hero) throw new Error(`Unknown hero: ${heroId}`);
+  const partner = partnerId === null ? null : HEROES.find((entry) => entry.id === partnerId);
+  if (partnerId !== null && !partner) throw new Error(`Unknown partner hero: ${partnerId}`);
+  if (partnerId === heroId) throw new Error('Co-op players must choose different heroes.');
+  const makePlayer = (member, slot) => ({
+    ...member, slot, hp: member.maxHp, x: 240 + slot * 90, y: 515 + slot * 35, facing: 1, cooldown: 0,
+    invulnerable: 0, stun: 0, vx: 0, vy: 0, jump: 0, dodge: 0, dodgeCooldown: 0, combo: 0, comboTime: 0,
+    hype: 35, action: null, overdrive: 0, moving: false, walkPhase: 0, landing: 0,
+    downed: false, reviveProgress: 0,
+  });
+  const players = [makePlayer(hero, 0), ...(partner ? [makePlayer(partner, 1)] : [])];
   const game = {
     status: 'playing', arena: 0, wave: 0, cleared: false, enemies: [], defeated: [], pickups: [],
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
     assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
-    player: { ...hero, hp: hero.maxHp, x: 240, y: 515, facing: 1, cooldown: 0,
-      invulnerable: 0, stun: 0, vx: 0, vy: 0, jump: 0, dodge: 0,
-      dodgeCooldown: 0, combo: 0, comboTime: 0, hype: 35, action: null, overdrive: 0,
-      moving: false, walkPhase: 0, landing: 0 },
+    mode: partner ? 'coop' : 'solo', players, player: players[0],
   };
   spawnWave(game);
   return game;
@@ -26,7 +37,8 @@ function spawnWave(game) {
   const start = game.arena * ARENA_WIDTH;
   game.enemies = ARENAS[game.arena].waves[game.wave].map((kind, index) => {
     const tuning = ENEMIES[kind];
-    return { ...tuning, kind, genre: ARENAS[game.arena].genre, id: game.nextId++, maxHp: tuning.hp,
+    const hp = game.mode === 'coop' ? Math.ceil(tuning.hp * (['boss', 'miniboss'].includes(kind) ? 1.45 : 1.25)) : tuning.hp;
+    return { ...tuning, hp, kind, genre: ARENAS[game.arena].genre, id: game.nextId++, maxHp: hp,
       x: start + 650 + index * 155, y: 425 + (index * 67) % 190,
       facing: -1, cooldown: 1 + index * 0.3, stun: 0, vx: 0, vy: 0,
       windupLeft: 0, attackX: 0, attackY: 0, attackFacing: -1, flash: 0,
@@ -42,7 +54,8 @@ function keepInArena(game, actor) {
   actor.y = clamp(actor.y, BELT.top + 10, BELT.bottom);
 }
 
-function hitEnemy(game, enemy, damage, direction, force) {
+function hitEnemy(game, enemy, damage, direction, force, owner = game.player) {
+  if (enemy.hp <= 0) return;
   enemy.hp -= damage;
   enemy.stun = 0.4;
   enemy.hurtDuration = 0.4;
@@ -55,23 +68,23 @@ function hitEnemy(game, enemy, damage, direction, force) {
   game.streak++;
   game.streakTime = 2.5;
   game.score += Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6)));
-  game.player.hype = Math.min(100, game.player.hype + 11);
+  owner.hype = Math.min(100, owner.hype + 11);
   emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300 });
   if (enemy.hp <= 0) {
     game.kills++;
     if (game.defeated.length < 10) game.defeated.push({ ...enemy, dead: true, deathTime: 0,
       stun: 0, windupLeft: 0, recovery: 0, vx: direction * Math.min(force, 320) });
     game.score += enemy.kind === 'boss' ? 1200 : 150;
-    game.player.hype = Math.min(100, game.player.hype + 12);
+    owner.hype = Math.min(100, owner.hype + 12);
     emit(game, 'ko', { x: enemy.x, y: enemy.y - 70 });
     if (game.kills % 3 === 0) game.pickups.push({ x: enemy.x, y: enemy.y, age: 0 });
   }
 }
 
-export function attack(game, kind) {
+export function attack(game, kind, player = game.player) {
   if (!['light', 'heavy', 'special'].includes(kind)) throw new TypeError(`Unknown attack: ${kind}`);
-  const player = game.player;
-  if (game.status !== 'playing' || player.cooldown > 0 || player.stun > 0 || player.dodge > 0) return false;
+  if (!partyPlayers(game).includes(player)) throw new RangeError('Attack owner is not in this party.');
+  if (game.status !== 'playing' || player.hp <= 0 || player.cooldown > 0 || player.stun > 0 || player.dodge > 0) return false;
   if (kind === 'special' && player.hype < 100) return false;
   const special = kind === 'special';
   const heavy = kind === 'heavy';
@@ -90,8 +103,8 @@ export function attack(game, kind) {
   return true;
 }
 
-function updateAttack(game, dt) {
-  const player = game.player, action = player.action;
+function updateAttack(game, dt, player = game.player) {
+  const action = player.action;
   if (!action) return;
   action.elapsed = Math.min(action.duration, action.elapsed + dt);
   if (!action.resolved && action.elapsed + 1e-9 >= action.activeAt) {
@@ -115,44 +128,51 @@ function updateAttack(game, dt) {
           continue;
         }
         if (enemy.kind === 'guard' && (special || action.move === 'heavy')) enemy.guardBroken = 2.4;
-        hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force);
+        hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force, player);
       }
     }
   }
   if (action.elapsed + 1e-9 >= action.duration) player.action = null;
 }
 
-export function summonAssist(game, index) {
+export function summonAssist(game, index, player = game.player) {
   if (!Number.isInteger(index) || index < 0 || index >= ASSISTS.length) throw new RangeError('Unknown assist.');
-  if (game.status !== 'playing' || game.assistCooldown > 0 || game.guest || !game.assists[index]) return false;
-  const player = game.player;
+  if (!partyPlayers(game).includes(player)) throw new RangeError('Assist owner is not in this party.');
+  if (game.status !== 'playing' || player.hp <= 0 || game.assistCooldown > 0 || game.guest || !game.assists[index]) return false;
   game.assists[index] = false;
   game.assistCooldown = 5;
   if (index === 1) player.invulnerable = Math.max(player.invulnerable, 5);
   if (index === 3) player.overdrive = 6;
-  game.guest = createGuest(game, index);
+  game.guest = createGuest(game, index, player);
   emit(game, 'assist', { index, x: player.x, y: player.y, facing: player.facing,
-    text: `${ASSISTS[index].name.toUpperCase()} / ${ASSISTS[index].ability}` });
+    text: `${game.mode === 'coop' ? `P${player.slot + 1} / ` : ''}${ASSISTS[index].name.toUpperCase()} / ${ASSISTS[index].ability}` });
   return true;
 }
 
-function damagePlayer(game, enemy) {
-  const player = game.player;
-  if (player.invulnerable > 0 || player.jump > 0.14 && player.jump < 0.58) return;
+function damagePlayer(game, enemy, player = game.player) {
+  if (player.hp <= 0 || player.invulnerable > 0 || player.jump > 0.14 && player.jump < 0.58) return;
   player.hp = Math.max(0, player.hp - enemy.damage);
   player.invulnerable = 0.85;
   player.stun = 0.2;
   player.hurtDuration = 0.2;
   player.action = null;
+  for (const member of partyPlayers(game)) member.reviveProgress = 0;
   player.vx = (player.x >= enemy.attackX ? 1 : -1) * 210;
   game.streak = 0;
   game.streakTime = 0;
-  emit(game, 'hurt', { x: player.x, y: player.y - 70 });
+  emit(game, 'hurt', { x: player.x, y: player.y - 70, slot: player.slot });
   if (player.hp === 0) {
     player.dead = true;
     player.deathTime = 0;
-    game.status = 'lost';
-    emit(game, 'lost');
+    player.moving = false;
+    player.vx = 0;
+    player.dodge = 0;
+    player.jump = 0;
+    player.downed = game.mode === 'coop';
+    if (partyPlayers(game).every((member) => member.hp <= 0)) {
+      game.status = 'lost';
+      emit(game, 'lost');
+    } else emit(game, 'downed', { text: `P${player.slot + 1} DOWN / HOLD REVIVE NEAR YOUR TEAMMATE` });
   }
 }
 
@@ -169,7 +189,13 @@ function updateEnemy(game, enemy, dt) {
   enemy.vx *= Math.exp(-7 * dt);
   keepInArena(game, enemy);
   if (enemy.stun > 0 || enemy.hp <= 0 || enemy.recovery > 0) return;
-  const player = game.player;
+  const living = partyPlayers(game).filter((member) => member.hp > 0);
+  const player = [...living].sort((a, b) => {
+    const da = Math.hypot(a.x - enemy.x, (a.y - enemy.y) * 1.4);
+    const db = Math.hypot(b.x - enemy.x, (b.y - enemy.y) * 1.4);
+    return da - db || ((a.slot + enemy.id + (enemy.attackCount || 0)) % 2) - ((b.slot + enemy.id + (enemy.attackCount || 0)) % 2);
+  })[0];
+  if (!player) return;
   const dx = player.x - enemy.x;
   const dy = player.y - enemy.y;
   if (enemy.dashLeft > 0) {
@@ -177,8 +203,10 @@ function updateEnemy(game, enemy, dt) {
     enemy.x += enemy.dashX * dt;
     enemy.y += enemy.dashY * dt;
     keepInArena(game, enemy);
-    if ((player.x - enemy.x) * enemy.attackFacing >= -15 &&
-        Math.abs(player.x - enemy.x) < 70 && Math.abs(player.y - enemy.y) < 42) damagePlayer(game, enemy);
+    for (const member of living) {
+      if ((member.x - enemy.x) * enemy.attackFacing >= -15 &&
+          Math.abs(member.x - enemy.x) < 70 && Math.abs(member.y - enemy.y) < 42) damagePlayer(game, enemy, member);
+    }
     if (!enemy.dashLeft) { enemy.recovery = 0.55; enemy.cooldown = 1.3; }
     return;
   }
@@ -186,11 +214,6 @@ function updateEnemy(game, enemy, dt) {
     enemy.windupLeft = Math.max(0, enemy.windupLeft - dt);
     if (enemy.windupLeft === 0) {
       const radial = leader && (enemy.pattern === 'radial' || enemy.pattern === 'pulse');
-      const hit = radial
-        ? Math.hypot((player.x - enemy.attackX) / 1.2, (player.y - enemy.attackY) * 1.4) < (enemy.pattern === 'pulse' ? 210 : 160)
-        : (player.x - enemy.attackX) * enemy.attackFacing >= -15 &&
-          (player.x - enemy.attackX) * enemy.attackFacing < (enemy.pattern === 'sweep' ? 230 : 100) &&
-          Math.abs(player.y - enemy.attackY) < (enemy.pattern === 'sweep' ? 85 : 40);
       emit(game, 'enemy-swing', { x: enemy.attackX, y: enemy.attackY, boss: enemy.kind === 'boss' });
       if (enemy.pattern === 'charge') {
         enemy.dashLeft = 0.38;
@@ -198,7 +221,14 @@ function updateEnemy(game, enemy, dt) {
         enemy.dashY = 0;
       } else {
         enemy.recovery = leader ? 0.65 : 0.3;
-        if (hit) damagePlayer(game, enemy);
+        for (const member of living) {
+          const hit = radial
+            ? Math.hypot((member.x - enemy.attackX) / 1.2, (member.y - enemy.attackY) * 1.4) < (enemy.pattern === 'pulse' ? 210 : 160)
+            : (member.x - enemy.attackX) * enemy.attackFacing >= -15 &&
+              (member.x - enemy.attackX) * enemy.attackFacing < (enemy.pattern === 'sweep' ? 230 : 100) &&
+              Math.abs(member.y - enemy.attackY) < (enemy.pattern === 'sweep' ? 85 : 40);
+          if (hit) damagePlayer(game, enemy, member);
+        }
       }
       enemy.attackCount = (enemy.attackCount || 0) + 1;
       enemy.cooldown = enemy.kind === 'rusher' || enemy.kind === 'flanker' ? 1.0 : leader ? 1.7 - enemy.phase * 0.12 : 1.35;
@@ -220,6 +250,7 @@ function updateEnemy(game, enemy, dt) {
       enemy.attackY = enemy.y;
       enemy.attackFacing = enemy.facing;
       enemy.targetY = player.y;
+      enemy.targetSlot = player.slot;
     }
   } else {
     let targetY = player.y;
@@ -234,12 +265,7 @@ function updateEnemy(game, enemy, dt) {
   }
 }
 
-export function step(game, input, dt) {
-  if (!Number.isFinite(dt) || dt < 0 || dt > 0.1) throw new RangeError('Simulation delta must be between 0 and 0.1 seconds.');
-  if (game.status !== 'playing') return;
-  game.time += dt;
-  game.assistCooldown = Math.max(0, game.assistCooldown - dt);
-  const player = game.player;
+function updatePlayer(game, player, input, dt) {
   const previousX = player.x, previousY = player.y;
   const previousJump = player.jump;
   const jumpPressed = Boolean(input.jump) && !player.jumpHeld;
@@ -247,23 +273,26 @@ export function step(game, input, dt) {
   for (const key of ['cooldown', 'invulnerable', 'stun', 'comboTime', 'dodgeCooldown', 'jump', 'overdrive', 'landing']) {
     player[key] = Math.max(0, player[key] - dt);
   }
+  if (player.hp <= 0) {
+    player.deathTime = Math.min(0.6, (player.deathTime || 0) + dt);
+    player.moving = false;
+    return;
+  }
   if (previousJump > 0 && player.jump === 0) {
     player.landing = 0.12;
     emit(game, 'land', { x: player.x, y: player.y });
   }
-  game.streakTime = Math.max(0, game.streakTime - dt);
-  if (!game.streakTime) game.streak = 0;
   const moveX = Number(Boolean(input.right)) - Number(Boolean(input.left));
   const moveY = Number(Boolean(input.down)) - Number(Boolean(input.up));
   const length = Math.hypot(moveX, moveY) || 1;
   for (let i = 0; i < ASSISTS.length; i++) {
-    if (input[`assist${i + 1}`]) { summonAssist(game, i); break; }
+    if (input[`assist${i + 1}`]) { summonAssist(game, i, player); break; }
   }
   if (player.dodge > 0) {
     player.dodge = Math.max(0, player.dodge - dt);
     player.x += player.dodgeX * 690 * dt;
     player.y += player.dodgeY * 430 * dt;
-  } else if (player.stun === 0) {
+  } else if (player.stun === 0 && !input.revive) {
     if (moveX && !player.action) player.facing = Math.sign(moveX);
     const speed = (player.action ? 0.45 : 1) * (player.overdrive > 0 ? 1.55 : 1);
     player.x += moveX / length * player.speed * speed * dt;
@@ -284,19 +313,54 @@ export function step(game, input, dt) {
       player.jump = 0.7;
       emit(game, 'jump');
     }
-    if (input.special) attack(game, 'special');
-    else if (input.heavy) attack(game, 'heavy');
-    else if (input.light) attack(game, 'light');
+    if (input.special) attack(game, 'special', player);
+    else if (input.heavy) attack(game, 'heavy', player);
+    else if (input.light) attack(game, 'light', player);
   }
+  if (input.revive && game.mode === 'coop') player.action = null;
   player.x += player.vx * dt;
   player.vx *= Math.exp(-9 * dt);
   keepInArena(game, player);
+  if (game.mode === 'coop') {
+    const other = game.players.find((member) => member !== player);
+    player.x = clamp(player.x, other.x - PARTY_TETHER, other.x + PARTY_TETHER);
+  }
   player.moving = player.stun === 0 && player.dodge === 0 &&
     Math.hypot(player.x - previousX, player.y - previousY) > 0.01;
   if (player.moving) player.walkPhase = (player.walkPhase + Math.hypot(player.x - previousX, player.y - previousY) / 22) % (Math.PI * 2);
-  updateAttack(game, dt);
+}
+
+function updateRevival(game, inputs, dt) {
+  for (const fallen of game.players.filter((member) => member.downed)) {
+    const helper = game.players.find((member) => member !== fallen && member.hp > 0 && member.stun === 0 &&
+      member.jump === 0 && member.dodge === 0 && inputs[member.slot]?.revive &&
+      Math.abs(member.x - fallen.x) < 110 && Math.abs(member.y - fallen.y) < 60);
+    fallen.reviveProgress = helper ? fallen.reviveProgress + dt : 0;
+    if (fallen.reviveProgress + 1e-9 >= REVIVE_SECONDS) {
+      fallen.hp = Math.ceil(fallen.maxHp * 0.35);
+      fallen.downed = false; fallen.dead = false; fallen.deathTime = 0; fallen.reviveProgress = 0;
+      fallen.invulnerable = 2; fallen.stun = 0; fallen.vx = 0; fallen.jump = 0; fallen.dodge = 0;
+      fallen.action = null; fallen.cooldown = 0; fallen.jumpHeld = Boolean(inputs[fallen.slot]?.jump);
+      emit(game, 'revive', { x: fallen.x, y: fallen.y, text: `P${fallen.slot + 1} / BACK IN THE BAND` });
+    }
+  }
+}
+
+export function step(game, input, dt) {
+  if (!Number.isFinite(dt) || dt < 0 || dt > 0.1) throw new RangeError('Simulation delta must be between 0 and 0.1 seconds.');
+  if (game.status !== 'playing') return;
+  const players = partyPlayers(game);
+  const inputs = Array.isArray(input) ? input : [input];
+  game.time += dt;
+  game.assistCooldown = Math.max(0, game.assistCooldown - dt);
+  game.streakTime = Math.max(0, game.streakTime - dt);
+  if (!game.streakTime) game.streak = 0;
+  for (const member of players) updatePlayer(game, member, inputs[member.slot] || {}, dt);
+  if (game.mode === 'coop') updateRevival(game, inputs, dt);
+  for (const member of players) if (member.hp > 0) updateAttack(game, dt, member);
   advanceGuest(game, dt, (enemy, contact, guest) => {
-    hitEnemy(game, enemy, contact.damage, guest.facing, contact.force);
+    const owner = players.find((member) => member.slot === guest.ownerSlot) || game.player;
+    hitEnemy(game, enemy, contact.damage, guest.facing, contact.force, owner);
     if (guest.index === 2 && enemy.hp > 0) {
       enemy.stun = 3;
       enemy.hurtDuration = 3;
@@ -333,7 +397,11 @@ export function step(game, input, dt) {
   game.enemies = game.enemies.filter((enemy) => enemy.hp > 0);
   for (const pickup of game.pickups) {
     pickup.age += dt;
-    if (Math.abs(pickup.x - player.x) < 42 && Math.abs(pickup.y - player.y) < 32 && player.hp < player.maxHp) {
+    const player = players.filter((member) => member.hp > 0 && member.hp < member.maxHp &&
+      Math.abs(pickup.x - member.x) < 42 && Math.abs(pickup.y - member.y) < 32).sort((a, b) =>
+      Math.hypot(a.x - pickup.x, a.y - pickup.y) - Math.hypot(b.x - pickup.x, b.y - pickup.y) ||
+      a.hp / a.maxHp - b.hp / b.maxHp || a.slot - b.slot)[0];
+    if (player) {
       player.hp = Math.min(player.maxHp, player.hp + 28);
       pickup.collected = true;
       emit(game, 'pickup', { x: pickup.x, y: pickup.y });
@@ -351,12 +419,12 @@ export function step(game, input, dt) {
       if (venueComplete && game.arena === ARENAS.length - 1) {
         game.status = 'won';
         game.guest = null;
-        game.score += Math.ceil(player.hp) * 10;
+        game.score += players.reduce((sum, member) => sum + Math.ceil(member.hp), 0) * 10;
         emit(game, 'won');
       }
     }
   }
-  if (game.cleared && game.status === 'playing' && player.x > (game.arena + 1) * ARENA_WIDTH - 115) {
+  if (game.cleared && game.status === 'playing' && players.every((member) => member.hp > 0 && member.x > (game.arena + 1) * ARENA_WIDTH - 115)) {
     const nextArea = game.wave < ARENAS[game.arena].waves.length - 1;
     if (nextArea) game.wave++;
     else { game.arena++; game.wave = 0; }
@@ -369,13 +437,12 @@ export function step(game, input, dt) {
       if (firstUsed >= 0) game.assists[firstUsed] = true;
     } else game.assists.fill(true);
     game.assistCooldown = 0;
-    player.hp = Math.min(player.maxHp, player.hp + (nextArea ? 18 : 30));
-    player.x = game.arena * ARENA_WIDTH + 150;
-    player.action = null;
-    player.cooldown = 0;
-    player.vx = 0;
-    player.dodge = 0;
-    player.jump = 0;
+    for (const member of players) {
+      member.hp = Math.min(member.maxHp, member.hp + (nextArea ? 18 : 30));
+      member.x = game.arena * ARENA_WIDTH + 150 + member.slot * 50;
+      member.action = null; member.cooldown = 0; member.vx = 0; member.dodge = 0; member.jump = 0;
+      member.reviveProgress = 0;
+    }
     spawnWave(game);
   }
 }

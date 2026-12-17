@@ -23,14 +23,15 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | assist-data / assists | Generated guest layouts; simulation-owned guest target roster, movement phases, contact schedules and pure pose sampling | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
 | input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
+| coop-input | PC capability gate; per-slot keyboard maps, explicit controller ownership, standard mapping,120ms attack buffers, neutral-after-clear, menu edges and disconnect pause | None |
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
 | encores | Four two-panel victory/travel chapters and pure campaign-progress-to-chapter routing | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
 | audio | User-gesture unlock, master/music/effects buses, procedural tracks and cues | None |
-| save | Versioned schema validation and explicit storage warnings | Best score, volumes, mute, reduced motion |
+| save | Versioned schema validation and explicit storage warnings; independent co-op score schema/key | Solo best, co-op best, volumes, mute, reduced motion |
 | main | Owns DOM screens, fixed-step loop, audio/event routing, focus and persistence | Calls save only |
 
-State: menu / intro / select / playing / paused / loading / settings / help / credits / won / lost.
+State: menu / intro / select / playing / paused / loading / settings / controls / help / credits / won / lost.
 Only main changes screen state; simulation runs only while playing. Settings
 records a return screen so closing never accidentally resumes combat.
 The selection screen maps the supplied band photo, left to right, to four
@@ -44,6 +45,62 @@ Frame order: sample named actions, step simulation, drain events, render, update
 Renderer coordinates use a 1280x720 logical canvas and a capped 2x backing
 resolution fitted to available CSS size. Simulation positions refer to ground
 contact; jumps affect rendering and vulnerability, not depth alignment.
+
+## PC-only local co-op authority / issue12
+
+`createGame(heroId, partnerId = null)` validates distinct IDs and owns `mode`
+(`solo`/`coop`) and `players[slot]`; `player` remains a stable alias for P1 so
+solo callers retain their contract. `step` accepts one action object in solo
+or an ordered two-slot array. Never swap `game.player` to execute P2 actions.
+Attack/contact/Hype/guest/buff functions receive an explicit actor; guest state
+retains `ownerSlot`. The sole writer is this one browser simulation: no network,
+server, predictions, synchronization or additional dependency is introduced.
+
+Each enemy chooses its nearest living hero (weighted depth distance, deterministic
+tie-break), but committed direction/impact origin never follows a later target.
+Impact geometry checks both living heroes with independent damage grace.
+Players never enter enemy-hit collections. Co-op HP scales by1.25/1.45 for
+regulars/leaders without changing crowd counts or solo tuning.
+Per-hero update clamps only that hero within800 units of the partner; this
+includes knockback and a stationary downed body. Camera targets their midpoint;
+the existing room limits keep both visible. Presentation labels/rings distinguish
+P1/P2 without changing raster assets. Downed heroes use a stable visible K.O.
+pose, not the disappearing enemy-body lifetime.
+
+Downed state prevents movement/actions/charge use, not the partner's simulation.
+`updateRevival` uses fixed-step time and110x60 proximity; release, helper damage,
+distance, stun, jumping or dodge interrupts progress. Two seconds restores35%
+HP and2s grace; no timer can expire the body into an unreachable state.
+Party defeat is terminal only when all HP is zero. Doors require all alive and
+at the threshold, then heal each once and mutate shared refills once. The final
+boss retains its immediate victory/comic path; bonus sums remaining party HP.
+Guest/cast loading, cancellation, comics, results and replay retain one world.
+
+Only one of Input (solo, including touch) or CoopInput is active. The latter
+polls Gamepad API once per presentation frame, routes fixed standard buttons
+and deadzoned stick/D-pad intent to assigned slots, buffers short combat taps,
+and handles menu edges separately. Split-keyboard maps share no physical keys.
+The same gamepad cannot own two slots; nonstandard/unavailable mappings block
+start/resume with an explicit status. Device changes happen only in the controls
+screen and clear all streams. Blur/visibility/device loss pauses the whole run;
+held keys require release and held pads require neutral before new actions.
+Reconnect cannot activate Resume via a previously held A/Start. No hot join.
+Either local player may drive shared menu/comic controls. User-agent/mobile
+capability checks exclude phones/tablets, including desktop-UA iPad, without
+excluding Windows touch laptops or basing PC support on viewport width.
+
+All four hero atlases were already resident; a second hero adds an actor draw,
+not decoded image memory. The offline concatenation list includes coop-input;
+the build's flat-namespace Script check remains mandatory.
+Existing `drunkard-save-v1` bytes/schema/solo best stay unchanged.
+`drunkard-coop-best-v1` stores `{version:1,best}` independently, with explicit
+load/quota warnings and a session score fallback matching preference behavior.
+No campaign checkpoint exists. Future issue2 persistence must validate mode,
+both distinct hero IDs, independent fighter state and shared campaign/resources;
+never resume a party checkpoint as a solo run or mix score categories silently.
+
+Validation owner: assistant for automated/browser evidence; next responsible
+role: user for real two-person feel, hardware rollover and physical controllers.
 
 ## Graphic-novel intro
 

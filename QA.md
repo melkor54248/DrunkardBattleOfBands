@@ -1,14 +1,74 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.10.2.
+Date: 2026-12-17. Build: 1.11.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying John's appearance
-refresh. Campaign issue1 remains open for human pacing playtesting.
+Decision: user approved committing, pushing and deploying PC local co-op.
+Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
+
+## Version 1.11.0 / issue12 PC local co-op
+
+User reviewed the local two-player option and approved publication. Physical
+controller and two-person acceptance below remains pending; issue12 stays open.
+Source of truth: GDD C24, TDD local-authority section, README co-op controls.
+Next responsible role: user for real two-person feel, balance and hardware QA.
+
+- Automated:125 Node tests, including19 new co-op cases. Two legal-input parties
+  (Orestis/John and Sakis/Savvas) finish all176 opponents without artificial
+  heals, teleports, deleted enemies or invulnerability. All four solo campaign
+  tests and existing art/animation/input/loading regressions remain green.
+- Ownership tests: independent movement/contact/Hype/special/cooldowns,
+  no friendly fire, P2 guest origin/Hype/shield, shared-call collision rejection,
+  one knockout award, living-target selection and committed multi-player impact
+  geometry, pickup priority, downed action rejection, uninterrupted revival,
+  range/release/damage interruption, downed buff expiry, both-down terminal
+  freeze, tether/knockback, party doors and exactly-once healing/refills.
+  Separate tests cover mode-specific health scaling and final party HP bonuses.
+- Device tests: disjoint split-keyboard mappings, mixed ownership, two emulated
+  standard controllers, deadzones/edges, selected alliances, duplicate/missing/
+  unmapped rejection, disconnect clearing, neutral-after-resume/reconnect and
+  held-A protection. Persistence preserves existing solo save bytes; separate
+  co-op score schema handles corruption/quota failures explicitly.
+- Source-browser checks: two distinct choices (including approved John art),
+  simultaneous separate keyboard and emulated controller movement, both HUDs,
+  P2 mouse-called Iron Bastion (only P2 shielded, one shared charge), controller
+  menu focus/activation/back, disconnect freeze/disabled Resume, reconnect-held-A
+  safety, explicit resume and blur pause. Native Right Shift hold displayed50%
+  revival progress at1s and restored P1 to49/140 HP after2s.
+- Party gate fixture waited for P2; the interior door healed both once and loaded
+  the next cast. Three venue exits each showed their correct frozen two-player
+  concert/travel chapter and continued with the same heroes. Final encore
+  reached shared-score results; separate co-op best changed while solo best did
+  not. These presentation fixtures shortcut progression; full-campaign gameplay
+  coverage comes from the legal-action Node tests, not these fixture jumps.
+- One intentionally failed rival PNG froze both players at time0 with a visible
+  Retry message. Retry loaded a complete bank, preserved co-op identities and
+  resumed safely. No unhandled browser exceptions; expected injected network
+  failure/warning was observed only in this failure check.
+- Android-like390x844 native two-finger test: co-op disabled, one solo hero,
+  second HUD hidden, movement and strike concurrent, all13 touch targets inside
+  viewport and at least46.79x46.79 CSS pixels; no horizontal overflow/errors.
+  This is emulation, not real-phone certification.
+- Actual generated file:// offline HTML: two chosen heroes (Orestis/John), both
+  HUDs and independent opposite-direction movement observed through canvas
+  draw transforms, pause working, no external scripts or HTTP requests and no
+  fixture hook or browser exceptions. No offline test hooks were shipped.
+- One warm source-browser render sample (120 measured draws, two heroes plus
+  three opponents,1343x755 backing canvas) measured0.5ms median/1.1ms p95 CPU
+  submission time. This is not GPU time or a worst-case/physical-PC FPS claim.
+  Entrance character residency was57.375MiB (4 hero +3 rival +5 guest atlases);
+  existing every-area/overlap tests keep the unchanged decoded-pixel budget
+  within64MiB. A second hero reuses existing resident images.
+
+Pending user acceptance: two real people finishing a tour; shared-keyboard
+rollover and two physical controllers (including disconnect/reconnect);
+subjective revive/tether/camera feel and125%/145% enemy-HP balance. Online play,
+mobile co-op, arbitrary rebinding, solo controller combat and checkpoints are
+not implemented by this issue.
 
 ## Automated evidence
 
-`npm test` passes106 tests under Node26.13.0; project runtime floor is Node18.
+`npm test` passes125 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |

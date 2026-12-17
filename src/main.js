@@ -1,8 +1,9 @@
 import { ARENAS, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex } from './config.js';
 import { createGame, step } from './simulation.js';
 import { Input, wantsTouchControls } from './input.js';
+import { CoopInput, supportsLocalCoop } from './coop-input.js';
 import { AudioEngine } from './audio.js';
-import { DEFAULT_SAVE, loadSave, writeSave } from './save.js';
+import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
 import { heroSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
@@ -28,11 +29,20 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMoti
 const audio = new AudioEngine(warn);
 const canvas = $('game');
 const renderer = new Renderer(canvas);
-const input = new Input(canvas, () => { if (screen === 'playing') show('pause'); });
+const input = new Input(canvas, () => pauseTour());
+const coopAllowed = supportsLocalCoop({ userAgent: navigator.userAgent, platform: navigator.platform,
+  maxTouchPoints: navigator.maxTouchPoints, mobile: navigator.userAgentData?.mobile });
+const soloControlsMarkup = $('footer-controls').innerHTML;
+let coopBest = storage ? loadCoopBest(storage, warn) : 0;
 let game = null;
 let screen = 'menu';
 let returnScreen = 'menu';
 let selectedHero = HEROES[0].id;
+let selectedPartner = HEROES[1].id;
+let selectedMode = 'solo';
+let selectingSlot = 0;
+let allyOwner = 0;
+let selectedDevices = ['keyboard', 'keyboard'];
 let announcementTimer = 0;
 let hudSnapshot = '';
 const portraits = new Map();
@@ -56,6 +66,103 @@ let comicWarning = '';
 let rivalLoadRequest = 0;
 let rivalLoadPaused = false;
 let rivalLoadWarning = '';
+const coopInput = new CoopInput(pauseTour, controllerMenu);
+const partnerHud = $('player-one-hud').cloneNode(true);
+partnerHud.id = 'player-two-hud';
+partnerHud.hidden = true;
+for (const element of partnerHud.querySelectorAll('[id]')) element.id += '-p2';
+$('player-one-hud').after(partnerHud);
+
+function pauseTour(message = 'Tour paused. Release controls before resuming.') {
+  if (screen !== 'playing') return;
+  $('pause-reason').textContent = message;
+  show('pause');
+}
+
+function resumeTour() {
+  void audio.unlock(settings);
+  show('playing');
+}
+
+function recordBest() {
+  if (game.mode === 'coop') {
+    coopBest = Math.max(coopBest, game.score);
+    if (storage) writeCoopBest(storage, coopBest, warn);
+    $('coop-best-score').textContent = String(coopBest).padStart(6, '0');
+  } else {
+    settings.best = Math.max(settings.best, game.score);
+    persist();
+  }
+}
+
+function controllerMenu(action) {
+  if (document.hidden || screen === 'playing' || !coopAllowed) return;
+  if (screen === 'intro') {
+    const navigation = { left: 'back', right: 'next', activate: 'next', back: 'skip' }[action];
+    if (navigation) navigateIntro(navigation);
+    return;
+  }
+  if (action === 'resume' && screen === 'pause') { resumeTour(); return; }
+  if (action === 'back') {
+    if (screen === 'pause') resumeTour();
+    else if (['settings', 'controls', 'help', 'credits'].includes(screen)) show(returnScreen);
+    else if (screen === 'select') show('menu');
+    return;
+  }
+  const panel = $(['won', 'lost'].includes(screen) ? 'result-screen' : `${screen}-screen`);
+  const controls = [...(panel?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)') || [])]
+    .filter((element) => element.getClientRects().length > 0);
+  const current = document.activeElement;
+  if (action === 'activate') {
+    if (controls.includes(current) && current.tagName !== 'SELECT') current.click();
+    else focusMenuControl(controls[0]);
+  } else if (['left', 'right'].includes(action) && current?.tagName === 'SELECT') {
+    current.selectedIndex = Math.max(0, Math.min(current.options.length - 1, current.selectedIndex + (action === 'left' ? -1 : 1)));
+    current.dispatchEvent(new Event('change'));
+  } else if (controls.length && ['up', 'down', 'left', 'right'].includes(action)) {
+    const offset = ['up', 'left'].includes(action) ? -1 : 1;
+    focusMenuControl(controls[(controls.indexOf(current) + offset + controls.length) % controls.length]);
+  }
+}
+
+function focusMenuControl(element) {
+  element?.focus({ preventScroll: true });
+  element?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+
+function syncModeLabel() {
+  const mode = game?.mode || selectedMode;
+  document.documentElement.dataset.mode = mode;
+  if (mode === 'coop') $('footer-controls').textContent = 'P1 WASD / F G H | P2 ARROWS / J K L | ESC PAUSE';
+  else $('footer-controls').innerHTML = soloControlsMarkup;
+}
+
+function refreshDeviceStatus() {
+  const error = coopInput.devicesError(selectedDevices);
+  const message = error || 'Devices ready. Release held controls before starting or resuming.';
+  if ($('coop-device-message').textContent !== message) $('coop-device-message').textContent = message;
+  $('start-button').disabled = !artworkReady || (selectedMode === 'coop' && Boolean(error));
+  $('resume-button').disabled = game?.mode === 'coop' && Boolean(error);
+  if (screen === 'pause' && game?.mode === 'coop') {
+    if (error) $('pause-reason').textContent = `Controller disconnected. ${error}`;
+    else if ($('pause-reason').textContent.startsWith('Controller disconnected.')) $('pause-reason').textContent = message;
+  }
+}
+
+for (const [slot, id] of ['device-p1', 'device-p2'].entries()) {
+  const select = $(id);
+  for (const [value, label] of [['keyboard', 'SPLIT KEYBOARD'], ...[0, 1, 2, 3].map((index) => [`pad${index}`, `CONTROLLER ${index + 1}`])]) {
+    const option = document.createElement('option');
+    option.value = value; option.textContent = label;
+    select.append(option);
+  }
+  select.addEventListener('change', () => {
+    selectedDevices[slot] = select.value;
+    if (!coopInput.devicesError(selectedDevices)) coopInput.configure(selectedDevices);
+    else coopInput.clear();
+    refreshDeviceStatus();
+  });
+}
 
 async function loadArenaRivals(pauseOnReady = false) {
   const run = game;
@@ -194,8 +301,7 @@ function beginEncore(chapter) {
   $('intro-series').textContent = chapter.series;
   $('intro-skip').textContent = 'SKIP CHAPTER';
   if (game.status === 'won') {
-    settings.best = Math.max(settings.best, game.score);
-    persist();
+    recordBest();
   }
   show('intro');
   renderIntro();
@@ -222,7 +328,7 @@ function navigateIntro(action) {
 }
 
 function syncTouchControls() {
-  touchControlsEnabled = wantsTouchControls({
+  touchControlsEnabled = game?.mode !== 'coop' && wantsTouchControls({
     width: window.innerWidth, coarse: coarsePointer.matches, touchPoints: navigator.maxTouchPoints
   }, touchOverride);
   document.documentElement.dataset.touchControls = String(touchControlsEnabled);
@@ -253,6 +359,13 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (next === 'playing' && game?.mode === 'coop') {
+    const error = coopInput.devicesError(selectedDevices);
+    if (error) {
+      $('pause-reason').textContent = `Controller disconnected. ${error}`;
+      next = 'pause';
+    }
+  }
   if (screen === 'loading' && !['loading', 'playing', 'pause'].includes(next)) {
     rivalLoadRequest++;
     villainSprites.cancel();
@@ -277,8 +390,11 @@ function show(next) {
   }
   screen = next;
   document.documentElement.dataset.screen = next;
-  input.active = next === 'playing';
+  syncModeLabel();
+  input.active = next === 'playing' && game?.mode !== 'coop';
   input.clear();
+  coopInput.active = next === 'playing' && game?.mode === 'coop';
+  coopInput.clear();
   for (const element of document.querySelectorAll('.screen')) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
@@ -287,23 +403,63 @@ function show(next) {
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
-  $('touch-button').hidden = next !== 'playing';
+  $('touch-button').hidden = next !== 'playing' || game?.mode === 'coop';
+  $('player-two-hud').hidden = game?.mode !== 'coop';
+  $('ally-owner-controls').hidden = game?.mode !== 'coop';
+  $('pause-coop-controls').hidden = game?.mode !== 'coop';
+  canvas.setAttribute('aria-label', game?.mode === 'coop' ?
+    'Two-player shared game field. P1 WASD, F G H Space R T. P2 arrows, J K L Enter O Right Shift. Escape pauses. Controls and controllers available from pause.' :
+    'Game field. Move with WASD or arrows. J strike, K heavy, L dodge, Space jump, E special.');
   syncTouchControls();
   $('assist-controls').hidden = next !== 'playing';
   if (next === 'playing') canvas.focus({ preventScroll: true });
   else {
     const panel = next === 'won' || next === 'lost' ? $('result-screen') : $(`${next}-screen`);
-    panel?.querySelector('button:not([hidden]), input')?.focus({ preventScroll: true });
+    panel?.querySelector('button:not([hidden]):not(:disabled), input, select')?.focus({ preventScroll: true });
   }
+  refreshDeviceStatus();
 }
 
 function chooseHero(id) {
-  selectedHero = id;
-  for (const button of document.querySelectorAll('[data-hero]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.hero === id));
+  if (selectedMode === 'coop' && selectingSlot === 1) {
+    if (id === selectedHero) selectedHero = selectedPartner;
+    selectedPartner = id;
+  } else {
+    if (id === selectedPartner) selectedPartner = selectedHero;
+    selectedHero = id;
+  }
+  for (const button of document.querySelectorAll('button[data-hero]')) {
+    const owner = button.dataset.hero === selectedHero ? 'P1' : button.dataset.hero === selectedPartner ? 'P2' : '';
+    button.dataset.owner = selectedMode === 'coop' ? owner : '';
+    button.setAttribute('aria-pressed', String(button.dataset.hero === (selectingSlot === 1 && selectedMode === 'coop' ? selectedPartner : selectedHero)));
   }
   $('hero-tagline').textContent = HEROES.find((hero) => hero.id === id).tagline;
+  $('party-selection').textContent = `P1: ${HEROES.find((hero) => hero.id === selectedHero).name} / P2: ${HEROES.find((hero) => hero.id === selectedPartner).name}. Choosing P${selectingSlot + 1}; choosing an occupied hero swaps players.`;
 }
+
+function selectMode(mode) {
+  if (mode === 'coop' && !coopAllowed) { warn('Two-player co-op is available only on PC. Mobile supports solo play.'); return; }
+  selectedMode = mode;
+  syncModeLabel();
+  selectingSlot = 0;
+  $('solo-mode').setAttribute('aria-pressed', String(mode === 'solo'));
+  $('coop-mode').setAttribute('aria-pressed', String(mode === 'coop'));
+  for (const id of ['selecting-slot', 'party-selection', 'open-coop-controls']) $(id).hidden = mode !== 'coop';
+  $('select-p1').setAttribute('aria-pressed', 'true');
+  $('select-p2').setAttribute('aria-pressed', 'false');
+  chooseHero(selectedHero);
+  refreshDeviceStatus();
+}
+$('coop-mode').disabled = !coopAllowed;
+if (!coopAllowed) $('coop-platform-note').textContent = 'Two-player co-op is PC only. Enjoy the full solo tour with touch controls on mobile.';
+$('solo-mode').addEventListener('click', () => selectMode('solo'));
+$('coop-mode').addEventListener('click', () => selectMode('coop'));
+for (const slot of [0, 1]) $(`select-p${slot + 1}`).addEventListener('click', () => {
+  selectingSlot = slot;
+  $('select-p1').setAttribute('aria-pressed', String(slot === 0));
+  $('select-p2').setAttribute('aria-pressed', String(slot === 1));
+  chooseHero(slot ? selectedPartner : selectedHero);
+});
 
 for (const [index, hero] of HEROES.entries()) {
   const button = document.createElement('button');
@@ -372,7 +528,7 @@ Promise.all([heroSprites.load(), villainSprites.load(), loadAssistSprites()]).th
   document.documentElement.dataset.villainStatus = 'ready';
   document.documentElement.dataset.villainGenre = 'DISCO';
   document.documentElement.dataset.area = '0';
-  $('start-button').disabled = false;
+  refreshDeviceStatus();
   $('start-button').textContent = 'HIT THE STAGE ↗';
   drawPreviews();
 }).catch((error) => {
@@ -386,8 +542,15 @@ function start() {
     warn('Generated character artwork is not ready. Wait for loading or reload if it failed.');
     return;
   }
+  if (selectedMode === 'coop') {
+    if (!coopAllowed) { warn('PC local co-op is unavailable on mobile. Select Solo Tour.'); return; }
+    const error = coopInput.devicesError(selectedDevices);
+    if (error) { warn(error); return; }
+    coopInput.configure(selectedDevices);
+  }
   void audio.unlock(settings);
-  game = createGame(selectedHero);
+  game = createGame(selectedHero, selectedMode === 'coop' ? selectedPartner : null);
+  allyOwner = 0;
   renderer.effects = [];
   renderer.camera = 0;
   renderer.shake = 0;
@@ -399,11 +562,10 @@ function start() {
 
 function result() {
   const won = game.status === 'won';
-  settings.best = Math.max(settings.best, game.score);
-  persist();
-  $('result-kicker').textContent = won ? 'FOUR SCENES. ONE UNFORGETTABLE ENCORE.' : 'THE TOUR IS NOT OVER';
+  recordBest();
+  $('result-kicker').textContent = `${game.mode === 'coop' ? 'PC CO-OP / SHARED SCORE / ' : ''}${won ? 'FOUR SCENES. ONE UNFORGETTABLE ENCORE.' : 'THE TOUR IS NOT OVER'}`;
   $('result-title').textContent = won ? 'CROWD WON OVER.' : 'DOWN. NOT OUT.';
-  $('result-copy').textContent = won ? `${game.player.name} and Drunkard won the crowd on every rival's home turf. Metal never needed permission.` :
+  $('result-copy').textContent = won ? `${game.players.map((member) => member.name).join(' & ')} and Drunkard won the crowd on every rival's home turf. Metal never needed permission.` :
     'Watch the windups, dodge through the crowd, and save your Mosh for when you are surrounded.';
   $('result-score').textContent = String(game.score).padStart(6, '0');
   $('result-kills').textContent = game.kills;
@@ -414,23 +576,30 @@ function updateHud() {
   if (!game) return;
   const p = game.player;
   const signature = [p.hp, p.hype, game.score, game.streak, game.arena, game.wave, game.enemies.length, game.cleared,
-    game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive), game.guest?.index, game.guest?.phase].join('/');
+    ...game.players.flatMap((member) => [member.hp, member.hype, member.downed, Math.floor(member.reviveProgress * 50)]),
+    allyOwner, coopInput.selectedAllies.join(), game.assists.join(''), Math.ceil(game.assistCooldown), Math.ceil(p.overdrive), game.guest?.index, game.guest?.phase].join('/');
   if (signature === hudSnapshot) return;
   hudSnapshot = signature;
-  $('hero-name').textContent = p.name;
-  $('hud-avatar').textContent = p.name[0];
-  $('hud-avatar').dataset.hero = p.id;
-  $('health-label').textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
-  $('health-fill').style.width = `${p.hp / p.maxHp * 100}%`;
-  $('health-meter').setAttribute('aria-valuenow', Math.ceil(p.hp));
-  $('health-meter').setAttribute('aria-valuemax', p.maxHp);
-  $('health-meter').setAttribute('aria-valuemin', 0);
-  $('hype-fill').style.width = `${p.hype}%`;
-  $('hype-meter').setAttribute('aria-valuenow', p.hype);
-  $('hype-meter').setAttribute('aria-valuemin', 0);
-  $('hype-meter').setAttribute('aria-valuemax', 100);
-  $('hype-label').textContent = p.hype;
-  $('special-label').textContent = p.hype === 100 ? 'E - MOSH READY!' : 'E - BUILD THE PIT';
+  for (const [slot, member] of game.players.entries()) {
+    const element = (id) => $(id + (slot === 1 ? '-p2' : ''));
+    element('hero-name').textContent = `${game.mode === 'coop' ? `P${slot + 1} / ` : ''}${member.name}`;
+    element('hud-avatar').textContent = member.name[0];
+    element('hud-avatar').dataset.hero = member.id;
+    element('health-label').textContent = member.downed ? `DOWN / REVIVE ${Math.floor(member.reviveProgress / 2 * 100)}%` : `${Math.ceil(member.hp)} / ${member.maxHp}`;
+    element('health-fill').style.width = `${member.hp / member.maxHp * 100}%`;
+    element('health-meter').setAttribute('aria-label', `${game.mode === 'coop' ? `P${slot + 1} ${member.name} ` : ''}Health`);
+    element('health-meter').setAttribute('aria-valuenow', Math.ceil(member.hp));
+    element('health-meter').setAttribute('aria-valuemax', member.maxHp);
+    element('health-meter').setAttribute('aria-valuemin', 0);
+    element('hype-fill').style.width = `${member.hype}%`;
+    element('hype-meter').setAttribute('aria-label', `${game.mode === 'coop' ? `P${slot + 1} ${member.name} ` : ''}Hype`);
+    element('hype-meter').setAttribute('aria-valuenow', member.hype);
+    element('hype-meter').setAttribute('aria-valuemin', 0);
+    element('hype-meter').setAttribute('aria-valuemax', 100);
+    element('hype-label').textContent = member.hype;
+    const key = game.mode !== 'coop' ? 'E' : selectedDevices[slot] !== 'keyboard' ? 'RT' : slot ? 'O' : 'R';
+    element('special-label').textContent = member.downed ? 'TEAMMATE: HOLD REVIVE NEARBY' : `${key} - ${member.hype === 100 ? 'MOSH READY!' : 'BUILD THE PIT'}`;
+  }
   $('touch-special').disabled = p.hype < 100;
   $('touch-hype').textContent = p.hype === 100 ? 'READY!' : `${p.hype}% HYPE`;
   $('touch-special').setAttribute('aria-label', p.hype === 100 ? 'Mosh ready. Clear the pit.' : `Mosh unavailable. ${p.hype} of 100 percent Hype.`);
@@ -440,10 +609,13 @@ function updateHud() {
   $('arena-name').textContent = ARENAS[game.arena].name;
   const area = areaIndex(game);
   $('wave-label').textContent = `AREA ${area + 1}/3: ${ARENAS[game.arena].areas[area].name} / SET ${game.wave % WAVES_PER_AREA + 1}/${WAVES_PER_AREA} / ${game.enemies.length} LEFT`;
-  $('gate-label').textContent = game.cleared ? (area < 2 ? 'NEXT AREA / MOVE RIGHT >>' : 'VENUE WON / MOVE RIGHT >>') : 'EXIT LOCKED / CLEAR THE PIT';
+  $('gate-label').textContent = game.cleared ? (game.mode === 'coop' ? 'BOTH PLAYERS AT THE DOOR / REVIVE FIRST >>' :
+    area < 2 ? 'NEXT AREA / MOVE RIGHT >>' : 'VENUE WON / MOVE RIGHT >>') : 'EXIT LOCKED / CLEAR THE PIT';
+  for (const slot of [0, 1]) $(`ally-owner-p${slot + 1}`).setAttribute('aria-pressed', String(slot === allyOwner));
+  $('coop-alliance-hint').textContent = `KEYS: P1 1-5 / P2 6-0 | PAD LB SELECT / RB CALL: P1 ${ASSISTS[coopInput.selectedAllies[0]].name} / P2 ${ASSISTS[coopInput.selectedAllies[1]].name}`;
   for (const [index, ally] of ASSISTS.entries()) {
     const button = $(`assist-${index + 1}`);
-    const ready = game.assists[index] && game.assistCooldown === 0 && !game.guest;
+    const ready = game.assists[index] && game.assistCooldown === 0 && !game.guest && (game.mode !== 'coop' || game.players[allyOwner].hp > 0);
     button.disabled = !ready;
     const onStage = game.guest?.index === index;
     const status = onStage ? 'Guest fighter on stage.' : !game.assists[index] ? 'Used. Interior doors restore one spent alliance; venue exits restore all.' :
@@ -452,16 +624,29 @@ function updateHud() {
       !game.assists[index] ? (touchControlsEnabled ? 'USED' : 'USED / REFILL AT DOOR') :
       game.assistCooldown > 0 ? `${touchControlsEnabled ? '' : 'WAIT '}${Math.ceil(game.assistCooldown)}s` :
       game.guest ? 'ALLY ON STAGE' : touchControlsEnabled ? 'READY' : ally.ability;
-    button.setAttribute('aria-label', `${index + 1}: ${ally.name}. ${ally.description} ${status}`);
+    const key = game.mode === 'coop' && allyOwner === 1 ? (index + 6) % 10 : index + 1;
+    button.querySelector('kbd').textContent = key;
+    button.setAttribute('aria-label', `${game.mode === 'coop' ? `P${allyOwner + 1}, ` : ''}${key}: ${ally.name}. ${ally.description} ${status}`);
   }
   $('ally-status').textContent = game.guest ? `${ASSISTS[game.guest.index].name.toUpperCase()} / ON STAGE` :
     p.overdrive > 0 ? `OVERDRIVE / ${Math.ceil(p.overdrive)}s` : 'DOORS REFILL ONE / VENUES REFILL ALL';
+  const fallen = game.players.find((member) => member.downed);
+  if (fallen) $('ally-status').textContent = `P${fallen.slot + 1} DOWN / TEAMMATE: HOLD ${selectedDevices[1 - fallen.slot] !== 'keyboard' ? 'LT' : fallen.slot === 1 ? 'T' : 'RIGHT SHIFT'} NEARBY TO REVIVE`;
 }
+
+for (const slot of [0, 1]) $(`ally-owner-p${slot + 1}`).addEventListener('click', () => {
+  allyOwner = slot; hudSnapshot = ''; updateHud(); canvas.focus({ preventScroll: true });
+});
 
 for (let index = 0; index < ASSISTS.length; index++) {
   const button = $(`assist-${index + 1}`);
   button.querySelector('b').textContent = ASSISTS[index].name;
   button.title = ASSISTS[index].description;
+  button.addEventListener('click', () => {
+    if (game?.mode !== 'coop' || screen !== 'playing' || button.disabled) return;
+    coopInput.queue(allyOwner, `assist${index + 1}`);
+    canvas.focus({ preventScroll: true });
+  });
 }
 $('play-button').addEventListener('click', () => {
   void audio.unlock(settings);
@@ -475,8 +660,8 @@ $('replay-intro').addEventListener('click', beginIntro);
 $('start-button').addEventListener('click', start);
 $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
-$('resume-button').addEventListener('click', () => { void audio.unlock(settings); show('playing'); });
-$('pause-button').addEventListener('click', () => show('pause'));
+$('resume-button').addEventListener('click', resumeTour);
+$('pause-button').addEventListener('click', () => pauseTour());
 $('rival-retry').addEventListener('click', () => { void loadArenaRivals(rivalLoadPaused); });
 $('touch-button').addEventListener('click', () => {
   input.clear();
@@ -523,15 +708,16 @@ window.addEventListener('keydown', (event) => {
     return;
   }
   if (event.code !== 'Escape') return;
-  if (screen === 'pause') { show('playing'); event.stopImmediatePropagation(); }
-  else if (['settings', 'help', 'credits'].includes(screen)) show(returnScreen);
+  if (screen === 'pause') { resumeTour(); event.stopImmediatePropagation(); }
+  else if (['settings', 'controls', 'help', 'credits'].includes(screen)) show(returnScreen);
   else if (screen === 'select') show('menu');
 }, { capture: true });
 function pauseForFocus() {
   input.clear();
+  coopInput.clear();
   if (screen === 'loading') rivalLoadPaused = true;
   if (screen === 'intro' && comicChapter) comicResumePaused = true;
-  if (screen === 'playing') show('pause');
+  if (screen === 'playing') pauseTour('Focus changed. The whole tour is paused; release controls, then resume.');
 }
 window.addEventListener('blur', pauseForFocus);
 if (window.screen.orientation) window.screen.orientation.addEventListener('change', pauseForFocus);
@@ -540,6 +726,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 chooseHero(selectedHero);
 refreshSettings();
 $('best-score').textContent = String(settings.best).padStart(6, '0');
+$('coop-best-score').textContent = String(coopBest).padStart(6, '0');
 show('menu');
 
 let previous = performance.now();
@@ -547,6 +734,8 @@ let accumulator = 0;
 function frame(now) {
   const dt = Math.min(0.1, (now - previous) / 1000);
   previous = now;
+  if (!document.hidden && coopAllowed) coopInput.poll();
+  if (selectedMode === 'coop' || game?.mode === 'coop') refreshDeviceStatus();
   if (screen === 'select' && !previewPaused) {
     previewTime += dt;
     portraitAccumulator += dt;
@@ -556,12 +745,13 @@ function frame(now) {
     accumulator += dt;
     while (accumulator >= 1 / 60 && screen === 'playing') {
       const previousArena = game.arena;
-      step(game, input.sample(), 1 / 60);
+      const actions = game.mode === 'coop' ? coopInput.sample() : input.sample();
+      step(game, actions, 1 / 60);
       accumulator -= 1 / 60;
       for (const event of game.events) {
         audio.play(event.type);
         renderer.event(event, settings.reducedMotion);
-        if (['wave', 'clear', 'special', 'assist'].includes(event.type)) {
+        if (['wave', 'clear', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
           $('announcement').textContent = event.text;
           announcementTimer = 2;
         }

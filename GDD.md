@@ -2,7 +2,7 @@
 
 ## Player promise
 
-A short, complete, single-player belt-scrolling beat 'em up about winning over
+A short, complete, solo or PC-local two-player belt-scrolling beat 'em up about winning over
 new audiences after music managers dismiss heavy metal as no longer trendy.
 Choose one of the four Drunkard members from the user-supplied band photo and
 challenge fictional disco, synth-pop, EDM, and Greek pop rivals in their own
@@ -33,22 +33,40 @@ certification; the aggressive legal-input benchmark clears faster.
 | C5 | Crowd control | Every landed blow builds Hype. At 100 Hype, E starts a radial Mosh blast with contact at 100 ms and 700 ms total duration; it knocks back nearby enemies and grants brief invulnerability. |
 | C6 | Opposition | Grunts approach and punch, rushers move faster, bruisers hit harder. Attacks telegraph before impact and can be dodged or interrupted. Boss uses a radial slam with a marked danger area. |
 | C7 | Campaign | Four venues, each with three distinct subareas and four mixed encounter sets per area:48 sets and176 opponents. Set8 has a themed mini-boss; set12 a phased venue boss. Walk through cleared area doors; only the final door plays the venue concert/travel comic. Final Velvet King encounter completes the tour. |
-| C8 | Recovery | Start at hero maximum health120-180 and35Hype. Every third knockout drops28-health water. Interior doors heal18 and restore the first spent alliance charge; venue exits heal30 and refill all alliances. No repeated healing from an already-used door. Zero health loses. |
+| C8 | Recovery | Start at hero maximum health120-180 and35Hype. Every third knockout drops28-health water. Interior doors heal18 and restore the first spent alliance charge; venue exits heal30 and refill all alliances. No repeated healing from an already-used door. Zero health loses in solo; co-op uses C24 down/revive rules. |
 | C9 | Scoring | Hits earn damage-based points; knockouts award bonuses; consecutive hits build a multiplier up to x5 and expire after 2.5 seconds. Damage ends the streak. Best score persists. |
 | C10 | Screens | Menu, how-to-play, credits, pause, settings, victory, defeat, and live HUD all work with no external services. Replay resets the campaign. |
 | C11 | Audio | Original procedural menu riff, heavier fight riff, impact/jump/dodge/pickup/special/result cues. Separate master/music/effects controls and mute persist. |
 | C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
 | C14 | Allied assists | Keys1-5 call the five fictional alliances. One stored charge each; interior doors restore the first spent charge, venue exits restore all. Five-second shared cooldown and one active guest. Guests run in, visibly attack and exit; damage lands at contact, not summon. |
-| C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. K.O. bodies remain noncombatants for at most 850 ms. |
+| C15 | Animation readability | Walk cycles stop at rest and against boundaries; windup, contact, recovery, hurt, dodge, jump, and knockdown have distinct poses. Hands follow the forearm and stay on instrument anchors. Enemy K.O. bodies remain noncombatants for at most850ms; a downed co-op hero remains visible until revival or tour end. |
 | C16 | Generated hero art | All four playable members render from accepted 16-frame RGBA atlases in gameplay and selection. Frames have a common ground pivot; damage timestamps and physics do not depend on image dimensions. Start waits for valid artwork, and load errors are visible. |
 | C17 | Generated rivals | Twenty-eight original designs: grunt, rusher, bruiser, guard, flanker, mini-boss and boss for every genre. Twelve-frame transparent atlases, distinct names/roles, visible windup/contact/recoil/K.O. Fifteen new designs use compact256px cells; physics never derives from image size. |
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from 320x568 / 568x320 with at least 44x44 CSS-pixel targets and a 16:9 stage. TOUCH overrides automatic visibility; MOSH reflects Hype readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 | C20 | Area art loading | Start waits for four heroes, guests and entrance cast. Every interior/venue doorway freezes play while the next area's complete cast loads; guests release before overlapping rival banks. Failure/Retry/Menu, cancellation, stale-load protection and replay to entrance all work. Live application-owned character pixels stay within64MiB. |
-| C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/death/victory cancels guests. |
+| C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/party defeat/victory cancels guests; a single downed co-op hero does not. |
 | C22 | Venue victory comics | Three two-panel live-concert/travel chapters appear at completed venue exits. Final victory shows a Greek-pop concert and mixed-scene encore before results. Reuse intro Next/Back/Skip/Escape, no timers. Preserve campaign state and exactly-once gate bonuses; no combat or new-venue rendering under the comic. Missing optional art cannot block progress. |
 | C23 | Expanded opposition | Frontal guards block light attacks and telegraph counters; heavy/rear/special/guest attacks bypass or break guard. Flankers take depth routes; synth/EDM variants commit to marked lunges. All eight leaders unlock three readable attack patterns over health phases, snapshot attacks, and expose recovery. No invulnerable boss waiting phases. |
+| C24 | PC local co-op | Exactly two different heroes, independent keyboard/controller streams and health/Hype, shared screen/score/streak/charges, no friendly fire. Two-second nearby uninterrupted revival restores35% health with2s grace. Damage/distance/release interrupts revival; both down loses.800-unit motion-only tether keeps a downed teammate reachable. Both alive at doors, exactly-once per-member healing and shared refills; final boss victory needs one survivor. Dual named HUDs, P1/P2 markers, separate co-op best, deliberate resume after focus/device loss, full offline support and unchanged solo touch. No mobile or online co-op. |
+
+### PC co-op rules / issue12
+
+One browser owns the entire simulation; there is no remote peer or networking.
+Menus choose mode, distinct heroes and device ownership before a tour. Either
+player owns shared menu/comic navigation; changing player count requires ending
+the tour. Device assignments may change while paused, never player identities.
+See [README controls](README.md#pc-local-two-player-co-op--issue12) for bindings.
+Call-time origin, buffs and guest Hype belong to the summoner; shared resources
+resolve sequentially, P1 before P2. Nearest injured living hero collects water;
+ties prefer lower health ratio then slot. No pickup auto-revival or bleed-out.
+Revival requires both fighters within110 horizontal/60 depth units, helper on
+the ground, unstunned and not dodging. Holding revive stops attacks/movement.
+Regular enemy HP scales1.25x, leaders1.45x (rounded up); damage/crowd cap do not.
+Final remaining-health bonus sums both heroes; downed heroes contribute zero.
+Co-op best is separate; checkpoints/Continue are not part of this issue.
+Balance, keyboard rollover and physical-controller compatibility need user QA.
 
 ### Three-area venues / issue one
 
@@ -131,7 +149,9 @@ direction, hold STRIKE with another finger, and use the five named ally buttons.
 Controls dock below the stage in portrait and beside it in landscape. Rotation
 pauses for a deliberate resume; no orientation lock is imposed.
 Menus use native buttons, Tab, Enter, and Escape for returning from settings/help.
-Gamepad and rebinding are out of scope for this release.
+PC co-op uses the separate controls above, with standard-mapped controllers and
+gamepad menu navigation. Arbitrary rebinding and solo gamepad combat remain
+outside this issue. Mobile remains solo with the existing touch controls.
 
 Menu -> Opening comic -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
 Gameplay -> Clear venue -> Right exit -> Victory concert/travel comic -> Next venue loading -> Gameplay.
@@ -262,7 +282,10 @@ effects are placeholders, not recordings or imitations of existing songs.
 
 IN: four three-area venues, five allied assists, seven opponent roles including leaders, directional
 combat, generated character atlases, procedural venues/audio, local best score/settings, desktop and touch.
-OUT: multiplayer, gamepad, online leaderboard, narrative cinematics, inventory,
+IN also: PC-only local two-player co-op with split keyboard / mixed devices /
+two standard-mapped controllers, shared menus, revival and separate co-op best.
+OUT: online or mobile multiplayer, arbitrary rebinding, solo gamepad combat,
+online leaderboard, narrative cinematics, inventory,
 licensed music, monetization, real alcohol simulation. The supplied Drunkard
 photo is included locally as the menu and selection reference; no other photos
 or recordings are used.

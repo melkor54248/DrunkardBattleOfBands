@@ -3,6 +3,7 @@
 A complete belt-scrolling beat 'em up for the web. Choose one of the four
 photo-inspired Drunkard heroes and win over four rival music scenes on their own
 home turf after managers dismiss metal as yesterday's trend.
+Play solo on desktop/mobile, or bring a second hero for PC local couch co-op.
 
 **[Play online](https://melkor54248.github.io/DrunkardBattleOfBands/)** |
 [Source repository](https://github.com/melkor54248/DrunkardBattleOfBands)
@@ -35,6 +36,61 @@ npm run dev --prefix samples\drunkard
 
 If that port is in use, run `npm run dev -- --port 5198`.
 Stop the server with Ctrl+C.
+
+## PC local two-player co-op / issue12
+
+On character selection choose **2 PLAYER / PC LOCAL**, then use **P1 / P2** to
+choose two different band members. Selecting the other's hero swaps them.
+**KEYS / CONTROLLERS** assigns each player a split keyboard or a distinct
+standard-mapped controller, before the tour or while paused. Join/leave only
+between tours; no online networking and no mobile co-op. Touch-capable Windows
+laptops remain supported; a narrow PC window does not change the mode.
+
+| Action | P1 keyboard | P2 keyboard | Standard controller |
+|---|---|---|---|
+| Move | WASD | Arrows | Left stick / D-pad |
+| Strike / heavy / dodge | F / G / H | J / K / L | X / Y / B |
+| Jump / Mosh | Space / R | Enter / O | A / RT |
+| Hold to revive nearby teammate | T | Right Shift | LT |
+| Alliances | 1-5 | 6, 7, 8, 9, 0 | LB cycles, RB calls; selection shown below stage |
+| Pause | Escape / P | Escape / P | Start |
+
+Use one keyboard, keyboard + controller (either player), or two controllers.
+Shared keyboards can have hardware rollover limits; two controllers are
+recommended. Controller numbering uses browser slots1-4: connect a controller
+and press a button so the browser exposes it. Unsupported/nonstandard mapping
+is reported rather than silently interpreted. Arbitrary rebinding, solo
+controller combat and broader controller support remain separate issue3 work.
+
+Either player can navigate shared menus/comics: D-pad focuses, A activates,
+B backs out/skips the comic, left/right changes device selections, and Start
+resumes from pause. Native keyboard/mouse menus still work. Release held
+buttons/sticks after a screen change; reconnecting never resumes automatically.
+Focus/visibility loss or assigned-controller disconnect pauses the whole tour.
+
+Each player has independent health, Hype, cooldowns and hero stats. There is no
+friendly fire; score, combo streak and five alliance charges are shared. Guest
+origin, immediate shield/Overdrive and hit Hype belong to the caller. For the
+mouse alliance buttons choose **CALL AS P1 / P2**; keyboard/controller calls
+always belong to their own player. Simultaneous valid calls resolve P1 first,
+and only one charge is spent. The nearest injured living hero collects water
+(equal distance: lower health ratio, then P1); water never revives.
+
+A fallen hero stays visible and reachable; hold revive nearby for2 uninterrupted
+seconds to restore35% health and2 seconds of invulnerability. Releasing,
+leaving range or the helper taking damage resets progress. Holding revive
+stops that helper's movement/attacks. Both down ends the tour; one down does not.
+The800-unit separation limit stops the moving/knocked-back hero, never drags a
+partner or downed body. Both must reach area/venue doors alive; each gets the
+existing healing once, while alliance refills remain shared. The final boss
+ends the tour with at least one survivor; remaining party HP determines the
+final bonus. Regular enemy health is125% of solo, leaders145%; damage and
+the four-enemy crowd cap are unchanged. Balance needs human co-op playtesting.
+
+Results and the menu keep a **separate co-op best** without changing existing
+solo scores/settings. No mid-tour save/checkpoint is implemented (issue2).
+The offline HTML supports the same mode; Gamepad API availability still depends
+on the local browser. Existing artwork is reused; no new generation charges.
 
 ## Graphic-novel opening
 
@@ -432,6 +488,7 @@ drunkard/
     sprites.js
     simulation.js
     input.js
+    coop-input.js
     intro.js
     encores.js
     renderer.js
@@ -443,6 +500,7 @@ drunkard/
   tests/animation.test.js
   tests/sprites.test.js
   tests/input.test.js
+  tests/coop.test.js
   tests/intro.test.js
   tests/encores.test.js
   tests/campaign.test.js
