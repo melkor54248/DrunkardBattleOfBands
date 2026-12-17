@@ -320,7 +320,7 @@ test('device assignment rejects missing, duplicate and unmapped controllers, but
   emit('keydown', 'KeyW'); emit('keydown', 'ArrowRight');
   pads[0].axes[0] = -1; pads[0].buttons[2].pressed = true;
   input.poll();
-  assert.deepEqual(input.sample(), [{ left: true, light: true }, { right: true }]);
+  assert.deepEqual(input.sample(), [{ left: true, light: true, moveX: -1, moveY: 0 }, { right: true }]);
 });
 
 test('two gamepads have independent axes, actions and alliance selection; disconnect pauses and clears both streams', () => {
@@ -333,7 +333,8 @@ test('two gamepads have independent axes, actions and alliance selection; discon
   pads[1].buttons[4].pressed = false; pads[1].buttons[5].pressed = true;
   input.poll();
   assert.deepEqual(input.selectedAllies, [0, 1]);
-  assert.deepEqual(input.sample(), [{ left: true }, { down: true, assist2: true }]);
+  assert.deepEqual(input.sample(), [{ left: true, moveX: (-0.8 + 0.24) / 0.76, moveY: 0 },
+    { down: true, assist2: true, moveX: 0, moveY: (0.7 - 0.24) / 0.76 }]);
   pads[1] = null;
   input.poll();
   assert.equal(pauses.length, 1);

@@ -1,3 +1,5 @@
+import { validControls, defaultControls } from './bindings.js';
+
 export const SAVE_KEY = 'drunkard-save-v1';
 export const DEFAULT_SAVE = { version: 1, best: 0, master: 0.65, music: 0.45, effects: 0.7, muted: false, reducedMotion: false };
 
@@ -34,6 +36,29 @@ export function writeSave(storage, value, warn) {
 }
 
 export const COOP_BEST_KEY = 'drunkard-coop-best-v1';
+export const CONTROLS_KEY = 'drunkard-controls-v1';
+export function loadControls(storage, warn) {
+  try {
+    const raw = storage.getItem(CONTROLS_KEY);
+    if (raw === null) return defaultControls();
+    const value = JSON.parse(raw);
+    if (!validControls(value)) throw new Error('Unsupported, conflicting or invalid controls schema');
+    return value;
+  } catch (error) {
+    warn(`Cannot load controls: ${error.message}. Using session defaults.`);
+    return defaultControls();
+  }
+}
+export function writeControls(storage, value, warn) {
+  if (!validControls(value)) throw new TypeError('Refusing to store invalid or conflicting controls.');
+  try {
+    storage.setItem(CONTROLS_KEY, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    warn(`Cannot save controls: ${error.message}. This session still works.`);
+    return false;
+  }
+}
 export function loadCoopBest(storage, warn) {
   try {
     const raw = storage.getItem(COOP_BEST_KEY);

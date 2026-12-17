@@ -24,7 +24,7 @@
       <div class="top-actions">
         <button id="mute-button" class="icon-button" aria-label="Mute audio">SOUND ON</button>
         <button id="touch-button" class="icon-button" aria-pressed="false" aria-controls="touch-controls" hidden>TOUCH</button>
-        <button id="pause-button" class="icon-button" hidden>PAUSE <kbd>ESC</kbd></button>
+        <button id="pause-button" class="icon-button" hidden>PAUSE <kbd id="pause-key">Esc</kbd></button>
       </div>
     </header>
     <div id="play-area">
@@ -53,7 +53,7 @@
             <p class="pitch">Metal isn't trending?<br>Make them listen.</p>
             <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
             <button id="play-button" class="primary large">START THE STORY <span aria-hidden="true">&#8599;</span></button>
-            <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
+            <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="controls">CONTROLS</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
             <div class="best-line">SOLO BEST <strong id="best-score">000000</strong><span>CO-OP BEST <strong id="coop-best-score">000000</strong></span></div>
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
@@ -88,7 +88,7 @@
           <div class="coop-toolbar" role="group" aria-label="Tour mode">
             <button id="solo-mode" class="secondary" aria-pressed="true">SOLO TOUR</button>
             <button id="coop-mode" class="secondary" aria-pressed="false">2 PLAYER / PC LOCAL</button>
-            <button id="open-coop-controls" class="secondary" data-open="controls" hidden>KEYS / CONTROLLERS</button>
+            <button id="open-coop-controls" class="secondary" data-open="controls">KEYS / CONTROLLERS</button>
           </div>
           <p id="coop-platform-note" class="coop-note">Same PC, one screen. Split keyboard, keyboard + controller, or two controllers. No online play.</p>
           <div id="selecting-slot" class="coop-toolbar" role="group" aria-label="Choose whose hero to select" hidden>
@@ -117,26 +117,34 @@
           <button id="replay-intro" class="secondary">READ INTRO AGAIN</button>
         </section>
         <section id="pause-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p id="pause-reason" role="status">The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button id="pause-coop-controls" data-open="controls" class="secondary" hidden>KEYS / CONTROLLERS</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
+          <div class="modal"><p class="eyebrow">A LITTLE FEEDBACK BREAK</p><h2>SET<br><em>PAUSED.</em></h2><p id="pause-reason" role="status">The pit can wait. Your fingers probably need it.</p><button id="resume-button" class="primary">BACK TO THE PIT</button><button id="pause-coop-controls" data-open="controls" class="secondary">KEYS / CONTROLLERS</button><button data-open="settings" class="secondary">SETTINGS</button><button data-menu class="text-button">END TOUR / MAIN MENU</button></div>
         </section>
         <section id="controls-screen" class="screen modal-screen" aria-labelledby="coop-controls-title" hidden>
-          <div class="modal coop-controls"><p class="eyebrow">PC COUCH CO-OP / SHARED SCREEN</p><h2 id="coop-controls-title">BRING A <em>BANDMATE.</em></h2>
-            <p>Choose two different heroes before the tour. Players join or leave only between tours. Either player may use menus or skip comics.</p>
+          <div class="modal coop-controls"><p class="eyebrow">YOUR KEYS / YOUR CONTROLLER</p><h2 id="coop-controls-title">TAKE <em>CONTROL.</em></h2>
+            <p>Solo supports keyboard, touch and an automatically detected standard controller. Co-op stays PC-only with explicit device ownership. Changes below are a draft until Apply.</p>
+            <label id="solo-device-row">Solo device <select id="device-solo" aria-describedby="coop-device-message"></select></label>
+            <div id="party-device-rows" hidden>
             <div class="coop-devices">
               <label>P1 device <select id="device-p1" aria-describedby="coop-device-message"></select></label>
               <label>P2 device <select id="device-p2" aria-describedby="coop-device-message"></select></label>
             </div>
+            </div>
             <p id="coop-device-message" role="status" aria-live="polite"></p>
-            <dl class="controls-list">
-              <dt>P1 KEYBOARD</dt><dd>WASD move. F strike, G heavy, H dodge. Space jump, R signature, T revive. 1-5 alliances.</dd>
-              <dt>P2 KEYBOARD</dt><dd>Arrows move. J strike, K heavy, L dodge. Enter jump, O signature, Right Shift revive. 6-0 alliances.</dd>
-              <dt>CONTROLLER</dt><dd>Standard browser mapping: left stick / D-pad move. A jump, B dodge, X strike, Y heavy. RT signature, hold LT revive. LB cycles alliance; RB calls it. Start pauses.</dd>
-              <dt>SIGNATURES</dt><dd>100 personal Hype, grounded only. Each hero takes a retsina sip, then uses their own attack. Vulnerable windup; no Hype refund on interruption and no self-recharge or healing. Orestis: forward fan. Sakis: three short-lane beats. Savvas: low-damage radial push/stun. John: charged narrow shockwave. Check RETSINA / SIGNATURE in character previews.</dd>
-              <dt>MENUS</dt><dd>D-pad changes focus; A activates, B backs out. Left/right changes device selections. Start resumes from pause. Escape / P pauses on keyboard.</dd>
-              <dt>TEAM RULES</dt><dd>No friendly fire. Separate health and Hype; shared score and alliance charges. Hold revive beside a downed teammate for 2 uninterrupted seconds. Both must reach doors alive. Stay together: the camera never drags a teammate.</dd>
-            </dl>
-            <p>Controller loss or focus loss pauses everyone. Reconnect and release controls, then resume deliberately. You can change devices here while paused. Shared keyboards may have rollover limits; two controllers are recommended.</p>
-            <button data-back class="primary">DONE / BACK</button>
+            <div class="binding-selectors">
+              <label>Binding profile <select id="binding-profile"></select></label>
+              <label>Input device <select id="binding-device"><option value="keyboard">KEYBOARD</option><option value="gamepad">CONTROLLER</option></select></label>
+              <label>Context <select id="binding-context"><option value="gamepad">GAMEPLAY</option><option value="menu">CONTROLLER MENUS</option></select></label>
+              <label>Preview button labels <select id="binding-labels"><option value="xbox">XBOX</option><option value="playstation">PLAYSTATION</option></select></label>
+            </div>
+            <label class="dead-zone-setting">Stick dead zone <output id="dead-zone-value">24%</output><input id="control-dead-zone" type="range" min="5" max="50" step="1" value="24"></label>
+            <p>Choose up to two bindings per action. Clear unused slots. Keyboard menus retain native Tab/Enter; Escape is always emergency Pause/Back. Browser shortcuts are not bindable. Controller menu bindings are separate from gameplay.</p>
+            <p id="capture-status" role="status" aria-live="polite"></p>
+            <button id="capture-cancel" class="secondary" hidden>CANCEL CAPTURE</button>
+            <p id="binding-issues" role="alert" hidden></p>
+            <div id="binding-rows" class="binding-rows" role="group" aria-label="Editable action bindings"></div>
+            <div class="coop-toolbar"><button id="controls-reset-profile" class="secondary">RESET PROFILE</button><button id="controls-reset-all" class="secondary">RESET ALL DEFAULTS</button></div>
+            <p>Controller/focus loss pauses the tour. Release keys and center sticks before a deliberate resume. Auto pairs the first standard controller you use; to continue after losing it, reconnect or choose Keyboard here. Shared keyboards can have rollover limits.</p>
+            <div class="control-form-actions"><button id="controls-save" class="primary">APPLY / BACK</button><button id="controls-cancel" class="secondary">CANCEL / BACK</button><span id="controls-menu-hint" class="coop-note"></span></div>
           </div>
         </section>
         <section id="loading-screen" class="screen modal-screen" aria-label="Loading rival artwork" hidden>
@@ -161,13 +169,15 @@
         </section>
         <section id="help-screen" class="screen modal-screen" hidden>
           <div class="modal help"><p class="eyebrow">SURVIVE THE SUPPORT ACTS</p><h2>PIT <em>RULES.</em></h2>
-            <dl class="controls-list"><dt>WASD / ARROWS</dt><dd>Move across the belt. Line up with your target.</dd><dt>J / STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>K / HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>SPACE / JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>L / DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>E / SIGNATURE</dt><dd>100 personal Hype, grounded only. Take a retsina sip first, then unleash your member's move. The sip stops movement and can be interrupted; no healing, Hype refund or self-recharge. Brief protection begins on attack contact, not during the sip.</dd>
+            <label>Show current bindings <select id="help-profile"></select></label>
+            <div class="bindings-help-scroll"><table class="bindings-help"><thead><tr><th>Action</th><th>Keyboard</th><th>Xbox</th><th>PlayStation</th></tr></thead><tbody id="current-bindings-help"></tbody></table></div>
+            <dl class="controls-list"><dt>MOVE</dt><dd>Move across the belt. Line up with your target. Sticks have adjustable dead zones and proportional speed, capped diagonally.</dd><dt>STRIKE</dt><dd>Hold for a three-hit combo. Finisher pushes the crowd back.</dd><dt>HEAVY</dt><dd>Instrument strike or bass slam. Slower, harder, hits a pack.</dd><dt>JUMP</dt><dd>Evade midair and add damage to your strike.</dd><dt>DODGE</dt><dd>Short invulnerable dash. Watch the cooldown by your feet.</dd><dt>SIGNATURE</dt><dd>100 personal Hype, grounded only. Take a retsina sip first, then unleash your member's move. The sip stops movement and can be interrupted; no healing, Hype refund or self-recharge. Brief protection begins on attack contact, not during the sip.</dd>
             <dt>ORESTIS</dt><dd>Feedback Frenzy: medium-range forward fan, broad knockback. No rear coverage.</dd>
             <dt>SAKIS</dt><dd>Blast Beat: three fast strikes in a short, narrow lane. Stay close for all three beats.</dd>
             <dt>SAVVAS</dt><dd>Subsonic Doom: wide radial bass slam, huge knockback and long stun. Low damage, slow recovery.</dd>
             <dt>JOHN</dt><dd>Wall of Death: high-damage forward shockwave. Long reach, narrow lane and the longest vulnerable commitment.</dd></dl>
-            <p>These are solo controls. PC local co-op has its own Keys / Controllers screen before the tour and while paused. No mobile or online co-op.</p>
-            <p>Escape / P pauses. Avoid marked enemy windups. Water restores health.
+            <p>Remap solo or either co-op profile in Controls, available from the menu, selection or pause. Connect a standard Xbox-style or PlayStation controller and press/release a button for discovery. Solo auto-pairs the first controller used; co-op assigns each separately. No mobile or online co-op.</p>
+            <p>Escape always pauses or backs out. Avoid marked enemy windups. Water restores health.
               Clear four encounter sets, then move right to the next area.
               Three areas per venue, with a mini-boss and a phased headliner.
               Heavy attacks break frontal guards; dodge marked lunges and slams.
@@ -228,8 +238,8 @@
       <div id="ally-owner-controls" class="coop-toolbar" role="group" aria-label="Whose alliance button to use" hidden>
         <button id="ally-owner-p1" class="secondary" aria-pressed="true">CALL AS P1</button>
         <button id="ally-owner-p2" class="secondary" aria-pressed="false">CALL AS P2</button>
-        <span id="coop-alliance-hint" class="coop-note"></span>
       </div>
+      <p id="coop-alliance-hint" class="coop-note"></p>
       <div class="ally-caption"><span>BACKSTAGE ALLIANCES</span><small id="ally-status">DOORS REFILL ONE / VENUES REFILL ALL</small></div>
       <div class="ally-buttons">
         <button id="assist-1" data-action="assist1"><kbd>1</kbd><b>Riffstorm</b><small>THUNDER LINE</small></button>

@@ -26,7 +26,7 @@ certification; the aggressive legal-input benchmark clears faster.
 
 | ID | System | Rules / observable acceptance |
 |---|---|---|
-| C1 | Belt movement | WASD/arrows move horizontally and in depth; speed is normalized diagonally. Fighters only hit opponents in their depth lane. |
+| C1 | Belt movement | Default WASD/arrows, remapped directions or deadzoned sticks move horizontally and in depth. Analog speed is proportional; diagonal/mixed input cannot boost maximum speed. Fighters only hit opponents in their depth lane. |
 | C2 | Combo | J chains a jab, cross, and kick while held or tapped; the kick has extra damage and knockback. Contact occurs at 50/50/70 ms, with 240/260/340 ms total durations. Facing commits until recovery. Jumping adds damage. |
 | C3 | Heavy | K winds up an instrument-powered heavy strike; contact at 140 ms, recovery completes at 580 ms. Guitarists swing, Sakis strikes with sticks, and Savvas calls a forward bass slam. It hits multiple enemies and knocks them back. Dodging or taking damage before contact cancels the pending blow. |
 | C4 | Evasion | Space jumps; L dodges in the movement/facing direction with a visible cooldown and invulnerability. |
@@ -51,6 +51,23 @@ certification; the aggressive legal-input benchmark clears faster.
 | C23 | Expanded opposition | Frontal guards block light attacks and telegraph counters; heavy/rear/special/guest attacks bypass or break guard. Flankers take depth routes; synth/EDM variants commit to marked lunges. All eight leaders unlock three readable attack patterns over health phases, snapshot attacks, and expose recovery. No invulnerable boss waiting phases. |
 | C24 | PC local co-op | Exactly two different heroes, independent keyboard/controller streams and health/Hype, shared screen/score/streak/charges, no friendly fire. Two-second nearby uninterrupted revival restores35% health with2s grace. Damage/distance/release interrupts revival; both down loses.800-unit motion-only tether keeps a downed teammate reachable. Both alive at doors, exactly-once per-member healing and shared refills; final boss victory needs one survivor. Dual named HUDs, P1/P2 markers, separate co-op best, deliberate resume after focus/device loss, full offline support and unchanged solo touch. No mobile or online co-op. |
 | C25 | Distinct retsina-first signatures | Orestis forward fan, Sakis three close-lane beats, Savvas low-damage radial push/stun, John charged narrow long-range power wave. Every activation raises/sips/lowers a retsina bottle before any contact; no extra healing/inventory/buff system. Tuning and timestamps central, real drinking art and actual contact effects/SFX, informative selection/previews/HUD/help/touch, owner-safe co-op, interruptible commitment, exactly-once hits, no Hype loop, preserved likeness/offline/art budget and every-hero campaign completion. |
+| C26 | Controllers and rebinding | Standard Xbox/PlayStation input covers solo tour/menu/comic/pause/results/replay and all five alliances, while preserving co-op ownership. Solo auto-pairs first used pad; default key layouts remain resettable. Separate solo/P1/P2 keyboard/controller/menu profiles support two bindings per action, conflicts/reset/validated persistence and current-binding prompts. Dead zones5-50% (default24%), proportional capped analog movement, holds/edges, safe disconnect/focus/device changes and deliberate neutral resume. Pointer/touch/native accessibility and offline play remain functional, with no controller service or new multiplayer. |
+
+### Controllers and remapping / issue3
+
+User approved solo auto-discovery plus explicit co-op assignments; editable
+keyboard/controller gameplay and controller-menu bindings; conflict prevention,
+reset, independent persistence, analog movement/dead-zone settings, dynamic
+prompts and Escape safety. Target families are Xbox-style and DualSense/
+DualShock through browser standard mapping. No new multiplayer mode is added.
+See [current/default control rules](README.md#controllers-and-remapping--issue3).
+Assignments change only in paused/menu Controls; reconnecting never resumes a
+tour automatically. Binding drafts do not affect play until Apply. Required
+actions and alliance coverage cannot be cleared; shared-keyboard collisions and
+duplicate pad ownership block Apply. Keyboard native Tab/Enter and emergency
+Escape remain available even after remapping. Device/permission errors surface
+explicitly. Real-controller feel and browser/hardware coverage need manual QA;
+emulated standard packets must not be presented as physical-device certification.
 
 ### Member signatures / issue6
 
@@ -167,11 +184,12 @@ direction, hold STRIKE with another finger, and use the five named ally buttons.
 Controls dock below the stage in portrait and beside it in landscape. Rotation
 pauses for a deliberate resume; no orientation lock is imposed.
 Menus use native buttons, Tab, Enter, and Escape for returning from settings/help.
-PC co-op uses the separate controls above, with standard-mapped controllers and
-gamepad menu navigation. Arbitrary rebinding and solo gamepad combat remain
-outside this issue. Mobile remains solo with the existing touch controls.
+Solo and PC co-op now use the shared remappable device/action layer. Controllers
+also navigate menus/comics; Help and prompts reflect the active profiles.
+Mobile remains solo with preserved touch controls and optional standard gamepad
+support when the browser exposes it.
 
-Menu -> Opening comic -> Choose member -> Gameplay -> Pause -> Resume / Settings / Menu.
+Menu -> Opening comic -> Choose member -> Gameplay -> Pause -> Resume / Settings / Controls / Menu.
 Gameplay -> Clear venue -> Right exit -> Victory concert/travel comic -> Next venue loading -> Gameplay.
 Final victory -> Concert/final encore comic -> Results -> Replay / Menu.
 Defeat -> Results -> Replay / Menu. Menu also links Settings, How to
@@ -303,7 +321,9 @@ IN: four three-area venues, five allied assists, seven opponent roles including 
 combat, generated character atlases, procedural venues/audio, local best score/settings, desktop and touch.
 IN also: PC-only local two-player co-op with split keyboard / mixed devices /
 two standard-mapped controllers, shared menus, revival and separate co-op best.
-OUT: online or mobile multiplayer, arbitrary rebinding, solo gamepad combat,
+IN also: solo controllers, editable validated binding profiles, analog/dead-zone
+settings, current-binding Xbox/PlayStation prompts and independent control saves.
+OUT: online or mobile multiplayer, nonstandard/custom controller drivers,
 online leaderboard, narrative cinematics, inventory,
 licensed music, monetization, real alcohol simulation. The supplied Drunkard
 photo is included locally as the menu and selection reference; no other photos

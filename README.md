@@ -37,6 +37,86 @@ npm run dev --prefix samples\drunkard
 If that port is in use, run `npm run dev -- --port 5198`.
 Stop the server with Ctrl+C.
 
+## Controllers and remapping / issue3
+
+Open **CONTROLS / KEYS & CONTROLLERS** from the main menu, character selection
+or pause. Solo defaults to **KEYBOARD + AUTO CONTROLLER**: connect a standard
+Xbox-style or DualSense/DualShock controller, press and release an ordinary
+button for browser discovery, then use it. Auto pairs the first controller you
+use; it does not let a second pad silently take over during a tour. Keyboard and
+solo touch still work. Co-op remains PC-only with explicit P1/P2 assignments.
+Device choices show connected controller families or DISCONNECTED/UNMAPPED.
+
+### Default standard-controller layout
+
+| Action | Xbox | PlayStation |
+|---|---|---|
+| Move / navigate menus | Left stick or D-pad | Left stick or D-pad |
+| Strike / heavy / dodge | X / Y / B | Square / Triangle / Circle |
+| Jump / signature | A / RT | Cross / R2 |
+| Hold revive, co-op only | LT | L2 |
+| Select next alliance / call selected | LB / RB | L1 / R1 |
+| Pause / resume | Menu | Options |
+| Confirm / back or skip comic | A / B | Cross / Circle |
+
+These are defaults, not fixed bindings. The selected alliance is named below
+the stage; select/call covers all five, and direct alliance buttons can also be
+bound. Menus/comics, character selection, combat, pause, results and replay use
+the same intent-based input layer. Last-used device prompts update automatically,
+including Xbox versus PlayStation labels; Help shows current bindings for any
+profile. Native keyboard menus keep Tab/Enter; Escape always pauses/backs out.
+Comics also accept current mapped movement-left/right keys and native arrows.
+
+### Change bindings
+
+1. Choose **SOLO**, **CO-OP P1** or **CO-OP P2**, then KEYBOARD or CONTROLLER.
+2. Controller GAMEPLAY and CONTROLLER MENUS are separate contexts. The same
+   button may jump in gameplay and confirm in menus without a conflict.
+3. Select either binding slot, release held controls, then press a key/button
+   or push a stick fully. Escape or CANCEL CAPTURE leaves the binding unchanged.
+   Controller Back also cancels keyboard capture; controller buttons remain
+   capturable in controller mode, after which Cancel can discard the draft.
+4. Clear unused alternatives, or use RESET PROFILE / RESET ALL DEFAULTS.
+   The existing solo WASD/arrows/J-K-L and split-keyboard layouts remain defaults.
+5. Resolve every displayed conflict and press **APPLY / BACK**. Until Apply,
+   changes are only a draft; Cancel/Back discards them. The current controller
+   menu-pause binding also applies the draft, making the editor usable by pad.
+
+Each action accepts up to two inputs. Required gameplay/menu actions cannot be
+left unusable; alliances need all five direct bindings or both select and call.
+Two players sharing a keyboard cannot share gameplay keys (shared pause is OK);
+one pad cannot own both players. Keyboard checks use physical key codes, so
+printed letters on non-US layouts can differ. Browser/system shortcuts, Escape,
+Home/system controller buttons and chords are not remappable.
+
+The shared stick dead-zone slider ranges5-50% (default24%). Outside it, stick
+deflection gives proportional speed; diagonal/mixed-device intent is normalized
+so it cannot boost maximum speed. Digital movement stays full speed. Button holds
+repeat strikes normally, jump still requires a new press, taps keep the existing
+120ms buffer, and menu directions have delayed repeat rather than repeated confirm.
+
+Apply persists validated controls under `drunkard-controls-v1`, independently
+of solo preferences/best and co-op best. Corrupt/unsupported/conflicting saves
+warn and use session defaults without overwriting the old record automatically;
+write/quota failures warn while the valid session layout continues working.
+Refresh retains valid bindings. Device indices are browser slots1-4, not a
+hardware fingerprint; reconnects/browser restarts can change their numbering.
+
+Focus loss, assigned-controller loss or replacement pauses the whole tour.
+Reconnect, release keys/center sticks, then resume deliberately; held confirm/
+attack input cannot auto-resume or leak into gameplay. To continue without a
+missing pad, choose Keyboard in Controls and Apply while paused. Changing a
+device never changes party size or silently ends a tour.
+
+Source and self-contained file:// builds use the native Gamepad API, no service,
+SDK, runtime dependency or new artwork. Standard mapping is required; unmapped
+devices/permission blocks are reported. Gamepad API availability and audio
+unlock policies remain browser-dependent; a browser may require a native user
+gesture for sound. On touch devices, TOUCH can hide the existing dock for more
+space when using a controller. No online/mobile co-op or save checkpoints added.
+Automated/browser Xbox and PlayStation checks use emulated standard API packets;
+physical hardware and subjective stick-feel review remain manual QA.
+
 ## PC local two-player co-op / issue12
 
 On character selection choose **2 PLAYER / PC LOCAL**, then use **P1 / P2** to
@@ -46,7 +126,7 @@ standard-mapped controller, before the tour or while paused. Join/leave only
 between tours; no online networking and no mobile co-op. Touch-capable Windows
 laptops remain supported; a narrow PC window does not change the mode.
 
-| Action | P1 keyboard | P2 keyboard | Standard controller |
+| Default action | P1 keyboard | P2 keyboard | Standard controller |
 |---|---|---|---|
 | Move | WASD | Arrows | Left stick / D-pad |
 | Strike / heavy / dodge | F / G / H | J / K / L | X / Y / B |
@@ -59,10 +139,10 @@ Use one keyboard, keyboard + controller (either player), or two controllers.
 Shared keyboards can have hardware rollover limits; two controllers are
 recommended. Controller numbering uses browser slots1-4: connect a controller
 and press a button so the browser exposes it. Unsupported/nonstandard mapping
-is reported rather than silently interpreted. Arbitrary rebinding, solo
-controller combat and broader controller support remain separate issue3 work.
+is reported rather than silently interpreted. Solo controller combat and
+validated per-profile rebinding are now available; see issue3 controls above.
 
-Either player can navigate shared menus/comics: D-pad focuses, A activates,
+With default bindings, either player can navigate shared menus/comics: D-pad focuses, A activates,
 B backs out/skips the comic, left/right changes device selections, and Start
 resumes from pause. Native keyboard/mouse menus still work. Release held
 buttons/sticks after a screen change; reconnecting never resumes automatically.
@@ -380,6 +460,9 @@ locally alone does not publish a new version.
 
 ## Controls
 
+The table below lists default solo bindings. Controls and Help show your current
+saved keyboard/controller profiles, including all remaps.
+
 | Action | Keyboard | Touch |
 |---|---|---|
 | Move across belt / depth | WASD or arrows | Slide on eight-way thumb pad |
@@ -402,7 +485,7 @@ beside it in landscape, with all five allies along the bottom. Targets are at
 least 44 CSS pixels, safe-area insets are respected, and the stage stays 16:9.
 Landscape is recommended for a larger stage. The signature button shows current Hype and is
 disabled until full and grounded. Rotating pauses the fight; focus loss also pauses and clears
-held controls. Desktop keyboard bindings and combat rules are unchanged.
+held controls. Existing keyboard layouts remain available as resettable defaults.
 
 Line up on the depth axis before attacking. Windup areas show where an enemy
 will strike. Heavy blows interrupt attacks and push groups back. Land hits to
@@ -545,6 +628,9 @@ drunkard/
     simulation.js
     input.js
     coop-input.js
+    bindings.js
+    device-input.js
+    controls-ui.js
     intro.js
     encores.js
     renderer.js
@@ -557,6 +643,7 @@ drunkard/
   tests/sprites.test.js
   tests/input.test.js
   tests/coop.test.js
+  tests/controls.test.js
   tests/signatures.test.js
   tests/intro.test.js
   tests/encores.test.js

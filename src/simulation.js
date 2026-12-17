@@ -316,9 +316,10 @@ function updatePlayer(game, player, input, dt) {
     player.landing = 0.12;
     emit(game, 'land', { x: player.x, y: player.y });
   }
-  const moveX = Number(Boolean(input.right)) - Number(Boolean(input.left));
-  const moveY = Number(Boolean(input.down)) - Number(Boolean(input.up));
-  const length = Math.hypot(moveX, moveY) || 1;
+  const moveX = input.moveX ?? Number(Boolean(input.right)) - Number(Boolean(input.left));
+  const moveY = input.moveY ?? Number(Boolean(input.down)) - Number(Boolean(input.up));
+  if (![moveX, moveY].every((value) => Number.isFinite(value) && Math.abs(value) <= 1)) throw new RangeError('Movement intent must be finite and between -1 and 1.');
+  const length = Math.max(1, Math.hypot(moveX, moveY));
   for (let i = 0; i < ASSISTS.length; i++) {
     if (input[`assist${i + 1}`]) { summonAssist(game, i, player); break; }
   }

@@ -24,8 +24,11 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | sprites | Shared image loader, arena-scoped villain-bank swaps/cancellation, named role mapping and frame drawing | None |
 | assist-data / assists | Generated guest layouts; simulation-owned guest target roster, movement phases, contact schedules and pure pose sampling | None |
 | simulation | createGame, step, attack; sole writer of campaign/fighter state; emits presentation events | None |
-| input | Named keyboard/multi-pointer actions, sliding eight-way pad, source-owned tap buffers and pointer-capture cleanup | None |
-| coop-input | PC capability gate; per-slot keyboard maps, explicit controller ownership, standard mapping,120ms attack buffers, neutral-after-clear, menu edges and disconnect pause | None |
+| bindings | Validated defaults/profiles, action/token labels, conflicts, dead-zone and menu/buffer timing, intent merging | None |
+| input | Multi-pointer/sliding pad and native accessibility activation; legacy keyboard option disabled in main | None |
+| device-input | Shared solo/party keyboard/gamepad routing, capture, controller ownership, analog intent, menu contexts/edges and safe release | None |
+| coop-input | Native-module compatibility re-export of DeviceInput for existing callers/tests; no duplicate implementation | None |
+| controls-ui | Accessible draft editor, binding capture/reset/conflicts, Apply/Cancel and current-binding help | Calls save through main |
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
 | encores | Four two-panel victory/travel chapters and pure campaign-progress-to-chapter routing | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
@@ -78,10 +81,13 @@ at the threshold, then heal each once and mutate shared refills once. The final
 boss retains its immediate victory/comic path; bonus sums remaining party HP.
 Guest/cast loading, cancellation, comics, results and replay retain one world.
 
-Only one of Input (solo, including touch) or CoopInput is active. The latter
-polls Gamepad API once per presentation frame, routes fixed standard buttons
-and deadzoned stick/D-pad intent to assigned slots, buffers short combat taps,
-and handles menu edges separately. Split-keyboard maps share no physical keys.
+DeviceInput now owns keyboard/controller input for both modes. The pointer-only
+Input adapter stays active in solo and merges its named actions into slot zero;
+co-op touch remains off. Both feed one ordered action array and the same step
+call, not parallel gameplay implementations. DeviceInput polls gamepads each
+presentation frame, routes configured standard controls to owned slots, buffers
+short taps and handles menu contexts/edges separately. Default split-keyboard
+maps share no gameplay keys; edits are conflict-checked.
 The same gamepad cannot own two slots; nonstandard/unavailable mappings block
 start/resume with an explicit status. Device changes happen only in the controls
 screen and clear all streams. Blur/visibility/device loss pauses the whole run;
@@ -92,7 +98,8 @@ capability checks exclude phones/tablets, including desktop-UA iPad, without
 excluding Windows touch laptops or basing PC support on viewport width.
 
 All four hero atlases were already resident; a second hero adds an actor draw,
-not decoded image memory. The offline concatenation list includes coop-input;
+not decoded image memory. The offline concatenation list includes device-input,
+bindings and controls-ui, not the native-module compatibility re-export;
 the build's flat-namespace Script check remains mandatory.
 Existing `drunkard-save-v1` bytes/schema/solo best stay unchanged.
 `drunkard-coop-best-v1` stores `{version:1,best}` independently, with explicit
@@ -103,6 +110,77 @@ never resume a party checkpoint as a solo run or mix score categories silently.
 
 Validation owner: assistant for automated/browser evidence; next responsible
 role: user for real two-person feel, hardware rollover and physical controllers.
+
+## Shared control profiles and solo gamepads / issue3
+
+Ownership: assistant for implementation/automated QA; next role: user for real
+Xbox/DualSense/DualShock hardware and subjective stick-feel review.
+GDD C26 owns intent; bindings.js owns defaults, schema, labels and input timing.
+No framework, vendor service, extra artwork or runtime dependency is introduced.
+
+Controls schema1 contains deadZone, devices.solo/p1/p2, and profiles.solo/p1/p2.
+Each profile has keyboard/gamepad gameplay maps and a separate controller-menu
+map; actions have up to two key/standard button/signed-axis tokens. Validation
+rejects unknown shapes/actions, reserved/browser/system keys, unsupported tokens,
+duplicates within a context, missing required actions, lost alliance coverage,
+shared-keyboard collisions and duplicate co-op pad ownership. Keyboard physical
+codes preserve current defaults; Escape is a fixed safety key outside the editable
+maps. Native Tab/Enter remain browser-owned; comic navigation also resolves the
+current movement-left/right bindings. No unchecked imported data drives controls.
+
+Solo Auto locks to the first used standard pad; keyboard/pointer sources remain
+functional. Explicit solo/co-op choices use browser slots0-3. Menu input can come
+from either local controller; gameplay routing respects ownership. Nonstandard
+mapping, missing required exposed controls and Gamepad API permission errors are
+visible failures, never success-shaped controller availability. Standard buttons
+0-15 and signed stick axes0-3 are bindable; Home/system controls are excluded.
+Family labels infer Xbox/PlayStation from public API IDs without storing IDs;
+the editor can preview either family. Last-known family remains available during
+disconnect messaging. No remote controller service or telemetry is used.
+
+Raw events never reach gameplay. Per-frame pads produce held/edge states and
+dead-zoned proportional vectors; keyboard uses the same named actions. Digital,
+analog and touch intent merge once, clamped to unit magnitude. Simulation accepts
+optional finite moveX/moveY and keeps its existing normalized digital fallback;
+below-unit values retain their magnitude. Dodge direction remains normalized,
+and belt-depth perspective scaling is unchanged. Existing120ms source-owned
+tap buffering/jump semantics remain; only menu directions repeat after350ms,
+then every120ms. Confirm/back/pause/alliance selection are edge-driven.
+
+Main disables the legacy Input keyboard listener, eliminating duplicate default
+key handling after remaps. DeviceInput and pointer Input merge before one step
+call. Source-owned buffers, held keys, pointers and pad state clear on context/
+device changes; physical keys must release and pads must neutralize before new
+events. Disconnect/identity changes/focus loss pause the whole run. Reconnection
+does not click Resume or resume an old attack; changing assignments occurs only
+in Controls and never changes party size. Keyboard/controller menu contexts,
+comic reading and input-capture context cannot all consume one press.
+
+ControlsEditor clones a draft, captures keys/buttons/axes, reports conflicts in
+an alert, and only applies validated data. Cancel/Back discards it; Reset Profile/
+All changes the draft. Capture suppresses initiating held controls, browser
+shortcuts and menu/gameplay actions; Escape or the native Cancel button exits.
+Controller Back also cancels keyboard capture; an active controller opens the
+editor in controller mode, preventing a pad-only user being trapped by key capture.
+Required menu controls and emergency keyboard/native touch recovery prevent
+binding-induced dead ends. Menu-pause applies a valid draft from anywhere in the
+editor. Full-height scrollable Controls/Help reuse the existing credits viewport
+pattern, keep an Apply/Cancel footer and preserve44px mobile targets. Gameplay
+returns to the existing16:9 layout rather than inheriting the menu viewport.
+
+`drunkard-controls-v1` persists only through save.js, separate from unchanged
+preference/solo-best and co-op-best keys. Invalid/unknown records warn and return
+fresh defaults without automatically overwriting the record; quota/access errors
+warn while valid session controls work. Applying updates prompts/help/menus,
+comic hints, canvas accessibility text, pause/revive/signature/alliance labels.
+Both co-op players get their own current-binding hints. Device indices are not
+stable hardware identities; reconnect order can require reassignment.
+
+The offline builder includes bindings before input/save and controls-ui before
+main. Its flat-namespace/Script gate still validates the assembled runtime;
+the compatibility re-export is excluded from that concatenation intentionally.
+Common-family smoke checks must say whether API packets or physical devices were
+used. Browser Gamepad/audio policies and keyboard rollover remain platform limits.
 
 ## Distinct drink-first signatures / issue6
 
@@ -266,8 +344,9 @@ grows to roughly38MiB because all pictures remain embedded for file:// play.
 
 ## Touch input and responsive play
 
-`Input` owns every gameplay button, including native keyboard/assistive clicks
-on allies. Main does not invoke assists through a second click pathway. Movement
+`Input` owns solo pointer/touch and native keyboard/assistive button activation.
+Co-op mouse alliance buttons enqueue the explicitly selected caller in DeviceInput.
+Both adapters merge named intent before the same simulation call. Movement
 buttons declare one or two named actions; simulation remains responsible for
 diagonal normalization, attack timing, Hype, cooldowns and assist charges.
 

@@ -1,12 +1,9 @@
-export const KEY_ACTIONS = {
-  KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down',
-  KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right',
-  KeyJ: 'light', KeyK: 'heavy', KeyL: 'dodge', Space: 'jump', KeyE: 'special',
-  Digit1: 'assist1', Digit2: 'assist2', Digit3: 'assist3', Digit4: 'assist4', Digit5: 'assist5',
-};
+import { DEFAULT_SOLO_KEYS, INPUT_TIMING } from './bindings.js';
+
+export const KEY_ACTIONS = DEFAULT_SOLO_KEYS;
 const MOVE_ACTIONS = new Set(['up', 'down', 'left', 'right']);
 const INPUT_ACTIONS = new Set(Object.values(KEY_ACTIONS));
-const TAP_BUFFER_MS = 120;
+const TAP_BUFFER_MS = INPUT_TIMING.tapMs;
 
 export function wantsTouchControls({ width, coarse, touchPoints }, override = null) {
   if (!Number.isFinite(width) || width <= 0) throw new RangeError('Viewport width must be positive.');
@@ -15,7 +12,7 @@ export function wantsTouchControls({ width, coarse, touchPoints }, override = nu
 }
 
 export class Input {
-  constructor(surface, onPause, environment = { window, document, now: () => performance.now() }) {
+  constructor(surface, onPause, environment = { window, document, now: () => performance.now() }, { keyboard = true } = {}) {
     this.keys = new Set();
     this.buffered = new Map();
     this.pointers = new Map();
@@ -30,7 +27,7 @@ export class Input {
       return [button, actions];
     }));
     environment.window.addEventListener('keydown', (event) => {
-      if (!this.active) return;
+      if (!this.active || !keyboard) return;
       if (event.code === 'Escape' || event.code === 'KeyP') {
         event.preventDefault();
         if (!event.repeat) onPause();

@@ -42,7 +42,7 @@ class InputTarget {
   }
 }
 
-function inputFixture(extraActions = []) {
+function inputFixture(extraActions = [], options = {}) {
   const host = new InputTarget();
   const surface = new InputTarget();
   const pad = {};
@@ -53,10 +53,21 @@ function inputFixture(extraActions = []) {
   const document = { querySelectorAll: () => Object.values(controls), elementFromPoint: () => document.hit };
   let time = 0;
   let pauses = 0;
-  const input = new Input(surface, () => { pauses++; }, { window: host, document, now: () => time });
+  const input = new Input(surface, () => { pauses++; }, { window: host, document, now: () => time }, options);
   input.active = true;
   return { input, host, surface, controls, document, advance: (ms) => { time += ms; }, pauses: () => pauses };
 }
+
+test('pointer-only adapter never duplicates remapped keyboard input and retains native accessibility activation', () => {
+  const { input, host, controls, surface } = inputFixture([], { keyboard: false });
+  host.emit('keydown', { code: 'KeyJ', target: surface });
+  assert.deepEqual(input.sample(), {});
+  controls.light.emit('pointerdown', { pointerId: 3 });
+  assert.equal(input.sample().light, true);
+  input.clear();
+  controls.heavy.emit('click', { detail: 0 });
+  assert.deepEqual(input.sample(), { heavy: true });
+});
 
 test('touch detection includes phones, tablets and wide hybrid devices with manual override', () => {
   for (const capabilities of [

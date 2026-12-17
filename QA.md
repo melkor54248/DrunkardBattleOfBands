@@ -1,10 +1,74 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.12.0.
+Date: 2026-12-17. Build: 1.13.0.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying retsina-first signatures.
+Decision: user approved committing, pushing and deploying controllers and remapping.
 Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
+
+## Version 1.13.0 / issue3 controllers and remapping
+
+The user approved solo auto-discovery, explicit existing co-op ownership,
+editable keyboard/controller/menu profiles, conflicts/reset/persistence,
+proportional analog/dead zones, current prompts and Escape safety. Target
+families: Xbox-style and DualSense/DualShock through standard Gamepad API.
+The user reviewed the local implementation and approved publication.
+Issue3 stays open for remaining hardware review. Owner: assistant for implementation/
+automated verification; next role: user for real-controller feel/hardware QA.
+
+- `npm test`:166 passing Node tests, including24 new controls cases and one
+  pointer-only/accessibility regression. All existing solo/co-op/combat/signature/
+  art/loading tests remain green; the offline build/Script gate succeeds.
+  No dependency, service, paid artwork or gameplay tuning was added.
+- Tests cover strict schemas/tokens/dead-zone limits, defaults/reset, conflicts
+  inside contexts and across a shared keyboard, duplicate pad ownership,
+  required actions/all-five alliances, persistence/corruption/quota without
+  changing original save-key bytes, capture/cancel, device changes, reconnect
+  neutrality, permission warnings and current Xbox/PlayStation labels.
+- Actual shared-simulation tests consume independent P1 analog and remapped
+  P2 keyboard attacks. Four uncheated controller-intent tours clear all176
+  opponents, using three Xbox-ID fixtures and one DualSense-ID fixture.
+  Native Enter/Space activation survives a remapped Enter pause key; controller
+  Back can cancel accidental keyboard capture without trapping a pad-only user.
+- Source-browser editing changed Strike J->F and Heavy K->G. Assigning F to both
+  blocked Apply; fixing it enabled Apply, refresh retained it, Help showed
+  `Strike / F / X / Square`, J stopped attacking and F/G produced real jab/heavy.
+  Capture cancellation and Reset-draft/Cancel left applied controls unchanged.
+- Standard Xbox packets drove title/intro/selection/start, all venue/final
+  comics, results/replay and pause without keyboard UI input. Presentation
+  fixtures shortcut encounters in those UI checks; full-combat completion is
+  established by the legal controller-intent Node tours, not fixture jumps.
+  Rebinding menu Confirm to Y updated the footer and confirmed Resume.
+- A DualSense identity replacement paused the run and displayed Square/Triangle/
+  Circle/Cross, R2 and Options; editor preview labels selected PlayStation.
+  Source displacement/simulated-time measurements observed exactly0.5000 and
+  1.0000 of full horizontal speed for half/full effective stick deflection.
+  Analog diagonal/mixed intent remains capped by automated tests.
+- Co-op UI blocked shared-keyboard P2 F, then allowed it after P1 used a pad.
+  Independent pad/keyboard packets were observed; remapped P2 U paused/resumed,
+  leaving both held streams empty. Reset/Apply recovered a missing assigned
+  controller without changing player count.
+- Android-like native multi-touch combined movement/two pointers with a held
+  hardware heavy action. The pointer adapter owned zero keyboard keys; the
+  device layer owned one. All13 gameplay touch targets stayed visible and at
+  least44x44 CSS pixels at320x568,390x844 and844x390, with no horizontal overflow.
+  Phone co-op stayed disabled. The320x568 editor used a510px-tall viewport,
+  visible Apply, minimum110.5px binding-button width and no horizontal overflow.
+- Actual unmodified file:// HTML persisted F across reload, persisted Triangle
+  as menu Confirm, then used DualSense API packets to enter the tour, move,
+  strike, pause/resume and show current labels. Canvas observation saw real
+  displacement and idle/jab-windup/contact frames0/6/7, without a ghost heavy
+  from menu Confirm. No HTTP requests, fixture hook or browser exceptions.
+  Original file-origin controls storage was restored after the test.
+- Final offline capture check: editor opened in controller/PlayStation mode;
+  Circle cancelled keyboard capture without changing the binding or leaving
+  Controls, then a new Circle press backed out. Native/keyboard menu recovery,
+  current help and fullscreen Controls/Help remain accessible.
+
+All gamepad smoke checks above use emulated standard API packets, not physical
+hardware. Real Xbox/DualSense/DualShock reconnects, rollover, stick feel and
+browser audio-gesture policies remain manual QA. No claim of physical-device,
+GPU/FPS or screen-reader certification is made.
 
 ## Version 1.12.0 / issue6 retsina-first signatures
 
@@ -137,7 +201,7 @@ not implemented by this issue.
 
 ## Automated evidence
 
-`npm test` passes141 tests under Node26.13.0; project runtime floor is Node18.
+`npm test` passes166 tests under Node26.13.0; project runtime floor is Node18.
 Node 18 itself was not available/tested during this run.
 
 | GDD criteria | Coverage | Result |
@@ -146,6 +210,7 @@ Node 18 itself was not available/tested during this run.
 | C2-C3 | Three-hit finisher damage, heavy multi-hit, attack cooldown, jump damage | Pass |
 | C4 | Dodge timing/distance/invulnerability; jump evasion and one jump per press | Pass |
 | C5/C25 | Per-hero geometry/contact timing, drink-first cost/cancellation, no self-recharge, guard break, animation/audio and offline/mobile/co-op wiring | Pass locally; user feel review pending |
+| C26 | Binding/conflict/reset/persistence tests, analog intent, all-hero controller tours, source/offline menu/confirm/capture/reconnect and mobile/accessibility preservation | Pass locally with emulated controllers; physical hardware pending |
 | C6 | Snapshot windups, lane evasion, damage grace, boss radial hit and interruption | Pass |
 | C7-C8 | All eight waves / 27 opponents, locked gates, next-arena healing, pickups, final victory | Pass |
 | C9 | Multiplier, streak timeout, dead-target scoring, versioned save round trip | Pass |

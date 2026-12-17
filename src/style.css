@@ -133,6 +133,24 @@ em { font-style: italic; color: var(--cp-accent); }
 #touch-special-name { display: block; font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; }
 .hype-line > span { text-align: right; overflow-wrap: anywhere; }
 .coop-controls { width: min(760px, 100%); }
+.coop-controls label, .help > label { display: grid; gap: 8px; font-size: 12px; font-weight: 750; }
+.coop-controls select, .help select { min-height: 44px; max-width: 100%; padding: 8px; background: var(--cp-surface); color: var(--cp-text); border: 1px solid var(--cp-border-strong); border-radius: 10px; font: inherit; }
+.binding-selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dead-zone-setting { margin: 16px 0; }
+.dead-zone-setting input { width: 100%; min-height: 44px; }
+.binding-rows { border-top: 1px solid var(--cp-border); margin-top: 16px; }
+.binding-row { display: grid; grid-template-columns: minmax(110px, 1fr) repeat(2, minmax(0, 1fr)); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--cp-border); }
+.binding-row strong { font-size: 12px; }
+.binding-cell { min-width: 0; display: grid; gap: 8px; }
+.binding-cell button { white-space: normal; overflow-wrap: anywhere; min-height: 44px; padding: 8px; }
+#binding-issues { white-space: pre-line; color: var(--cp-danger); }
+.control-form-actions { position: sticky; bottom: -32px; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--cp-panel-strong); border-top: 1px solid var(--cp-border); }
+.control-form-actions .coop-note { flex-basis: 100%; }
+#footer-controls { min-width: 0; max-width: 65%; white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
+.bindings-help-scroll { overflow-x: auto; margin: 16px 0; }
+.bindings-help { width: 100%; border-collapse: collapse; font-size: 11px; }
+.bindings-help th, .bindings-help td { padding: 8px; text-align: left; border-bottom: 1px solid var(--cp-border); overflow-wrap: anywhere; }
+.modal.help { width: min(760px, 100%); }
 .coop-devices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .coop-devices label { display: grid; gap: 8px; font-size: 12px; font-weight: 800; }
 .coop-devices select { width: 100%; padding: 12px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); font: inherit; }
@@ -167,16 +185,24 @@ html[data-mode="coop"] .score-hud { grid-column: 3; grid-row: 1; }
 .credits-thanks { margin: 20px 0 0; color: var(--cp-accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
 .credits-footer { padding: 12px 16px; border-top: 1px solid var(--cp-border); text-align: center; }
 .credits-footer button { min-width: 180px; min-height: 44px; }
-html[data-screen="credits"] #app {
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #app {
   height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
-html[data-screen="credits"] .masthead { height: 48px; }
-html[data-screen="credits"] .masthead-note,
-html[data-screen="credits"] footer { display: none; }
-html[data-screen="credits"] #play-area { min-width: 0; min-height: 0; }
-html[data-screen="credits"] #game-shell { height: 100%; aspect-ratio: auto; }
-html[data-screen="credits"] #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) .masthead { height: 48px; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) .masthead-note,
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) footer { display: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #play-area { min-width: 0; min-height: 0; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #game-shell { height: 100%; aspect-ratio: auto; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
+@media (max-width: 600px) {
+  #controls-screen { padding: 12px; }
+  .coop-controls { padding: 16px; }
+  .binding-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .binding-row > strong { grid-column: 1 / -1; }
+  .control-form-actions { bottom: -16px; }
+  .control-form-actions button { flex: 1 1 100px; padding: 12px 8px; }
+}
 @media (max-width: 450px) {
   .credits-content { padding: 20px 16px 12px; }
   .credits-details { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
