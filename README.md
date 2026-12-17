@@ -7,6 +7,10 @@ home turf after managers dismiss metal as yesterday's trend.
 **[Play online](https://melkor54248.github.io/DrunkardBattleOfBands/)** |
 [Source repository](https://github.com/melkor54248/DrunkardBattleOfBands)
 
+Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight the
+creators and four band members, with compact artwork/audio acknowledgements.
+Full technical and generation provenance remains in the source documentation.
+
 ## Play
 
 The generated **[dist/index.html](dist/index.html)** is self-contained.

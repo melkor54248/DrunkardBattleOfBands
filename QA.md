@@ -1,9 +1,9 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.10.0.
+Date: 2026-12-17. Build: 1.10.1.
 Owner: assistant, initial engineering/QA.
-Decision: user approved committing, pushing and deploying the issue1 expansion.
-The commit references issue1 without auto-closing it; human pacing still needs playtesting.
+Decision: user approved committing, pushing and deploying the credits redesign.
+Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
 
 ## Automated evidence
@@ -33,6 +33,24 @@ Node 18 itself was not available/tested during this run.
 | C21 | Five real guest sprites, simulation-owned contact damage, entrances/exits, buff preservation, facing/miss/dead-target guards, loading and pause | Pass locally; band feel/art review pending |
 | C22 | Four two-panel venue chapters, gate/final routing, frozen campaign state, shared navigation, mobile bounds, art failures and offline flow | Pass locally; user narrative/art review pending |
 | C23 | Expanded area/encounter roster, guards/flankers, four mini-bosses, four phased headliners, door rewards/cast loading and all-hero completion | Pass locally; target human pacing not yet certified |
+
+## Version 1.10.1 compact creator credits
+
+- Credits now lead with CREATED BY / Stratos Kourtzanidis & Drunkard, followed
+  by Orestis, Sakis, Savvas and John. Artwork/audio/character acknowledgements
+  are compact labeled rows rather than a long technical explanation; full
+  generation provenance remains in the source. No artwork generation or
+  changes to gameplay, licensing files or stored settings.
+- The dedicated credits screen uses centered game-credit typography, a
+  scrollable semantic content region and fixed44px-minimum Back button.
+  At1280x800,320x568,390x844,568x320 and844x390 there was no horizontal
+  overflow; Back remained visible/reachable, including short landscape.
+  Escape and Back both returned to the menu. Browser page errors:zero.
+- The offline build compiles successfully. This HTML/CSS-only change does not
+  alter the103 existing gameplay regression cases. Source-mode visual review
+  confirmed creator prominence and compact support credits.
+  The final file:// build passed creator-text, Back/Escape and overflow checks
+  in both light/dark themes at390x844, with zero browser page errors.
 
 ## Version 1.10 issue1 campaign expansion
 

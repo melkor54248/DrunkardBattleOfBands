@@ -145,8 +145,24 @@
               Use TOUCH in the header to show or hide controls. Rotate for a wider stage.
               Rotating pauses the fight; resume when ready.</p><button data-back class="primary">GOT IT</button></div>
         </section>
-        <section id="credits-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow">LINER NOTES</p><h2>MADE FOR<br><em>THE PIT.</em></h2><p>Drunkard: Orestis, Sakis, Savvas, John. Names and band photograph supplied by you.</p><p>Hero, villain and guest concepts/poses generated with fal.ai / Nano Banana 2, then cleaned into transparent animation atlases. Heroes reference the authorized band photo; genre rivals and the Velvet King are original fictional designs, not real musicians. The six-panel opening and four two-panel victory/encore chapters use separately generated illustrations with editable in-game dialogue. Generation provenance is included with the source.</p><p>Backstage alliances: Riffstorm, Iron Bastion, Steel Revenants, Redline Riot and Ashen Requiem. Their five guest fighters are original fictional characters, not real band members. No real band's name, logo, mascot, recording or lyric is used as an alliance identity.</p><p>Gameplay venues and effects are procedurally drawn. Music and effects are original procedural game audio.</p><p>No runtime AI service. No data collection.</p><button data-back class="primary">BACK</button></div>
+        <section id="credits-screen" class="screen credits-screen" aria-labelledby="credits-title" hidden>
+          <div class="credits-content" tabindex="0" role="region" aria-label="Game credits">
+            <p class="eyebrow">DRUNKARD / BATTLE OF THE BANDS</p>
+            <h2 id="credits-title">CREDITS</h2>
+            <section class="credits-creators" aria-labelledby="credits-created-by">
+              <h3 id="credits-created-by">CREATED BY</h3>
+              <p class="credits-name">Stratos Kourtzanidis <span class="credits-and">&amp;</span> Drunkard</p>
+            </section>
+            <p class="credits-members">ORESTIS <span>/</span> SAKIS <span>/</span> SAVVAS <span>/</span> JOHN</p>
+            <dl class="credits-details">
+              <dt>VISUALS</dt><dd>AI-assisted artwork: fal.ai / Nano Banana 2.<br>Original game environments and effects.</dd>
+              <dt>MUSIC &amp; SOUND</dt><dd>Original procedural soundtrack and sound effects.</dd>
+              <dt>CHARACTERS</dt><dd>Inspired by Drunkard. Rivals and backstage allies are fictional.</dd>
+            </dl>
+            <p class="credits-note">Artwork provenance included with the source.<br>No runtime AI services. No data collection.</p>
+            <p class="credits-thanks">THANK YOU FOR LISTENING.</p>
+          </div>
+          <div class="credits-footer"><button data-back class="primary">BACK TO THE GAME</button></div>
         </section>
         <section id="result-screen" class="screen modal-screen" hidden>
           <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
