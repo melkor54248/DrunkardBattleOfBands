@@ -12,6 +12,49 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Sound effects / issue13
+
+The effects layer uses40 small, locally bundled original AI-assisted samples.
+The user requested a more realistic revision: physical hits, movement, guards,
+falls and bottle handling use dry natural-Foley descriptions rather than cartoon
+percussion. Short, restrained generic adult grunts now accompany confirmed
+damage to both players and opponents. They are fictional, nonverbal reactions,
+not imitations or recordings of band members. The pain bank has four male, four
+female and two neutral performances. All28 villain designs have authored voice
+profiles matched to their existing sprite provenance; the helmeted EDM grunt
+and androgynous synth guard use neutral reactions rather than a guessed gender.
+Vocals are not pitch-shifted, and variant cycling avoids immediate repeats.
+Guarded hits and misses do not
+produce enemy pain. NPC grunts are globally rate-limited; player damage has its
+own higher-priority body-impact and vocal layers.
+
+Light/heavy/finisher impacts and four instrument-flavored signatures remain
+distinct. The retsina sip/contact order, combat damage and timing, visuals and
+the entire music library are unchanged. Effects have non-repeating impact
+variants, minimal pitch variation, an eight-voice priority cap and explicit
+pause/focus/mute/scene cleanup. UI and outcome cues are allowed outside combat,
+but stale gameplay sounds are not queued or replayed late.
+
+Existing master/effects/mute controls and saves remain independent of music.
+The sample bank is mono, decoded with at most two concurrent requests, limited
+to8MiB decoded and1MiB encoded. Every sample is embedded in the offline HTML.
+Generation, rejected candidates and the realism repair pass share the separately
+approved **$0.50 total cap**; exact estimates/reservations and original request
+records are in [SFX provenance](public/assets/sfx/authoring-report.json).
+No band recording was uploaded, cloned or sampled. No runtime AI or streaming.
+The soundtrack's previous budget is not reused.
+
+For reproducible local processing of the preserved generated sources:
+
+```powershell
+node tools\process-sfx.js --staging C:\sfx-sources --plan C:\sfx-plan.json --repairs C:\sfx-realistic-repairs.json --voices C:\sfx-voice-variety.json --ledger C:\sfx-budget.json --ffmpeg C:\tools\ffmpeg.exe
+```
+
+FFmpeg is authoring-only, not a runtime/test dependency. Full-tour listening,
+naturalness and headphone/speaker/real-device approval remain manual QA.
+Refreshing a local source preview starts a new run; existing open tabs keep
+their already decoded sample bank until refreshed.
+
 ## Venue music / issue9
 
 The soundtrack now has12 locally bundled instrumental arrangements: venue,
@@ -722,8 +765,8 @@ The supplied band photograph is included unchanged; the read-only original was
 not edited. Hero and villain artwork was generated through fal.ai with the user's
 authorization and then processed into RGBA animation atlases. The comic intro
 uses six separately generated illustrations. Gameplay venues, lighting and
-effects remain procedural Canvas art; music and sound cues remain Web Audio
-synthesis. No real band's recordings are included.
+effects remain procedural Canvas art. Music and effects use local MP3 assets
+through Web Audio; the band-authorized Born As Demons recording is included.
 
 Visual contracts live in [src/renderer.js](src/renderer.js): `drawFighter`
 renders an actor with ground-contact origin `(x,y)`, facing, pose, and jump
@@ -751,7 +794,7 @@ This optional authoring step uses the existing Pillow requirements; gameplay,
 Node tests, build and deployment do not require Python.
 
 Audio contracts live in [src/audio.js](src/audio.js): retain `unlock`, `apply`,
-`tick`, and `play(type)` when replacing synthesis with recordings. Keep
+`tick`, and `play(type, signatureId, event)` when replacing sound assets. Keep
 master/music/effects buses, gesture unlock, pause handling, and persisted levels.
 Replacing audio requires updating its presentation module. Generated hero art
 uses the registered atlas paths; run the processor and rebuild after changing

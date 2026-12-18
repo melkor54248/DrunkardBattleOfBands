@@ -1,0 +1,45 @@
+{
+  "id": "hit-heavy-b",
+  "sourceName": "hit-heavy-b-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "a29cc5c7ee77f3205a79e9411858d883747401d6f78b377ecbc93619e253a137",
+  "encodedSha256": "58aa0582b35acba7c65636d33890af982c7910b25404db82e8c8f8eadcea60fa",
+  "encodedBytes": 5059,
+  "seconds": 0.55,
+  "peak": 0.3980163037776947,
+  "rms": 0.033714425273245995,
+  "peakDbFs": -8.001982754724015,
+  "sourceOnsetSeconds": 0.13390022675736962,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One convincing heavy leather bag impact with dense soft internal mass and close fabric movement. Dry natural Foley, powerful but not exaggerated or cinematic, no wood or percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "One convincing heavy leather bag impact with dense soft internal mass and close fabric movement. Dry natural Foley, powerful but not exaggerated or cinematic, no wood or percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28984-0f62-7792-ba7a-c1cbc4557463",
+    "generatedAt": "2026-12-18T14:17:46.777Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecda/jiR9Zbo00BtmS-NM3PFVz_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-heavy-b-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "swing-a",
+  "sourceName": "swing-a-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "e3cded8b0fa4e035c3576ae6f752763f0c4e263e5832dbe19834ec595ce79918",
+  "encodedSha256": "28c4eef0eb4af4c1bb96115df62e16fad7c32405b5cab4f533462939759c74cf",
+  "encodedBytes": 2551,
+  "seconds": 0.26,
+  "peak": 0.381944477558136,
+  "rms": 0.07664670330683641,
+  "peakDbFs": -8.359995298973798,
+  "sourceOnsetSeconds": 0.22433106575963718,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic fast cotton sleeve passing close to a microphone, a short understated air swish and fabric friction. Dry natural Foley, no whistle, sci-fi sweep or exaggerated whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+    "input": {
+      "prompt_influence": 0.65,
+      "loop": false,
+      "duration_seconds": 2,
+      "text": "One realistic fast cotton sleeve passing close to a microphone, a short understated air swish and fabric friction. Dry natural Foley, no whistle, sci-fi sweep or exaggerated whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128"
+    },
+    "seed": null,
+    "requestId": "01a28987-62db-7432-904b-6aa5dc97552d",
+    "generatedAt": "2026-12-18T14:21:24.807Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecf0/7mJOtMna6YMljnLDTpG35_sound_effect.mp3"
+    ],
+    "files": [
+      "swing-a-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -40,7 +40,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
 | encores | Four two-panel victory/travel chapters and pure campaign-progress-to-chapter routing | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
-| audio / music / music-data | Gesture unlock, master/music/effects buses, bounded local music transport, pure scene routing, procedural cues | Existing audio preferences only |
+| audio / music / music-data / sfx / sfx-data | Gesture unlock, independent buses, bounded local music and sample-bank playback, scene/event routing | Existing audio preferences only |
 | save | Versioned schema validation and explicit storage warnings; independent co-op score schema/key | Solo best, co-op best, volumes, mute, reduced motion |
 | main | Owns DOM screens, fixed-step loop, audio/event routing, focus and persistence | Calls save only |
 
@@ -709,6 +709,75 @@ song decoder, canvas, image transients, JS/HTML and browser overhead. Source-WAV
 authoring and FFmpeg are not shipped/runtime dependencies. Offline build embeds
 every MP3 as a data URL; production has no remote music or generation requests.
 
+### Sound effects / issue13
+
+Audio engineering owns `sfx-data.js` (sample paths, cue variants/priorities/
+cooldowns/gains) and `SfxPlayer`; simulation owns contact authority. Effects are
+40 original local MP3s, mono44.1kHz64kbps, trimmed to their useful onset/tail,
+edge faded and normalized to a0.42 PCM peak before encoding. The authoring gate
+requires decoded peak at most0.5 and duration at most1.2 seconds. It retains
+source/output hashes, prompts, model request IDs, commercial-use metadata and
+the separate paid-attempt ledger, including rejected first-pass sounds.
+Generic adult pain reactions are an explicitly user-approved repair exception
+to the original non-vocal pack; no real voice cloning or song sampling.
+
+| Event | Cue / ownership | Priority | Retrigger floor |
+|---|---|---:|---:|
+| hit | Actual contact; light3/heavy2/finisher2 variants, per player |50/60/65|35/50/50ms|
+| hurt | Actual player damage; body-impact plus vocal layers, per player |80/85|100ms|
+| pain | Actual opponent damage; authored male/female/neutral profile, global party cooldown |40|220ms|
+| block / guard-break | Guard contact / first transition to broken |60/75|60ms|
+| swing | Authored attack contact phase, including a miss; never an impact |15|70ms|
+| jump / dodge | Committed movement event, per player |20/30|150ms|
+| special | Hero-specific guitar/drum/bass sample at each existing contact |80|55ms|
+| drink / sip | Existing raise/sip timestamps, per player |35|100ms|
+| pickup / ko / assist | Existing confirmed pickup/KO/summon events |45/55/70|100/80/300ms|
+| boss-warn | Once when an existing leader windup begins, party-shared |90|400ms|
+| downed / revive | Existing state transition, affected player |95|200ms|
+| UI confirm/back | DOM button navigation, including controller-generated clicks |25|70ms|
+| wave / clear / won / lost | Shared encounter/result notification |45/80/100|250/250/500/500ms|
+
+`land`, `enemy-swing` and `assist-contact` intentionally add no separate sound:
+visual landing remains, boss warnings already precede attacks, and guest contact
+already emits a real hit. New guard-break and boss-warn events add no gameplay
+authority or timing changes. Added slot/contact/impact metadata uses existing
+simulation time and a contact index, not the enemy-ID or random sequence.
+Each multi-target contact coalesces per cue/owner. Two players and the three
+Sakis contacts remain distinct. Contact memory is capped at128 entries and
+cleared on scene change; small cyclic variants never repeat immediately.
+Non-vocal playback-rate variation is only0.995/1/1.005; vocals always play at1.
+`voice-profiles.js` maps all28 genre/role combinations to the existing authored
+character descriptions. Four distinct male and four female performances plus
+two neutral breath reactions are used, not gender simulated by pitch shifts.
+The masked EDM grunt and explicitly androgynous synth guard use neutral profiles.
+Player hurt and male NPC pain share a variant cursor to avoid immediately
+repeating the same male recording across those event families; female/neutral
+variants have separate cursors. All NPC profiles still share one220ms cooldown.
+
+The bank fetches/decodes at most two files concurrently after gesture unlock.
+Decoded samples stay resident, at most8MiB; encoded bank at most1MiB. Sources
+route through envelope gains to the existing effects bus/master/compressor,
+with at most eight active voices. Higher-priority arrivals evict the oldest
+lowest-priority voice; lower-priority noise cannot displace warnings/outcomes.
+Envelopes start immediately with a3ms attack and12ms tail. Muting, zero effects/
+master, focus/context interruption, scene changes and explicit retry stop
+transients. Music volume zero does not disable effects, and effects zero does
+not disable music. Stored settings/schema are unchanged.
+
+Main dispatches audio after resolving any scene transition so a new victory/
+defeat sting is not immediately cut by the transition that caused it. Gameplay
+cues are rejected outside playing; UI/outcomes use explicit non-combat scopes.
+Loading is reported without delaying play or queuing late sounds. Decode/HTTP/
+budget failures release partial data and report a visible retry; there is no
+silent synthesis fallback. Component error statuses are aggregated so successful
+SFX loading cannot hide a still-blocked music or context error.
+
+The explicit budgets are now64MiB character pixels +32MiB music loop buffers
++8MiB SFX bank =104MiB, excluding native song decoder, canvas, image transients,
+JS/HTML and browser overhead. Source WAV/MP3 authoring and FFmpeg are not shipped.
+No runtime requests target an AI provider. Musical/realism/voice naturalness
+and full-tour fatigue remain listening checks, not claims from peak analysis.
+
 ## Milestones, dependencies, and risks
 
 | Milestone | Owner | Dependency | Exit gate |
@@ -741,5 +810,5 @@ win/loss, save validation/failures, and input mapping. Browser pass covers actua
 boot/input, menus, pause, persistence, audio graph, responsive UI, no console
 errors, and build equivalence. [QA.md](QA.md) records evidence and manual checks.
 Build copies no source maps or test hooks: dist/index.html embeds runtime modules,
-CSS, generated character PNGs, procedural venues/effects and local MP3 music.
+CSS, generated character PNGs, procedural visual venues/effects and local MP3 music/SFX.
 Serve dist with any static HTTP host.

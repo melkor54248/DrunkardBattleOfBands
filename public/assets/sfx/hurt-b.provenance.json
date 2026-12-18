@@ -1,0 +1,45 @@
+{
+  "id": "hurt-b",
+  "sourceName": "hurt-b-realistic-v2",
+  "vocalReaction": true,
+  "voiceProfile": "male",
+  "sourceSha256": "432c5a793843f2c7ae29e6904bc36728068f0fae03de4030a252107ee31cee6b",
+  "encodedSha256": "f4afe0d5669d62493dee61d8e0be614cfecd8948477f42238026ba0818cac10a",
+  "encodedBytes": 4223,
+  "seconds": 0.45,
+  "peak": 0.4080604910850525,
+  "rms": 0.12774674309716902,
+  "peakDbFs": -7.785509042264281,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One brief realistic adult male nonverbal reaction to a staged mild impact: a compact strained exhalation and low pained grunt. Restrained human performance, not prolonged suffering or exaggerated acting. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+    "input": {
+      "prompt_influence": 0.65,
+      "loop": false,
+      "duration_seconds": 2,
+      "text": "One brief realistic adult male nonverbal reaction to a staged mild impact: a compact strained exhalation and low pained grunt. Restrained human performance, not prolonged suffering or exaggerated acting. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128"
+    },
+    "seed": null,
+    "requestId": "01a28987-2b11-79f2-8b76-e418980f2033",
+    "generatedAt": "2026-12-18T14:21:10.430Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecee/5cJ1kt7_CV8t7Y3SY29fF_sound_effect.mp3"
+    ],
+    "files": [
+      "hurt-b-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -36,6 +36,7 @@ let bindingSnapshot = '';
 const audio = new AudioEngine(warn, (message, blocked) => {
   $('audio-status').textContent = message;
   $('audio-unlock').hidden = !blocked;
+  if (!blocked && /^(Audio unavailable:|Music unavailable \(|Sound effects unavailable:)/.test($('warning').textContent)) $('warning').hidden = true;
 });
 const canvas = $('game');
 const renderer = new Renderer(canvas);
@@ -748,7 +749,14 @@ $('mute-button').addEventListener('click', () => {
   $('mute-button').blur();
   if (screen === 'playing') canvas.focus({ preventScroll: true });
 });
-$('audio-unlock').addEventListener('click', () => { void audio.unlock(settings); });
+$('audio-unlock').addEventListener('click', () => { audio.sfx?.clear(); void audio.unlock(settings); });
+document.addEventListener('click', (event) => {
+  const button = event.target.closest?.('button, a');
+  if (!button || button.closest('#touch-controls, #assist-controls')) return;
+  const back = button.matches('[data-back], [data-menu], #home-link, #controls-cancel') ||
+    /^(BACK|CANCEL|DONE|END TOUR)/.test(button.textContent.trim());
+  audio.play(back ? 'ui-back' : 'ui-confirm');
+});
 for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, (event) => {
   if (event.isTrusted && (!audio.context || audio.context.state !== 'running')) void audio.unlock(settings);
 }, { capture: true });
@@ -777,6 +785,7 @@ show('menu');
 let previous = performance.now();
 let accumulator = 0;
 function syncMusicState() {
+  audio.setScene(`${screen}/${game?.arena ?? '-'}/${game?.wave ?? '-'}`, screen === 'playing');
   audio.tick(0, musicState({ screen, returnScreen, game, chapter: comicChapter }));
 }
 function frame(now) {
@@ -798,8 +807,8 @@ function frame(now) {
       if (game.mode === 'solo') actions[0] = mergeActions(actions[0], input.sample());
       step(game, actions, 1 / 60);
       accumulator -= 1 / 60;
+      const soundEvents = [...game.events];
       for (const event of game.events) {
-        audio.play(event.type, event.signatureId);
         renderer.event(event, settings.reducedMotion);
         if (['wave', 'clear', 'drink', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
           $('announcement').textContent = event.text;
@@ -811,6 +820,11 @@ function frame(now) {
       if (chapter) beginEncore(chapter);
       else if (game.status !== 'playing') result();
       else if (villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) void loadArenaRivals();
+      syncMusicState();
+      for (const event of soundEvents) {
+        if (event.type === 'clear' && soundEvents.some((entry) => entry.type === 'won')) continue;
+        audio.play(event.type, event.signatureId, event);
+      }
     }
     updateHud();
   } else accumulator = 0;

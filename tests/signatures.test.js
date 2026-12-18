@@ -16,6 +16,7 @@ import { VILLAIN_DATA } from '../src/villain-data.js';
 import { ASSIST_DATA } from '../src/assist-data.js';
 import { decodeRgba } from './png.js';
 import { AudioEngine } from '../src/audio.js';
+import { effectCue, SFX_CUES } from '../src/sfx-data.js';
 
 const signatureRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const signatureHash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -279,15 +280,14 @@ test('rectangular drinking atlases validate dimensions and report a missing drin
 
 test('drink/sip and every member-specific contact route to their authored sound, not a shared blast', () => {
   const engine = new AudioEngine(() => {});
-  const tones = [];
+  const cues = [];
   engine.context = {}; engine.effects = {};
-  engine.tone = (...args) => tones.push(args);
+  engine.sfx = { play: (type, event) => cues.push(effectCue(type, event)) };
   for (const hero of HEROES) {
     engine.play('special', hero.id);
-    const sound = signatureFor(hero.id).sound;
-    assert.deepEqual(tones.at(-1).slice(0, 4), sound.slice(0, 4));
-    assert.equal(tones.at(-1)[5], sound[4]);
+    assert.equal(cues.at(-1), hero.id);
   }
   engine.play('drink'); engine.play('sip');
-  assert.notEqual(tones.at(-1)[0], tones.at(-2)[0]);
+  assert.notDeepEqual(SFX_CUES[cues.at(-1)].assets, SFX_CUES[cues.at(-2)].assets);
+  assert.equal(new Set(HEROES.map(hero => SFX_CUES[hero.id].assets[0])).size, 4);
 });

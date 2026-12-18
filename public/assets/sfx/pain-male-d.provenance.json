@@ -1,0 +1,45 @@
+{
+  "id": "pain-male-d",
+  "sourceName": "pain-male-d",
+  "vocalReaction": true,
+  "voiceProfile": "male",
+  "sourceSha256": "b65ae903ab9da685bf86b1c149623e2e9519c185a5531c567cd95b8b9d2cdb05",
+  "encodedSha256": "b4ef18f72b48e05b86d1a256a2d13caca5ae85a074957cbd1e6b70c8ebc0afd7",
+  "encodedBytes": 4432,
+  "seconds": 0.48,
+  "peak": 0.3937705159187317,
+  "rms": 0.03785774781563677,
+  "peakDbFs": -8.095136106932818,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic short adult male lighter breathy nonverbal impact reaction, a quick closed-mouth grunt and exhale. Natural restrained performance, not speech, screaming or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic short adult male lighter breathy nonverbal impact reaction, a quick closed-mouth grunt and exhale. Natural restrained performance, not speech, screaming or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-3761-7c31-9259-0518fc905e69",
+    "generatedAt": "2026-12-18T15:13:39.140Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee29/ccNPwmYfcRMqAbEseGgp6_sound_effect.mp3"
+    ],
+    "files": [
+      "pain-male-d.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ko",
+  "sourceName": "ko-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "efc467a33a437f3aad2cc4d906778b64f2a1d29a6c12daeb8755c459437b4492",
+  "encodedSha256": "28de69d50a5b44943a80a604f2c99fe30c27f111c8b494e6816d850b890c150f",
+  "encodedBytes": 4223,
+  "seconds": 0.4636734693877551,
+  "peak": 0.3990326523780823,
+  "rms": 0.06789568639024156,
+  "peakDbFs": -7.979831300931237,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic padded fall onto a solid stage floor, a low body-weight thud with short jacket and trouser fabric movement. Dry believable staged Foley, no voice, cartoon rattle, drum or explosion. Single isolated dry sound. No music, ambience or repeats. No voices.",
+    "input": {
+      "prompt_influence": 0.65,
+      "loop": false,
+      "duration_seconds": 2,
+      "text": "One realistic padded fall onto a solid stage floor, a low body-weight thud with short jacket and trouser fabric movement. Dry believable staged Foley, no voice, cartoon rattle, drum or explosion. Single isolated dry sound. No music, ambience or repeats. No voices.",
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128"
+    },
+    "seed": null,
+    "requestId": "01a28987-c3fa-7751-ba5c-a8660827806f",
+    "generatedAt": "2026-12-18T14:21:49.613Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecf2/uI_27k8WpNGh-gdWTgtXv_sound_effect.mp3"
+    ],
+    "files": [
+      "ko-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "signature-wall",
+  "sourceName": "signature-wall",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "d9d366d536ef6a23cdc4ac46037ceca33fd05c645ef783a14d1920ccf5e81f7b",
+  "encodedSha256": "cce001e9c3e0dc2c518c70e4f1bda6837e57cf84f78e594ae057cfd4e3328f30",
+  "encodedBytes": 7567,
+  "seconds": 0.8831519274376417,
+  "peak": 0.3963862359523773,
+  "rms": 0.127070663557207,
+  "peakDbFs": -8.037628685839858,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original heavy palm-muted low electric guitar power chord slam, thick focused crunchy attack and short downward resonant tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original heavy palm-muted low electric guitar power chord slam, thick focused crunchy attack and short downward resonant tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-527b-75e1-92c3-e5d6d1d37a99",
+    "generatedAt": "2026-12-18T14:00:35.619Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec73/lG49wat-Zesw8x6Qb0Vo6_sound_effect.mp3"
+    ],
+    "files": [
+      "signature-wall.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

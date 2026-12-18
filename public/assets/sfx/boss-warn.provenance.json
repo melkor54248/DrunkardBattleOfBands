@@ -1,0 +1,45 @@
+{
+  "id": "boss-warn",
+  "sourceName": "boss-warn",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "2c309ca6cf07162f139e831cd1722098546e0285758cd39f8ba975a72c52320c",
+  "encodedSha256": "5d148edb419933c6b225965e03a1e6954fe1f17f2268a26824608d7bf9a22019",
+  "encodedBytes": 3596,
+  "seconds": 0.3863718820861678,
+  "peak": 0.3987353444099426,
+  "rms": 0.061907854378140295,
+  "peakDbFs": -7.9863053242807025,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One clear short tense metallic bell pulse with a low wooden knock, readable arcade warning, not a siren. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One clear short tense metallic bell pulse with a low wooden knock, readable arcade warning, not a siren. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-e58b-7772-baa1-5a09ec1fcc41",
+    "generatedAt": "2026-12-18T14:01:13.101Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec77/-jeFL2brtKTW146zIWfQE_sound_effect.mp3"
+    ],
+    "files": [
+      "boss-warn.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

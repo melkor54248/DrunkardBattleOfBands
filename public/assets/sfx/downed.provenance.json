@@ -1,0 +1,45 @@
+{
+  "id": "downed",
+  "sourceName": "downed",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "2c3488164f2604a5682821fcd019cb2e16f24c31fc67d4ff8522e6502d3d74e1",
+  "encodedSha256": "d66fd1777481a3ef36fe4d06b6b2fcf442c08594c60dac58f2abdebbeccd9c87",
+  "encodedBytes": 5268,
+  "seconds": 0.6,
+  "peak": 0.40990936756134033,
+  "rms": 0.12800658202592077,
+  "peakDbFs": -7.746243134830593,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One short descending original two-note muted bass percussion cue, clear restrained arcade teammate down notification. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One short descending original two-note muted bass percussion cue, clear restrained arcade teammate down notification. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-f89c-75c3-b65e-ecfa08f269e7",
+    "generatedAt": "2026-12-18T14:01:17.874Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec77/3JADugY7X4rQqhVHr06Iy_sound_effect.mp3"
+    ],
+    "files": [
+      "downed.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "signature-blast",
+  "sourceName": "signature-blast",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "63eef68024a27a870afae0cf01a963e052f245e2df0178c138395f3d4a6cabd8",
+  "encodedSha256": "c2c947586da89ad853f58b21a206fc562c635320bafdaf39372fb569340be027",
+  "encodedBytes": 1924,
+  "seconds": 0.16,
+  "peak": 0.3926166296005249,
+  "rms": 0.055123329340859305,
+  "peakDbFs": -8.120626188923403,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One extremely tight punchy snare and kick drum accent with drumstick crack, single dry drum hit, no fill or roll. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One extremely tight punchy snare and kick drum accent with drumstick crack, single dry drum hit, no fill or roll. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-29e1-7963-9e59-f788bfb0ea47",
+    "generatedAt": "2026-12-18T14:00:25.492Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec72/ONugbYpi4Kt6bFnrCYVlU_sound_effect.mp3"
+    ],
+    "files": [
+      "signature-blast.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

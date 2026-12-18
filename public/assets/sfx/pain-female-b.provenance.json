@@ -1,0 +1,45 @@
+{
+  "id": "pain-female-b",
+  "sourceName": "pain-female-b",
+  "vocalReaction": true,
+  "voiceProfile": "female",
+  "sourceSha256": "477141c5b177452efd5b26983157e57137eb31be9662ed88f6d6559f60810935",
+  "encodedSha256": "e6c523083fac80bddcfe7030cae15ebf3c0a63ea1fe094cf244ca52574e73310",
+  "encodedBytes": 4432,
+  "seconds": 0.48,
+  "peak": 0.42157676815986633,
+  "rms": 0.13734724384384053,
+  "peakDbFs": -7.5024665962313275,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic short adult female breathy nonverbal impact reaction, a compact strained exhalation and low grunt. Natural studio vocal Foley. No speech, singing, screaming or theatrical suffering. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic short adult female breathy nonverbal impact reaction, a compact strained exhalation and low grunt. Natural studio vocal Foley. No speech, singing, screaming or theatrical suffering. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-68bb-7332-8dcf-68a72fb0a624",
+    "generatedAt": "2026-12-18T15:13:54.967Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee2b/yx-9ePZ0ZVqrAcyX--BZD_sound_effect.mp3"
+    ],
+    "files": [
+      "pain-female-b.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

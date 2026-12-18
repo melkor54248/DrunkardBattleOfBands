@@ -1,0 +1,45 @@
+{
+  "id": "signature-doom",
+  "sourceName": "signature-doom",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "7d585d839ce34c1c105b2af534569a5d00c7d7e0dec1b0440f599aa5d8851bf6",
+  "encodedSha256": "1881b275cb9acb8534f3a92a45e41f37defeae752fd6db242de98a5e588c7e47",
+  "encodedBytes": 4432,
+  "seconds": 0.4934920634920635,
+  "peak": 0.40314409136772156,
+  "rms": 0.08443254284959192,
+  "peakDbFs": -7.890794020043341,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original low electric bass slap and resonant sub-bass thump, deep rounded physical punch, short controlled decay. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original low electric bass slap and resonant sub-bass thump, deep rounded physical punch, short controlled decay. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-3ee8-7d91-8104-b9bfed0adf72",
+    "generatedAt": "2026-12-18T14:00:30.586Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec72/tEfHYIhHgg-Ws_X1RXiC8_sound_effect.mp3"
+    ],
+    "files": [
+      "signature-doom.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

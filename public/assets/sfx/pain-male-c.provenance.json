@@ -1,0 +1,45 @@
+{
+  "id": "pain-male-c",
+  "sourceName": "pain-male-c",
+  "vocalReaction": true,
+  "voiceProfile": "male",
+  "sourceSha256": "68d284bf81bac2ce0b603da9a38421ef6b76ec8e63f883e4901641af40c36300",
+  "encodedSha256": "c2d6be5c2c652cf6ba46c3f875671dcdae3290cca7f1b851396674fa91cf1f8a",
+  "encodedBytes": 4432,
+  "seconds": 0.48,
+  "peak": 0.4524418115615845,
+  "rms": 0.09808332601108705,
+  "peakDbFs": -6.888745347636918,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic short adult male low rough nonverbal grunt reacting to a mild staged impact. Restrained dry human vocal Foley with a brief breath release. No words, scream, growling or theatrical agony. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic short adult male low rough nonverbal grunt reacting to a mild staged impact. Restrained dry human vocal Foley with a brief breath release. No words, scream, growling or theatrical agony. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-23f4-7e82-b020-4aeff12ce2ce",
+    "generatedAt": "2026-12-18T15:13:34.356Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee29/3P2cZ8H3K646BFcyMi9uF_sound_effect.mp3"
+    ],
+    "files": [
+      "pain-male-c.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

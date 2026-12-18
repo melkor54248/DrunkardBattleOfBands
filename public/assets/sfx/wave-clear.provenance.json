@@ -1,0 +1,45 @@
+{
+  "id": "wave-clear",
+  "sourceName": "wave-clear",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "ff4189dd0c74a56eb9e68dac5481423ac2fe925096d8304e6fe2a14a4da0f36d",
+  "encodedSha256": "5da7cb80fd3b145a6dc786d3403015f7d7b5c2822aa5f3f75fdd61b0ef7fb9dd",
+  "encodedBytes": 4850,
+  "seconds": 0.5456689342403628,
+  "peak": 0.4033956527709961,
+  "rms": 0.10746114880369158,
+  "peakDbFs": -7.885375726220194,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original brief ascending three-note muted guitar harmonic chime with a tiny snare accent, compact arcade stage clear cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original brief ascending three-note muted guitar harmonic chime with a tiny snare accent, compact arcade stage clear cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28975-4401-7661-b367-22bc25647726",
+    "generatedAt": "2026-12-18T14:01:37.195Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec79/Jmnn6NZtncLWT3dk6eyzD_sound_effect.mp3"
+    ],
+    "files": [
+      "wave-clear.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

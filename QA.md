@@ -1,5 +1,94 @@
 # Drunkard QA and release record
 
+Build: 1.15.0. Release authorization: 2026-12-18.
+Scope: issue13 SFX improvements and user-requested realism/pain/voice-variety
+revisions. Previous deployed release:1.14.0.
+
+## Version 1.15.0 / issue13 sound effects
+
+Release decision: GO for the public web prototype at the owner's explicit
+request to commit, push, deploy and resolve issue13 following the local preview
+and requested revisions. Automated/build/browser gates pass. Full-tour
+headphone/speaker and real-device checks below remain follow-ups, not performed
+tests or platform certification. User/audio QA owns those checks; engineering
+owns repairs. Issue closure records that distinction.
+
+Rollback: if a release-blocking effects regression is found, make a forward
+revert of the1.15.0 commit and redeploy through the same Pages workflow,
+restoring1.14.0 without rewriting main. Console certification is not applicable.
+
+Owner: audio engineering; source of truth: TDD event map and
+`public/assets/sfx/authoring-report.json`. The user selected ElevenLabs SFX v2,
+approved a separate$0.50 total cap including repairs and the full pack, then
+reported that physical effects sounded artificial. The follow-up replaces
+17 physical/voice cues with natural-Foley descriptions, reduces pitch variation,
+and adds restrained generic adult pain reactions for both players and opponents,
+as explicitly requested. The original bottle cue remains. No real-person voice
+imitation, band recording upload/sampling, runtime AI or new audio service.
+
+The user then requested more pain variety, especially male versus female
+villains. The final bank has40 samples with four male, four female and two
+neutral vocal performances. Voice profiles for all28 designs are checked
+against the authored sprite descriptions; male/female voices are not swapped
+by pitch shifting. Neutral reactions cover the masked EDM grunt and explicitly
+androgynous synth guard. NPC grunts retain a shared cooldown across profiles.
+
+Generation ledger includes every first-pass request, accepted realism source
+and the rejected overlength pain prompt. The provider returned422 for a prompt
+over450 characters; the reservation was retained, prompts shortened and the
+remaining batch resumed without resubmitting successful requests. No budget
+increase or hidden retry. Source/output hashes, prompts, model request IDs,
+commercial-use metadata and local processing remain with each accepted sample.
+Tariff estimates are not a reconciled invoice.
+Completed source durations and the freshly checked$0.002/second tariff were
+used to replace over-conservative holds with rounded-duration-plus-one-second
+ceilings, preserving initial holds and leaving the failed request hold intact.
+This is not a claim that a charge was refunded or that the invoice was checked.
+The original$0.50 total cap was not raised for the voice-variety request.
+
+Final automated evidence:
+
+-202/202 Node tests pass, including all28 authored voice profiles, distinct
+  male/female recordings, four-way rotation, no vocal pitch shifting, global
+  NPC cooldown and independent player reactions. Existing combat, co-op,
+  signatures, controls, music and art/branding regressions remain green.
+-40 runtime effects total165,994 encoded bytes and at most3,444,488 decoded
+  bytes at48kHz, below the1MiB/8MiB caps. The release builder embeds53 MP3 data
+  URLs (13 music +40 SFX) and remains below the64MiB HTML gate.
+- Native Chromium decodes all40 effects from the actual built HTML's data
+  URLs:3,444,436 decoded bytes, no warnings. At4x desktop CPU throttling the
+  bank load/decode measured263ms. This is not a real-phone certification.
+- OfflineAudioContext rendered eight actual signature/impact/male/female
+  sources plus a0.9-amplitude80Hz music surrogate at maximum user sliders
+  through the existing master/compressor. Peak0.6272, zero full-scale clipped
+  samples; a lower-priority ninth voice was rejected. This is an objective
+  stress check, not a full-tour subjective balance or naturalness pass.
+-58 generation attempts, including one overlength validation failure:
+  tariff estimate$0.232, current conservative holds$0.384, approved cap$0.50.
+  The ledger preserves original holds and their duration/tariff adjustment;
+  actual billing remains unknown. No paid request exceeded the approved cap.
+- Local preview remains available on port5200 at the user's request. Existing
+  open runs retain their cached modules/samples; a new voices-v3 preview loads
+  the current40-sample bank without resetting those runs.
+
+Automated scope covers real contact versus miss/guard/evasion, independent
+co-op owners, per-contact coalescing, globally bounded opponent grunts, separate
+player damage layers, all four signatures/drink chronology, variations,
+eight-voice priorities, bank concurrency/memory/failure/retry, pause/focus/mute/
+scene cleanup, independent audio preferences and provenance/budget checks.
+No hit-stop, camera changes, combat balance or timing changes are included;
+issue10 continues to own that work.
+
+Listening/device follow-ups (do not mark complete from metrics):
+
+- [x] Owner authorized publication after the realism and male/female voice
+  revisions; this is release acceptance, not a formal full-tour listening pass.
+- [ ] Full-tour listening against every music theme and the band recording,
+  at normal saved levels; assess contact weight, guard/finisher distinction,
+  voice repetition, telegraph clarity, clipping and fatigue.
+- [ ] Headphones and small speakers; real mobile/controller browser unlock,
+  interruption and runtime CPU/memory checks, distinct from emulation.
+
 Build: 1.14.0. Release authorization: 2026-12-18.
 Owner: assistant, initial engineering/QA.
 Decision: implement local venue/boss music and the user-authorized Drunkard recording.

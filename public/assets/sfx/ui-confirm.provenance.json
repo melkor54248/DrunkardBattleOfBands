@@ -1,0 +1,45 @@
+{
+  "id": "ui-confirm",
+  "sourceName": "ui-confirm",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "afd1d8687c0b06ef145ce1cfa98c7845c86730965058c451372420349c087096",
+  "encodedSha256": "2054777ed5825717835b99470430260e7000495ee114292e61582de0c2704f2d",
+  "encodedBytes": 1506,
+  "seconds": 0.13,
+  "peak": 0.4807155132293701,
+  "rms": 0.06278619412616813,
+  "peakDbFs": -6.362237249492779,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One warm crisp wooden switch click and tiny bright metallic tick, tasteful short arcade menu confirmation. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One warm crisp wooden switch click and tiny bright metallic tick, tasteful short arcade menu confirmation. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28975-1eab-74c1-ab8c-3144ea719daf",
+    "generatedAt": "2026-12-18T14:01:27.593Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec78/Jln5cdvdpvpmvBObhtWx5_sound_effect.mp3"
+    ],
+    "files": [
+      "ui-confirm.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

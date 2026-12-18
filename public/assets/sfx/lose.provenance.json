@@ -1,0 +1,45 @@
+{
+  "id": "lose",
+  "sourceName": "lose",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "dae52280d67d14dfdef04b979950f7572bdd43a30f918661095144304490ae36",
+  "encodedSha256": "d447b4e68a5913f06f0aa5364d5395950dcc3cd2571bfebc8a8b0779298bdb0f",
+  "encodedBytes": 7776,
+  "seconds": 0.9,
+  "peak": 0.3993214964866638,
+  "rms": 0.08801413638807985,
+  "peakDbFs": -7.973546200107795,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original brief descending muted electric bass accent and soft floor tom, restrained arcade defeat sting, no voice. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original brief descending muted electric bass accent and soft floor tom, restrained arcade defeat sting, no voice. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28975-75cf-76d2-a8dc-027bc12e7f34",
+    "generatedAt": "2026-12-18T14:01:50.099Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec7a/h3LR5eC8ff2Ik6Tdj90Zh_sound_effect.mp3"
+    ],
+    "files": [
+      "lose.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

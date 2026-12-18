@@ -1,0 +1,45 @@
+{
+  "id": "hit-light-a",
+  "sourceName": "hit-light-a-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "5ad91577e3d7b5c3058bc9f270382baedeeab349f27f9ebf1eeb8cfcd7844542",
+  "encodedSha256": "4181bb2c58d921242e7268a5807ee0795a6b761362d1f02bc86e2744f2b55c60",
+  "encodedBytes": 3178,
+  "seconds": 0.31569160997732426,
+  "peak": 0.3958802819252014,
+  "rms": 0.08209892064761028,
+  "peakDbFs": -8.048722582502773,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "A single realistic dry light boxing Foley impact into a dense cloth-covered padded torso. A close low soft tissue thud and subtle fabric friction. Natural studio Foley, not a drum, wood knock, slapstick or game bleep. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "A single realistic dry light boxing Foley impact into a dense cloth-covered padded torso. A close low soft tissue thud and subtle fabric friction. Natural studio Foley, not a drum, wood knock, slapstick or game bleep. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28983-903b-7400-9153-050c227b3976",
+    "generatedAt": "2026-12-18T14:17:14.839Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecd7/VGDRU8Ffrb5SXuj9Y5ifF_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-light-a-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

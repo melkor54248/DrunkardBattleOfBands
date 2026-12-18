@@ -1,0 +1,45 @@
+{
+  "id": "win",
+  "sourceName": "win",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "00a79a6649ab46d876fda535c8ebc1d7fa09a52902096dde7405e688b3d9739c",
+  "encodedSha256": "4015d82857c1c83de185a0878847b164912780727eafdc08e3a4885af91b248e",
+  "encodedBytes": 5895,
+  "seconds": 0.6638321995464853,
+  "peak": 0.4307679235935211,
+  "rms": 0.13080173453702396,
+  "peakDbFs": -7.315132863515464,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original compact celebratory electric guitar chord and short drum accent, a single resolved arcade victory sting, no melody from any song. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original compact celebratory electric guitar chord and short drum accent, a single resolved arcade victory sting, no melody from any song. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28975-56c9-77b3-b9e8-0d659eb85968",
+    "generatedAt": "2026-12-18T14:01:45.178Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec7a/GJN0SofNo7fh6fsrBPcS9_sound_effect.mp3"
+    ],
+    "files": [
+      "win.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "pain-neutral-b",
+  "sourceName": "pain-neutral-b",
+  "vocalReaction": true,
+  "voiceProfile": "neutral",
+  "sourceSha256": "07ed33024f0b11ba193d0e0b869bf747f356d634729f495da12cec5f7203a59f",
+  "encodedSha256": "5903d112fb70a66f020aca3db28b04c43e22a0c4837827dcdfe0939fe7798203",
+  "encodedBytes": 3805,
+  "seconds": 0.4,
+  "peak": 0.42152369022369385,
+  "rms": 0.09674501054360987,
+  "peakDbFs": -7.503560247864025,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic brief human closed-mouth huff and forceful breath release after a staged mild impact. Unvoiced neutral vocal Foley without a strongly gendered pitch, no speech, scream or exaggeration. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic brief human closed-mouth huff and forceful breath release after a staged mild impact. Unvoiced neutral vocal Foley without a strongly gendered pitch, no speech, scream or exaggeration. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-bfa5-7480-aa65-8592e5ae0da6",
+    "generatedAt": "2026-12-18T15:14:14.122Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee2d/LJjIMY87f4UNiM_0jL03__sound_effect.mp3"
+    ],
+    "files": [
+      "pain-neutral-b.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

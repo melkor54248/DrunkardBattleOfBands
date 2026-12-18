@@ -1,0 +1,45 @@
+{
+  "id": "pain-female-c",
+  "sourceName": "pain-female-c",
+  "vocalReaction": true,
+  "voiceProfile": "female",
+  "sourceSha256": "34acb5a2fbcf720e7383094851bd719edb13a28a627489bf4beb30de715b4bb1",
+  "encodedSha256": "171d80176f530fa36b1ebeb09f9938edf184fdc5a79ccf318738187ae46a09cc",
+  "encodedBytes": 4432,
+  "seconds": 0.48,
+  "peak": 0.3979320228099823,
+  "rms": 0.10156113987960225,
+  "peakDbFs": -8.003822208775043,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic short adult female firm closed-mouth nonverbal grunt after a mild staged impact, followed by a small breath. Natural lower-register human performance, not words or a high-pitched squeal. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic short adult female firm closed-mouth nonverbal grunt after a mild staged impact, followed by a small breath. Natural lower-register human performance, not words or a high-pitched squeal. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-878e-7dc2-9128-22bf63ec939d",
+    "generatedAt": "2026-12-18T15:13:59.682Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee2b/Q1GhG6goL1uwmJW0QiTwD_sound_effect.mp3"
+    ],
+    "files": [
+      "pain-female-c.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

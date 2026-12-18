@@ -1,0 +1,45 @@
+{
+  "id": "hit-finisher-a",
+  "sourceName": "hit-finisher-a-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "cfbed4598dfb8938d0f779e9105b6812a1c579de08319ffd2be9181ba4fadef7",
+  "encodedSha256": "4c3c9fb3c83bac16aca1532edf69dedd05844b83b82ed6c23af655f82c09f0a5",
+  "encodedBytes": 5268,
+  "seconds": 0.6,
+  "peak": 0.39544016122817993,
+  "rms": 0.04751811225891213,
+  "peakDbFs": -8.058384509548942,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One strong realistic staged impact into dense torso padding followed by a brief shoe scuff. Weighty natural thud and fabric contact, not a crash, drum, explosion or electronic effect. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "One strong realistic staged impact into dense torso padding followed by a brief shoe scuff. Weighty natural thud and fabric contact, not a crash, drum, explosion or electronic effect. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28984-222c-7133-9014-ec81260b2df5",
+    "generatedAt": "2026-12-18T14:17:51.620Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecda/phUs2pzWTW9ahaK-BO_Fb_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-finisher-a-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

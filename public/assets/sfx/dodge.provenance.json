@@ -1,0 +1,45 @@
+{
+  "id": "dodge",
+  "sourceName": "dodge-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "61cefd41958e7e0620bfaf25f6ecb99063e693773dfad75546d0ca0f7be7c393",
+  "encodedSha256": "7fee24805a1b45669a409524119e4e488d53d0239845d5ad41cec1fb096680b4",
+  "encodedBytes": 3387,
+  "seconds": 0.3406575963718821,
+  "peak": 0.369791716337204,
+  "rms": 0.0508054143763895,
+  "peakDbFs": -8.640856432998035,
+  "sourceOnsetSeconds": 0.10149659863945579,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic fast sneaker pivot and short lateral shoe scuff on a solid floor with a little denim rustle. Tight dry natural Foley, not skating, squealing or a sci-fi sweep. Single isolated dry sound. No music, ambience or repeats. No voices.",
+    "input": {
+      "prompt_influence": 0.65,
+      "loop": false,
+      "duration_seconds": 2,
+      "text": "One realistic fast sneaker pivot and short lateral shoe scuff on a solid floor with a little denim rustle. Tight dry natural Foley, not skating, squealing or a sci-fi sweep. Single isolated dry sound. No music, ambience or repeats. No voices.",
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128"
+    },
+    "seed": null,
+    "requestId": "01a28987-9b23-7a20-ab17-a50dd82c6952",
+    "generatedAt": "2026-12-18T14:21:39.854Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecf1/Oxn4JrR-Hog-hsn89A1cU_sound_effect.mp3"
+    ],
+    "files": [
+      "dodge-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

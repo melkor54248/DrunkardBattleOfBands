@@ -1,0 +1,45 @@
+{
+  "id": "hit-heavy-a",
+  "sourceName": "hit-heavy-a-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "d0a6f7ee85cb55b0a9eec40c976c22cd4ad4d5e3a2000e2bb4fef9dc91c2f898",
+  "encodedSha256": "7c990d77d93df3f93a16bc1a37c3cdb5ecab24345084d98532c94b68269a0965",
+  "encodedBytes": 5059,
+  "seconds": 0.55,
+  "peak": 0.4131534695625305,
+  "rms": 0.23526912752668794,
+  "peakDbFs": -7.677771915852073,
+  "sourceOnsetSeconds": 0.06768707482993197,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic heavy staged body-impact Foley into a thick clothed padding surface. A dense low thud with cloth creak and a short natural decay. No sub-bass boom, no drum or explosion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "One realistic heavy staged body-impact Foley into a thick clothed padding surface. A dense low thud with cloth creak and a short natural decay. No sub-bass boom, no drum or explosion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28983-fcc2-7562-9ec0-9a6f6ee2dd41",
+    "generatedAt": "2026-12-18T14:17:41.948Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecda/GhSkbNYYbqfsVjroFMgpv_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-heavy-a-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

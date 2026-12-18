@@ -1,0 +1,45 @@
+{
+  "id": "hit-light-b",
+  "sourceName": "hit-light-b-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "d15bbfd614158fde82972552c50f56aff6345ee2c5d737decf05f5d90ca79813",
+  "encodedSha256": "0031313b51aeffd8d20740b4cbd9739d3cc796948ae7b672d52a2760c80cc6e3",
+  "encodedBytes": 2969,
+  "seconds": 0.2957142857142857,
+  "peak": 0.4124374985694885,
+  "rms": 0.07494251028306333,
+  "peakDbFs": -7.692837116002462,
+  "sourceOnsetSeconds": 0.019705215419501133,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic compact jacket-covered body impact Foley, a natural dull heavy cloth thump with a tiny leather contact slap. Intimate dry recording, no metallic or wooden percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "One realistic compact jacket-covered body impact Foley, a natural dull heavy cloth thump with a tiny leather contact slap. Intimate dry recording, no metallic or wooden percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28983-a573-7db3-a757-828e6914fb8f",
+    "generatedAt": "2026-12-18T14:17:19.612Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecd7/1qKlepJ-MU5tpfz_9kXBR_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-light-b-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

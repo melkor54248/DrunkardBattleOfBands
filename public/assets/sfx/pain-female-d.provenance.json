@@ -1,0 +1,45 @@
+{
+  "id": "pain-female-d",
+  "sourceName": "pain-female-d",
+  "vocalReaction": true,
+  "voiceProfile": "female",
+  "sourceSha256": "840baa285514cf3be478b79c826628ad4136c174005d9552554ecf982fb10784",
+  "encodedSha256": "0a1fb87e357ead227c4ea4131f458ea6a0fe3d3cc8cc858bdc47407a2540ef8a",
+  "encodedBytes": 4432,
+  "seconds": 0.48,
+  "peak": 0.4069935083389282,
+  "rms": 0.1067306736873007,
+  "peakDbFs": -7.808250356776484,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One realistic brief adult female slightly rough nonverbal pain reaction, a small low throat grunt and sharp breath release. Restrained fictional staged-fight Foley, no speech or screaming. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+    "input": {
+      "text": "One realistic brief adult female slightly rough nonverbal pain reaction, a small low throat grunt and sharp breath release. Restrained fictional staged-fight Foley, no speech or screaming. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+      "enable_safety_checker": true,
+      "duration_seconds": 2,
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "seed": null,
+    "requestId": "01a289b7-9a03-70a2-af7f-7c8a8aff1590",
+    "generatedAt": "2026-12-18T15:14:04.610Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ee2c/3V0X-93KD2N0e0WhbRZtP_sound_effect.mp3"
+    ],
+    "files": [
+      "pain-female-d.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

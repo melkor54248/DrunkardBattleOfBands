@@ -1,0 +1,45 @@
+{
+  "id": "bottle",
+  "sourceName": "bottle",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "ec2053ccf59bc1b505de1359d77fab13abf18587719f14d7f225aee9caef493b",
+  "encodedSha256": "2d316ae9e3fb1434fda9e65a986555ac035245089220d3ba4a033c0f702d1e30",
+  "encodedBytes": 1924,
+  "seconds": 0.18,
+  "peak": 0.39865201711654663,
+  "rms": 0.054279632589791744,
+  "peakDbFs": -7.9881206820649675,
+  "sourceOnsetSeconds": 0.2410657596371882,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One small glass bottle being lifted with a gentle glass clink and light handling tap, intimate dry Foley. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One small glass bottle being lifted with a gentle glass clink and light handling tap, intimate dry Foley. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-664b-7280-8bae-227a054311e2",
+    "generatedAt": "2026-12-18T14:00:42.559Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec73/vsLzfHDhLMgl0Z0VOOgXA_sound_effect.mp3"
+    ],
+    "files": [
+      "bottle.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

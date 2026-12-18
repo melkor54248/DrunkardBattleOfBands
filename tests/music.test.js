@@ -217,7 +217,7 @@ test('pause during native play startup is deliberate cancellation, even when res
   abort();
   await settleMusic();
   assert.equal(h.warnings.length, 0);
-  assert.equal(h.notices.length, 0);
+  assert.equal(h.notices.filter(notice => notice.blocked).length, 0);
   assert.equal(h.elements[0].paused, false);
   h.player.update(musicTarget(null), false);
 });

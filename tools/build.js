@@ -3,10 +3,11 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { MUSIC_TRACKS, MUSIC_BUDGET } from '../src/music-data.js';
+import { SFX_ASSETS, SFX_BUDGET } from '../src/sfx-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['signatures', 'bindings', 'config', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'music-data', 'music', 'audio', 'renderer', 'intro', 'encores', 'main'];
+const modules = ['signatures', 'bindings', 'config', 'voice-profiles', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -30,6 +31,14 @@ for (const [id, track] of Object.entries(MUSIC_TRACKS)) {
   javascript = javascript.replaceAll(JSON.stringify(track.url), JSON.stringify(`data:audio/mpeg;base64,${data.toString('base64')}`));
 }
 if (musicBytes > MUSIC_BUDGET.encodedBytes) throw new Error('Music exceeds its encoded payload budget.');
+let sfxBytes = 0;
+for (const [id, url] of Object.entries(SFX_ASSETS)) {
+  if (!javascript.includes(JSON.stringify(url))) throw new Error(`Sound effect is not wired: ${id}`);
+  const data = await readFile(resolve(root, url));
+  sfxBytes += data.length;
+  javascript = javascript.replaceAll(JSON.stringify(url), JSON.stringify(`data:audio/mpeg;base64,${data.toString('base64')}`));
+}
+if (sfxBytes > SFX_BUDGET.encodedBytes) throw new Error('Sound effects exceed their encoded payload budget.');
 new Script(javascript, { filename: 'drunkard-runtime.js' });
 let css = await read('src/style.css');
 let html = await read('index.html');

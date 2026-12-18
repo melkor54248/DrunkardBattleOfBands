@@ -1,0 +1,2385 @@
+{
+  "format": 1,
+  "encodedBytes": 165994,
+  "decodedBytesAt48000": 3444488,
+  "tracks": {
+    "hit-light-a": {
+      "id": "hit-light-a",
+      "sourceName": "hit-light-a-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "5ad91577e3d7b5c3058bc9f270382baedeeab349f27f9ebf1eeb8cfcd7844542",
+      "encodedSha256": "4181bb2c58d921242e7268a5807ee0795a6b761362d1f02bc86e2744f2b55c60",
+      "encodedBytes": 3178,
+      "seconds": 0.31569160997732426,
+      "peak": 0.3958802819252014,
+      "rms": 0.08209892064761028,
+      "peakDbFs": -8.048722582502773,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "A single realistic dry light boxing Foley impact into a dense cloth-covered padded torso. A close low soft tissue thud and subtle fabric friction. Natural studio Foley, not a drum, wood knock, slapstick or game bleep. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "A single realistic dry light boxing Foley impact into a dense cloth-covered padded torso. A close low soft tissue thud and subtle fabric friction. Natural studio Foley, not a drum, wood knock, slapstick or game bleep. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28983-903b-7400-9153-050c227b3976",
+        "generatedAt": "2026-12-18T14:17:14.839Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecd7/VGDRU8Ffrb5SXuj9Y5ifF_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-light-a-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-light-b": {
+      "id": "hit-light-b",
+      "sourceName": "hit-light-b-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "d15bbfd614158fde82972552c50f56aff6345ee2c5d737decf05f5d90ca79813",
+      "encodedSha256": "0031313b51aeffd8d20740b4cbd9739d3cc796948ae7b672d52a2760c80cc6e3",
+      "encodedBytes": 2969,
+      "seconds": 0.2957142857142857,
+      "peak": 0.4124374985694885,
+      "rms": 0.07494251028306333,
+      "peakDbFs": -7.692837116002462,
+      "sourceOnsetSeconds": 0.019705215419501133,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic compact jacket-covered body impact Foley, a natural dull heavy cloth thump with a tiny leather contact slap. Intimate dry recording, no metallic or wooden percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One realistic compact jacket-covered body impact Foley, a natural dull heavy cloth thump with a tiny leather contact slap. Intimate dry recording, no metallic or wooden percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28983-a573-7db3-a757-828e6914fb8f",
+        "generatedAt": "2026-12-18T14:17:19.612Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecd7/1qKlepJ-MU5tpfz_9kXBR_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-light-b-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-light-c": {
+      "id": "hit-light-c",
+      "sourceName": "hit-light-c-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "00bdf9aab74d2968d709a11703cb47469358c54536a3a6c1869c55aa637d4d76",
+      "encodedSha256": "48b8e9da108d7c94d5250ad4fa938edd32ce97ea3e8d8d3635e6f51b07f80860",
+      "encodedBytes": 3178,
+      "seconds": 0.32,
+      "peak": 0.3341984152793884,
+      "rms": 0.03622768946308104,
+      "peakDbFs": -9.519912275988919,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One natural light gloved contact into a heavy padded bag with cotton clothing rustle. Short believable low thud, dry studio Foley, not a drum or synthetic cartoon sound. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One natural light gloved contact into a heavy padded bag with cotton clothing rustle. Short believable low thud, dry studio Foley, not a drum or synthetic cartoon sound. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28983-b89b-7650-bbca-c51d051514ae",
+        "generatedAt": "2026-12-18T14:17:37.164Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecd9/SHyMr0C4H16HDm6PF0VcI_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-light-c-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-heavy-a": {
+      "id": "hit-heavy-a",
+      "sourceName": "hit-heavy-a-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "d0a6f7ee85cb55b0a9eec40c976c22cd4ad4d5e3a2000e2bb4fef9dc91c2f898",
+      "encodedSha256": "7c990d77d93df3f93a16bc1a37c3cdb5ecab24345084d98532c94b68269a0965",
+      "encodedBytes": 5059,
+      "seconds": 0.55,
+      "peak": 0.4131534695625305,
+      "rms": 0.23526912752668794,
+      "peakDbFs": -7.677771915852073,
+      "sourceOnsetSeconds": 0.06768707482993197,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic heavy staged body-impact Foley into a thick clothed padding surface. A dense low thud with cloth creak and a short natural decay. No sub-bass boom, no drum or explosion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One realistic heavy staged body-impact Foley into a thick clothed padding surface. A dense low thud with cloth creak and a short natural decay. No sub-bass boom, no drum or explosion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28983-fcc2-7562-9ec0-9a6f6ee2dd41",
+        "generatedAt": "2026-12-18T14:17:41.948Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecda/GhSkbNYYbqfsVjroFMgpv_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-heavy-a-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-heavy-b": {
+      "id": "hit-heavy-b",
+      "sourceName": "hit-heavy-b-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "a29cc5c7ee77f3205a79e9411858d883747401d6f78b377ecbc93619e253a137",
+      "encodedSha256": "58aa0582b35acba7c65636d33890af982c7910b25404db82e8c8f8eadcea60fa",
+      "encodedBytes": 5059,
+      "seconds": 0.55,
+      "peak": 0.3980163037776947,
+      "rms": 0.033714425273245995,
+      "peakDbFs": -8.001982754724015,
+      "sourceOnsetSeconds": 0.13390022675736962,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One convincing heavy leather bag impact with dense soft internal mass and close fabric movement. Dry natural Foley, powerful but not exaggerated or cinematic, no wood or percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One convincing heavy leather bag impact with dense soft internal mass and close fabric movement. Dry natural Foley, powerful but not exaggerated or cinematic, no wood or percussion. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28984-0f62-7792-ba7a-c1cbc4557463",
+        "generatedAt": "2026-12-18T14:17:46.777Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecda/jiR9Zbo00BtmS-NM3PFVz_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-heavy-b-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-finisher-a": {
+      "id": "hit-finisher-a",
+      "sourceName": "hit-finisher-a-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "cfbed4598dfb8938d0f779e9105b6812a1c579de08319ffd2be9181ba4fadef7",
+      "encodedSha256": "4c3c9fb3c83bac16aca1532edf69dedd05844b83b82ed6c23af655f82c09f0a5",
+      "encodedBytes": 5268,
+      "seconds": 0.6,
+      "peak": 0.39544016122817993,
+      "rms": 0.04751811225891213,
+      "peakDbFs": -8.058384509548942,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One strong realistic staged impact into dense torso padding followed by a brief shoe scuff. Weighty natural thud and fabric contact, not a crash, drum, explosion or electronic effect. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One strong realistic staged impact into dense torso padding followed by a brief shoe scuff. Weighty natural thud and fabric contact, not a crash, drum, explosion or electronic effect. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28984-222c-7133-9014-ec81260b2df5",
+        "generatedAt": "2026-12-18T14:17:51.620Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecda/phUs2pzWTW9ahaK-BO_Fb_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-finisher-a-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hit-finisher-b": {
+      "id": "hit-finisher-b",
+      "sourceName": "hit-finisher-b-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "6266a7a915d39954236c66d00a4325386429214e891265664e76099ab7f75515",
+      "encodedSha256": "b4a1b7c2ccfc993585743b8c46d8c46cc705bff352ee5bf49e41983575f6aee2",
+      "encodedBytes": 5268,
+      "seconds": 0.6,
+      "peak": 0.3988180160522461,
+      "rms": 0.060644308966379415,
+      "peakDbFs": -7.984504625294491,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One emphatic natural body-contact Foley using a cloth-covered heavy bag. Clear dry contact slap and low dense thump, brief believable decay, no cymbals or synthetic bass. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+        "input": {
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128",
+          "duration_seconds": 2,
+          "loop": false,
+          "text": "One emphatic natural body-contact Foley using a cloth-covered heavy bag. Clear dry contact slap and low dense thump, brief believable decay, no cymbals or synthetic bass. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+          "prompt_influence": 0.65
+        },
+        "seed": null,
+        "requestId": "01a28984-3523-7203-b09a-2edfc3df7a83",
+        "generatedAt": "2026-12-18T14:17:56.384Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecdb/Q9FiHn0j3ht8q4PUQw-Nh_sound_effect.mp3"
+        ],
+        "files": [
+          "hit-finisher-b-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hurt-a": {
+      "id": "hurt-a",
+      "sourceName": "hurt-a-realistic-v3",
+      "vocalReaction": true,
+      "voiceProfile": "male",
+      "sourceSha256": "9e3741c386c565cf69cd506e94b322ec8efd8db8980114100bb80c9f58e207a3",
+      "encodedSha256": "c45b131ed846ce0c4740b4ed6bdd452d25a31c625bb416c78da3a76f2d5f50c5",
+      "encodedBytes": 4223,
+      "seconds": 0.45,
+      "peak": 0.41613247990608215,
+      "rms": 0.11659604215482122,
+      "peakDbFs": -7.615367708006646,
+      "sourceOnsetSeconds": 0.007823129251700681,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One short realistic adult male nonverbal pain grunt for a fictional staged fight: a restrained low breathy grunt and exhale after a mild impact. Natural human Foley, not theatrical agony or a cartoon voice. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One short realistic adult male nonverbal pain grunt for a fictional staged fight: a restrained low breathy grunt and exhale after a mild impact. Natural human Foley, not theatrical agony or a cartoon voice. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-1709-77b3-a441-7a9e61e22538",
+        "generatedAt": "2026-12-18T14:21:05.531Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecee/CDkcdEiJtplQX6gCVybrz_sound_effect.mp3"
+        ],
+        "files": [
+          "hurt-a-realistic-v3.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "hurt-b": {
+      "id": "hurt-b",
+      "sourceName": "hurt-b-realistic-v2",
+      "vocalReaction": true,
+      "voiceProfile": "male",
+      "sourceSha256": "432c5a793843f2c7ae29e6904bc36728068f0fae03de4030a252107ee31cee6b",
+      "encodedSha256": "f4afe0d5669d62493dee61d8e0be614cfecd8948477f42238026ba0818cac10a",
+      "encodedBytes": 4223,
+      "seconds": 0.45,
+      "peak": 0.4080604910850525,
+      "rms": 0.12774674309716902,
+      "peakDbFs": -7.785509042264281,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One brief realistic adult male nonverbal reaction to a staged mild impact: a compact strained exhalation and low pained grunt. Restrained human performance, not prolonged suffering or exaggerated acting. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One brief realistic adult male nonverbal reaction to a staged mild impact: a compact strained exhalation and low pained grunt. Restrained human performance, not prolonged suffering or exaggerated acting. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-2b11-79f2-8b76-e418980f2033",
+        "generatedAt": "2026-12-18T14:21:10.430Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecee/5cJ1kt7_CV8t7Y3SY29fF_sound_effect.mp3"
+        ],
+        "files": [
+          "hurt-b-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "block": {
+      "id": "block",
+      "sourceName": "block-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "a7ed8223baa5081c718c97fedfd4f6df19dd18df153712cff2b0809e70e0b35d",
+      "encodedSha256": "3e4f656bf16067415b0996ed71dbe1586252993585dd93a82b6073ab7e5c1b8e",
+      "encodedBytes": 2969,
+      "seconds": 0.3,
+      "peak": 0.4458816647529602,
+      "rms": 0.05723273639930482,
+      "peakDbFs": -7.015607720997714,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic close hard leather-covered object stopping a glancing strike, a tight dry contact clack and scrape. Natural restrained Foley, not a sword clang, ringing anvil or game sound. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic close hard leather-covered object stopping a glancing strike, a tight dry contact clack and scrape. Natural restrained Foley, not a sword clang, ringing anvil or game sound. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-3dc9-7ec1-bb7b-d65ee4c0b911",
+        "generatedAt": "2026-12-18T14:21:15.168Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecef/7VrNV1udXTE7gnEdIBHRu_sound_effect.mp3"
+        ],
+        "files": [
+          "block-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "guard-break": {
+      "id": "guard-break",
+      "sourceName": "guard-break-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "614a87233543831e573f4272d53430af59b1dccb30a2fac512d56536721e367e",
+      "encodedSha256": "cc94c62a7dd1e16c92511a1225f65f0951e977ab8e39d9eb037ee8c5e3a21d0b",
+      "encodedBytes": 4223,
+      "seconds": 0.45,
+      "peak": 0.3975628614425659,
+      "rms": 0.02765334535931294,
+      "peakDbFs": -8.011883844845045,
+      "sourceOnsetSeconds": 0.02816326530612245,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic forceful contact pushing past a leather padded guard, a hard blunt clack, strap creak and short fabric shuffle. Dry close Foley, no glass, breaking bones, cymbals or exaggerated crack. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic forceful contact pushing past a leather padded guard, a hard blunt clack, strap creak and short fabric shuffle. Dry close Foley, no glass, breaking bones, cymbals or exaggerated crack. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-5049-7a72-9481-1b78182be9fe",
+        "generatedAt": "2026-12-18T14:21:19.934Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecef/3eEMIHQHU2RKPFdYXQWXL_sound_effect.mp3"
+        ],
+        "files": [
+          "guard-break-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "swing-a": {
+      "id": "swing-a",
+      "sourceName": "swing-a-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "e3cded8b0fa4e035c3576ae6f752763f0c4e263e5832dbe19834ec595ce79918",
+      "encodedSha256": "28c4eef0eb4af4c1bb96115df62e16fad7c32405b5cab4f533462939759c74cf",
+      "encodedBytes": 2551,
+      "seconds": 0.26,
+      "peak": 0.381944477558136,
+      "rms": 0.07664670330683641,
+      "peakDbFs": -8.359995298973798,
+      "sourceOnsetSeconds": 0.22433106575963718,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic fast cotton sleeve passing close to a microphone, a short understated air swish and fabric friction. Dry natural Foley, no whistle, sci-fi sweep or exaggerated whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic fast cotton sleeve passing close to a microphone, a short understated air swish and fabric friction. Dry natural Foley, no whistle, sci-fi sweep or exaggerated whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-62db-7432-904b-6aa5dc97552d",
+        "generatedAt": "2026-12-18T14:21:24.807Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf0/7mJOtMna6YMljnLDTpG35_sound_effect.mp3"
+        ],
+        "files": [
+          "swing-a-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "swing-b": {
+      "id": "swing-b",
+      "sourceName": "swing-b-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "a4e6ca0f15ab898646e8f5d6e46b90f72e626f296ccfc5819bc2007b01515508",
+      "encodedSha256": "7b8fc5b0f09545be43f2a0f24c0eeccc0ce739b157670bcbfbac4c011b3a68d4",
+      "encodedBytes": 2551,
+      "seconds": 0.24988662131519274,
+      "peak": 0.40837371349334717,
+      "rms": 0.0909528792809852,
+      "peakDbFs": -7.778844413592827,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic jacket sleeve cutting through air during a quick arm movement, a close brief soft fabric swish. Natural restrained studio Foley, not an electronic or cinematic whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic jacket sleeve cutting through air during a quick arm movement, a close brief soft fabric swish. Natural restrained studio Foley, not an electronic or cinematic whoosh. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-75d0-73a2-b5de-3c44d9fe045a",
+        "generatedAt": "2026-12-18T14:21:29.521Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf0/-DRXKW-Hi8JmkwhszsE7b_sound_effect.mp3"
+        ],
+        "files": [
+          "swing-b-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "jump": {
+      "id": "jump",
+      "sourceName": "jump-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "9c9cb3556418e2a05a9894434ddb6f0f06ee2e4af5afad367802399dc2e27c59",
+      "encodedSha256": "214b645ba430db8029e63d01b090ca234176607a39768becfe95698ed665e6b2",
+      "encodedBytes": 3596,
+      "seconds": 0.38,
+      "peak": 0.42883968353271484,
+      "rms": 0.05369072116454501,
+      "peakDbFs": -7.354100663047847,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "A single realistic sneaker pushing off a solid rehearsal-room floor, a dry sole creak and small fabric rustle. Short grounded physical Foley, no upward electronic tone or spring sound. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "A single realistic sneaker pushing off a solid rehearsal-room floor, a dry sole creak and small fabric rustle. Short grounded physical Foley, no upward electronic tone or spring sound. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-885f-7593-93c4-1e97015e51d1",
+        "generatedAt": "2026-12-18T14:21:34.320Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf1/nKNpRbs7cBArrpwbLj3CC_sound_effect.mp3"
+        ],
+        "files": [
+          "jump-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "dodge": {
+      "id": "dodge",
+      "sourceName": "dodge-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "61cefd41958e7e0620bfaf25f6ecb99063e693773dfad75546d0ca0f7be7c393",
+      "encodedSha256": "7fee24805a1b45669a409524119e4e488d53d0239845d5ad41cec1fb096680b4",
+      "encodedBytes": 3387,
+      "seconds": 0.3406575963718821,
+      "peak": 0.369791716337204,
+      "rms": 0.0508054143763895,
+      "peakDbFs": -8.640856432998035,
+      "sourceOnsetSeconds": 0.10149659863945579,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic fast sneaker pivot and short lateral shoe scuff on a solid floor with a little denim rustle. Tight dry natural Foley, not skating, squealing or a sci-fi sweep. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic fast sneaker pivot and short lateral shoe scuff on a solid floor with a little denim rustle. Tight dry natural Foley, not skating, squealing or a sci-fi sweep. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-9b23-7a20-ab17-a50dd82c6952",
+        "generatedAt": "2026-12-18T14:21:39.854Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf1/Oxn4JrR-Hog-hsn89A1cU_sound_effect.mp3"
+        ],
+        "files": [
+          "dodge-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "signature-feedback": {
+      "id": "signature-feedback",
+      "sourceName": "signature-feedback",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "1e335970e5c55dc37635b41b82a6fbc282632aa709e13e842d8fbb1bcc6a2a84",
+      "encodedSha256": "2684b7b46a17ac52a201374c7f3fa9e4ee08db9d50df6f03d242b3647ebba8e9",
+      "encodedBytes": 3805,
+      "seconds": 0.41174603174603175,
+      "peak": 0.3976629078388214,
+      "rms": 0.10316920987858316,
+      "peakDbFs": -8.009698322205526,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original short electric guitar feedback stab with a choked distorted power chord, bright broad crunchy attack, controlled short tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original short electric guitar feedback stab with a choked distorted power chord, bright broad crunchy attack, controlled short tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-15b5-7972-ae88-d541d6a21d49",
+        "generatedAt": "2026-12-18T14:00:20.177Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec71/MsmiFgKxMinWMrO1NPZet_sound_effect.mp3"
+        ],
+        "files": [
+          "signature-feedback.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "signature-blast": {
+      "id": "signature-blast",
+      "sourceName": "signature-blast",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "63eef68024a27a870afae0cf01a963e052f245e2df0178c138395f3d4a6cabd8",
+      "encodedSha256": "c2c947586da89ad853f58b21a206fc562c635320bafdaf39372fb569340be027",
+      "encodedBytes": 1924,
+      "seconds": 0.16,
+      "peak": 0.3926166296005249,
+      "rms": 0.055123329340859305,
+      "peakDbFs": -8.120626188923403,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One extremely tight punchy snare and kick drum accent with drumstick crack, single dry drum hit, no fill or roll. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One extremely tight punchy snare and kick drum accent with drumstick crack, single dry drum hit, no fill or roll. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-29e1-7963-9e59-f788bfb0ea47",
+        "generatedAt": "2026-12-18T14:00:25.492Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec72/ONugbYpi4Kt6bFnrCYVlU_sound_effect.mp3"
+        ],
+        "files": [
+          "signature-blast.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "signature-doom": {
+      "id": "signature-doom",
+      "sourceName": "signature-doom",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "7d585d839ce34c1c105b2af534569a5d00c7d7e0dec1b0440f599aa5d8851bf6",
+      "encodedSha256": "1881b275cb9acb8534f3a92a45e41f37defeae752fd6db242de98a5e588c7e47",
+      "encodedBytes": 4432,
+      "seconds": 0.4934920634920635,
+      "peak": 0.40314409136772156,
+      "rms": 0.08443254284959192,
+      "peakDbFs": -7.890794020043341,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original low electric bass slap and resonant sub-bass thump, deep rounded physical punch, short controlled decay. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original low electric bass slap and resonant sub-bass thump, deep rounded physical punch, short controlled decay. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-3ee8-7d91-8104-b9bfed0adf72",
+        "generatedAt": "2026-12-18T14:00:30.586Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec72/tEfHYIhHgg-Ws_X1RXiC8_sound_effect.mp3"
+        ],
+        "files": [
+          "signature-doom.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "signature-wall": {
+      "id": "signature-wall",
+      "sourceName": "signature-wall",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "d9d366d536ef6a23cdc4ac46037ceca33fd05c645ef783a14d1920ccf5e81f7b",
+      "encodedSha256": "cce001e9c3e0dc2c518c70e4f1bda6837e57cf84f78e594ae057cfd4e3328f30",
+      "encodedBytes": 7567,
+      "seconds": 0.8831519274376417,
+      "peak": 0.3963862359523773,
+      "rms": 0.127070663557207,
+      "peakDbFs": -8.037628685839858,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original heavy palm-muted low electric guitar power chord slam, thick focused crunchy attack and short downward resonant tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original heavy palm-muted low electric guitar power chord slam, thick focused crunchy attack and short downward resonant tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-527b-75e1-92c3-e5d6d1d37a99",
+        "generatedAt": "2026-12-18T14:00:35.619Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec73/lG49wat-Zesw8x6Qb0Vo6_sound_effect.mp3"
+        ],
+        "files": [
+          "signature-wall.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "bottle": {
+      "id": "bottle",
+      "sourceName": "bottle",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "ec2053ccf59bc1b505de1359d77fab13abf18587719f14d7f225aee9caef493b",
+      "encodedSha256": "2d316ae9e3fb1434fda9e65a986555ac035245089220d3ba4a033c0f702d1e30",
+      "encodedBytes": 1924,
+      "seconds": 0.18,
+      "peak": 0.39865201711654663,
+      "rms": 0.054279632589791744,
+      "peakDbFs": -7.9881206820649675,
+      "sourceOnsetSeconds": 0.2410657596371882,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One small glass bottle being lifted with a gentle glass clink and light handling tap, intimate dry Foley. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One small glass bottle being lifted with a gentle glass clink and light handling tap, intimate dry Foley. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-664b-7280-8bae-227a054311e2",
+        "generatedAt": "2026-12-18T14:00:42.559Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec73/vsLzfHDhLMgl0Z0VOOgXA_sound_effect.mp3"
+        ],
+        "files": [
+          "bottle.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "sip": {
+      "id": "sip",
+      "sourceName": "sip-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "0e6225b4507cb37ffa7b9bb961cfc19e7f9cf3641eb1b9e1b3ea00746a0eac6f",
+      "encodedSha256": "fcd0782a0fa6ccbeb56c9d7472fb2751f0ec4b798c1dcf21696d6c7d5d1897c0",
+      "encodedBytes": 3805,
+      "seconds": 0.4,
+      "peak": 0.38393956422805786,
+      "rms": 0.042869976959921195,
+      "peakDbFs": -8.31474264743659,
+      "sourceOnsetSeconds": 0.04585034013605442,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short restrained sip from a glass bottle, gentle liquid movement and one small swallow. Dry close Foley with no exaggerated wet mouth noise, speech or musical tone. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic short restrained sip from a glass bottle, gentle liquid movement and one small swallow. Dry close Foley with no exaggerated wet mouth noise, speech or musical tone. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-b0b5-78d1-913d-b89706f4ad28",
+        "generatedAt": "2026-12-18T14:21:44.728Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf2/RZLy7bMZlHZPftNtgOytr_sound_effect.mp3"
+        ],
+        "files": [
+          "sip-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pickup": {
+      "id": "pickup",
+      "sourceName": "pickup",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "e727559980bfc291c76051d95c35345d1e7b9c9a5f849f6dfcc58d152c2cb8f7",
+      "encodedSha256": "f84c5f20d499be98271fb0ce5b8863136c0b12d5317dcaa0574c99765a6389a4",
+      "encodedBytes": 3387,
+      "seconds": 0.35,
+      "peak": 0.414438933134079,
+      "rms": 0.09030605193601769,
+      "peakDbFs": -7.650789058930982,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One small bright original metallic chime with a quick ascending pair of sparkly tones, compact positive arcade pickup cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One small bright original metallic chime with a quick ascending pair of sparkly tones, compact positive arcade pickup cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-93bf-7140-b7c8-7f3e517e24a8",
+        "generatedAt": "2026-12-18T14:00:52.096Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec75/3GEikpjaNWF4cgPyCKfZ__sound_effect.mp3"
+        ],
+        "files": [
+          "pickup.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "ko": {
+      "id": "ko",
+      "sourceName": "ko-realistic-v2",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "efc467a33a437f3aad2cc4d906778b64f2a1d29a6c12daeb8755c459437b4492",
+      "encodedSha256": "28de69d50a5b44943a80a604f2c99fe30c27f111c8b494e6816d850b890c150f",
+      "encodedBytes": 4223,
+      "seconds": 0.4636734693877551,
+      "peak": 0.3990326523780823,
+      "rms": 0.06789568639024156,
+      "peakDbFs": -7.979831300931237,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic padded fall onto a solid stage floor, a low body-weight thud with short jacket and trouser fabric movement. Dry believable staged Foley, no voice, cartoon rattle, drum or explosion. Single isolated dry sound. No music, ambience or repeats. No voices.",
+        "input": {
+          "prompt_influence": 0.65,
+          "loop": false,
+          "duration_seconds": 2,
+          "text": "One realistic padded fall onto a solid stage floor, a low body-weight thud with short jacket and trouser fabric movement. Dry believable staged Foley, no voice, cartoon rattle, drum or explosion. Single isolated dry sound. No music, ambience or repeats. No voices.",
+          "enable_safety_checker": true,
+          "output_format": "mp3_44100_128"
+        },
+        "seed": null,
+        "requestId": "01a28987-c3fa-7751-ba5c-a8660827806f",
+        "generatedAt": "2026-12-18T14:21:49.613Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ecf2/uI_27k8WpNGh-gdWTgtXv_sound_effect.mp3"
+        ],
+        "files": [
+          "ko-realistic-v2.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "assist": {
+      "id": "assist",
+      "sourceName": "assist",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "d54f335e0b9b3a734ee52910d43f6bd2028f06fdd177a94989f524aa07fd8f61",
+      "encodedSha256": "6c8171f0ab6bf1143d5decfd68aad657436a060cc667b25d4b87a5f1ffd75b79",
+      "encodedBytes": 5686,
+      "seconds": 0.65,
+      "peak": 0.4576738178730011,
+      "rms": 0.17053044474163512,
+      "peakDbFs": -6.78887863056771,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original energetic short drum flam and electric guitar scrape accent, compact heroic arcade guest arrival cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original energetic short drum flam and electric guitar scrape accent, compact heroic arcade guest arrival cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-c530-7242-a29a-7a2d963fede1",
+        "generatedAt": "2026-12-18T14:01:08.219Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec76/CsvgNF3Us1X3we1dlTGED_sound_effect.mp3"
+        ],
+        "files": [
+          "assist.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "boss-warn": {
+      "id": "boss-warn",
+      "sourceName": "boss-warn",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "2c309ca6cf07162f139e831cd1722098546e0285758cd39f8ba975a72c52320c",
+      "encodedSha256": "5d148edb419933c6b225965e03a1e6954fe1f17f2268a26824608d7bf9a22019",
+      "encodedBytes": 3596,
+      "seconds": 0.3863718820861678,
+      "peak": 0.3987353444099426,
+      "rms": 0.061907854378140295,
+      "peakDbFs": -7.9863053242807025,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One clear short tense metallic bell pulse with a low wooden knock, readable arcade warning, not a siren. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One clear short tense metallic bell pulse with a low wooden knock, readable arcade warning, not a siren. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-e58b-7772-baa1-5a09ec1fcc41",
+        "generatedAt": "2026-12-18T14:01:13.101Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec77/-jeFL2brtKTW146zIWfQE_sound_effect.mp3"
+        ],
+        "files": [
+          "boss-warn.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "downed": {
+      "id": "downed",
+      "sourceName": "downed",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "2c3488164f2604a5682821fcd019cb2e16f24c31fc67d4ff8522e6502d3d74e1",
+      "encodedSha256": "d66fd1777481a3ef36fe4d06b6b2fcf442c08594c60dac58f2abdebbeccd9c87",
+      "encodedBytes": 5268,
+      "seconds": 0.6,
+      "peak": 0.40990936756134033,
+      "rms": 0.12800658202592077,
+      "peakDbFs": -7.746243134830593,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One short descending original two-note muted bass percussion cue, clear restrained arcade teammate down notification. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One short descending original two-note muted bass percussion cue, clear restrained arcade teammate down notification. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28974-f89c-75c3-b65e-ecfa08f269e7",
+        "generatedAt": "2026-12-18T14:01:17.874Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec77/3JADugY7X4rQqhVHr06Iy_sound_effect.mp3"
+        ],
+        "files": [
+          "downed.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "revive": {
+      "id": "revive",
+      "sourceName": "revive",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "766f13c3d85a487528542f24b8b744e2203360e0f04763bcb8d5ff075d5892ec",
+      "encodedSha256": "616460e55c3d09059bdabae008150200f4d733496c52a35c2b34345cad6c7b69",
+      "encodedBytes": 6940,
+      "seconds": 0.8,
+      "peak": 0.41003698110580444,
+      "rms": 0.051400372931725426,
+      "peakDbFs": -7.743539452634096,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One uplifting original ascending three-note electric piano chime and soft drum accent, compact arcade teammate revival. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One uplifting original ascending three-note electric piano chime and soft drum accent, compact arcade teammate revival. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-0be8-7343-886f-601ffaa14600",
+        "generatedAt": "2026-12-18T14:01:22.756Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec78/8VuTYhaqvsf56S-9p3SuI_sound_effect.mp3"
+        ],
+        "files": [
+          "revive.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "ui-confirm": {
+      "id": "ui-confirm",
+      "sourceName": "ui-confirm",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "afd1d8687c0b06ef145ce1cfa98c7845c86730965058c451372420349c087096",
+      "encodedSha256": "2054777ed5825717835b99470430260e7000495ee114292e61582de0c2704f2d",
+      "encodedBytes": 1506,
+      "seconds": 0.13,
+      "peak": 0.4807155132293701,
+      "rms": 0.06278619412616813,
+      "peakDbFs": -6.362237249492779,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One warm crisp wooden switch click and tiny bright metallic tick, tasteful short arcade menu confirmation. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One warm crisp wooden switch click and tiny bright metallic tick, tasteful short arcade menu confirmation. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-1eab-74c1-ab8c-3144ea719daf",
+        "generatedAt": "2026-12-18T14:01:27.593Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec78/Jln5cdvdpvpmvBObhtWx5_sound_effect.mp3"
+        ],
+        "files": [
+          "ui-confirm.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "ui-back": {
+      "id": "ui-back",
+      "sourceName": "ui-back",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "05b0dec370d0a2afe0dbad05b08b02a15e0107f7677fdddebaf69ba6311cc2ff",
+      "encodedSha256": "2bf4600034d876696724f17caebc5c01f32db3d7c394e8282bbfe7d78c283464",
+      "encodedBytes": 1506,
+      "seconds": 0.13,
+      "peak": 0.39110058546066284,
+      "rms": 0.10111959052286905,
+      "peakDbFs": -8.154230678546497,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One soft low wooden switch click, a subtle dry arcade menu back cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One soft low wooden switch click, a subtle dry arcade menu back cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-313a-7702-aa10-c7e6b8fe40f3",
+        "generatedAt": "2026-12-18T14:01:32.408Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec79/cJOPHSb2Gk8zS_P3gRvib_sound_effect.mp3"
+        ],
+        "files": [
+          "ui-back.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "wave-clear": {
+      "id": "wave-clear",
+      "sourceName": "wave-clear",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "ff4189dd0c74a56eb9e68dac5481423ac2fe925096d8304e6fe2a14a4da0f36d",
+      "encodedSha256": "5da7cb80fd3b145a6dc786d3403015f7d7b5c2822aa5f3f75fdd61b0ef7fb9dd",
+      "encodedBytes": 4850,
+      "seconds": 0.5456689342403628,
+      "peak": 0.4033956527709961,
+      "rms": 0.10746114880369158,
+      "peakDbFs": -7.885375726220194,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original brief ascending three-note muted guitar harmonic chime with a tiny snare accent, compact arcade stage clear cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original brief ascending three-note muted guitar harmonic chime with a tiny snare accent, compact arcade stage clear cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-4401-7661-b367-22bc25647726",
+        "generatedAt": "2026-12-18T14:01:37.195Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec79/Jmnn6NZtncLWT3dk6eyzD_sound_effect.mp3"
+        ],
+        "files": [
+          "wave-clear.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "win": {
+      "id": "win",
+      "sourceName": "win",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "00a79a6649ab46d876fda535c8ebc1d7fa09a52902096dde7405e688b3d9739c",
+      "encodedSha256": "4015d82857c1c83de185a0878847b164912780727eafdc08e3a4885af91b248e",
+      "encodedBytes": 5895,
+      "seconds": 0.6638321995464853,
+      "peak": 0.4307679235935211,
+      "rms": 0.13080173453702396,
+      "peakDbFs": -7.315132863515464,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original compact celebratory electric guitar chord and short drum accent, a single resolved arcade victory sting, no melody from any song. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original compact celebratory electric guitar chord and short drum accent, a single resolved arcade victory sting, no melody from any song. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-56c9-77b3-b9e8-0d659eb85968",
+        "generatedAt": "2026-12-18T14:01:45.178Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec7a/GJN0SofNo7fh6fsrBPcS9_sound_effect.mp3"
+        ],
+        "files": [
+          "win.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "lose": {
+      "id": "lose",
+      "sourceName": "lose",
+      "vocalReaction": false,
+      "voiceProfile": null,
+      "sourceSha256": "dae52280d67d14dfdef04b979950f7572bdd43a30f918661095144304490ae36",
+      "encodedSha256": "d447b4e68a5913f06f0aa5364d5395950dcc3cd2571bfebc8a8b0779298bdb0f",
+      "encodedBytes": 7776,
+      "seconds": 0.9,
+      "peak": 0.3993214964866638,
+      "rms": 0.08801413638807985,
+      "peakDbFs": -7.973546200107795,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One original brief descending muted electric bass accent and soft floor tom, restrained arcade defeat sting, no voice. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+        "input": {
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.6,
+          "enable_safety_checker": true,
+          "loop": false,
+          "text": "One original brief descending muted electric bass accent and soft floor tom, restrained arcade defeat sting, no voice. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+          "duration_seconds": 2
+        },
+        "seed": null,
+        "requestId": "01a28975-75cf-76d2-a8dc-027bc12e7f34",
+        "generatedAt": "2026-12-18T14:01:50.099Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ec7a/h3LR5eC8ff2Ik6Tdj90Zh_sound_effect.mp3"
+        ],
+        "files": [
+          "lose.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-male-c": {
+      "id": "pain-male-c",
+      "sourceName": "pain-male-c",
+      "vocalReaction": true,
+      "voiceProfile": "male",
+      "sourceSha256": "68d284bf81bac2ce0b603da9a38421ef6b76ec8e63f883e4901641af40c36300",
+      "encodedSha256": "c2d6be5c2c652cf6ba46c3f875671dcdae3290cca7f1b851396674fa91cf1f8a",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.4524418115615845,
+      "rms": 0.09808332601108705,
+      "peakDbFs": -6.888745347636918,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short adult male low rough nonverbal grunt reacting to a mild staged impact. Restrained dry human vocal Foley with a brief breath release. No words, scream, growling or theatrical agony. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short adult male low rough nonverbal grunt reacting to a mild staged impact. Restrained dry human vocal Foley with a brief breath release. No words, scream, growling or theatrical agony. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-23f4-7e82-b020-4aeff12ce2ce",
+        "generatedAt": "2026-12-18T15:13:34.356Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee29/3P2cZ8H3K646BFcyMi9uF_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-male-c.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-male-d": {
+      "id": "pain-male-d",
+      "sourceName": "pain-male-d",
+      "vocalReaction": true,
+      "voiceProfile": "male",
+      "sourceSha256": "b65ae903ab9da685bf86b1c149623e2e9519c185a5531c567cd95b8b9d2cdb05",
+      "encodedSha256": "b4ef18f72b48e05b86d1a256a2d13caca5ae85a074957cbd1e6b70c8ebc0afd7",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.3937705159187317,
+      "rms": 0.03785774781563677,
+      "peakDbFs": -8.095136106932818,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short adult male lighter breathy nonverbal impact reaction, a quick closed-mouth grunt and exhale. Natural restrained performance, not speech, screaming or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short adult male lighter breathy nonverbal impact reaction, a quick closed-mouth grunt and exhale. Natural restrained performance, not speech, screaming or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-3761-7c31-9259-0518fc905e69",
+        "generatedAt": "2026-12-18T15:13:39.140Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee29/ccNPwmYfcRMqAbEseGgp6_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-male-d.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-female-a": {
+      "id": "pain-female-a",
+      "sourceName": "pain-female-a",
+      "vocalReaction": true,
+      "voiceProfile": "female",
+      "sourceSha256": "c4fff515246dbe66c3cf692a99fcb0a00d939b63106fe8edadf5a6c1a88cfb73",
+      "encodedSha256": "223ee20e3cb64523166549635a30bb1484dc32227214a796402560c489ff7fa7",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.41502708196640015,
+      "rms": 0.12688911541408476,
+      "peakDbFs": -7.638471262634422,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short adult female low nonverbal pain grunt for a staged mild impact. Dry close human voice, restrained throat catch and exhale. No words, scream, squeal or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short adult female low nonverbal pain grunt for a staged mild impact. Dry close human voice, restrained throat catch and exhale. No words, scream, squeal or exaggerated acting. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-49a3-7bd2-a29c-99f4764e1335",
+        "generatedAt": "2026-12-18T15:13:47.085Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2a/_cC7FIMTkZYi6U9oqJZc9_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-female-a.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-female-b": {
+      "id": "pain-female-b",
+      "sourceName": "pain-female-b",
+      "vocalReaction": true,
+      "voiceProfile": "female",
+      "sourceSha256": "477141c5b177452efd5b26983157e57137eb31be9662ed88f6d6559f60810935",
+      "encodedSha256": "e6c523083fac80bddcfe7030cae15ebf3c0a63ea1fe094cf244ca52574e73310",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.42157676815986633,
+      "rms": 0.13734724384384053,
+      "peakDbFs": -7.5024665962313275,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short adult female breathy nonverbal impact reaction, a compact strained exhalation and low grunt. Natural studio vocal Foley. No speech, singing, screaming or theatrical suffering. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short adult female breathy nonverbal impact reaction, a compact strained exhalation and low grunt. Natural studio vocal Foley. No speech, singing, screaming or theatrical suffering. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-68bb-7332-8dcf-68a72fb0a624",
+        "generatedAt": "2026-12-18T15:13:54.967Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2b/yx-9ePZ0ZVqrAcyX--BZD_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-female-b.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-female-c": {
+      "id": "pain-female-c",
+      "sourceName": "pain-female-c",
+      "vocalReaction": true,
+      "voiceProfile": "female",
+      "sourceSha256": "34acb5a2fbcf720e7383094851bd719edb13a28a627489bf4beb30de715b4bb1",
+      "encodedSha256": "171d80176f530fa36b1ebeb09f9938edf184fdc5a79ccf318738187ae46a09cc",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.3979320228099823,
+      "rms": 0.10156113987960225,
+      "peakDbFs": -8.003822208775043,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short adult female firm closed-mouth nonverbal grunt after a mild staged impact, followed by a small breath. Natural lower-register human performance, not words or a high-pitched squeal. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short adult female firm closed-mouth nonverbal grunt after a mild staged impact, followed by a small breath. Natural lower-register human performance, not words or a high-pitched squeal. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-878e-7dc2-9128-22bf63ec939d",
+        "generatedAt": "2026-12-18T15:13:59.682Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2b/Q1GhG6goL1uwmJW0QiTwD_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-female-c.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-female-d": {
+      "id": "pain-female-d",
+      "sourceName": "pain-female-d",
+      "vocalReaction": true,
+      "voiceProfile": "female",
+      "sourceSha256": "840baa285514cf3be478b79c826628ad4136c174005d9552554ecf982fb10784",
+      "encodedSha256": "0a1fb87e357ead227c4ea4131f458ea6a0fe3d3cc8cc858bdc47407a2540ef8a",
+      "encodedBytes": 4432,
+      "seconds": 0.48,
+      "peak": 0.4069935083389282,
+      "rms": 0.1067306736873007,
+      "peakDbFs": -7.808250356776484,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic brief adult female slightly rough nonverbal pain reaction, a small low throat grunt and sharp breath release. Restrained fictional staged-fight Foley, no speech or screaming. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic brief adult female slightly rough nonverbal pain reaction, a small low throat grunt and sharp breath release. Restrained fictional staged-fight Foley, no speech or screaming. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-9a03-70a2-af7f-7c8a8aff1590",
+        "generatedAt": "2026-12-18T15:14:04.610Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2c/3V0X-93KD2N0e0WhbRZtP_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-female-d.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-neutral-a": {
+      "id": "pain-neutral-a",
+      "sourceName": "pain-neutral-a",
+      "vocalReaction": true,
+      "voiceProfile": "neutral",
+      "sourceSha256": "fe9b665c039faf5c2d8931dd7d5351b940222e681f2c96667a5ab9a412dfdfea",
+      "encodedSha256": "aec260670b564c5cca3b63299502ceee4ceee25f7cdca90732076cdb50547bc9",
+      "encodedBytes": 3805,
+      "seconds": 0.4,
+      "peak": 0.4804651141166687,
+      "rms": 0.12803589835996632,
+      "peakDbFs": -6.366762807011767,
+      "sourceOnsetSeconds": 0.20294784580498867,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic short unvoiced human breath reaction to a staged mild impact, a sharp restrained exhale without a strongly gendered pitched voice. Dry natural Foley, no words, scream or musical tone. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic short unvoiced human breath reaction to a staged mild impact, a sharp restrained exhale without a strongly gendered pitched voice. Dry natural Foley, no words, scream or musical tone. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-ad2f-7241-bed1-1baf4a3b3b91",
+        "generatedAt": "2026-12-18T15:14:09.336Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2c/kepvap1XhSwlLC9YIvmQv_sound_effect.mp3"
+        ],
+        "files": [
+          "pain-neutral-a.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "pain-neutral-b": {
+      "id": "pain-neutral-b",
+      "sourceName": "pain-neutral-b",
+      "vocalReaction": true,
+      "voiceProfile": "neutral",
+      "sourceSha256": "07ed33024f0b11ba193d0e0b869bf747f356d634729f495da12cec5f7203a59f",
+      "encodedSha256": "5903d112fb70a66f020aca3db28b04c43e22a0c4837827dcdfe0939fe7798203",
+      "encodedBytes": 3805,
+      "seconds": 0.4,
+      "peak": 0.42152369022369385,
+      "rms": 0.09674501054360987,
+      "peakDbFs": -7.503560247864025,
+      "sourceOnsetSeconds": 0,
+      "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+      "catalogLicenseType": "commercial",
+      "licenseReferences": [
+        "https://fal.ai/terms",
+        "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+      ],
+      "provenance": {
+        "provider": "fal",
+        "model": "fal-ai/elevenlabs/sound-effects/v2",
+        "quality": "balanced",
+        "type": "sfx",
+        "prompt": "One realistic brief human closed-mouth huff and forceful breath release after a staged mild impact. Unvoiced neutral vocal Foley without a strongly gendered pitch, no speech, scream or exaggeration. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+        "input": {
+          "text": "One realistic brief human closed-mouth huff and forceful breath release after a staged mild impact. Unvoiced neutral vocal Foley without a strongly gendered pitch, no speech, scream or exaggeration. One isolated original adult vocal reaction, immediate onset and short decay. No music, background, repeated sequence or imitation of a real person.",
+          "enable_safety_checker": true,
+          "duration_seconds": 2,
+          "output_format": "mp3_44100_128",
+          "prompt_influence": 0.65,
+          "loop": false
+        },
+        "seed": null,
+        "requestId": "01a289b7-bfa5-7480-aa65-8592e5ae0da6",
+        "generatedAt": "2026-12-18T15:14:14.122Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6ee2d/LJjIMY87f4UNiM_0jL03__sound_effect.mp3"
+        ],
+        "files": [
+          "pain-neutral-b.mp3"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    }
+  },
+  "authorship": "Original AI-assisted text-only Foley/instrument descriptions and user-approved generic adult nonverbal pain reactions. No band recordings, commercial samples, uploaded voices or real-person cloning used as inputs.",
+  "listening": "Automated onset/format/peak checks only; full-tour headphones/speakers and real-device listening remain manual.",
+  "cost": {
+    "approvedCapUsd": 0.5,
+    "approval": "User approved ElevenLabs SFX v2, full pack, separate $0.50 total including rejected requests and repairs.",
+    "unitPriceUsdPerSecond": 0.002,
+    "requestedSecondsPerAttempt": 2,
+    "reservedUsdPerAttempt": 0.01,
+    "pricingSource": "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2/llms.txt",
+    "catalogLicenseType": "commercial",
+    "actualBilledUsd": null,
+    "attempts": [
+      {
+        "name": "hit-light-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-light-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-light-c",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-heavy-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-heavy-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-finisher-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-finisher-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hurt-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hurt-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "block",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "guard-break",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "swing-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "swing-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "jump",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "dodge",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "signature-feedback",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "signature-blast",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "signature-doom",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "signature-wall",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "bottle",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "sip",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "pickup",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "ko",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "assist",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "boss-warn",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "downed",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "revive",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "ui-confirm",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "ui-back",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "wave-clear",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "win",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "lose",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-light-a-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-light-b-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-light-c-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-heavy-a-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-heavy-b-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-finisher-a-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hit-finisher-b-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hurt-a-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "failed-reservation-retained-no-retry",
+        "error": "Provider HTTP422: text exceeds450 characters. Reservation retained; actual billing unknown."
+      },
+      {
+        "name": "hurt-a-realistic-v3",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "hurt-b-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "block-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "guard-break-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "swing-a-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "swing-b-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "jump-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "dodge-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "sip-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "ko-realistic-v2",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.006,
+        "status": "generated-awaiting-processing-and-listening",
+        "initialReservedUsd": 0.01,
+        "verifiedSourceSeconds": 2,
+        "tariffCeilingSeconds": 3
+      },
+      {
+        "name": "pain-male-c",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-male-d",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-female-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-female-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-female-c",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-female-d",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-neutral-a",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      },
+      {
+        "name": "pain-neutral-b",
+        "requestedSeconds": 2,
+        "estimatedUsd": 0.004,
+        "reservedUsd": 0.01,
+        "status": "generated-awaiting-processing-and-listening"
+      }
+    ],
+    "painApproval": "User requested more realistic effects and confirmed pain reactions for both players and opponents. Generic fictional adult nonverbal reactions only; no real-person imitation. Existing $0.50 total cap includes all previous requests and these repairs.",
+    "holdReconciliation": {
+      "basis": "Current USD/second tariff and locally measured completed source durations; round up to a whole second plus one additional second of safety. Failed request holds unchanged. These are conservative ceilings, not invoice reconciliation.",
+      "pricingEndpoint": "fal-ai/elevenlabs/sound-effects/v2",
+      "unitPriceUsd": 0.002,
+      "checkedAt": "2026-12-18T15:13:19.915Z"
+    },
+    "voiceVarietyApproval": "User requested more pain-reaction variety, particularly male versus female villains. Eight additional generic adult vocal performances; no real-person imitation. Existing $0.50 total generation cap remains unchanged.",
+    "estimatedUsd": 0.232,
+    "reservedUsd": 0.384
+  }
+}

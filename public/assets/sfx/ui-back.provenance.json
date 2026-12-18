@@ -1,0 +1,45 @@
+{
+  "id": "ui-back",
+  "sourceName": "ui-back",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "05b0dec370d0a2afe0dbad05b08b02a15e0107f7677fdddebaf69ba6311cc2ff",
+  "encodedSha256": "2bf4600034d876696724f17caebc5c01f32db3d7c394e8282bbfe7d78c283464",
+  "encodedBytes": 1506,
+  "seconds": 0.13,
+  "peak": 0.39110058546066284,
+  "rms": 0.10111959052286905,
+  "peakDbFs": -8.154230678546497,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One soft low wooden switch click, a subtle dry arcade menu back cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One soft low wooden switch click, a subtle dry arcade menu back cue. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28975-313a-7702-aa10-c7e6b8fe40f3",
+    "generatedAt": "2026-12-18T14:01:32.408Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec79/cJOPHSb2Gk8zS_P3gRvib_sound_effect.mp3"
+    ],
+    "files": [
+      "ui-back.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

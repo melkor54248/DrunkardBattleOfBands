@@ -1,0 +1,45 @@
+{
+  "id": "signature-feedback",
+  "sourceName": "signature-feedback",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "1e335970e5c55dc37635b41b82a6fbc282632aa709e13e842d8fbb1bcc6a2a84",
+  "encodedSha256": "2684b7b46a17ac52a201374c7f3fa9e4ee08db9d50df6f03d242b3647ebba8e9",
+  "encodedBytes": 3805,
+  "seconds": 0.41174603174603175,
+  "peak": 0.3976629078388214,
+  "rms": 0.10316920987858316,
+  "peakDbFs": -8.009698322205526,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One original short electric guitar feedback stab with a choked distorted power chord, bright broad crunchy attack, controlled short tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+    "input": {
+      "output_format": "mp3_44100_128",
+      "prompt_influence": 0.6,
+      "enable_safety_checker": true,
+      "loop": false,
+      "text": "One original short electric guitar feedback stab with a choked distorted power chord, bright broad crunchy attack, controlled short tail. A single isolated one-shot sound, immediate clean onset followed by a short natural decay and silence. No background ambience, no music bed, no speech, singing, screams or voices. No repeated sequence. Entirely original sound design.",
+      "duration_seconds": 2
+    },
+    "seed": null,
+    "requestId": "01a28974-15b5-7972-ae88-d541d6a21d49",
+    "generatedAt": "2026-12-18T14:00:20.177Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ec71/MsmiFgKxMinWMrO1NPZet_sound_effect.mp3"
+    ],
+    "files": [
+      "signature-feedback.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

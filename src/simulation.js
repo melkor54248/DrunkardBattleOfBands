@@ -2,6 +2,7 @@ import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, ar
 import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
 import { signatureFor, signatureAction, signatureHits, SIGNATURE_DRINK_SECONDS, SIGNATURE_SIP_AT } from './signatures.js';
+import { villainPainProfile } from './voice-profiles.js';
 
 export const PARTY_TETHER = 800;
 export const REVIVE_SECONDS = 2;
@@ -55,7 +56,7 @@ function keepInArena(game, actor) {
   actor.y = clamp(actor.y, BELT.top + 10, BELT.bottom);
 }
 
-function hitEnemy(game, enemy, damage, direction, force, owner = game.player, gainHype = true) {
+function hitEnemy(game, enemy, damage, direction, force, owner = game.player, gainHype = true, sound = {}) {
   if (enemy.hp <= 0) return;
   enemy.hp -= damage;
   enemy.stun = 0.4;
@@ -70,14 +71,16 @@ function hitEnemy(game, enemy, damage, direction, force, owner = game.player, ga
   game.streakTime = 2.5;
   game.score += Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6)));
   if (gainHype) owner.hype = Math.min(100, owner.hype + 11);
-  emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300 });
+  emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300, slot: owner.slot, ...sound });
+  emit(game, 'pain', { slot: owner.slot, targetId: enemy.id, ...sound,
+    voiceProfile: villainPainProfile(enemy.genre || ARENAS[game.arena].genre, enemy.kind) });
   if (enemy.hp <= 0) {
     game.kills++;
     if (game.defeated.length < 10) game.defeated.push({ ...enemy, dead: true, deathTime: 0,
       stun: 0, windupLeft: 0, recovery: 0, vx: direction * Math.min(force, 320) });
     game.score += enemy.kind === 'boss' ? 1200 : 150;
     if (gainHype) owner.hype = Math.min(100, owner.hype + 12);
-    emit(game, 'ko', { x: enemy.x, y: enemy.y - 70 });
+    emit(game, 'ko', { x: enemy.x, y: enemy.y - 70, slot: owner.slot, ...sound });
     if (game.kills % 3 === 0) game.pickups.push({ x: enemy.x, y: enemy.y, age: 0 });
   }
 }
@@ -116,15 +119,19 @@ function updateSignature(game, player, action) {
   }
   while (action.nextContact < action.contacts.length && action.elapsed + 1e-9 >= action.contacts[action.nextContact].at) {
     const contact = action.contacts[action.nextContact++];
+    const sound = { slot: player.slot, contactId: `${game.time}/${player.slot}/signature/${action.nextContact}`, impact: 'heavy' };
     player.invulnerable = Math.max(player.invulnerable, spec.protection);
     emit(game, 'special', { x: player.x, y: player.y, facing: action.facing, signatureId: action.signatureId,
-      reach: spec.reach, lane: spec.lane, shape: spec.shape, text: spec.name, heavy: true, move: 'special' });
+      reach: spec.reach, lane: spec.lane, shape: spec.shape, text: spec.name, heavy: true, move: 'special', ...sound });
     for (const enemy of game.enemies) {
       if (enemy.hp <= 0 || !signatureHits(spec, enemy.x - player.x, enemy.y - player.y, action.facing)) continue;
-      if (enemy.kind === 'guard') enemy.guardBroken = spec.guardBreak;
+      if (enemy.kind === 'guard') {
+        if (enemy.guardBroken <= 0) emit(game, 'guard-break', sound);
+        enemy.guardBroken = spec.guardBreak;
+      }
       const direction = spec.shape === 'radial' ? (enemy.x >= player.x ? 1 : -1) : action.facing;
       const previousStun = enemy.stun;
-      hitEnemy(game, enemy, contact.damage, direction, contact.force, player, false);
+      hitEnemy(game, enemy, contact.damage, direction, contact.force, player, false, sound);
       enemy.stun = Math.max(previousStun, contact.stun);
       enemy.hurtDuration = enemy.stun;
     }
@@ -145,8 +152,10 @@ function updateAttack(game, dt, player = game.player) {
     action.resolved = true;
     const tuning = MOVES[action.move];
     const special = action.move === 'special';
+    const sound = { slot: player.slot, contactId: `${game.time}/${player.slot}/${action.move}`,
+      impact: action.move === 'kick' ? 'finisher' : action.move === 'heavy' ? 'heavy' : 'light' };
     emit(game, special ? 'special' : 'swing', { x: player.x, y: player.y, text: player.special,
-      heavy: action.move === 'heavy', move: action.move });
+      heavy: action.move === 'heavy', move: action.move, ...sound });
     for (const enemy of game.enemies) {
       if (enemy.hp <= 0) continue;
       const dx = enemy.x - player.x;
@@ -158,11 +167,14 @@ function updateAttack(game, dt, player = game.player) {
         if (blocked) {
           enemy.counter = 1.2;
           enemy.cooldown = 0;
-          emit(game, 'block', { x: enemy.x, y: enemy.y - 90, text: 'GUARD / USE HEAVY' });
+          emit(game, 'block', { x: enemy.x, y: enemy.y - 90, text: 'GUARD / USE HEAVY', ...sound });
           continue;
         }
-        if (enemy.kind === 'guard' && (special || action.move === 'heavy')) enemy.guardBroken = 2.4;
-        hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force, player);
+        if (enemy.kind === 'guard' && (special || action.move === 'heavy')) {
+          if (enemy.guardBroken <= 0) emit(game, 'guard-break', sound);
+          enemy.guardBroken = 2.4;
+        }
+        hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force, player, true, sound);
       }
     }
   }
@@ -178,7 +190,7 @@ export function summonAssist(game, index, player = game.player) {
   if (index === 1) player.invulnerable = Math.max(player.invulnerable, 5);
   if (index === 3) player.overdrive = 6;
   game.guest = createGuest(game, index, player);
-  emit(game, 'assist', { index, x: player.x, y: player.y, facing: player.facing,
+  emit(game, 'assist', { index, x: player.x, y: player.y, facing: player.facing, slot: player.slot,
     text: `${game.mode === 'coop' ? `P${player.slot + 1} / ` : ''}${ASSISTS[index].name.toUpperCase()} / ${ASSISTS[index].ability}` });
   return true;
 }
@@ -206,7 +218,7 @@ function damagePlayer(game, enemy, player = game.player) {
     if (partyPlayers(game).every((member) => member.hp <= 0)) {
       game.status = 'lost';
       emit(game, 'lost');
-    } else emit(game, 'downed', { text: `P${player.slot + 1} DOWN / HOLD REVIVE NEAR YOUR TEAMMATE` });
+    } else emit(game, 'downed', { slot: player.slot, text: `P${player.slot + 1} DOWN / HOLD REVIVE NEAR YOUR TEAMMATE` });
   }
 }
 
@@ -285,6 +297,7 @@ function updateEnemy(game, enemy, dt) {
       enemy.attackFacing = enemy.facing;
       enemy.targetY = player.y;
       enemy.targetSlot = player.slot;
+      if (leader) emit(game, 'boss-warn', { enemyId: enemy.id, pattern: enemy.pattern, phase: enemy.phase });
     }
   } else {
     let targetY = player.y;
@@ -314,7 +327,7 @@ function updatePlayer(game, player, input, dt) {
   }
   if (previousJump > 0 && player.jump === 0) {
     player.landing = 0.12;
-    emit(game, 'land', { x: player.x, y: player.y });
+    emit(game, 'land', { x: player.x, y: player.y, slot: player.slot });
   }
   const moveX = input.moveX ?? Number(Boolean(input.right)) - Number(Boolean(input.left));
   const moveY = input.moveY ?? Number(Boolean(input.down)) - Number(Boolean(input.up));
@@ -343,11 +356,11 @@ function updatePlayer(game, player, input, dt) {
       player.dodgeX /= dodgeLength;
       player.dodgeY /= dodgeLength;
       player.invulnerable = Math.max(player.invulnerable, 0.34);
-      emit(game, 'dodge', { x: player.x, y: player.y });
+      emit(game, 'dodge', { x: player.x, y: player.y, slot: player.slot });
     }
     if (jumpPressed && player.jump === 0 && !player.action?.signatureId) {
       player.jump = 0.7;
-      emit(game, 'jump');
+      emit(game, 'jump', { slot: player.slot });
     }
     if (input.special) attack(game, 'special', player);
     else if (input.heavy) attack(game, 'heavy', player);
@@ -377,7 +390,7 @@ function updateRevival(game, inputs, dt) {
       fallen.downed = false; fallen.dead = false; fallen.deathTime = 0; fallen.reviveProgress = 0;
       fallen.invulnerable = 2; fallen.stun = 0; fallen.vx = 0; fallen.jump = 0; fallen.dodge = 0;
       fallen.action = null; fallen.cooldown = 0; fallen.jumpHeld = Boolean(inputs[fallen.slot]?.jump);
-      emit(game, 'revive', { x: fallen.x, y: fallen.y, text: `P${fallen.slot + 1} / BACK IN THE BAND` });
+      emit(game, 'revive', { x: fallen.x, y: fallen.y, slot: fallen.slot, text: `P${fallen.slot + 1} / BACK IN THE BAND` });
     }
   }
 }
@@ -396,7 +409,9 @@ export function step(game, input, dt) {
   for (const member of players) if (member.hp > 0) updateAttack(game, dt, member);
   advanceGuest(game, dt, (enemy, contact, guest) => {
     const owner = players.find((member) => member.slot === guest.ownerSlot) || game.player;
-    hitEnemy(game, enemy, contact.damage, guest.facing, contact.force, owner);
+    hitEnemy(game, enemy, contact.damage, guest.facing, contact.force, owner, true, {
+      slot: owner.slot, impact: contact.force > 300 ? 'heavy' : 'light',
+      contactId: `${game.time}/guest/${guest.index}/${guest.targetCursor}/${guest.strike}` });
     if (guest.index === 2 && enemy.hp > 0) {
       enemy.stun = 3;
       enemy.hurtDuration = 3;
@@ -440,7 +455,7 @@ export function step(game, input, dt) {
     if (player) {
       player.hp = Math.min(player.maxHp, player.hp + 28);
       pickup.collected = true;
-      emit(game, 'pickup', { x: pickup.x, y: pickup.y });
+      emit(game, 'pickup', { x: pickup.x, y: pickup.y, slot: player.slot });
     }
   }
   game.pickups = game.pickups.filter((pickup) => !pickup.collected);

@@ -138,6 +138,7 @@ export class MusicPlayer {
       const playSequence = record.playSequence = (record.playSequence || 0) + 1;
       record.element.play().then(() => {
         if (!this.canPlay() || revision !== this.revision) record.element.pause();
+        else this.notify('Music ready.', false);
       }).catch((error) => {
         if (record.disposed || revision !== this.revision || playSequence !== record.playSequence) return;
         if (error.name === 'AbortError' && !this.canPlay()) return;
@@ -161,6 +162,7 @@ export class MusicPlayer {
     record.source = source;
     source.onended = () => source.disconnect();
     source.start(0, record.offset);
+    this.notify('Music ready.', false);
   }
 
   pause(record) {

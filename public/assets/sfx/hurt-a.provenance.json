@@ -1,0 +1,45 @@
+{
+  "id": "hurt-a",
+  "sourceName": "hurt-a-realistic-v3",
+  "vocalReaction": true,
+  "voiceProfile": "male",
+  "sourceSha256": "9e3741c386c565cf69cd506e94b322ec8efd8db8980114100bb80c9f58e207a3",
+  "encodedSha256": "c45b131ed846ce0c4740b4ed6bdd452d25a31c625bb416c78da3a76f2d5f50c5",
+  "encodedBytes": 4223,
+  "seconds": 0.45,
+  "peak": 0.41613247990608215,
+  "rms": 0.11659604215482122,
+  "peakDbFs": -7.615367708006646,
+  "sourceOnsetSeconds": 0.007823129251700681,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One short realistic adult male nonverbal pain grunt for a fictional staged fight: a restrained low breathy grunt and exhale after a mild impact. Natural human Foley, not theatrical agony or a cartoon voice. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+    "input": {
+      "prompt_influence": 0.65,
+      "loop": false,
+      "duration_seconds": 2,
+      "text": "One short realistic adult male nonverbal pain grunt for a fictional staged fight: a restrained low breathy grunt and exhale after a mild impact. Natural human Foley, not theatrical agony or a cartoon voice. Single isolated dry sound. No music, ambience or repeats. Generic adult nonverbal vocal only; no words, singing, screams or real-person imitation.",
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128"
+    },
+    "seed": null,
+    "requestId": "01a28987-1709-77b3-a441-7a9e61e22538",
+    "generatedAt": "2026-12-18T14:21:05.531Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecee/CDkcdEiJtplQX6gCVybrz_sound_effect.mp3"
+    ],
+    "files": [
+      "hurt-a-realistic-v3.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

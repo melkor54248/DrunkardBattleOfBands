@@ -36,7 +36,7 @@ certification; the aggressive legal-input benchmark clears faster.
 | C8 | Recovery | Start at hero maximum health120-180 and35Hype. Every third knockout drops28-health water. Interior doors heal18 and restore the first spent alliance charge; venue exits heal30 and refill all alliances. No repeated healing from an already-used door. Zero health loses in solo; co-op uses C24 down/revive rules. |
 | C9 | Scoring | Hits earn damage-based points; knockouts award bonuses; consecutive hits build a multiplier up to x5 and expire after 2.5 seconds. Damage ends the streak. Best score persists. |
 | C10 | Screens | Menu, how-to-play, credits, pause, settings, victory, defeat, and live HUD all work with no external services. Replay resets the campaign. |
-| C11 | Audio | Original procedural menu riff, heavier fight riff, impact/jump/dodge/pickup/special/result cues. Separate master/music/effects controls and mute persist. |
+| C11 | Audio | Distinct local venue/boss music, authorized Drunkard menu/final song, original Foley/instrument effects, restrained generic pain reactions on confirmed damage, bounded priority mixing. Separate master/music/effects controls and mute persist. |
 | C12 | Accessibility | DOM menus, visible focus, readable controls, reduced-motion toggle, no strobing, touch action buttons, landscape hint. Focus loss clears inputs and pauses. |
 | C13 | Hero selection | Four selectable photo-inspired heroes: Orestis, denim guitarist (balanced); Sakis, plaid drummer (fast); Savvas, bearded bassist (durable); John, bandana guitarist (heavy damage). Selection changes sprite, name, health, speed, damage, and special label; replay retains selection. |
 | C14 | Allied assists | Keys1-5 call the five fictional alliances. One stored charge each; interior doors restore the first spent charge, venue exits restore all. Five-second shared cooldown and one active guest. Guests run in, visibly attack and exit; damage lands at contact, not summon. |
@@ -326,7 +326,14 @@ captain and headliner theme for each genre. Disco stays warm and relaxed before
 its more energetic boss arrangements; synth-pop emphasizes cold arpeggios, EDM
 rhythmic bass/electronic percussion, and Greek pop plucked modal melodies.
 Area and leader health phases adjust brightness/intensity without restarting
-the recording. Short synthesized gameplay effects remain on their own bus.
+the recording. Short original AI-assisted Foley/instrument effects remain on
+their own bus. The user rejected overly artificial physical cues and requested
+more realistic dry impacts, clothing/footwork and bottle handling. Confirmed
+player/opponent damage includes restrained fictional nonverbal adult pain
+reactions; no real band member's voice is copied or imitated. Misses and guards
+do not generate enemy pain. Opponent grunts are limited globally to avoid a
+constant wall of voices, with player hurt/downed/revive and boss warnings taking
+priority. The four signature identities and drink/contact chronology remain.
 The band-authorized **Born As Demons** plays in menus, opening/selection, credits
 and final victory. Ordinary venue victory comics retain the completed venue's
 theme at reduced intensity. Defeat stops music; pause/loading/focus changes
@@ -335,7 +342,7 @@ freeze and resume playback. No audio service is contacted during play.
 ## Scope and decisions
 
 IN: four three-area venues, five allied assists, seven opponent roles including leaders, directional
-combat, generated character atlases, procedural venues/effects, local venue music,
+combat, generated character atlases, procedural visual venues/effects, local Foley and venue music,
 the band-supplied authorized recording, local best score/settings, desktop and touch.
 IN also: PC-only local two-player co-op with split keyboard / mixed devices /
 two standard-mapped controllers, shared menus, revival and separate co-op best.

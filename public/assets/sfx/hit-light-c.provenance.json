@@ -1,0 +1,45 @@
+{
+  "id": "hit-light-c",
+  "sourceName": "hit-light-c-realistic-v2",
+  "vocalReaction": false,
+  "voiceProfile": null,
+  "sourceSha256": "00bdf9aab74d2968d709a11703cb47469358c54536a3a6c1869c55aa637d4d76",
+  "encodedSha256": "48b8e9da108d7c94d5250ad4fa938edd32ce97ea3e8d8d3635e6f51b07f80860",
+  "encodedBytes": 3178,
+  "seconds": 0.32,
+  "peak": 0.3341984152793884,
+  "rms": 0.03622768946308104,
+  "peakDbFs": -9.519912275988919,
+  "sourceOnsetSeconds": 0,
+  "processing": "FFmpeg mono 44.1kHz MP3 64kbps; threshold onset trim, bounded tail, 1ms/8ms edge fades, final normalized PCM peak0.42.",
+  "catalogLicenseType": "commercial",
+  "licenseReferences": [
+    "https://fal.ai/terms",
+    "https://fal.ai/models/fal-ai/elevenlabs/sound-effects/v2"
+  ],
+  "provenance": {
+    "provider": "fal",
+    "model": "fal-ai/elevenlabs/sound-effects/v2",
+    "quality": "balanced",
+    "type": "sfx",
+    "prompt": "One natural light gloved contact into a heavy padded bag with cotton clothing rustle. Short believable low thud, dry studio Foley, not a drum or synthetic cartoon sound. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+    "input": {
+      "enable_safety_checker": true,
+      "output_format": "mp3_44100_128",
+      "duration_seconds": 2,
+      "loop": false,
+      "text": "One natural light gloved contact into a heavy padded bag with cotton clothing rustle. Short believable low thud, dry studio Foley, not a drum or synthetic cartoon sound. One isolated sound with immediate onset and a complete short natural decay, followed by silence. No background ambience, music, repeating sequence or artificial effects. No voices, speech, singing or screams.",
+      "prompt_influence": 0.65
+    },
+    "seed": null,
+    "requestId": "01a28983-b89b-7650-bbca-c51d051514ae",
+    "generatedAt": "2026-12-18T14:17:37.164Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6ecd9/SHyMr0C4H16HDm6PF0VcI_sound_effect.mp3"
+    ],
+    "files": [
+      "hit-light-c-realistic-v2.mp3"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}
