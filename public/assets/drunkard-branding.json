@@ -1,19 +1,19 @@
 {
-  "version": 1,
-  "source": "User-supplied Drunkard / Inhale the Inferno artwork, approved for game branding.",
-  "cover": {
-    "file": "drunkard-cover.png",
-    "width": 768,
-    "height": 768,
+  "version": 2,
+  "scope": "Drunkard wordmark only. Keep the original band-photo menu and layout.",
+  "source": {
+    "file": "drunkard-logo-source.png",
     "sha256": "97b619479f487c9e27a70936f669c59c8756991016fbcb715a5714299301fd54",
-    "policy": "Byte-identical to the supplied image; no recoloring or generated replacement."
+    "policy": "Unmodified user-supplied reference, archived only; not rendered in the game."
   },
   "logo": {
     "file": "drunkard-logo.png",
-    "crop": { "x": 140, "y": 566, "width": 526, "height": 151 },
-    "sha256": "8363fa0686c9a532fa51466466d727e6f87adb0b43e24b550c029defd4f745f4",
-    "policy": "Exact-pixel crop of the supplied wordmark and tagline, with its original textured background."
+    "width": 464,
+    "height": 124,
+    "crop": { "x": 150, "y": 566, "width": 464, "height": 124 },
+    "sha256": "c8d6e53d789fbc9fc0d361a488da6e246ce7655bcea925120127b3a0c27f6c4e",
+    "policy": "Transparent lettering extracted locally; retained pixels keep their original RGB values. No tagline or cover artwork.",
+    "extraction": "Warm-luminance alpha mask, small-component cleanup and one-pixel edge recovery; middle tagline rows cleared."
   },
-  "integration": "HTML menu/header presentation only. Original band photo, fighters, hitboxes and gameplay colors remain unchanged.",
   "generationCostUsd": 0
 }

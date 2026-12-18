@@ -24,7 +24,7 @@ for (const asset of acceptedAssets.assets) {
 new Script(javascript, { filename: 'drunkard-runtime.js' });
 let css = await read('src/style.css');
 let html = await read('index.html');
-for (const [filename, mime] of [['drunkard-band.jpg', 'image/jpeg'], ['drunkard-cover.png', 'image/png'], ['drunkard-logo.png', 'image/png']]) {
+for (const [filename, mime] of [['drunkard-band.jpg', 'image/jpeg'], ['drunkard-logo.png', 'image/png']]) {
   const image = await readFile(resolve(root, `public/assets/${filename}`));
   const imageUrl = `data:${mime};base64,${image.toString('base64')}`;
   css = css.replaceAll(`../public/assets/${filename}`, imageUrl);

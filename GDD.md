@@ -52,20 +52,15 @@ certification; the aggressive legal-input benchmark clears faster.
 | C24 | PC local co-op | Exactly two different heroes, independent keyboard/controller streams and health/Hype, shared screen/score/streak/charges, no friendly fire. Two-second nearby uninterrupted revival restores35% health with2s grace. Damage/distance/release interrupts revival; both down loses.800-unit motion-only tether keeps a downed teammate reachable. Both alive at doors, exactly-once per-member healing and shared refills; final boss victory needs one survivor. Dual named HUDs, P1/P2 markers, separate co-op best, deliberate resume after focus/device loss, full offline support and unchanged solo touch. No mobile or online co-op. |
 | C25 | Distinct retsina-first signatures | Orestis forward fan, Sakis three close-lane beats, Savvas low-damage radial push/stun, John charged narrow long-range power wave. Every activation raises/sips/lowers a retsina bottle before any contact; no extra healing/inventory/buff system. Tuning and timestamps central, real drinking art and actual contact effects/SFX, informative selection/previews/HUD/help/touch, owner-safe co-op, interruptible commitment, exactly-once hits, no Hype loop, preserved likeness/offline/art budget and every-hero campaign completion. |
 | C26 | Controllers and rebinding | Standard Xbox/PlayStation input covers solo tour/menu/comic/pause/results/replay and all five alliances, while preserving co-op ownership. Solo auto-pairs first used pad; default key layouts remain resettable. Separate solo/P1/P2 keyboard/controller/menu profiles support two bindings per action, conflicts/reset/validated persistence and current-binding prompts. Dead zones5-50% (default24%), proportional capped analog movement, holds/edges, safe disconnect/focus/device changes and deliberate neutral resume. Pointer/touch/native accessibility and offline play remain functional, with no controller service or new multiplayer. |
-| C27 | Supplied band branding | Use the user's exact Drunkard / Inhale the Inferno cover on the start screen and an exact-pixel header wordmark crop. Menu-only charcoal/aged-gold coloring, readable light/dark states and all five actions visible with44px targets on desktop/phone/short landscape. Preserve artwork proportions, accessible title/home link, real band photo, gameplay palettes and offline operation. No new generation cost. |
+| C27 | Band wordmark only | Retain the original rehearsal-room band-photo menu, layout, captions and theme. Replace only typed Drunkard lettering in header/title with the supplied transparent wordmark. No gas-mask artwork or album tagline in the UI. Preserve source letter colors, photo bytes, existing actions and offline operation. |
 
-### Drunkard visual identity
+### Logo scope clarification
 
-The user supplied the horned gas-mask **Inhale the Inferno** cover and explicitly
-requested its logo, matching start-screen coloring and publication.
-The full768x768 original is never recolored or replaced by generated art.
-The header uses the supplied wordmark/tagline crop; menu imagery remains
-uncropped with contain-fit. The game subtitle stays **Battle of the Bands**.
-Menu-only theme-token aliases provide charcoal, stone text and aged gold;
-combat and other screen palettes retain the global light/dark theme.
-Portrait stacks image/actions; compact menus use available viewport height.
-Start, How to Play, Controls, Settings and Credits keep their existing behavior.
-Credits identify the band-supplied artwork without claiming AI authorship for it.
+The user clarified that the band photo must stay as before: the supplied image
+is a source for the **DRUNKARD word only**, not a new cover-led screen.
+The full-cover redesign was superseded. Only transparent lettering is rendered;
+the original reference is archived, not shipped as a menu image. Textured letter
+colors are preserved, with a small contrast treatment rather than a menu redesign.
 
 ### Controllers and remapping / issue3
 

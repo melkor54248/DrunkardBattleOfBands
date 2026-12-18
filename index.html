@@ -19,7 +19,7 @@
 <body>
   <main id="app">
     <header class="masthead">
-      <a class="wordmark" href="#menu" id="home-link" aria-label="Drunkard main menu"><img src="./public/assets/drunkard-logo.png" width="526" height="151" alt="Drunkard - Inhale the Inferno"></a>
+      <a class="wordmark" href="#menu" id="home-link" aria-label="Drunkard main menu"><img src="./public/assets/drunkard-logo.png" width="464" height="124" alt="Drunkard"></a>
       <span class="masthead-note">BATTLE OF THE BANDS <i>VOL. 01</i></span>
       <div class="top-actions">
         <button id="mute-button" class="icon-button" aria-label="Mute audio">SOUND ON</button>
@@ -44,18 +44,20 @@
       </div>
       <div id="announcement" role="status" aria-live="polite"></div>
       <div id="screen-layer">
-        <section id="menu-screen" class="screen menu-screen" aria-labelledby="menu-title">
-          <img class="menu-art" src="./public/assets/drunkard-cover.png" width="768" height="768" alt="Drunkard's horned gas-mask artwork and Inhale the Inferno logo." decoding="async" fetchpriority="high">
+        <section id="menu-screen" class="screen menu-screen">
+          <div class="photo-wall" aria-hidden="true"></div>
           <div class="poster-copy">
             <div class="eyebrow"><span class="live-dot"></span> FOUR MEMBERS. ONE HEADLINE.</div>
-            <h1 id="menu-title" class="menu-title"><span class="visually-hidden">DRUNKARD / </span>BATTLE OF <br><span class="title-emphasis">THE BANDS</span></h1>
-            <div class="subtitle"><span>INHALE THE INFERNO</span><span class="edition">EST. LOUD</span></div>
+            <h1 class="logo-title" aria-label="Drunkard"><img src="./public/assets/drunkard-logo.png" width="464" height="124" alt="Drunkard"></h1>
+            <div class="subtitle"><span>BATTLE OF THE BANDS</span><span class="edition">EST. LOUD</span></div>
             <p class="pitch">Metal isn't trending?<br>Make them listen.</p>
             <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
             <button id="play-button" class="primary large">START THE STORY <span aria-hidden="true">&#8599;</span></button>
             <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="controls">CONTROLS</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
             <div class="best-line">SOLO BEST <strong id="best-score">000000</strong><span>CO-OP BEST <strong id="coop-best-score">000000</strong></span></div>
           </div>
+          <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
+          <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
         </section>
         <section id="intro-screen" class="screen comic-screen" aria-label="Drunkard opening comic" hidden>
           <header class="comic-header">
@@ -201,7 +203,7 @@
             </section>
             <p class="credits-members">ORESTIS <span>/</span> SAKIS <span>/</span> SAVVAS <span>/</span> JOHN</p>
             <dl class="credits-details">
-              <dt>BAND ARTWORK</dt><dd>Drunkard logo and Inhale the Inferno artwork supplied by the band.</dd>
+              <dt>BAND LOGO</dt><dd>Drunkard wordmark supplied by the band.</dd>
               <dt>VISUALS</dt><dd>AI-assisted artwork: fal.ai / Nano Banana 2.<br>Original game environments and effects.</dd>
               <dt>MUSIC &amp; SOUND</dt><dd>Original procedural soundtrack and sound effects.</dd>
               <dt>CHARACTERS</dt><dd>Inspired by Drunkard. Rivals and backstage allies are fictional.</dd>

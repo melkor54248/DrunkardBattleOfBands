@@ -12,22 +12,17 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
-## Original Drunkard branding
+## Drunkard wordmark
 
-The start screen uses the band's supplied **Inhale the Inferno** artwork:
-[original cover](public/assets/drunkard-cover.png) is preserved byte-for-byte,
-with an [exact wordmark/tagline crop](public/assets/drunkard-logo.png) in the
-header. Source hashes and crop coordinates are recorded in
+The original rehearsal-room band photo and start-screen composition are retained.
+Only the old typed DRUNKARD lettering is replaced by the band's supplied
+[wordmark](public/assets/drunkard-logo.png), in the header and main title.
+The logo has a transparent background and contains **DRUNKARD only**: no album
+tagline or gas-mask cover image is displayed. The source reference is archived
+unchanged; extraction/hash metadata is in
 [drunkard-branding.json](public/assets/drunkard-branding.json).
-No AI generation or recoloring of the supplied pixels was used.
-
-The start menu has a scoped charcoal/aged-gold treatment derived from the
-existing theme tokens. Both themes retain readable menu controls; portrait
-stacks the complete cover above the title/actions, while wider screens use the
-full artwork beside the menu. Small/short menus fit the available viewport.
-The original real-band photo remains unchanged for selection/HUD portraits;
-fighter art, gameplay colors, controls and saved scores are untouched.
-The offline builder embeds both PNGs alongside the existing JPEG.
+No new image generation or charges. Other colors, gameplay and controls stay
+as before, and the wordmark is embedded in the offline HTML.
 
 ## Play
 
