@@ -40,7 +40,7 @@ Paid asset authoring is an offline step; no provider credentials are shipped.
 | intro | Stable comic panel IDs, image URLs, locations, narration, speaker/text lines, alt descriptions and pure navigation | None |
 | encores | Four two-panel victory/travel chapters and pure campaign-progress-to-chapter routing | None |
 | renderer | Reads simulation, paints depth-sorted world and effects; CSS-token palette; no gameplay mutation | None |
-| audio | User-gesture unlock, master/music/effects buses, procedural tracks and cues | None |
+| audio / music / music-data | Gesture unlock, master/music/effects buses, bounded local music transport, pure scene routing, procedural cues | Existing audio preferences only |
 | save | Versioned schema validation and explicit storage warnings; independent co-op score schema/key | Solo best, co-op best, volumes, mute, reduced motion |
 | main | Owns DOM screens, fixed-step loop, audio/event routing, focus and persistence | Calls save only |
 
@@ -663,9 +663,51 @@ saves use defaults. Malformed/unknown schemas display a warning and use defaults
 data is not overwritten merely by reading it. Write failures display a warning
 and preserve the in-memory session. No campaign checkpoint is promised.
 
-AudioContext failures warn visibly and leave gameplay available; no
-success-shaped audio fallback. Autoplay unlock happens only on a user gesture.
-Pause suspends music sequencing; audio scheduling does not run in background.
+AudioContext failures warn visibly and leave gameplay available. Gesture unlock
+has a1.5-second policy timeout rather than waiting indefinitely for resume.
+ENABLE AUDIO in the header explicitly retries blocked/failed audio. Native
+pointer/keyboard gestures unlock; controller-only actions may still need that
+browser gesture. Settings and saved schema/key are unchanged.
+
+### Local soundtrack / issue9
+
+`music-data.js` owns the13 runtime assets and pure scene state. Each venue has
+separate venue/captain/headliner recordings; wave7/11 selects the corresponding
+leader encounter even after the leader falls. Areas and live leader phases
+change low-pass cutoff/gain, not source identity. Menu/opening/selection/credits/
+final comic/results share Born As Demons without restarting across those screens.
+Other encores use the completed chapter's arena (not the already advanced game
+arena). Pause/loading and gameplay overlays freeze position; defeat releases
+music. Focus/visibility changes act immediately, not only in requestAnimationFrame.
+
+`MusicPlayer` routes sources through per-track filter/gain into the existing
+music bus, then master/compressor. It serializes asynchronous decoding, rejects
+stale requests, aborts obsolete fetches and suppresses repeat failures until a
+deliberate retry. A source change crossfades for0.35 seconds; a further change
+disposes the outgoing voice before loading another. Only current/outgoing loop
+buffers are retained: maximum32MiB at48kHz stereo, each at most16MiB.
+Pause/mute preserve offsets; zero music/master stops music processing without
+changing effects settings. Repeated frames do not schedule new sources or
+automation. The full236.45-second band song uses HTMLAudioElement through
+MediaElementAudioSourceNode: never decodeAudioData on the full recording.
+Native decoder/encoded-media caches are browser-managed and additional to the
+explicit loop-buffer accounting; this is not a total browser-memory guarantee.
+
+AI source WAVs are locally trimmed to authored bar lengths with a four-bar
+cosine circular overlap, then two-pass loudness normalized and encoded as
+44.1kHz stereo96kbps MP3. The loopEnd is clamped to decoded duration to exclude
+encoder padding. Source hashes, exact parameters, prompts/request IDs, mix
+measurements, permissions and pricing are in the music provenance sidecars and
+authoring report. Sample seam checks do not certify rhythmic phrasing, absence
+of AI vocal artifacts or subjective fatigue; those require the QA listening pass.
+No seed support/deterministic-generation claim is made for this endpoint.
+
+Encoded audio measures7,772,113 bytes against9MiB; offline HTML is gated at64MiB.
+The existing64MiB character-pixel budget is unchanged. Current/outgoing loop
+buffers plus character pixels have a96MiB explicit budget, excluding native
+song decoder, canvas, image transients, JS/HTML and browser overhead. Source-WAV
+authoring and FFmpeg are not shipped/runtime dependencies. Offline build embeds
+every MP3 as a data URL; production has no remote music or generation requests.
 
 ## Milestones, dependencies, and risks
 
@@ -699,4 +741,5 @@ win/loss, save validation/failures, and input mapping. Browser pass covers actua
 boot/input, menus, pause, persistence, audio graph, responsive UI, no console
 errors, and build equivalence. [QA.md](QA.md) records evidence and manual checks.
 Build copies no source maps or test hooks: dist/index.html embeds runtime modules,
-CSS, generated character PNGs, and procedural venue/audio assets. Serve dist with any static HTTP host.
+CSS, generated character PNGs, procedural venues/effects and local MP3 music.
+Serve dist with any static HTTP host.

@@ -2,10 +2,11 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
+import { MUSIC_TRACKS, MUSIC_BUDGET } from '../src/music-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['signatures', 'bindings', 'config', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'audio', 'renderer', 'intro', 'encores', 'main'];
+const modules = ['signatures', 'bindings', 'config', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'music-data', 'music', 'audio', 'renderer', 'intro', 'encores', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -21,6 +22,14 @@ for (const asset of acceptedAssets.assets) {
   const data = await readFile(resolve(root, asset.path));
   javascript = javascript.replaceAll(JSON.stringify(relativeUrl), JSON.stringify(`data:image/png;base64,${data.toString('base64')}`));
 }
+let musicBytes = 0;
+for (const [id, track] of Object.entries(MUSIC_TRACKS)) {
+  if (!javascript.includes(JSON.stringify(track.url))) throw new Error(`Music is not wired: ${id}`);
+  const data = await readFile(resolve(root, track.url));
+  musicBytes += data.length;
+  javascript = javascript.replaceAll(JSON.stringify(track.url), JSON.stringify(`data:audio/mpeg;base64,${data.toString('base64')}`));
+}
+if (musicBytes > MUSIC_BUDGET.encodedBytes) throw new Error('Music exceeds its encoded payload budget.');
 new Script(javascript, { filename: 'drunkard-runtime.js' });
 let css = await read('src/style.css');
 let html = await read('index.html');
@@ -34,6 +43,7 @@ html = html.replace('<link rel="stylesheet" href="./src/style.css">', `<style>${
 html = html.replace('<script type="module" src="./src/main.js"></script>',
   `<script type="module">\n${javascript.replaceAll('</script', '<\\/script')}\n</script>`);
 if (/(?:src|href)="\.\/(?:src|public)\//.test(html)) throw new Error('Release contains unresolved local assets.');
+if (Buffer.byteLength(html) > 64 * 1024 * 1024) throw new Error('Offline HTML exceeds the 64 MiB payload budget.');
 await mkdir(resolve(root, 'dist'), { recursive: true });
 await writeFile(resolve(root, 'dist/index.html'), html);
 console.log(`Built dist/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KiB). All assets embedded; no install or CDN needed.`);

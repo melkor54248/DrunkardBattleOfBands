@@ -1,0 +1,35 @@
+{
+  "id": "synth-venue",
+  "sourceFile": "synth-venue.wav",
+  "sourceSha256": "0367a213bfb5b1b4a4e633fb220d3f7de16378f0786d1522f5acd9440070ef94",
+  "encodedSha256": "5ffab293397383781ad9107b444061549e8b2d861fdf602397c00e8338155faf",
+  "encodedBytes": 412257,
+  "seconds": 34.285714285714285,
+  "integratedLufs": -18.7,
+  "truePeakDb": -2.44,
+  "seamStep": 0.01916239783167839,
+  "maxInternalStep": 0.5057032108306885,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Cool nocturnal synth-pop venue. Glassy synthesizer arpeggios, warm analog bass pulse, restrained electronic drums, spacious minor-key pads and a short original synth hook. Melodic, glossy, spacious, lightly ominous. Original instrumental arcade brawler background loop at 112 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Cool nocturnal synth-pop venue. Glassy synthesizer arpeggios, warm analog bass pulse, restrained electronic drums, spacious minor-key pads and a short original synth hook. Melodic, glossy, spacious, lightly ominous. Original instrumental arcade brawler background loop at 112 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28936-ecb4-7402-b8fe-4ac132b5ef86",
+    "generatedAt": "2026-12-18T12:53:45.308Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae1/VCr0fEqRO_oz9G4MIm0v-_generated.wav"
+    ],
+    "files": [
+      "synth-venue.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

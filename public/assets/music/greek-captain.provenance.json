@@ -1,0 +1,35 @@
+{
+  "id": "greek-captain",
+  "sourceFile": "greek-captain.wav",
+  "sourceSha256": "654a0e8197ada0413c94dbcf10a05b4054810ee0a53f5614a1be0732c998f776",
+  "encodedSha256": "b33788bc815f3a2dde81c47454985b52e24ad2cc7f7b723b77a9fecd52ddd6a6",
+  "encodedBytes": 320724,
+  "seconds": 26.666666666666668,
+  "integratedLufs": -18.6,
+  "truePeakDb": -1.41,
+  "seamStep": 0.003008611500263214,
+  "maxInternalStep": 0.5776027888059616,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Greek-inspired pop captain duel in seven-eight meter grouped two-two-three. Bright plucked bouzouki-style riff, hand percussion, firm modern pop bass and drums, modal minor ornamented melody. Danceable asymmetric rhythm, sharper and more urgent than the relaxed Greek venue. Original instrumental arcade brawler background loop at 126 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Greek-inspired pop captain duel in seven-eight meter grouped two-two-three. Bright plucked bouzouki-style riff, hand percussion, firm modern pop bass and drums, modal minor ornamented melody. Danceable asymmetric rhythm, sharper and more urgent than the relaxed Greek venue. Original instrumental arcade brawler background loop at 126 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28938-559f-7c33-a62f-ef5b34b6ff0c",
+    "generatedAt": "2026-12-18T12:55:14.342Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eaea/Eyh3zSiBJyKRwajpVlPXL_generated.wav"
+    ],
+    "files": [
+      "greek-captain.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

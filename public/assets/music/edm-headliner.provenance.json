@@ -1,0 +1,35 @@
+{
+  "id": "edm-headliner",
+  "sourceFile": "edm-headliner.wav",
+  "sourceSha256": "431be43a772700ef6952e474852765d88969afe31b0e88032018a17a895ba47f",
+  "encodedSha256": "156b6d3e6ee062a9f795dc9419975a1afac0e211c92b5880b955205438e77cc6",
+  "encodedBytes": 432946,
+  "seconds": 36,
+  "integratedLufs": -18.34,
+  "truePeakDb": -2.36,
+  "seamStep": 0.03731547761708498,
+  "maxInternalStep": 0.45477358996868134,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "EDM headliner showdown. Fast hard electronic drums, rhythmic distorted synth bass, aggressive digital stabs and rapid metallic percussion. Consistent peak club energy and a short original bass hook, no breakdown or drop silence, controlled low frequencies. Original instrumental arcade brawler background loop at 160 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "EDM headliner showdown. Fast hard electronic drums, rhythmic distorted synth bass, aggressive digital stabs and rapid metallic percussion. Consistent peak club energy and a short original bass hook, no breakdown or drop silence, controlled low frequencies. Original instrumental arcade brawler background loop at 160 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28937-f8ab-7750-b50c-325fbefbfc0f",
+    "generatedAt": "2026-12-18T12:54:47.476Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae8/Acc8VF5loZrwho71Nw2Up_generated.wav"
+    ],
+    "files": [
+      "edm-headliner.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

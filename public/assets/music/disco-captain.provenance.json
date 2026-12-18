@@ -1,0 +1,35 @@
+{
+  "id": "disco-captain",
+  "sourceFile": "disco-captain.wav",
+  "sourceSha256": "189058dab441c04a67ab9f15aa63769423c3a9d9aeb8473be9f6d180b8185cee",
+  "encodedSha256": "cc3b238a3b0514de0a1c4768343ee4983bc19782d829651d9568265cea0e0afd",
+  "encodedBytes": 384671,
+  "seconds": 32,
+  "integratedLufs": -18.24,
+  "truePeakDb": -2.29,
+  "seamStep": 0.016116113401949406,
+  "maxInternalStep": 0.23898275196552277,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Disco captain duel. Warm octave electric bass, clean funky guitar, disco strings, four-on-the-floor kick and crisp handclaps. More confident and driving than the relaxed venue theme, still smooth and clearly disco, no aggressive metal or harsh leads. Original instrumental arcade brawler background loop at 120 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Disco captain duel. Warm octave electric bass, clean funky guitar, disco strings, four-on-the-floor kick and crisp handclaps. More confident and driving than the relaxed venue theme, still smooth and clearly disco, no aggressive metal or harsh leads. Original instrumental arcade brawler background loop at 120 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28936-81bf-7de1-bc83-62a6ac2da441",
+    "generatedAt": "2026-12-18T12:53:11.679Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eade/HkZFzas0WEw6Pk5dg53G5_generated.wav"
+    ],
+    "files": [
+      "disco-captain.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

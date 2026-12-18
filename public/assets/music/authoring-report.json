@@ -1,0 +1,561 @@
+{
+  "format": 1,
+  "encodedBytes": 7772113,
+  "tracks": {
+    "band-song": {
+      "id": "band-song",
+      "sourceFile": "05 Born As Demons.wav",
+      "sourceSha256": "fdc607c051dcb72da15c5b3b822716fdbc9a94c6380952c21d9f8ff29e4c9b41",
+      "encodedSha256": "1e4c9e708e302207d3b0476aae3c4b3ff92ec3d109a2adbadaeacee93c717aa5",
+      "encodedBytes": 2838196,
+      "seconds": 236.45142857142858,
+      "integratedLufs": -18.33,
+      "truePeakDb": -9.3,
+      "seamStep": 0.000028197950314279296,
+      "maxInternalStep": 0.30715155601501465,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Born As Demons by Drunkard. Band-supplied composition/master; user expressly permitted public downloadable/offline game distribution. No AI upload.",
+      "provenance": {
+        "suppliedBy": "User",
+        "distributionPermissionConfirmed": true,
+        "sourceReference": "https://youtu.be/Oj4mv7OxJ0Q"
+      }
+    },
+    "disco-venue": {
+      "id": "disco-venue",
+      "sourceFile": "disco-venue-pilot-v2-relaxed.wav",
+      "sourceSha256": "fc497cecf78333c96bc4843d696058b3aa67e8c2cb352c81913d21d4811f19ae",
+      "encodedSha256": "92c1b885ee6a4a88eb441c6b5b7037064411f8a1960dbd68e1c0cd8f5bf48012",
+      "encodedBytes": 461471,
+      "seconds": 38.4,
+      "integratedLufs": -18.39,
+      "truePeakDb": -2.05,
+      "seamStep": 0.0017724055796861649,
+      "maxInternalStep": 0.4776810556650162,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Relaxed original instrumental disco background music for a nightclub game venue. An easy, laid-back 100 BPM disco groove in 4/4, E minor. Warm rounded syncopated electric bass, soft steady four-on-the-floor kick, light hi-hat and gentle handclaps, understated clean funky rhythm guitar, mellow electric piano chords, airy restrained string pads. Comfortable and gently danceable rather than intense. Sparse melodic details and plenty of space for gameplay sound effects. Consistent low-to-medium energy throughout: no aggressive drums, no distorted guitar, no heavy metal, no dramatic builds, no drops, no piercing leads, no loud fills. A short original four-bar chord and bass groove repeated smoothly across twenty bars. Start directly in the relaxed groove with no introduction; finish on a musically compatible boundary ready to repeat the beginning, no outro or fade. Soft balanced mix, controlled bass and no clipping. Strictly instrumental: no singing, vocals, spoken words, chanting, crowd or voice samples. Entirely new composition, not an existing song or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Relaxed original instrumental disco background music for a nightclub game venue. An easy, laid-back 100 BPM disco groove in 4/4, E minor. Warm rounded syncopated electric bass, soft steady four-on-the-floor kick, light hi-hat and gentle handclaps, understated clean funky rhythm guitar, mellow electric piano chords, airy restrained string pads. Comfortable and gently danceable rather than intense. Sparse melodic details and plenty of space for gameplay sound effects. Consistent low-to-medium energy throughout: no aggressive drums, no distorted guitar, no heavy metal, no dramatic builds, no drops, no piercing leads, no loud fills. A short original four-bar chord and bass groove repeated smoothly across twenty bars. Start directly in the relaxed groove with no introduction; finish on a musically compatible boundary ready to repeat the beginning, no outro or fade. Soft balanced mix, controlled bass and no clipping. Strictly instrumental: no singing, vocals, spoken words, chanting, crowd or voice samples. Entirely new composition, not an existing song or melody."
+        },
+        "seed": null,
+        "requestId": "01a28931-22dd-7222-a809-0b800f252522",
+        "generatedAt": "2026-12-18T12:47:19.370Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eabb/hDyBTsMV6vhlvINSr7xCl_generated.wav"
+        ],
+        "files": [
+          "disco-venue-pilot-v2-relaxed.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "disco-captain": {
+      "id": "disco-captain",
+      "sourceFile": "disco-captain.wav",
+      "sourceSha256": "189058dab441c04a67ab9f15aa63769423c3a9d9aeb8473be9f6d180b8185cee",
+      "encodedSha256": "cc3b238a3b0514de0a1c4768343ee4983bc19782d829651d9568265cea0e0afd",
+      "encodedBytes": 384671,
+      "seconds": 32,
+      "integratedLufs": -18.24,
+      "truePeakDb": -2.29,
+      "seamStep": 0.016116113401949406,
+      "maxInternalStep": 0.23898275196552277,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Disco captain duel. Warm octave electric bass, clean funky guitar, disco strings, four-on-the-floor kick and crisp handclaps. More confident and driving than the relaxed venue theme, still smooth and clearly disco, no aggressive metal or harsh leads. Original instrumental arcade brawler background loop at 120 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Disco captain duel. Warm octave electric bass, clean funky guitar, disco strings, four-on-the-floor kick and crisp handclaps. More confident and driving than the relaxed venue theme, still smooth and clearly disco, no aggressive metal or harsh leads. Original instrumental arcade brawler background loop at 120 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28936-81bf-7de1-bc83-62a6ac2da441",
+        "generatedAt": "2026-12-18T12:53:11.679Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eade/HkZFzas0WEw6Pk5dg53G5_generated.wav"
+        ],
+        "files": [
+          "disco-captain.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "disco-headliner": {
+      "id": "disco-headliner",
+      "sourceFile": "disco-headliner.wav",
+      "sourceSha256": "1d1af38ea9a17889967b9849d6052f16231f64e3f17a6923f31fb95851cb89e4",
+      "encodedSha256": "559af1ed61adb2db77a7263fd53a6eb552885759c3cfa714d2f3db45592c8496",
+      "encodedBytes": 480907,
+      "seconds": 40,
+      "integratedLufs": -18.61,
+      "truePeakDb": -1.59,
+      "seamStep": 0.0486774817109108,
+      "maxInternalStep": 0.5255352556705475,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Disco headliner showdown. Strong octave electric bass hook, syncopated clean funk guitar, sweeping disco strings, dance kick and bright handclaps. Confident celebratory high-energy disco, fuller and more urgent than the captain, not distorted metal. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Disco headliner showdown. Strong octave electric bass hook, syncopated clean funk guitar, sweeping disco strings, dance kick and bright handclaps. Confident celebratory high-energy disco, fuller and more urgent than the captain, not distorted metal. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28936-b14f-7752-b174-a92be8fed91d",
+        "generatedAt": "2026-12-18T12:53:26.948Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae0/fRKsKuIDagRb943PQF1pt_generated.wav"
+        ],
+        "files": [
+          "disco-headliner.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "synth-venue": {
+      "id": "synth-venue",
+      "sourceFile": "synth-venue.wav",
+      "sourceSha256": "0367a213bfb5b1b4a4e633fb220d3f7de16378f0786d1522f5acd9440070ef94",
+      "encodedSha256": "5ffab293397383781ad9107b444061549e8b2d861fdf602397c00e8338155faf",
+      "encodedBytes": 412257,
+      "seconds": 34.285714285714285,
+      "integratedLufs": -18.7,
+      "truePeakDb": -2.44,
+      "seamStep": 0.01916239783167839,
+      "maxInternalStep": 0.5057032108306885,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Cool nocturnal synth-pop venue. Glassy synthesizer arpeggios, warm analog bass pulse, restrained electronic drums, spacious minor-key pads and a short original synth hook. Melodic, glossy, spacious, lightly ominous. Original instrumental arcade brawler background loop at 112 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Cool nocturnal synth-pop venue. Glassy synthesizer arpeggios, warm analog bass pulse, restrained electronic drums, spacious minor-key pads and a short original synth hook. Melodic, glossy, spacious, lightly ominous. Original instrumental arcade brawler background loop at 112 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28936-ecb4-7402-b8fe-4ac132b5ef86",
+        "generatedAt": "2026-12-18T12:53:45.308Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae1/VCr0fEqRO_oz9G4MIm0v-_generated.wav"
+        ],
+        "files": [
+          "synth-venue.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "synth-captain": {
+      "id": "synth-captain",
+      "sourceFile": "synth-captain.wav",
+      "sourceSha256": "c68997f35839006f761e83f38ad4e409f88683a90ecf2f60a09078d2030b3939",
+      "encodedSha256": "d9eff8308789c65f356ef3496c3213e41ead446f160c03477a94a39832380b52",
+      "encodedBytes": 360848,
+      "seconds": 30,
+      "integratedLufs": -18.41,
+      "truePeakDb": -2.46,
+      "seamStep": 0.010629378259181976,
+      "maxInternalStep": 0.7799647450447083,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Synth-pop captain duel. Cold interlocking synthesizer arpeggios, firm analog bass, gated electronic snare and a tense short synth hook. Sharper rhythm and more urgency than a spacious synth-pop venue, clearly electronic pop rather than EDM drops. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Synth-pop captain duel. Cold interlocking synthesizer arpeggios, firm analog bass, gated electronic snare and a tense short synth hook. Sharper rhythm and more urgency than a spacious synth-pop venue, clearly electronic pop rather than EDM drops. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28937-3437-7160-8396-cc16cb8fbec9",
+        "generatedAt": "2026-12-18T12:53:57.345Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae3/kGqyzXUcnY5jHMthunPlR_generated.wav"
+        ],
+        "files": [
+          "synth-captain.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "synth-headliner": {
+      "id": "synth-headliner",
+      "sourceFile": "synth-headliner.wav",
+      "sourceSha256": "953296e4447e7197a737a3898744ab7fb6115efc2d24c5315259eeacf5a11d93",
+      "encodedSha256": "e66b252f269a72f2e21f8f09566d72ced59928b8781e5a131ccdaa2462970563",
+      "encodedBytes": 480907,
+      "seconds": 40,
+      "integratedLufs": -18.21,
+      "truePeakDb": -2.14,
+      "seamStep": 0.16362601518630981,
+      "maxInternalStep": 0.5684174746274948,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Synth-pop headliner showdown. Dramatic layered analog synthesizer arpeggios, pulsing synth bass, gated snare, icy bright lead and broad dark pads. Driving melodic electronic pop, stronger and denser than the captain, steady climactic intensity. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Synth-pop headliner showdown. Dramatic layered analog synthesizer arpeggios, pulsing synth bass, gated snare, icy bright lead and broad dark pads. Driving melodic electronic pop, stronger and denser than the captain, steady climactic intensity. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28937-634f-75f3-87c2-d398d9b14f70",
+        "generatedAt": "2026-12-18T12:54:08.845Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae4/7GGk31zZu7l5wYX9NJNjk_generated.wav"
+        ],
+        "files": [
+          "synth-headliner.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "edm-venue": {
+      "id": "edm-venue",
+      "sourceFile": "edm-venue.wav",
+      "sourceSha256": "bc2587420d50db4dfc5dd59d962b1f1a8ec7583040f8e0a84bff5b9d4b6e30c7",
+      "encodedSha256": "9c8fabcf2aa4663821ff6d30dd7512d9955a9a753fde1c1d9ab05e30b9c379a7",
+      "encodedBytes": 360848,
+      "seconds": 30,
+      "integratedLufs": -18.43,
+      "truePeakDb": -4.37,
+      "seamStep": 0.012016572058200836,
+      "maxInternalStep": 0.43245349545031786,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Underground EDM club venue. Tight electronic kick, syncopated sub bass, short percussive synth stabs, mechanical hats and restrained sidechain pulse. Modern bass-driven electronic dance groove, sparse and rhythmic, not melodic retro synth-pop. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Underground EDM club venue. Tight electronic kick, syncopated sub bass, short percussive synth stabs, mechanical hats and restrained sidechain pulse. Modern bass-driven electronic dance groove, sparse and rhythmic, not melodic retro synth-pop. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28937-9031-73a0-ba17-118cbeb1955b",
+        "generatedAt": "2026-12-18T12:54:20.688Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae5/Zxvd6iQh07uBE0XzRy2SS_generated.wav"
+        ],
+        "files": [
+          "edm-venue.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "edm-captain": {
+      "id": "edm-captain",
+      "sourceFile": "edm-captain.wav",
+      "sourceSha256": "3656a9e990abc255e88904896b8a5ed996865c4ff233dc47962af25048a05100",
+      "encodedSha256": "7d24e1ecf043c2779647606ea3e359d4ce5ebd81e6296c9fd45e5eff24a1887f",
+      "encodedBytes": 329814,
+      "seconds": 27.428571428571427,
+      "integratedLufs": -18.37,
+      "truePeakDb": -2.65,
+      "seamStep": 0.04301995784044266,
+      "maxInternalStep": 0.6376688182353973,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "EDM captain duel. Punchy electronic kick, syncopated growling synth bass, clipped digital stabs and busy crisp percussion. Driving industrial dance groove, more urgent than the venue, controlled sub bass without burying game effects. Original instrumental arcade brawler background loop at 140 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "EDM captain duel. Punchy electronic kick, syncopated growling synth bass, clipped digital stabs and busy crisp percussion. Driving industrial dance groove, more urgent than the venue, controlled sub bass without burying game effects. Original instrumental arcade brawler background loop at 140 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28937-be79-7213-9a99-9c8e97ca1e22",
+        "generatedAt": "2026-12-18T12:54:35.578Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae6/_7l2CIQO2om0UTlW8EZMt_generated.wav"
+        ],
+        "files": [
+          "edm-captain.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "edm-headliner": {
+      "id": "edm-headliner",
+      "sourceFile": "edm-headliner.wav",
+      "sourceSha256": "431be43a772700ef6952e474852765d88969afe31b0e88032018a17a895ba47f",
+      "encodedSha256": "156b6d3e6ee062a9f795dc9419975a1afac0e211c92b5880b955205438e77cc6",
+      "encodedBytes": 432946,
+      "seconds": 36,
+      "integratedLufs": -18.34,
+      "truePeakDb": -2.36,
+      "seamStep": 0.03731547761708498,
+      "maxInternalStep": 0.45477358996868134,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "EDM headliner showdown. Fast hard electronic drums, rhythmic distorted synth bass, aggressive digital stabs and rapid metallic percussion. Consistent peak club energy and a short original bass hook, no breakdown or drop silence, controlled low frequencies. Original instrumental arcade brawler background loop at 160 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "EDM headliner showdown. Fast hard electronic drums, rhythmic distorted synth bass, aggressive digital stabs and rapid metallic percussion. Consistent peak club energy and a short original bass hook, no breakdown or drop silence, controlled low frequencies. Original instrumental arcade brawler background loop at 160 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28937-f8ab-7750-b50c-325fbefbfc0f",
+        "generatedAt": "2026-12-18T12:54:47.476Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae8/Acc8VF5loZrwho71Nw2Up_generated.wav"
+        ],
+        "files": [
+          "edm-headliner.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "greek-venue": {
+      "id": "greek-venue",
+      "sourceFile": "greek-venue.wav",
+      "sourceSha256": "8c0c48aacd336830297eb863edc1dfaefa818d101124cbeca827d48853d0967d",
+      "encodedSha256": "41403dd9c52e09cb0e179baccf3ce73057249c2d3faa95f83b0147f9f8513a80",
+      "encodedBytes": 427617,
+      "seconds": 35.55555555555556,
+      "integratedLufs": -18.43,
+      "truePeakDb": -2.73,
+      "seamStep": 0.015982262790203094,
+      "maxInternalStep": 0.20975181460380554,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Contemporary Greek pop nightclub venue. Clearly audible plucked bouzouki-style lead, modal minor melody with eastern Mediterranean ornaments, warm electric bass, pop drums and gentle hand percussion. Elegant, warm, melodic and distinctly Greek-inspired, not generic orchestral music. Original instrumental arcade brawler background loop at 108 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Contemporary Greek pop nightclub venue. Clearly audible plucked bouzouki-style lead, modal minor melody with eastern Mediterranean ornaments, warm electric bass, pop drums and gentle hand percussion. Elegant, warm, melodic and distinctly Greek-inspired, not generic orchestral music. Original instrumental arcade brawler background loop at 108 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28938-270b-7083-a2ca-aad4e01445c8",
+        "generatedAt": "2026-12-18T12:54:59.387Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eae9/MiS-fD0KqCMzF-l-NgQdX_generated.wav"
+        ],
+        "files": [
+          "greek-venue.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "greek-captain": {
+      "id": "greek-captain",
+      "sourceFile": "greek-captain.wav",
+      "sourceSha256": "654a0e8197ada0413c94dbcf10a05b4054810ee0a53f5614a1be0732c998f776",
+      "encodedSha256": "b33788bc815f3a2dde81c47454985b52e24ad2cc7f7b723b77a9fecd52ddd6a6",
+      "encodedBytes": 320724,
+      "seconds": 26.666666666666668,
+      "integratedLufs": -18.6,
+      "truePeakDb": -1.41,
+      "seamStep": 0.003008611500263214,
+      "maxInternalStep": 0.5776027888059616,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Greek-inspired pop captain duel in seven-eight meter grouped two-two-three. Bright plucked bouzouki-style riff, hand percussion, firm modern pop bass and drums, modal minor ornamented melody. Danceable asymmetric rhythm, sharper and more urgent than the relaxed Greek venue. Original instrumental arcade brawler background loop at 126 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Greek-inspired pop captain duel in seven-eight meter grouped two-two-three. Bright plucked bouzouki-style riff, hand percussion, firm modern pop bass and drums, modal minor ornamented melody. Danceable asymmetric rhythm, sharper and more urgent than the relaxed Greek venue. Original instrumental arcade brawler background loop at 126 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28938-559f-7c33-a62f-ef5b34b6ff0c",
+        "generatedAt": "2026-12-18T12:55:14.342Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eaea/Eyh3zSiBJyKRwajpVlPXL_generated.wav"
+        ],
+        "files": [
+          "greek-captain.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    },
+    "greek-headliner": {
+      "id": "greek-headliner",
+      "sourceFile": "greek-headliner.wav",
+      "sourceSha256": "b7b03c9041450fe0e9405b167265dde59df309dc730892404325fbade75d2ee4",
+      "encodedSha256": "454c8572893c57be11a89113a5b0c57f78cd37728f3440ab031116055bca216d",
+      "encodedBytes": 480907,
+      "seconds": 40,
+      "integratedLufs": -18.42,
+      "truePeakDb": -2.18,
+      "seamStep": 0.0047975408378988504,
+      "maxInternalStep": 0.29657304286956787,
+      "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+      "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+      "provenance": {
+        "provider": "fal",
+        "model": "cassetteai/music-generator",
+        "quality": "balanced",
+        "type": "music",
+        "prompt": "Greek pop final headliner showdown. Virtuosic plucked bouzouki-style short original modal riff, driving modern pop drums, strong electric bass, hand percussion and dramatic string accents. Regal climactic Greek-inspired dance energy, fuller and more urgent than the captain, no generic EDM drop. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+        "input": {
+          "duration": 48,
+          "prompt": "Greek pop final headliner showdown. Virtuosic plucked bouzouki-style short original modal riff, driving modern pop drums, strong electric bass, hand percussion and dramatic string accents. Regal climactic Greek-inspired dance energy, fuller and more urgent than the captain, no generic EDM drop. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+        },
+        "seed": null,
+        "requestId": "01a28938-9036-7e61-ae46-3e73184d151a",
+        "generatedAt": "2026-12-18T12:55:29.081Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab6eaec/DDXJaeidywNROzL1P1TAF_generated.wav"
+        ],
+        "files": [
+          "greek-headliner.wav"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      }
+    }
+  },
+  "listening": "Only the relaxed disco direction has user listening approval. Full-tour musical-loop, vocal, balance and fatigue review remains manual.",
+  "cost": {
+    "approvedCapUsd": 1,
+    "attempts": [
+      {
+        "name": "disco-venue-pilot-v1",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "rejected-style-user-requested-more-relaxed"
+      },
+      {
+        "name": "disco-venue-pilot-v2-relaxed",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-listening-review"
+      },
+      {
+        "name": "disco-captain",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "disco-headliner",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "synth-venue",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "synth-captain",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "synth-headliner",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "edm-venue",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "edm-captain",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "edm-headliner",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "greek-venue",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "greek-captain",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      },
+      {
+        "name": "greek-headliner",
+        "requestedDurationSeconds": 48,
+        "estimatedUsd": 0.016,
+        "reservedUsd": 0.02,
+        "status": "generated-awaiting-full-tour-listening"
+      }
+    ],
+    "estimatedUsd": 0.20800000000000007,
+    "reservedUsd": 0.25999999999999995,
+    "actualBilledUsd": null,
+    "pricing": {
+      "usdPerOutputMinute": 0.02,
+      "source": "https://fal.ai/models/cassetteai/music-generator/llms.txt",
+      "reservationPolicy": "Round requested duration up to a whole minute for conservative reservation; no automatic paid retries.",
+      "registryEstimateNote": "Shared generator's $0.10/call estimate is stale/conservative, not the verified per-minute tariff.",
+      "actualBilledUsd": null
+    },
+    "licenseEvidence": {
+      "catalogLicenseType": "commercial",
+      "model": "cassetteai/music-generator",
+      "catalogUrl": "https://api.fal.ai/v1/models?endpoint_id=cassetteai%2Fmusic-generator",
+      "terms": [
+        "https://fal.ai/terms",
+        "https://cassetteai.com/terms"
+      ]
+    }
+  }
+}

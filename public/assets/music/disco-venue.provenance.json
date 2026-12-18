@@ -1,0 +1,35 @@
+{
+  "id": "disco-venue",
+  "sourceFile": "disco-venue-pilot-v2-relaxed.wav",
+  "sourceSha256": "fc497cecf78333c96bc4843d696058b3aa67e8c2cb352c81913d21d4811f19ae",
+  "encodedSha256": "92c1b885ee6a4a88eb441c6b5b7037064411f8a1960dbd68e1c0cd8f5bf48012",
+  "encodedBytes": 461471,
+  "seconds": 38.4,
+  "integratedLufs": -18.39,
+  "truePeakDb": -2.05,
+  "seamStep": 0.0017724055796861649,
+  "maxInternalStep": 0.4776810556650162,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Relaxed original instrumental disco background music for a nightclub game venue. An easy, laid-back 100 BPM disco groove in 4/4, E minor. Warm rounded syncopated electric bass, soft steady four-on-the-floor kick, light hi-hat and gentle handclaps, understated clean funky rhythm guitar, mellow electric piano chords, airy restrained string pads. Comfortable and gently danceable rather than intense. Sparse melodic details and plenty of space for gameplay sound effects. Consistent low-to-medium energy throughout: no aggressive drums, no distorted guitar, no heavy metal, no dramatic builds, no drops, no piercing leads, no loud fills. A short original four-bar chord and bass groove repeated smoothly across twenty bars. Start directly in the relaxed groove with no introduction; finish on a musically compatible boundary ready to repeat the beginning, no outro or fade. Soft balanced mix, controlled bass and no clipping. Strictly instrumental: no singing, vocals, spoken words, chanting, crowd or voice samples. Entirely new composition, not an existing song or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Relaxed original instrumental disco background music for a nightclub game venue. An easy, laid-back 100 BPM disco groove in 4/4, E minor. Warm rounded syncopated electric bass, soft steady four-on-the-floor kick, light hi-hat and gentle handclaps, understated clean funky rhythm guitar, mellow electric piano chords, airy restrained string pads. Comfortable and gently danceable rather than intense. Sparse melodic details and plenty of space for gameplay sound effects. Consistent low-to-medium energy throughout: no aggressive drums, no distorted guitar, no heavy metal, no dramatic builds, no drops, no piercing leads, no loud fills. A short original four-bar chord and bass groove repeated smoothly across twenty bars. Start directly in the relaxed groove with no introduction; finish on a musically compatible boundary ready to repeat the beginning, no outro or fade. Soft balanced mix, controlled bass and no clipping. Strictly instrumental: no singing, vocals, spoken words, chanting, crowd or voice samples. Entirely new composition, not an existing song or melody."
+    },
+    "seed": null,
+    "requestId": "01a28931-22dd-7222-a809-0b800f252522",
+    "generatedAt": "2026-12-18T12:47:19.370Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eabb/hDyBTsMV6vhlvINSr7xCl_generated.wav"
+    ],
+    "files": [
+      "disco-venue-pilot-v2-relaxed.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

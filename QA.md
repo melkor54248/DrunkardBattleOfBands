@@ -1,10 +1,83 @@
 # Drunkard QA and release record
 
-Date: 2026-12-17. Build: 1.13.2.
+Build: 1.14.0. Release authorization: 2026-12-18.
 Owner: assistant, initial engineering/QA.
-Decision: correct the prior branding interpretation under the user's logo-only clarification.
+Decision: implement local venue/boss music and the user-authorized Drunkard recording.
 Campaign issue1 remains open for human pacing playtesting.
 This prototype is not a certified commercial release.
+
+## Version 1.14.0 / issue9 local soundtrack
+
+Release decision: GO for the public web prototype at the owner's explicit
+request to commit, push, deploy and resolve issue9 after the outstanding
+listening/device checks were disclosed. Automated/build/browser gates pass.
+The unchecked manual checks below remain follow-ups, not completed tests or
+console/phone certification. User/audio QA owns listening and hardware review;
+engineering owns fixes. Issue closure records this release decision and the
+remaining checks rather than claiming every original acceptance item was
+fully verified. Console submission/certification is not applicable.
+
+Rollback: if a release-blocking audio regression is found, make a forward
+revert of the1.14.0 release commit and redeploy through the same Pages workflow,
+restoring the previously deployed1.13.2 content without rewriting main.
+
+Owner: audio implementation/engineering. Source of truth: GDD/TDD and
+`public/assets/music/authoring-report.json`. Next responsible role: user/audio QA
+for the full-tour listening and real-device pass; engineering for any repairs.
+User approved CassetteAI with a$1 total cap including repairs, rejected the
+aggressive first disco candidate, approved the more relaxed second direction,
+then approved the remaining batch. User supplied Born As Demons and explicitly
+confirmed composition/master permission for public downloadable/offline use.
+Placement: menus/selection/credits and final victory. The recording was not sent
+to an AI service, and no YouTube ripping/player/streaming was used.
+
+-12 different venue/captain/headliner MP3s plus the complete band recording.
+  Thirteen generation requests including the rejected candidate; tariff estimate
+  $0.208, conservative reservation$0.26, actual invoice not reconciled.
+- All normalized tracks measure within1 LU of-18 LUFS and at/below-1dBTP.
+  Local PCM seam checks pass after circular overlap/encoding. These measurements
+  are not a human listening or rhythm/vocal-artifact certification.
+- Encoded music:7,772,113 bytes (7.41MiB), below9MiB. Offline HTML: approximately
+  54.7MiB, below the64MiB build gate. No new runtime or test packages.
+- Node tests cover every scene/venue/leader mapping, intensity without restart,
+  position-preserving pause/mute, asynchronous stale decode/cancellation,
+  current/outgoing release, native long-song playback, blocked playback/retry,
+  explicit loading/codec/budget failure, independent buses/save persistence,
+  bounded gesture timeout, provenance hashes and measured payload/mix budgets.
+  Final gate:185/185 tests passing, offline build successful, whitespace check
+  clean. Existing combat, co-op, controls, signature sounds and branding tests
+  remain green.
+- Desktop integrated Chromium source check: native band playback advances and
+  lasts236.451 seconds; credits retain the same media element/current position.
+  All12 real MP3 loops decode successfully with exact authored loop durations;
+  observed load/decode154-285ms and maximum retained current/outgoing buffer
+  bytes28,525,712 at48kHz, below33,554,432. No browser errors/warnings.
+  These are this desktop browser's measurements, not low-end phone certification.
+- Exact self-contained file:// build: Born As Demons plays through menu,
+  credits, opening and selection using one native media element. Starting combat
+  decodes the embedded38.4-second disco loop; pause/resume and orientation pause/
+  resume reuse the same buffer. No HTTP resources or browser errors.
+  Integrated-browser foreground emulation was used for the scripted interaction.
+- Final offline build also tested a deliberately rejected native play promise:
+  the header exposes ENABLE AUDIO, a genuine retry starts the band recording,
+  and combat then plays the embedded disco loop at48kHz with no errors or
+  external requests. The failed-play injection and foreground emulation were
+  removed after the check. Startup pause/resume cancellation and pause-during-
+  decode races have dedicated automated regressions.
+- Portrait390x844 with4x desktop CPU throttling: an embedded40-second headliner
+  fetched/decoded in337ms,15,360,000 buffer bytes. Emulation was reset afterward.
+  This is a bounded load smoke check, not a physical-phone CPU/memory guarantee.
+
+Remaining release listening/device checks (do not mark complete from metrics):
+
+- [ ] Full-tour human listening: all four genre identities, eight boss
+  escalations, all phases and quiet victory comics; no accidental voices.
+- [ ] Loop musical phrasing/rhythm, no audible seam/flam/click or fatigue over
+  repeated loops; approve/repair each candidate, not just the disco direction.
+- [ ] Headphones and small speakers: game effects/telegraphs remain readable,
+  no clipping or excessive bass, comfortable balance at normal saved volumes.
+- [ ] Real mobile CPU/decode/load, interruptions/lock screen and native song
+  decoder memory; real Safari/iOS, Android and controller-only unlock policies.
 
 ## Version 1.13.2 / logo-only correction
 

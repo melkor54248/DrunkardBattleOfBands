@@ -1,0 +1,35 @@
+{
+  "id": "greek-headliner",
+  "sourceFile": "greek-headliner.wav",
+  "sourceSha256": "b7b03c9041450fe0e9405b167265dde59df309dc730892404325fbade75d2ee4",
+  "encodedSha256": "454c8572893c57be11a89113a5b0c57f78cd37728f3440ab031116055bca216d",
+  "encodedBytes": 480907,
+  "seconds": 40,
+  "integratedLufs": -18.42,
+  "truePeakDb": -2.18,
+  "seamStep": 0.0047975408378988504,
+  "maxInternalStep": 0.29657304286956787,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Greek pop final headliner showdown. Virtuosic plucked bouzouki-style short original modal riff, driving modern pop drums, strong electric bass, hand percussion and dramatic string accents. Regal climactic Greek-inspired dance energy, fuller and more urgent than the captain, no generic EDM drop. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Greek pop final headliner showdown. Virtuosic plucked bouzouki-style short original modal riff, driving modern pop drums, strong electric bass, hand percussion and dramatic string accents. Regal climactic Greek-inspired dance energy, fuller and more urgent than the captain, no generic EDM drop. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28938-9036-7e61-ae46-3e73184d151a",
+    "generatedAt": "2026-12-18T12:55:29.081Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eaec/DDXJaeidywNROzL1P1TAF_generated.wav"
+    ],
+    "files": [
+      "greek-headliner.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

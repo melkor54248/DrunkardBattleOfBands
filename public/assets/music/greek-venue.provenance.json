@@ -1,0 +1,35 @@
+{
+  "id": "greek-venue",
+  "sourceFile": "greek-venue.wav",
+  "sourceSha256": "8c0c48aacd336830297eb863edc1dfaefa818d101124cbeca827d48853d0967d",
+  "encodedSha256": "41403dd9c52e09cb0e179baccf3ce73057249c2d3faa95f83b0147f9f8513a80",
+  "encodedBytes": 427617,
+  "seconds": 35.55555555555556,
+  "integratedLufs": -18.43,
+  "truePeakDb": -2.73,
+  "seamStep": 0.015982262790203094,
+  "maxInternalStep": 0.20975181460380554,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Contemporary Greek pop nightclub venue. Clearly audible plucked bouzouki-style lead, modal minor melody with eastern Mediterranean ornaments, warm electric bass, pop drums and gentle hand percussion. Elegant, warm, melodic and distinctly Greek-inspired, not generic orchestral music. Original instrumental arcade brawler background loop at 108 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Contemporary Greek pop nightclub venue. Clearly audible plucked bouzouki-style lead, modal minor melody with eastern Mediterranean ornaments, warm electric bass, pop drums and gentle hand percussion. Elegant, warm, melodic and distinctly Greek-inspired, not generic orchestral music. Original instrumental arcade brawler background loop at 108 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28938-270b-7083-a2ca-aad4e01445c8",
+    "generatedAt": "2026-12-18T12:54:59.387Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae9/MiS-fD0KqCMzF-l-NgQdX_generated.wav"
+    ],
+    "files": [
+      "greek-venue.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

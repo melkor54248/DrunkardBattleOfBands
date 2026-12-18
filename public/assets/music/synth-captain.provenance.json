@@ -1,0 +1,35 @@
+{
+  "id": "synth-captain",
+  "sourceFile": "synth-captain.wav",
+  "sourceSha256": "c68997f35839006f761e83f38ad4e409f88683a90ecf2f60a09078d2030b3939",
+  "encodedSha256": "d9eff8308789c65f356ef3496c3213e41ead446f160c03477a94a39832380b52",
+  "encodedBytes": 360848,
+  "seconds": 30,
+  "integratedLufs": -18.41,
+  "truePeakDb": -2.46,
+  "seamStep": 0.010629378259181976,
+  "maxInternalStep": 0.7799647450447083,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Synth-pop captain duel. Cold interlocking synthesizer arpeggios, firm analog bass, gated electronic snare and a tense short synth hook. Sharper rhythm and more urgency than a spacious synth-pop venue, clearly electronic pop rather than EDM drops. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Synth-pop captain duel. Cold interlocking synthesizer arpeggios, firm analog bass, gated electronic snare and a tense short synth hook. Sharper rhythm and more urgency than a spacious synth-pop venue, clearly electronic pop rather than EDM drops. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28937-3437-7160-8396-cc16cb8fbec9",
+    "generatedAt": "2026-12-18T12:53:57.345Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae3/kGqyzXUcnY5jHMthunPlR_generated.wav"
+    ],
+    "files": [
+      "synth-captain.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

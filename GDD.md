@@ -321,22 +321,31 @@ characters, not real musicians. Faction roles share the selected design but
 remain distinguishable by scale, width, movement/windup pacing and role labels.
 The boss retains its existing radial slam, not a new mechanic.
 
-Procedural square/saw riffs, kick/snare/hat patterns, and short synthesized
-effects are placeholders, not recordings or imitations of existing songs.
+Venue music uses12 original AI-assisted instrumental arrangements: a venue,
+captain and headliner theme for each genre. Disco stays warm and relaxed before
+its more energetic boss arrangements; synth-pop emphasizes cold arpeggios, EDM
+rhythmic bass/electronic percussion, and Greek pop plucked modal melodies.
+Area and leader health phases adjust brightness/intensity without restarting
+the recording. Short synthesized gameplay effects remain on their own bus.
+The band-authorized **Born As Demons** plays in menus, opening/selection, credits
+and final victory. Ordinary venue victory comics retain the completed venue's
+theme at reduced intensity. Defeat stops music; pause/loading/focus changes
+freeze and resume playback. No audio service is contacted during play.
 
 ## Scope and decisions
 
 IN: four three-area venues, five allied assists, seven opponent roles including leaders, directional
-combat, generated character atlases, procedural venues/audio, local best score/settings, desktop and touch.
+combat, generated character atlases, procedural venues/effects, local venue music,
+the band-supplied authorized recording, local best score/settings, desktop and touch.
 IN also: PC-only local two-player co-op with split keyboard / mixed devices /
 two standard-mapped controllers, shared menus, revival and separate co-op best.
 IN also: solo controllers, editable validated binding profiles, analog/dead-zone
 settings, current-binding Xbox/PlayStation prompts and independent control saves.
 OUT: online or mobile multiplayer, nonstandard/custom controller drivers,
 online leaderboard, narrative cinematics, inventory,
-licensed music, monetization, real alcohol simulation. The supplied Drunkard
-photo is included locally as the menu and selection reference; no other photos
-or recordings are used.
+third-party song licensing, monetization, real alcohol simulation. The supplied
+Drunkard photo remains the menu and selection reference; the separately supplied
+Drunkard recording is bundled with user-confirmed distribution permission.
 
 | Decision | Why | Implementation | Status |
 |---|---|---|---|

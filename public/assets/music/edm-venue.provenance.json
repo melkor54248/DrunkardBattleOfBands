@@ -1,0 +1,35 @@
+{
+  "id": "edm-venue",
+  "sourceFile": "edm-venue.wav",
+  "sourceSha256": "bc2587420d50db4dfc5dd59d962b1f1a8ec7583040f8e0a84bff5b9d4b6e30c7",
+  "encodedSha256": "9c8fabcf2aa4663821ff6d30dd7512d9955a9a753fde1c1d9ab05e30b9c379a7",
+  "encodedBytes": 360848,
+  "seconds": 30,
+  "integratedLufs": -18.43,
+  "truePeakDb": -4.37,
+  "seamStep": 0.012016572058200836,
+  "maxInternalStep": 0.43245349545031786,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Underground EDM club venue. Tight electronic kick, syncopated sub bass, short percussive synth stabs, mechanical hats and restrained sidechain pulse. Modern bass-driven electronic dance groove, sparse and rhythmic, not melodic retro synth-pop. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Underground EDM club venue. Tight electronic kick, syncopated sub bass, short percussive synth stabs, mechanical hats and restrained sidechain pulse. Modern bass-driven electronic dance groove, sparse and rhythmic, not melodic retro synth-pop. Original instrumental arcade brawler background loop at 128 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28937-9031-73a0-ba17-118cbeb1955b",
+    "generatedAt": "2026-12-18T12:54:20.688Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae5/Zxvd6iQh07uBE0XzRy2SS_generated.wav"
+    ],
+    "files": [
+      "edm-venue.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

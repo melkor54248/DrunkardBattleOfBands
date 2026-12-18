@@ -12,6 +12,45 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Venue music / issue9
+
+The soundtrack now has12 locally bundled instrumental arrangements: venue,
+captain and headliner themes for disco, synth-pop, EDM and Greek pop. Disco's
+base theme uses the user-approved relaxed direction; bosses increase intensity.
+Area/leader-phase changes shape the mix without restarting the current track.
+Drunkard's **Born As Demons**, supplied with composition/master distribution
+permission, plays in menus, opening/selection, credits and the final victory.
+Other victory comics use a quieter version of the completed venue's music.
+Defeat stops music; pause/loading/focus loss freeze it and resume its position.
+Music/master/effects/mute retain their existing independent saved controls.
+If browser policy blocks sound, use **ENABLE AUDIO** in the header.
+
+Everything is local and embedded in the offline HTML: no streaming service,
+runtime AI, YouTube player or uploaded band recording. The long band song uses
+the browser's native media decoder, not a full-song Web Audio buffer.
+Encoded music is7,772,113 bytes (7.41MiB); the loop-buffer ceiling is32MiB,
+separate from the existing64MiB character budget. Full-tour listening and real
+mobile/headphone/speaker checks remain on the [QA checklist](QA.md).
+
+Original genre prompts, provider request IDs, source/output hashes, user permission
+and measured loudness/loop checks are retained in
+[music provenance](public/assets/music/authoring-report.json) and per-track
+sidecars. CassetteAI through fal generated13 candidates (one rejected disco
+attempt): estimated **$0.208**, conservative reservation **$0.26**, within the
+user-approved **$1 total cap including repairs**. These are tariff estimates,
+not a reconciled invoice. fal's catalog marked the model commercial-use;
+no exclusive AI copyright or unrelated redistribution grant is claimed.
+The supplied band WAV is preserved unchanged outside the runtime payload.
+
+For local authoring, provide FFmpeg6.1+ and the preserved source WAVs/ledger:
+
+```powershell
+node tools\process-music.js --staging C:\music-sources --band "C:\music-sources\05 Born As Demons.wav" --ffmpeg C:\tools\ffmpeg.exe --ledger C:\music-sources\music-budget.json
+```
+
+FFmpeg is an authoring tool only; playing, testing and building need no packages.
+The authoring command never calls a generation service or uploads any audio.
+
 ## Drunkard wordmark
 
 The original rehearsal-room band photo and start-screen composition are retained.

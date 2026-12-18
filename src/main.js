@@ -5,6 +5,7 @@ import { DeviceInput, supportsLocalCoop } from './device-input.js';
 import { defaultControls, mergeActions } from './bindings.js';
 import { ControlsEditor } from './controls-ui.js';
 import { AudioEngine } from './audio.js';
+import { musicState } from './music-data.js';
 import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest, loadControls, writeControls } from './save.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
 import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
@@ -32,7 +33,10 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMoti
 let controlSettings = storage ? loadControls(storage, warn) : defaultControls();
 let controlsRevision = 0;
 let bindingSnapshot = '';
-const audio = new AudioEngine(warn);
+const audio = new AudioEngine(warn, (message, blocked) => {
+  $('audio-status').textContent = message;
+  $('audio-unlock').hidden = !blocked;
+});
 const canvas = $('game');
 const renderer = new Renderer(canvas);
 const input = new Input(canvas, () => pauseTour(), undefined, { keyboard: false });
@@ -93,6 +97,7 @@ function pauseTour(message = 'Tour paused. Release controls before resuming.') {
 }
 
 function resumeTour() {
+  audio.setFocus(!document.hidden && document.hasFocus());
   void audio.unlock(settings);
   show('playing');
 }
@@ -417,6 +422,7 @@ function show(next) {
     comicWarning = '';
   }
   screen = next;
+  syncMusicState();
   document.documentElement.dataset.screen = next;
   syncModeLabel();
   input.active = next === 'playing' && game?.mode !== 'coop';
@@ -742,7 +748,12 @@ $('mute-button').addEventListener('click', () => {
   $('mute-button').blur();
   if (screen === 'playing') canvas.focus({ preventScroll: true });
 });
+$('audio-unlock').addEventListener('click', () => { void audio.unlock(settings); });
+for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, (event) => {
+  if (event.isTrusted && (!audio.context || audio.context.state !== 'running')) void audio.unlock(settings);
+}, { capture: true });
 function pauseForFocus() {
+  audio.setFocus(!document.hidden && document.hasFocus());
   input.clear();
   deviceInput.clear();
   if (screen === 'loading') rivalLoadPaused = true;
@@ -750,9 +761,13 @@ function pauseForFocus() {
   if (screen === 'playing') pauseTour('Focus changed. The whole tour is paused; release controls, then resume.');
 }
 window.addEventListener('blur', pauseForFocus);
+window.addEventListener('focus', () => { audio.setFocus(true); });
 if (window.screen.orientation) window.screen.orientation.addEventListener('change', pauseForFocus);
 else window.addEventListener('orientationchange', pauseForFocus);
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseForFocus(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseForFocus();
+  else audio.setFocus(document.hasFocus());
+});
 chooseHero(selectedHero);
 refreshSettings();
 $('best-score').textContent = String(settings.best).padStart(6, '0');
@@ -761,6 +776,9 @@ show('menu');
 
 let previous = performance.now();
 let accumulator = 0;
+function syncMusicState() {
+  audio.tick(0, musicState({ screen, returnScreen, game, chapter: comicChapter }));
+}
 function frame(now) {
   const dt = Math.min(0.1, (now - previous) / 1000);
   previous = now;
@@ -803,7 +821,7 @@ function frame(now) {
   $('announcement').hidden = screen !== 'playing';
   const live = screen === 'playing';
   if (screen !== 'loading' && !(screen === 'intro' && comicChapter)) renderer.draw(game, live ? dt : 0, settings.reducedMotion);
-  audio.tick(dt, live ? 'fight' : ['menu', 'intro', 'select', 'credits', 'help'].includes(screen) ? 'menu' : 'paused');
+  syncMusicState();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

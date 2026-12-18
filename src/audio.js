@@ -1,13 +1,14 @@
 import { signatureFor } from './signatures.js';
+import { MusicPlayer } from './music.js';
 
 export class AudioEngine {
-  constructor(warn) {
+  constructor(warn, notify = () => {}) {
     this.warn = warn;
+    this.notify = notify;
     this.context = null;
-    this.mode = 'menu';
-    this.beat = 0;
-    this.elapsed = 0;
     this.failed = false;
+    this.focused = true;
+    this.state = { id: null, paused: true };
   }
 
   async unlock(settings) {
@@ -15,8 +16,11 @@ export class AudioEngine {
     try {
       if (!this.context) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) throw new Error('Web Audio is not supported');
-        this.context = new AudioContext();
+        if (!AudioContext) {
+          this.failed = true;
+          throw new Error('Web Audio is not supported');
+        }
+        this.context = new AudioContext({ sampleRate: 48000 });
         this.master = this.context.createGain();
         this.music = this.context.createGain();
         this.effects = this.context.createGain();
@@ -25,24 +29,39 @@ export class AudioEngine {
         this.effects.connect(this.master);
         this.master.connect(compressor);
         compressor.connect(this.context.destination);
-        this.noise = this.context.createBuffer(1, this.context.sampleRate * 0.2, this.context.sampleRate);
-        const data = this.noise.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        this.player = new MusicPlayer(this.context, this.music, this.warn, this.notify);
+        this.context.onstatechange = () => {
+          this.syncMusic();
+          if (this.context.state !== 'running' && this.focused) this.notify('Audio interrupted. Click ENABLE AUDIO to resume.', true);
+        };
       }
-      if (this.context.state === 'suspended') await this.context.resume();
       this.apply(settings);
+      this.player.retry();
+      if (this.context.state !== 'running' && !this.unlocking) {
+        this.unlocking = true;
+        let timer;
+        try {
+          await Promise.race([this.context.resume(), new Promise((resolve) => {
+            timer = setTimeout(resolve, 1500);
+          })]);
+        } finally { clearTimeout(timer); this.unlocking = false; }
+      }
+      if (this.context.state !== 'running') this.notify('Audio blocked. Click ENABLE AUDIO or use a mouse, touch or keyboard.', true);
+      else { this.notify(settings.muted ? 'Audio muted.' : 'Audio ready.', false); this.syncMusic(); }
     } catch (error) {
-      this.failed = true;
       this.warn(`Audio unavailable: ${error.message}. You can still play.`);
+      this.notify(`Audio unavailable: ${error.message}. ${this.failed ? 'Use a browser with Web Audio support.' : 'Click ENABLE AUDIO to retry.'}`, !this.failed);
     }
   }
 
   apply(settings) {
+    this.settings = { ...settings };
     if (!this.context) return;
     const now = this.context.currentTime;
     this.master.gain.setTargetAtTime(settings.muted ? 0 : settings.master * 0.45, now, 0.03);
     this.music.gain.setTargetAtTime(settings.music, now, 0.03);
     this.effects.gain.setTargetAtTime(settings.effects, now, 0.03);
+    this.syncMusic();
   }
 
   tone(frequency, duration, type, volume, bus, end = frequency) {
@@ -62,36 +81,19 @@ export class AudioEngine {
     oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
   }
 
-  hiss(volume, duration = 0.1) {
-    if (!this.context || this.context.state !== 'running' || this.failed) return;
-    const source = this.context.createBufferSource();
-    const gain = this.context.createGain();
-    source.buffer = this.noise;
-    gain.gain.setValueAtTime(volume, this.context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.context.currentTime + duration);
-    source.connect(gain);
-    gain.connect(this.music);
-    source.start();
-    source.stop(this.context.currentTime + duration);
-    source.onended = () => { source.disconnect(); gain.disconnect(); };
+  setFocus(focused) {
+    this.focused = focused;
+    this.syncMusic();
   }
 
-  tick(dt, mode) {
-    if (!this.context || mode === 'paused' || mode === 'silent') return;
-    if (mode !== this.mode) { this.mode = mode; this.beat = 0; this.elapsed = 0; }
-    this.elapsed -= dt;
-    if (this.elapsed > 0) return;
-    this.elapsed += mode === 'fight' ? 0.125 : 0.19;
-    const notes = mode === 'fight' ? [82.41, 82.41, 98, 82.41, 110, 82.41, 92.5, 87.31] : [82.41, 0, 98, 0, 73.42, 0, 87.31, 0];
-    const note = notes[this.beat % notes.length];
-    if (note) {
-      this.tone(note, 0.17, 'sawtooth', 0.1, this.music);
-      this.tone(note * 1.5, 0.13, 'square', 0.025, this.music);
-    }
-    if (this.beat % 4 === 0) this.tone(115, 0.16, 'sine', 0.6, this.music, 30);
-    if (this.beat % 4 === 2) this.hiss(0.13, 0.12);
-    else this.hiss(0.035, 0.025);
-    this.beat++;
+  syncMusic() {
+    if (!this.settings) return;
+    this.player?.update(this.state, this.focused && !this.settings.muted && this.settings.master > 0 && this.settings.music > 0);
+  }
+
+  tick(dt, state) {
+    this.state = state;
+    this.syncMusic();
   }
 
   play(type, signatureId = null) {

@@ -1,0 +1,35 @@
+{
+  "id": "disco-headliner",
+  "sourceFile": "disco-headliner.wav",
+  "sourceSha256": "1d1af38ea9a17889967b9849d6052f16231f64e3f17a6923f31fb95851cb89e4",
+  "encodedSha256": "559af1ed61adb2db77a7263fd53a6eb552885759c3cfa714d2f3db45592c8496",
+  "encodedBytes": 480907,
+  "seconds": 40,
+  "integratedLufs": -18.61,
+  "truePeakDb": -1.59,
+  "seamStep": 0.0486774817109108,
+  "maxInternalStep": 0.5255352556705475,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Original AI-assisted instrumental candidate, text-only genre prompt. fal catalog license_type commercial; no exclusive copyright claim.",
+  "provenance": {
+    "provider": "fal",
+    "model": "cassetteai/music-generator",
+    "quality": "balanced",
+    "type": "music",
+    "prompt": "Disco headliner showdown. Strong octave electric bass hook, syncopated clean funk guitar, sweeping disco strings, dance kick and bright handclaps. Confident celebratory high-energy disco, fuller and more urgent than the captain, not distorted metal. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody.",
+    "input": {
+      "duration": 48,
+      "prompt": "Disco headliner showdown. Strong octave electric bass hook, syncopated clean funk guitar, sweeping disco strings, dance kick and bright handclaps. Confident celebratory high-energy disco, fuller and more urgent than the captain, not distorted metal. Original instrumental arcade brawler background loop at 144 BPM, E minor. Start directly in a steady groove, short recurring original instrumental motifs, consistent intensity throughout, no intro, outro, fade, silence, dramatic breakdown or tempo changes. Finish rhythmically and harmonically ready to repeat the beginning. Balanced mix, controlled bass, no clipping. Strictly instrumental: no singing, vocals, chanting, spoken words or voice samples. Entirely new composition, not an existing recording or melody."
+    },
+    "seed": null,
+    "requestId": "01a28936-b14f-7752-b174-a92be8fed91d",
+    "generatedAt": "2026-12-18T12:53:26.948Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab6eae0/fRKsKuIDagRb943PQF1pt_generated.wav"
+    ],
+    "files": [
+      "disco-headliner.wav"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+  }
+}

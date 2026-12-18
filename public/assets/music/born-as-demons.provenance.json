@@ -1,0 +1,19 @@
+{
+  "id": "band-song",
+  "sourceFile": "05 Born As Demons.wav",
+  "sourceSha256": "fdc607c051dcb72da15c5b3b822716fdbc9a94c6380952c21d9f8ff29e4c9b41",
+  "encodedSha256": "1e4c9e708e302207d3b0476aae3c4b3ff92ec3d109a2adbadaeacee93c717aa5",
+  "encodedBytes": 2838196,
+  "seconds": 236.45142857142858,
+  "integratedLufs": -18.33,
+  "truePeakDb": -9.3,
+  "seamStep": 0.000028197950314279296,
+  "maxInternalStep": 0.30715155601501465,
+  "processing": "FFmpeg 44.1kHz stereo MP3 96kbps, two-pass -18 LUFS / -2dBTP; venue loops use four-bar cosine circular overlap.",
+  "authorship": "Born As Demons by Drunkard. Band-supplied composition/master; user expressly permitted public downloadable/offline game distribution. No AI upload.",
+  "provenance": {
+    "suppliedBy": "User",
+    "distributionPermissionConfirmed": true,
+    "sourceReference": "https://youtu.be/Oj4mv7OxJ0Q"
+  }
+}
