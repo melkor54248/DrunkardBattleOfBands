@@ -189,16 +189,16 @@ html[data-mode="coop"] .score-hud { grid-column: 3; grid-row: 1; }
 .credits-thanks { margin: 20px 0 0; color: var(--cp-accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
 .credits-footer { padding: 12px 16px; border-top: 1px solid var(--cp-border); text-align: center; }
 .credits-footer button { min-width: 180px; min-height: 44px; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #app {
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #app {
   height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) .masthead { height: 48px; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) .masthead-note,
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) footer { display: none; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #play-area { min-width: 0; min-height: 0; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #game-shell { height: 100%; aspect-ratio: auto; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"]) #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) .masthead { height: 48px; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) .masthead-note,
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) footer { display: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #play-area { min-width: 0; min-height: 0; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #game-shell { height: 100%; aspect-ratio: auto; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
 @media (max-width: 600px) {
   #controls-screen { padding: 12px; }
   .coop-controls { padding: 16px; }
@@ -220,6 +220,13 @@ html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"])
 input[type="range"] { display: block; width: 100%; margin: 10px 0; accent-color: var(--cp-accent); }
 input[type="checkbox"] { accent-color: var(--cp-accent); }
 .settings label.check { display: flex; gap: 10px; align-items: center; min-height: 24px; }
+#settings-screen { display: block; overflow: auto; }
+#settings-screen .settings { margin: 0 auto; }
+.impact-setting { border: 0; padding: 0; margin: 16px 0; min-inline-size: 0; }
+.impact-setting legend { font-size: 12px; margin-bottom: 8px; }
+.impact-levels { display: flex; gap: 8px; }
+.impact-levels button { flex: 1; min-width: 0; min-height: 44px; padding: 10px 6px; }
+.impact-levels button[aria-pressed="true"] { border-color: var(--cp-accent); color: var(--cp-accent); background: var(--cp-accent-soft); }
 .help { width: min(640px, 100%); }
 .controls-list { display: grid; grid-template-columns: 130px 1fr; gap: 12px; font-size: 12px; }
 .controls-list dt { color: var(--cp-accent); font-weight: 800; }

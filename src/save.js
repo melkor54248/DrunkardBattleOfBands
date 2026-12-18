@@ -1,4 +1,29 @@
 import { validControls, defaultControls } from './bindings.js';
+import { IMPACT_LEVELS } from './impact.js';
+
+export const IMPACT_SAVE_KEY = 'drunkard-impact-v1';
+export function loadImpactLevel(storage, warn) {
+  try {
+    const raw = storage.getItem(IMPACT_SAVE_KEY);
+    if (raw === null) return 'normal';
+    const value = JSON.parse(raw);
+    if (value?.version !== 1 || typeof value.level !== 'string' || !Object.hasOwn(IMPACT_LEVELS, value.level)) throw new Error('Unsupported or invalid impact preference');
+    return value.level;
+  } catch (error) {
+    warn(`Cannot load impact feedback: ${error.message}. Using Normal for this session.`);
+    return 'normal';
+  }
+}
+export function writeImpactLevel(storage, level, warn) {
+  if (typeof level !== 'string' || !Object.hasOwn(IMPACT_LEVELS, level)) throw new TypeError('Refusing to store invalid impact strength.');
+  try {
+    storage.setItem(IMPACT_SAVE_KEY, JSON.stringify({ version: 1, level }));
+    return true;
+  } catch (error) {
+    warn(`Cannot save impact feedback: ${error.message}. This session still works.`);
+    return false;
+  }
+}
 
 export const SAVE_KEY = 'drunkard-save-v1';
 export const DEFAULT_SAVE = { version: 1, best: 0, master: 0.65, music: 0.45, effects: 0.7, muted: false, reducedMotion: false };

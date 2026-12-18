@@ -6,7 +6,8 @@ import { defaultControls, mergeActions } from './bindings.js';
 import { ControlsEditor } from './controls-ui.js';
 import { AudioEngine } from './audio.js';
 import { musicState } from './music-data.js';
-import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest, loadControls, writeControls } from './save.js';
+import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest, loadControls, writeControls, loadImpactLevel, writeImpactLevel } from './save.js';
+import { selectImpacts, impactScale } from './impact.js';
 import { Renderer, drawHeroPortrait } from './renderer.js';
 import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { signatureFor, signatureVisual } from './signatures.js';
@@ -31,6 +32,7 @@ try {
 }
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMotion = true;
 let controlSettings = storage ? loadControls(storage, warn) : defaultControls();
+let impactLevel = storage ? loadImpactLevel(storage, warn) : 'normal';
 let controlsRevision = 0;
 let bindingSnapshot = '';
 const audio = new AudioEngine(warn, (message, blocked) => {
@@ -383,6 +385,10 @@ function refreshSettings() {
   }
   $('muted').checked = settings.muted;
   $('reducedMotion').checked = settings.reducedMotion;
+  for (const button of document.querySelectorAll('[data-impact-level]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.impactLevel === impactLevel));
+  }
+  renderer.setFeedback(impactLevel, settings.reducedMotion);
   $('mute-button').textContent = settings.muted ? 'SOUND OFF' : 'SOUND ON';
   $('mute-button').setAttribute('aria-label', settings.muted ? 'Unmute audio' : 'Mute audio');
   document.documentElement.dataset.reducedMotion = settings.reducedMotion;
@@ -741,6 +747,13 @@ for (const key of ['master', 'music', 'effects', 'muted', 'reducedMotion']) {
     void audio.unlock(settings);
   });
 }
+for (const button of document.querySelectorAll('[data-impact-level]')) {
+  button.addEventListener('click', () => {
+    impactLevel = button.dataset.impactLevel;
+    refreshSettings();
+    if (storage) writeImpactLevel(storage, impactLevel, warn);
+  });
+}
 $('mute-button').addEventListener('click', () => {
   settings.muted = !settings.muted;
   refreshSettings();
@@ -785,7 +798,9 @@ show('menu');
 let previous = performance.now();
 let accumulator = 0;
 function syncMusicState() {
-  audio.setScene(`${screen}/${game?.arena ?? '-'}/${game?.wave ?? '-'}`, screen === 'playing');
+  const context = `${screen}/${game?.arena ?? '-'}/${game?.wave ?? '-'}`;
+  renderer.feedbackContext(context);
+  audio.setScene(context, screen === 'playing');
   audio.tick(0, musicState({ screen, returnScreen, game, chapter: comicChapter }));
 }
 function frame(now) {
@@ -809,7 +824,6 @@ function frame(now) {
       accumulator -= 1 / 60;
       const soundEvents = [...game.events];
       for (const event of game.events) {
-        renderer.event(event, settings.reducedMotion);
         if (['wave', 'clear', 'drink', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
           $('announcement').textContent = event.text;
           announcementTimer = 2;
@@ -821,9 +835,18 @@ function frame(now) {
       else if (game.status !== 'playing') result();
       else if (villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) void loadArenaRivals();
       syncMusicState();
+      const impacts = screen === 'playing' ? selectImpacts(soundEvents, impactLevel) : [];
+      if (screen === 'playing') {
+        for (const event of soundEvents) renderer.event(event, settings.reducedMotion);
+        renderer.presentImpacts(impacts);
+      }
       for (const event of soundEvents) {
         if (event.type === 'clear' && soundEvents.some((entry) => entry.type === 'won')) continue;
         audio.play(event.type, event.signatureId, event);
+      }
+      for (const impact of impacts) {
+        if (impact.event.type !== 'hit' || !impact.style.accent) continue;
+        audio.play('impact-accent', null, { ...impact.event, gainScale: impact.style.accent * impactScale(impactLevel) });
       }
     }
     updateHud();

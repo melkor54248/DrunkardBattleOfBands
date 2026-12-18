@@ -185,6 +185,17 @@ follow actual hits; Riffstorm and Redline Riot can generate separate combo hits.
 
 ## Input and UI flow
 
+### Combat impact / issue10 scope decision
+
+The owner selected visual/audio improvements **without hit-stop**. No combat
+freeze, time scaling or new input delay is part of this feature. Existing
+damage, dodge, invulnerability, guest, boss and retsina timings keep the same
+simulation clock. Weight-specific contact marks, small bounded camera shake,
+guard-break labels and quiet reused Foley accents improve feedback instead.
+Off/Low/Normal controls are independent of audio preferences. Off preserves
+essential feedback; Reduced Motion retains stationary marks without added
+particles/shake. Scene/focus/pause/result changes cancel transient feedback.
+
 Keyboard: WASD/arrows move; J strike; K guitar; L dodge; Space jump; E signature;
 Escape/P pause. On-screen pointer controls offer the same gameplay actions.
 Touch-capable devices, hybrids, and narrow windows show them automatically;

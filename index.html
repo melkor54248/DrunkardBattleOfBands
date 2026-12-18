@@ -166,6 +166,14 @@
             <label>Sound effects <output id="effects-value"></output><input id="effects" type="range" min="0" max="1" step="0.05"></label>
             <label class="check"><input id="muted" type="checkbox"> Mute all audio</label>
             <label class="check"><input id="reducedMotion" type="checkbox"> Reduce motion / disable camera shake</label>
+            <fieldset class="impact-setting"><legend>Impact feedback</legend>
+              <div class="impact-levels">
+                <button class="secondary" data-impact-level="off" aria-pressed="false">OFF</button>
+                <button class="secondary" data-impact-level="low" aria-pressed="false">LOW</button>
+                <button class="secondary" data-impact-level="normal" aria-pressed="true">NORMAL</button>
+              </div>
+              <p>No gameplay freeze. Controls added contact marks, shake and subtle sound accents. Off retains essential damage cues and normal SFX. Reduced Motion keeps static marks and disables shake/particles.</p>
+            </fieldset>
             <button data-back class="primary">DONE / BACK</button>
           </div>
         </section>

@@ -71,7 +71,8 @@ function hitEnemy(game, enemy, damage, direction, force, owner = game.player, ga
   game.streakTime = 2.5;
   game.score += Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6)));
   if (gainHype) owner.hype = Math.min(100, owner.hype + 11);
-  emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300, slot: owner.slot, ...sound });
+  emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300, slot: owner.slot,
+    targetId: enemy.id, targetKind: enemy.kind, source: 'player', ...sound });
   emit(game, 'pain', { slot: owner.slot, targetId: enemy.id, ...sound,
     voiceProfile: villainPainProfile(enemy.genre || ARENAS[game.arena].genre, enemy.kind) });
   if (enemy.hp <= 0) {
@@ -126,7 +127,7 @@ function updateSignature(game, player, action) {
     for (const enemy of game.enemies) {
       if (enemy.hp <= 0 || !signatureHits(spec, enemy.x - player.x, enemy.y - player.y, action.facing)) continue;
       if (enemy.kind === 'guard') {
-        if (enemy.guardBroken <= 0) emit(game, 'guard-break', sound);
+        if (enemy.guardBroken <= 0) emit(game, 'guard-break', { ...sound, x: enemy.x, y: enemy.y - 65, targetId: enemy.id, targetKind: enemy.kind });
         enemy.guardBroken = spec.guardBreak;
       }
       const direction = spec.shape === 'radial' ? (enemy.x >= player.x ? 1 : -1) : action.facing;
@@ -171,7 +172,7 @@ function updateAttack(game, dt, player = game.player) {
           continue;
         }
         if (enemy.kind === 'guard' && (special || action.move === 'heavy')) {
-          if (enemy.guardBroken <= 0) emit(game, 'guard-break', sound);
+          if (enemy.guardBroken <= 0) emit(game, 'guard-break', { ...sound, x: enemy.x, y: enemy.y - 65, targetId: enemy.id, targetKind: enemy.kind });
           enemy.guardBroken = 2.4;
         }
         hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force, player, true, sound);
@@ -206,7 +207,8 @@ function damagePlayer(game, enemy, player = game.player) {
   player.vx = (player.x >= enemy.attackX ? 1 : -1) * 210;
   game.streak = 0;
   game.streakTime = 0;
-  emit(game, 'hurt', { x: player.x, y: player.y - 70, slot: player.slot });
+  emit(game, 'hurt', { x: player.x, y: player.y - 70, slot: player.slot, damage: enemy.damage,
+    attackerKind: enemy.kind, contactId: `${game.time}/enemy/${enemy.id}/${player.slot}` });
   if (player.hp === 0) {
     player.dead = true;
     player.deathTime = 0;
@@ -410,7 +412,7 @@ export function step(game, input, dt) {
   advanceGuest(game, dt, (enemy, contact, guest) => {
     const owner = players.find((member) => member.slot === guest.ownerSlot) || game.player;
     hitEnemy(game, enemy, contact.damage, guest.facing, contact.force, owner, true, {
-      slot: owner.slot, impact: contact.force > 300 ? 'heavy' : 'light',
+      slot: owner.slot, impact: contact.force > 300 ? 'heavy' : 'light', source: 'guest',
       contactId: `${game.time}/guest/${guest.index}/${guest.targetCursor}/${guest.strike}` });
     if (guest.index === 2 && enemy.hp > 0) {
       enemy.stun = 3;

@@ -1,5 +1,71 @@
 # Drunkard QA and release record
 
+Build: 1.16.0. Release authorization: 2026-12-18.
+Scope: issue10 visual/audio impact improvements.
+The user explicitly chose **no hit-stop**: the original proposal's freeze/
+hit-stop-duration acceptance items are intentionally out of scope, not
+implemented or represented as verified. Previous deployed release:1.15.0.
+
+## Version 1.16.0 / issue10 no-freeze impact feedback
+
+Release decision: GO for the public web prototype at the owner's explicit
+request to commit, push, deploy and resolve issue10 after the local preview.
+The approved scope excludes hit-stop. Automated/build/browser and independent
+review gates pass; subjective feel and real-device follow-ups below remain
+documented rather than claimed complete. User/playtest QA owns those checks;
+engineering owns fixes. Console certification is not applicable.
+
+Rollback: if release-blocking feedback/accessibility regressions appear, make
+a forward revert of the1.16.0 commit and redeploy through the existing Pages
+workflow, restoring1.15.0 without rewriting main.
+
+Owner: gameplay presentation/audio engineering. Source of truth: GDD scope
+decision, TDD timing/budget table and `src/impact.js`. Changes add only metadata,
+presentation and an independent preference: no simulation timestep, input
+buffer, damage, movement, combo/guest/boss/dodge/invulnerability or retsina
+timing changes. No new asset generation, charges or replacement recordings.
+
+Light/heavy/finisher/guest/boss contacts and guard breaks have distinct bounded
+marks and camera weights. Guard/body events coalesce per contact/receiver.
+Misses and signature casts retain action geometry but cannot create added
+impact shake/accents. Off preserves essential labels/telegraphs and base audio;
+Reduced Motion uses static marks without added particles/shake. Low-priority,
+rate-limited accents reuse the approved realistic Foley rather than new booms.
+Scene/pause/focus/result transitions clear transient feedback/camera offsets.
+
+Verification covers contact eligibility, coalescing, exact per-frame/active/
+history/shake caps, reduced-motion behavior, one presentation-clock update per
+draw, context cleanup, strict independent preference persistence, unchanged
+full simulation state under Normal/Off and reused-audio priority/gain limits.
+Final automated gate:218/218 tests pass, offline build succeeds and whitespace
+validation is clean. The same53 music/SFX assets remain embedded; no asset
+generation, replacement files or charges were introduced.
+User/playtest review owns subjective strength/readability; real low-end mobile/
+controller and headphone/speaker certification remains separate from emulation.
+
+Browser/independent review evidence:
+
+- Native keyboard movement/strike produced confirmed contacts. Over a0.5153s
+  wall interval during play, simulation advanced0.5167s: no added freeze.
+- CDP two-finger movement+strike was sampled together; pointer release followed
+  by Pause left zero effects, zero shake and empty impact history.
+- At320px width, Low persisted and its button reported aria-pressed=true without
+  rewriting audio/control saves; Reduced Motion configured the renderer. Done/
+  Back was scrollable into view (bottom692 within844px) with no horizontal
+  overflow. The final fixture restored captured preferences and emulation state.
+  An earlier harness teardown sent Cancel after an already-ended gesture;
+  that harness-only error was corrected and the complete interaction repeated.
+- Presentation was inspected on a render fixture. A native1280x720 rAF probe
+  under4x desktop CPU throttling measured Off11.13ms mean CPU /16.85ms rAF,
+  Normal12.03ms CPU /19.82ms rAF under synthetic bursts. Added CPU was about
+  0.91ms. This is a one-actor procedural-fallback fixture, not a full-tour/
+  low-end-phone60fps certification. Earlier forced-readback/offscreen stress
+  was much slower and is not reported as representative gameplay performance.
+- Particle batching, one-path contact marks and pixel-aligned shake were added
+  during performance validation. A fresh code-review agent found no significant
+  issues in the feature or its subsequent renderer optimization review; no
+  findings required disposition. Subjective game feel remains a user playtest.
+
 Build: 1.15.0. Release authorization: 2026-12-18.
 Scope: issue13 SFX improvements and user-requested realism/pain/voice-variety
 revisions. Previous deployed release:1.14.0.

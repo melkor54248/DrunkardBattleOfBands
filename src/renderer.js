@@ -2,6 +2,7 @@ import { WIDTH, HEIGHT, ARENA_WIDTH, ARENAS, HEROES, ASSISTS, areaIndex, clamp }
 import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR_TILT } from './animation.js';
 import { partyPlayers, PARTY_TETHER, REVIVE_SECONDS } from './simulation.js';
 import { signatureFor, signatureVisual } from './signatures.js';
+import { ImpactFeedback, IMPACT_LIMITS, impactScale } from './impact.js';
 
 function drawSignatureShape(ctx, x, y, spec, facing, color, filled = false) {
   if (spec.shape === 'radial') {
@@ -524,6 +525,7 @@ export class Renderer {
     this.camera = 0;
     this.effects = [];
     this.shake = 0;
+    this.feedback = new ImpactFeedback();
     this.backdrops = new Map();
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas);
@@ -540,21 +542,20 @@ export class Renderer {
 
   event(event, reducedMotion) {
     if (event.type === 'hit' || event.type === 'hurt') {
-      if (!reducedMotion) this.shake = event.heavy ? 9 : 4;
-      for (let i = 0; i < 12; i++) this.addEffect({ kind: 'spark', x: event.x, y: event.y - 30,
-        vx: Math.cos(i * 1.8) * (110 + i * 19), vy: Math.sin(i * 1.8) * 140 - 80, life: 0.28, max: 0.28 });
-      this.addEffect({ kind: 'text', x: event.x, y: event.y - 70, vy: -60, vx: 0,
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 70, vy: reducedMotion ? 0 : -60, vx: 0,
         text: event.type === 'hurt' ? 'OUCH!' : event.heavy ? 'KRRANG!' : `${event.damage}`, life: 0.65, max: 0.65 });
     } else if (event.type === 'block') {
-      this.addEffect({ kind: 'text', x: event.x, y: event.y - 20, vy: -25, vx: 0,
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 20, vy: reducedMotion ? 0 : -25, vx: 0,
         text: 'GUARD! / USE HEAVY', life: 0.6, max: 0.6 });
+    } else if (event.type === 'guard-break') {
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 20, vy: reducedMotion ? 0 : -30, vx: 0,
+        text: 'GUARD BROKEN', life: 0.6, max: 0.6 });
     } else if (['ko', 'pickup'].includes(event.type)) {
-      this.addEffect({ kind: 'text', x: event.x, y: event.y - 50, vy: -50, vx: 0,
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 50, vy: reducedMotion ? 0 : -50, vx: 0,
         text: event.type === 'ko' ? 'K.O.' : '+ HEALTH', life: 0.8, max: 0.8 });
     } else if (event.type === 'land' && !reducedMotion) {
       this.addEffect({ kind: 'dust', x: event.x, y: event.y, vx: 0, vy: 0, life: 0.25, max: 0.25 });
     } else if (event.type === 'special') {
-      if (!reducedMotion) this.shake = 14;
       this.addEffect({ kind: 'signature', x: event.x, y: event.y, signatureId: event.signatureId,
         facing: event.facing, vx: 0, vy: 0, life: 0.23, max: 0.23 });
     }
@@ -562,6 +563,62 @@ export class Renderer {
 
   addEffect(effect) {
     if (this.effects.length < 100) this.effects.push(effect);
+  }
+
+  clearFeedback() {
+    this.effects = [];
+    this.shake = 0;
+    this.feedback.clear();
+  }
+
+  setFeedback(level, reducedMotion) {
+    if (this.feedback.configure(level, reducedMotion)) this.clearFeedback();
+  }
+
+  feedbackContext(key) {
+    if (this.feedback.context(key)) this.clearFeedback();
+  }
+
+  presentImpacts(impacts) {
+    for (const impact of impacts) {
+      const effect = this.feedback.consume(impact, this.effects.filter(entry => entry.kind === 'impact').length);
+      if (!effect) continue;
+      this.shake = Math.min(IMPACT_LIMITS.shake, Math.max(this.shake, effect.shake));
+      this.addEffect(effect);
+      for (let index = 0; index < effect.particles; index++) {
+        const angle = index * Math.PI * 2 / effect.particles;
+        this.addEffect({ kind: 'spark', x: effect.x, y: effect.y, vx: Math.cos(angle) * 130,
+          vy: Math.sin(angle) * 85 - 30, life: 0.16, max: 0.16 });
+      }
+    }
+  }
+
+  drawSparks(sparks) {
+    const ctx = this.ctx, c = this.colors;
+    const buckets = [[], [], [], []];
+    for (const spark of sparks) {
+      if (spark.life > 0) buckets[Math.min(3, Math.floor(spark.life / spark.max * 4))].push(spark);
+    }
+    for (const bucket of buckets) {
+      if (!bucket.length) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, bucket.reduce((sum, spark) => sum + spark.life / spark.max, 0) / bucket.length * 2);
+      ctx.strokeStyle = c.warning; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (const spark of bucket) {
+        ctx.moveTo(spark.x, spark.y);
+        ctx.lineTo(spark.x - spark.vx * 0.035, spark.y - spark.vy * 0.035);
+      }
+      ctx.stroke();
+      ctx.fillStyle = c.paper;
+      ctx.beginPath();
+      for (const spark of bucket) {
+        ctx.moveTo(spark.x + 2, spark.y);
+        ctx.arc(spark.x, spark.y, 2, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
   makeBackdrop(arenaIndex, area = 0) {
@@ -883,7 +940,7 @@ export class Renderer {
     else this.camera += (target - this.camera) * Math.min(1, dt * 10);
     ctx.setTransform(this.canvas.width / WIDTH, 0, 0, this.canvas.height / HEIGHT, 0, 0);
     ctx.save();
-    if (!reducedMotion && this.shake > 0.1) ctx.translate(Math.sin(time * 120) * this.shake, Math.cos(time * 90) * this.shake * 0.4);
+    if (!reducedMotion && this.shake > 0.1) ctx.translate(Math.round(Math.sin(time * 120) * this.shake), Math.round(Math.cos(time * 90) * this.shake * 0.18));
     this.shake *= Math.exp(-12 * dt);
     this.background(time, arena, reducedMotion, game ? areaIndex(game) : 0);
     if (game) {
@@ -952,7 +1009,8 @@ export class Renderer {
           text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10, color, 'center', 'Consolas');
         } else {
           const hero = players.includes(actor);
-          drawFighter(ctx, actor, c, time, hero);
+          const flashScale = reducedMotion ? 0 : impactScale(this.feedback.level);
+          drawFighter(ctx, flashScale === 1 ? actor : { ...actor, flash: (actor.flash || 0) * flashScale }, c, time, hero);
           if (hero && game.mode === 'coop') {
             const y = actor.y - (actor.downed ? 82 : 235);
             const color = actor.slot === 1 ? c.link : c.accent;
@@ -970,14 +1028,27 @@ export class Renderer {
         ctx.fillStyle = c.ink; ctx.fillRect(x - 160, 650, 320, 24);
         text(ctx, 'STAY TOGETHER / CHECK YOUR TEAMMATE', x, 667, 12, c.warning, 'center', 'Consolas');
       }
+      const sparks = [];
       for (const effect of this.effects) {
         effect.life -= dt; effect.x += effect.vx * dt; effect.y += effect.vy * dt;
+        if (effect.life <= 0) continue;
+        if (effect.kind === 'spark') { sparks.push(effect); continue; }
         ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, effect.life / effect.max * 2));
-        if (effect.kind === 'spark') {
-          line(ctx, [[effect.x, effect.y], [effect.x - effect.vx * 0.035, effect.y - effect.vy * 0.035]], c.warning, 3);
-          ellipse(ctx, effect.x, effect.y, 2, 2, c.paper);
+        if (effect.kind === 'impact') {
+          const progress = 1 - effect.life / effect.max;
+          const radius = effect.radius * (effect.static ? 1 : 0.8 + progress * 0.55);
+          ctx.globalAlpha *= effect.static ? 0.55 : 0.8;
+          const color = effect.impactKind === 'guard' ? c.link : c.warning;
+          ctx.beginPath();
+          ctx.ellipse(effect.x, effect.y, radius, radius * 0.65, 0, 0, Math.PI * 2);
+          for (let index = 0; index < effect.spokes; index++) {
+            const angle = index * Math.PI * 2 / effect.spokes;
+            ctx.moveTo(effect.x + Math.cos(angle) * radius * 0.55, effect.y + Math.sin(angle) * radius * 0.55);
+            ctx.lineTo(effect.x + Math.cos(angle) * radius * 1.3, effect.y + Math.sin(angle) * radius * 0.9);
+          }
+          ctx.strokeStyle = color; ctx.lineWidth = effect.static ? 2 : 3; ctx.stroke();
         } else if (effect.kind === 'text') {
-          ctx.translate(effect.x, effect.y); ctx.rotate(-0.08);
+          ctx.translate(effect.x, effect.y); if (!reducedMotion) ctx.rotate(-0.08);
           ctx.strokeStyle = c.ink; ctx.lineWidth = 5; ctx.font = 'italic 900 29px Impact'; ctx.textAlign = 'center';
           ctx.strokeText(effect.text, 0, 0); text(ctx, effect.text, 0, 0, 29, c.warning, 'center');
         } else if (effect.kind === 'dust') {
@@ -994,6 +1065,7 @@ export class Renderer {
         }
         ctx.restore();
       }
+      this.drawSparks(sparks);
       this.effects = this.effects.filter((effect) => effect.life > 0);
       ctx.restore();
       if (game.cleared && game.status === 'playing') text(ctx, 'GO  >>', 1150, 355, 42, c.success, 'center');
@@ -1003,6 +1075,7 @@ export class Renderer {
     vignette.addColorStop(1, blend(c.ink, 'transparent', 25));
     ctx.fillStyle = vignette; ctx.fillRect(0, 0, WIDTH, HEIGHT);
     ctx.restore();
+    this.feedback.advance(dt);
   }
 
 }

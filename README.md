@@ -12,6 +12,26 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Combat impact / issue10
+
+The user explicitly chose **visual/audio feedback only, with no hit-stop**.
+Combat, input buffers, movement and timers never pause or slow for an impact.
+Actual light/heavy/finisher, guest, boss and guard-break contacts receive
+weight-specific marks and bounded shake. Casts and misses do not create impact
+shake or extra impact accents; signature geometry still acknowledges the move.
+
+Settings offers **Impact feedback: OFF / LOW / NORMAL**, saved separately under
+`drunkard-impact-v1`. Off retains damage/guard labels, health, telegraphs,
+signature geometry and the normal soundtrack/effects. Reduced Motion gives
+stationary low-opacity marks with no added particles/shake. Settings uses the
+same scrollable full-height layout as Help/Controls on small screens.
+
+New accents quietly reuse already approved body-impact samples at low priority.
+There are no new audio/image assets, paid requests, damage buffs, camera-state
+mutation of fighters, input changes or gameplay-clock changes.
+The [technical budget](TDD.md) and [verification record](QA.md) document caps,
+timing and remaining subjective/device checks.
+
 ## Sound effects / issue13
 
 The effects layer uses40 small, locally bundled original AI-assisted samples.

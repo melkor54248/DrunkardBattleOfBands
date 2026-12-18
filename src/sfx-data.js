@@ -43,6 +43,7 @@ export const SFX_CUES = {
   assist: sfxCue(['assist'], 70, 0.3, 0.9), 'boss-warn': sfxCue(['boss-warn'], 90, 0.4, 0.8),
   downed: sfxCue(['downed'], 95, 0.2), revive: sfxCue(['revive'], 95, 0.2),
   'ui-confirm': sfxCue(['ui-confirm'], 25, 0.07, 0.65, 'ui'), 'ui-back': sfxCue(['ui-back'], 25, 0.07, 0.6, 'ui'),
+  'impact-accent': { ...sfxCue(['hit-heavy-a', 'hit-heavy-b'], 35, 0.15, 0.28), shared: true },
   wave: sfxCue(['wave-clear'], 45, 0.25, 0.55, 'outcome'),
   clear: sfxCue(['wave-clear'], 80, 0.25, 0.8, 'outcome'),
   won: sfxCue(['win'], 100, 0.5, 1, 'outcome'), lost: sfxCue(['lose'], 100, 0.5, 1, 'outcome'),

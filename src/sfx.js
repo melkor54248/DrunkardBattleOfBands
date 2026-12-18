@@ -95,6 +95,9 @@ export class SfxPlayer {
 
   play(type, event = {}) {
     const key = effectCue(type, event);
+    const gainScale = event.gainScale === undefined ? 1 : event.gainScale;
+    if (!Number.isFinite(gainScale) || gainScale < 0 || gainScale > 1) throw new RangeError('Effect gain scale must be between zero and one.');
+    if (gainScale === 0) return false;
     if (!key || !this.enabled || this.context.state !== 'running') return false;
     const cue = SFX_CUES[key];
     if (cue.scope === 'combat' && !this.combat) return false;
@@ -125,8 +128,8 @@ export class SfxPlayer {
     source.playbackRate.value = cue.vocal ? 1 : [0.995, 1, 1.005][(this.sequence || 0) % 3];
     this.sequence = (this.sequence || 0) + 1;
     gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(cue.gain * 0.6, now + 0.003);
-    gain.gain.setValueAtTime(cue.gain * 0.6, now + Math.max(0.004, source.buffer.duration / source.playbackRate.value - 0.012));
+    gain.gain.linearRampToValueAtTime(cue.gain * gainScale * 0.6, now + 0.003);
+    gain.gain.setValueAtTime(cue.gain * gainScale * 0.6, now + Math.max(0.004, source.buffer.duration / source.playbackRate.value - 0.012));
     gain.gain.linearRampToValueAtTime(0, now + source.buffer.duration / source.playbackRate.value);
     source.connect(gain);
     gain.connect(this.bus);

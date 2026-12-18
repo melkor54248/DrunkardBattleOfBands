@@ -778,6 +778,67 @@ JS/HTML and browser overhead. Source WAV/MP3 authoring and FFmpeg are not shippe
 No runtime requests target an AI provider. Musical/realism/voice naturalness
 and full-tour fatigue remain listening checks, not claims from peak analysis.
 
+### No-freeze impact feedback / issue10
+
+Scope override: the user explicitly declined the original hit-stop proposal and
+selected visual/audio-only improvements. No hit-stop/time-scale controller,
+blocking sleeps, simulation accumulator modification or input-buffer changes
+were added. The existing fixed60Hz `step` and simulation timers remain the only
+combat time authority. UI/music/SFX keep their existing clocks. Tests compare
+identical moving-target/co-op/guest/dodge/signature inputs under Normal versus
+Off and require identical complete game state and elapsed simulation time.
+
+`impact.js` owns pure contact classification and weight tuning. Eligible events
+are positive-damage hit/hurt or an actual guard-break state transition; action
+acceptance, misses, voice reactions and signature casts are not impacts.
+Simulation adds receiver ID/kind/position/source metadata only. Guard-break/
+body events for the same contact/receiver coalesce to the strongest style.
+Visual rendering never modifies fighters or hit/hurt volumes.
+
+| Class | Radius at Normal | Lifetime | Camera amplitude | Optional accent scale |
+|---|---:|---:|---:|---:|
+| Light |12|140ms|2.5px|0|
+| Hurt |15|160ms|3.5px|0|
+| Heavy |19|180ms|4.5px|0.45|
+| Guest |21|180ms|5px|0.45|
+| Finisher |24|200ms|6px|0.6|
+| Guard break |22|180ms|5px|0; existing guard/body layers remain|
+| Boss contact |26|200ms|7px|0.6 on outgoing hits only|
+
+`ImpactFeedback` owns presentation bookkeeping only. Four marks and24 particles
+per rendered frame, at most12 active marks, at most32 target-history entries.
+Normal per-receiver mark interval75ms; Reduced Motion350ms. Low scales motion/
+particle/audio enhancements by0.45, Off removes added marks/shake/accents.
+Reduced Motion makes stationary colored stroke marks and stationary impact text,
+with zero added particles or shake. Essential health/guard/attack telegraphs,
+signature shapes and normal audio remain available at every setting. No new
+full-screen fill/flash or strobe is introduced; marks use the existing palette.
+Existing procedural fallback hit glow is suppressed/scaled by the same setting.
+
+Camera shake takes the strongest active request, never adds amplitudes, and is
+capped at7 logical pixels (vertical factor0.18), decaying with the existing
+render delta; shake offsets are integer-aligned. Sparks use at most four alpha
+batches/eight stroke-fill calls, and all spokes of a contact mark share one
+path. Expired effects are not painted. Per-frame budgets reset exactly once per draw, including when
+there are no live effects. Scene context includes screen/arena/wave; a change
+clears effect history, particles and shake without resetting logical camera
+position. Audio and renderer receive causal events after transition handling,
+so old effects cannot survive into pause/loading/comics/results.
+
+The optional `impact-accent` cue reuses two approved heavy-Foley recordings.
+It is party-shared, retrigger-limited to150ms and priority35 (below pain,
+warnings and outcomes), still inside the existing eight-voice cap. Gain scale
+is finite and within[0,1]; no added accent is emitted for misses, casts, blocked
+hits or while Off. Existing base damage/guard/signature audio is not replaced.
+
+Preference key `drunkard-impact-v1`, schema `{version:1,level:'off'|'low'|'normal'}`.
+Invalid/corrupt reads warn and use Normal for the session without overwriting;
+quota/write failures warn but retain the valid session choice. The existing
+audio/best/co-op/control keys are not migrated or rewritten. Native buttons
+provide keyboard/controller activation and44px touch targets. Settings joins
+the existing scrollable viewport layout to keep Done/Back reachable on phones.
+No new assets or paid generation; encoded/decoded asset budgets are unchanged.
+
 ## Milestones, dependencies, and risks
 
 | Milestone | Owner | Dependency | Exit gate |
