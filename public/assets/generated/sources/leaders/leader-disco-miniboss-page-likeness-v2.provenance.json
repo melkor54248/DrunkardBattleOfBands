@@ -1,0 +1,36 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one original inked graphic-novel page, portrait 9:16, EXACTLY THREE horizontal panels stacked vertically. Thin straight gutters at exactly one-third and two-thirds of the height. Rich hand-inked contours, crosshatching, warm amber nighttime light. No text, lettering, logos, speech balloons or inset panels. All events take place in Ladadika, Thessaloniki, Greece: cobbled streets, restored stone warehouses, wooden shutters, warm club lights; no real businesses.\n\nIDENTITY REFERENCES, in this exact image order:\n1. Platform Titan, the disco captain. Preserve this woman's face, dark skin, huge silver-gray afro, powerful stocky build, gold jacket, covered black top, charcoal flared trousers and bronze platform boots. She is NOT a band member.\n2. ORESTIS: short dark hair AND beard, light blue sleeveless denim vest, distressed blue jeans, black boots, dark double-cutaway electric GUITAR.\n3. SAKIS: BALD shaved head, red/dark plaid LONG-SLEEVE shirt, black trousers, TWO DRUMSTICKS. No hair, no beard, no guitar or bass. Never give him a guitar strap or stringed instrument.\n4. SAVVAS: BALD head, exceptionally long large dark beard, BLACK sleeveless vest, black trousers, dark angular long-neck BASS. Never blue denim. This is a bass, not a V guitar.\n5. JOHN: black bandana, sunglasses, beard, BLACK shirt and jacket, black trousers, V-shaped electric GUITAR. Preserve his approved fuller stocky torso and waist. Never bare-chested, slim or wearing denim.\n\nThese are five distinct people. Never copy the poses or transparent reference layout: redraw naturally in the story while retaining the exact identities, outfits, body builds and assigned instruments. Do not exchange heads, clothes or instruments. No duplicated heroes, invented extra band members, hair on either bald hero, missing members, extra hands or props. Keep every face and instrument readable within its own panel.\n\nTOP: Past, before Drunkard's arrival. Platform Titan alone repairs the club dancefloor, kneeling with old boards and tools, rainy Ladadika street through the doorway. NO HEROES in this past scene.\nMIDDLE: Present. Platform Titan stands inside the dancefloor doorway, defending the room. EXACTLY FOUR bandmates face her. Arrange them clearly LEFT TO RIGHT: Orestis, Sakis, Savvas, John. Show Sakis's bare bald head and both sticks; keep all four faces, outfits and instruments visible. Other people may appear only as indistinct distant dancers, not bandmates.\nBOTTOM: Orestis lowers his dark double-cutaway guitar and addresses Platform Titan in a tense respectful nonviolent standoff. Sakis, Savvas and John stand behind Orestis, all three clearly recognizable with their own approved outfits and props. EXACTLY FOUR heroes total, one of each. Show the repaired floor. No fighting or gore.\n\nConsistency is more important than dramatic crowd complexity. Keep 5% composition margin around each scene and no faces or limbs crossing gutters.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one original inked graphic-novel page, portrait 9:16, EXACTLY THREE horizontal panels stacked vertically. Thin straight gutters at exactly one-third and two-thirds of the height. Rich hand-inked contours, crosshatching, warm amber nighttime light. No text, lettering, logos, speech balloons or inset panels. All events take place in Ladadika, Thessaloniki, Greece: cobbled streets, restored stone warehouses, wooden shutters, warm club lights; no real businesses.\n\nIDENTITY REFERENCES, in this exact image order:\n1. Platform Titan, the disco captain. Preserve this woman's face, dark skin, huge silver-gray afro, powerful stocky build, gold jacket, covered black top, charcoal flared trousers and bronze platform boots. She is NOT a band member.\n2. ORESTIS: short dark hair AND beard, light blue sleeveless denim vest, distressed blue jeans, black boots, dark double-cutaway electric GUITAR.\n3. SAKIS: BALD shaved head, red/dark plaid LONG-SLEEVE shirt, black trousers, TWO DRUMSTICKS. No hair, no beard, no guitar or bass. Never give him a guitar strap or stringed instrument.\n4. SAVVAS: BALD head, exceptionally long large dark beard, BLACK sleeveless vest, black trousers, dark angular long-neck BASS. Never blue denim. This is a bass, not a V guitar.\n5. JOHN: black bandana, sunglasses, beard, BLACK shirt and jacket, black trousers, V-shaped electric GUITAR. Preserve his approved fuller stocky torso and waist. Never bare-chested, slim or wearing denim.\n\nThese are five distinct people. Never copy the poses or transparent reference layout: redraw naturally in the story while retaining the exact identities, outfits, body builds and assigned instruments. Do not exchange heads, clothes or instruments. No duplicated heroes, invented extra band members, hair on either bald hero, missing members, extra hands or props. Keep every face and instrument readable within its own panel.\n\nTOP: Past, before Drunkard's arrival. Platform Titan alone repairs the club dancefloor, kneeling with old boards and tools, rainy Ladadika street through the doorway. NO HEROES in this past scene.\nMIDDLE: Present. Platform Titan stands inside the dancefloor doorway, defending the room. EXACTLY FOUR bandmates face her. Arrange them clearly LEFT TO RIGHT: Orestis, Sakis, Savvas, John. Show Sakis's bare bald head and both sticks; keep all four faces, outfits and instruments visible. Other people may appear only as indistinct distant dancers, not bandmates.\nBOTTOM: Orestis lowers his dark double-cutaway guitar and addresses Platform Titan in a tense respectful nonviolent standoff. Sakis, Savvas and John stand behind Orestis, all three clearly recognizable with their own approved outfits and props. EXACTLY FOUR heroes total, one of each. Show the repaired floor. No fighting or gore.\n\nConsistency is more important than dramatic crowd complexity. Keep 5% composition margin around each scene and no faces or limbs crossing gutters.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3c8/Xen6yeOrw_u0gdb0A_xmX_mSLksCEx.png",
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/rlv6xgCY4kZBxVDU8dacm_hero-sakis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/-X51ObUi7U6oqvObk3t-3_hero-savvas-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/iUyp2PYfbHGRDMttsYcNR_hero-john-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88201
+  },
+  "seed": 88201,
+  "requestId": "01a28f7e-102d-7f42-879a-8d78caf54624",
+  "generatedAt": "2026-12-19T18:09:10.030Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab71405/ZSbjlSVQPWM1ZevctDgDP_byIR8xbv.png"
+  ],
+  "files": [
+    "leader-disco-miniboss-page-likeness-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

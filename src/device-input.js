@@ -147,9 +147,14 @@ export class DeviceInput {
       return;
     }
     const interactive = event.target?.closest?.('button, input, select, textarea, [contenteditable="true"]');
-    if (interactive && ['Enter', 'Space'].includes(event.code)) return;
+    if (interactive && ['Enter', 'Space'].includes(event.code)) {
+      if (event.repeat || this.blockedKeys.has(event.code)) {
+        event.preventDefault(); event.stopImmediatePropagation?.();
+      }
+      return;
+    }
     if (!this.active) {
-      if (this.context === 'comic' && !event.repeat) {
+      if (['comic', 'leader-story'].includes(this.context) && !event.repeat) {
         const maps = (this.mode === 'coop' ? ['p1', 'p2'] : ['solo']).map((id) => this.controls.profiles[id].keyboard);
         const command = event.code === 'ArrowLeft' || maps.some((map) => map.left.includes(event.code)) ? 'left' :
           event.code === 'ArrowRight' || maps.some((map) => map.right.includes(event.code)) ? 'right' : null;

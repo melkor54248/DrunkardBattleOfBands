@@ -1,0 +1,37 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nBOTTOM PANEL: replace the erroneous short dark-haired male-looking cyborg opposite Savvas with the SAME FEMALE NEON REGENT from the TOP and MIDDLE panels and image 2. She has sculpted short WHITE HAIR, dark skin, a powerful female build and the SAME teal/white sleeveless long stage coat and covered dark top. Show her face clearly. No dark hair, headphones, cyborg armor, masculine replacement or outfit change. REMOVE THE NEON REGENT LETTERED SIGN entirely: use a blank dark brick parapet there instead. Keep Savvas bald, heavily bearded, in BLACK vest, with his bass. Keep all other heroes.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nBOTTOM PANEL: replace the erroneous short dark-haired male-looking cyborg opposite Savvas with the SAME FEMALE NEON REGENT from the TOP and MIDDLE panels and image 2. She has sculpted short WHITE HAIR, dark skin, a powerful female build and the SAME teal/white sleeveless long stage coat and covered dark top. Show her face clearly. No dark hair, headphones, cyborg armor, masculine replacement or outfit change. REMOVE THE NEON REGENT LETTERED SIGN entirely: use a blank dark brick parapet there instead. Keep Savvas bald, heavily bearded, in BLACK vest, with his bass. Keep all other heroes.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab718e8/eaVphMgjw9HRajuI-CErm_Ekcb6MOW.png",
+      "https://v3b.fal.media/files/b/0ab6c3d6/Rkw1EEPk4vo0xWFt4r9Cr_8T533R3R.png",
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/rlv6xgCY4kZBxVDU8dacm_hero-sakis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/-X51ObUi7U6oqvObk3t-3_hero-savvas-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/iUyp2PYfbHGRDMttsYcNR_hero-john-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88304
+  },
+  "seed": 88304,
+  "requestId": "01a2903f-9f25-7bd0-829b-e15f7226b6f9",
+  "generatedAt": "2026-12-19T21:40:35.048Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab718fa/teJloqiGUA-D77HpuKk0r_Mkbyqgfw.png"
+  ],
+  "files": [
+    "leader-synth-boss-page-likeness-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

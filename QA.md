@@ -1,5 +1,175 @@
 # Drunkard QA and release record
 
+Release candidate:1.17.0 / issue8 leader stories/HUD. The owner authorized commit,
+push, deployment and issue closure on2026-12-20 after the repaired-batch report.
+The previous deployed release is1.16.0. The owner explicitly approved pre-fight combat pause until
+Fight/Skip; ordinary combat still has no hit-stop.
+
+## Issue8 revision / graphic-novel entrances in Ladadika
+
+INITIAL BATCH REJECTED FOR CHARACTER LIKENESS: the user reported incorrect Drunkard
+depictions across the new panels. Rechecking against the approved gameplay
+poses confirms repeated identity drift: Sakis is drawn with short hair instead
+of his bald head, Savvas sometimes wears Orestis's blue denim rather than his
+black vest, instruments/props are inconsistent and some group compositions
+omit or confuse members. The earlier contact-sheet inspection and passing
+technical tests did not establish likeness acceptance. Those original eight
+pages remain rejected and are archived rather than selected for runtime use.
+
+Root cause: the generation prompt incorrectly described Sakis as short-haired
+and supplied visual references for only Orestis and John, leaving Sakis/Savvas
+to text descriptions. Future repairs must use all four approved character
+references, consistent outfits/instruments and per-panel roster checks. Preserve
+John's approved fuller waist/torso, bandana and sunglasses; do not replace
+gameplay art or real photographs. The user subsequently authorized a $1.60 total
+cap including all previous attempts, with ONE corrected pilot for their review
+before further generation. Prior requests retain their $0.72 reservation;
+do not treat failed/rejected art as free or publish the pilot before acceptance.
+
+The first reference-correct Platform Titan pilot was presented with a warning
+about apparent additional drumsticks. The user explicitly selected "Approve this
+pilot as shown and proceed with remaining pages"; this is a scoped acceptance,
+not a claim of perfect prop anatomy. The remaining seven pages were generated
+using four individual approved hero-pose references, not ambiguous full atlases.
+Per-page review found three further problems: missing Sakis in Stackbreaker's
+final panel, Neon Regent changing appearance in her final panel, and John-like
+extras in Golden Maestro's past. Three targeted repairs corrected these.
+
+All eight selected pages were viewed at full-page resolution, including all
+three targeted repair outputs. Present-day panels retain four distinct heroes,
+bald Sakis in plaid, bald/long-bearded Savvas in black, bearded denim Orestis and
+John's fuller black-clothed build/bandana/sunglasses/V guitar. The final eight
+pages were processed into the 24 runtime panels. Full-batch owner review is
+was authorized for release by the owner; neither visual review nor automated tests certify perfect facial,
+hand or string anatomy. No gameplay sprites or original photographs changed.
+Twenty attempts estimate/reserve $1.60 under the revised total cap, now exhausted.
+No additional paid generation is authorized. Publication and issue closure
+were subsequently authorized on2026-12-20.
+
+The user rejected the portrait-only encounter cards and requested original
+entrance stories for every leader in graphic-novel style, explicitly setting
+the city to Thessaloniki and all clubs to Ladadika. The resulting eight
+three-beat stories give each leader a distinct past/motivation, club arrival
+and confrontation. The24 captions/dialogue panels are editable in
+`leader-stories.js`; the four clubs and their performers are fictional.
+
+Original sources and every provider receipt are retained, including rejected
+and repaired pages. No real band photos or audio were uploaded. Clean reference
+derivatives use only already approved public gameplay poses. This is not a human
+full-tour narrative/readability sign-off.
+
+The pages were split only at the three authored horizontal scene boundaries,
+contained at640px width, and palette-optimized locally. Runtime art totals
+4,149,236 encoded bytes (3.96MiB), below6MiB. Only one current panel is decoded
+at a time; original pages are archived, not embedded. The offline build remains
+below64MiB, with the same53 music/SFX assets and no new audio spend.
+
+Before the likeness repair, the source-browser fixture checked all24 illustrated panels across all eight
+leaders at390x844 and844x390. Each displayed the correct name, original editable
+text/dialogue and Ladadika, Thessaloniki location; complete combat-state
+snapshots remained frozen. Back/Next/last-panel Fight completed exactly eight
+unique encounters. Arrow navigation initially had no keyboard route; it was
+fixed through the existing named-input context and given a regression test.
+The viewport retained Skip/Next at377px within390px, without horizontal overflow.
+
+A deliberately blocked second-panel image preserved the full caption and
+Next/Skip controls; Escape completed once, hid the warning and released the
+image. All24 actual built PNG data URLs decoded natively, with no unresolved
+module script or remote runtime asset URLs. Direct file:// navigation of the
+instrumented test copy was aborted by this browser harness in both tested
+locations; source runtime plus actual built-data decoding/build checks passed.
+Do not represent that as a successful new file:// narrative-navigation pass.
+
+Back and Next never mark the encounter completed. Skip remains available at
+every panel, and the last Next becomes Fight. Monotonic image-request tokens
+and callback/src cleanup prevent obsolete panels appearing after navigation
+or leaving the introduction. Reduced Motion has no cinematic movement.
+The ongoing leader HUD/phase/focus/load/once-only safeguards remain.
+The previous gate was236/236 tests and a63,099,173-byte build before replacement
+images. Fresh validation of the repaired selection is recorded below. The
+revision subsequently received owner authorization for publication and issue closure.
+
+Fresh repaired-selection validation:236/236 Node tests passed, including all
+four explicit approved hero references per selected page and the complete
+20-attempt/$1.60 budget ledger. The offline build is63,177,985 bytes, below
+67,108,864 (64MiB); whitespace validation passed. All24 replacement runtime
+PNGs decoded natively in the source browser at640px width; all24 replacement
+data URLs also decoded from the actual rebuilt offline HTML without remote
+story art. This validates image delivery, not subjective likeness. Existing
+user preview remains responsive.
+
+### Version1.17.0 release decision /2026-12-20
+
+GO for the owner-authorized web release after fresh tests/build and exact-SHA
+Pages deployment verification. Ownership: release-manager/QA role, executed
+directly; this QA record is the release source of truth. No console submission
+or certification is claimed. The owner accepts the published scope and repaired
+art, including the disclosed pilot prop imperfection.
+
+Remaining manual checks: physical phone/controller usability and full-tour
+subjective art/narrative review are not newly certified. Direct file:// navigation
+of the instrumented story test remains a browser-harness limitation; embedded
+replacement-image decoding passed. There is no checkpoint/Continue feature:
+the completion ledger is an in-memory serializable run field, not persistent
+resume functionality. These qualifications must accompany issue closure.
+
+Rollback: forward-revert this release commit and redeploy through the existing
+Pages workflow, retaining the previous1.16.0 release as the known baseline.
+Do not reset shared history or discard source/provenance archives.
+
+## Issue8 / leader introductions and health display (working tree)
+
+Owner: UI/gameplay integration; source of truth: GDD/TDD and `leaders.js`.
+All four captains and four headliners reuse existing names, venue identities
+and loaded character art. A run-level completion ledger records deliberate
+Fight/Skip once; it is not a score reward or a new checkpoint feature.
+
+Automated coverage includes all eight real spawned identities/portraits,
+strict phase boundaries and co-op HP scaling, idempotent/stale completion,
+replay, serialized in-memory run restoration, invalid ledgers, terminal/dead
+leader HUD behavior, portrait error reporting, intro/fight music identity and
+held controller neutral/repress behavior. No boss tuning or paid assets changed.
+
+Source-browser encounter fixtures exercise real spawn/load/intro transitions,
+not full-tour legal-input campaign completion. Temporary fixture-only health,
+position and protection changes are not shipped or used as balance evidence.
+Across390x844,844x390,320x568 and1280x800, all eight intros kept complete game
+snapshots frozen while open, displayed their correct name/role/portrait and
+completed through Escape, Enter or native touch. Each health strip was above
+the canvas; Skip targets were48px or larger and stayed within the viewport.
+Focus loss preserved the card rather than resuming combat.
+
+Further source checks cover co-op replay with an empty ledger, an intentionally
+aborted captain PNG (frozen Retry route, zero ledger/HUD), retry plus a forced
+portrait-context failure (readable text and usable Fight), stale-card recovery
+to Pause, held gamepad confirm not skipping, neutral/repress Back completion,
+and exactly one shared co-op ledger entry/max305 HP. HUD values/phases were
+checked together at68%,67.9%,35%,34.9%; support mobs did not preserve a ghost
+boss bar after defeat. No overlap with either player HUD or touch controls.
+Expected network/portrait warnings from injected failures are not app failures.
+
+Remaining manual checks: real phones/controllers, screen-reader phrasing and
+subjective card pacing/art framing. Browser/device emulation and synthetic
+encounter fixtures are not a physical-device or full-tour certification.
+
+Final gate:231/231 Node tests pass, offline build succeeds and whitespace
+validation is clean. All53 existing audio assets remain embedded; no generated
+art or sound files were added. An observer-only copy of the offline HTML
+exercised all eight frozen cards, Escape/Enter/touch completion, correct
+portraits/HUD identity and eight unique ledger entries with Reduced Motion
+enabled and zero HTTP resources. The observer accessor was not added to the
+release. This pass preceded the final native held-key correction; the final
+release was rebuilt and its native keyboard path rechecked in the source browser.
+
+Independent review identified one meaningful issue: a held co-op Enter jump
+could repeat into the focused Fight button and skip without release. Accepted:
+DeviceInput now suppresses native Enter/Space repeats or blocked held keys,
+while a fresh keyup/repress still activates normally. Node tests cover both
+keys and the final actual co-op browser reproduction kept each card open until
+release/repress, then recorded exactly one completion. The independent narrow
+fix review found no further significant issues. Source/browser failure-fixture
+accessors and artificial health/position changes are not shipped.
+
 Build: 1.16.0. Release authorization: 2026-12-18.
 Scope: issue10 visual/audio impact improvements.
 The user explicitly chose **no hit-stop**: the original proposal's freeze/

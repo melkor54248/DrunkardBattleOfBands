@@ -28,6 +28,13 @@
         <button id="pause-button" class="icon-button" hidden>PAUSE <kbd id="pause-key">Esc</kbd></button>
       </div>
     </header>
+    <section id="leader-hud" class="leader-hud" aria-label="Leader encounter" hidden>
+      <div class="leader-hud-top"><div><small id="leader-hud-role"></small> <b id="leader-hud-name"></b></div><span id="leader-hud-hp"></span><strong id="leader-hud-phase"></strong></div>
+      <div id="leader-health" class="leader-health" role="progressbar" aria-label="Leader health" aria-valuemin="0">
+        <div id="leader-health-fill"></div><i id="leader-threshold-0" aria-hidden="true"></i><i id="leader-threshold-1" aria-hidden="true"></i>
+      </div>
+      <span id="leader-phase-status" class="sr-only" role="status" aria-live="polite"></span>
+    </section>
     <div id="play-area">
     <section id="game-shell" aria-label="Drunkard game">
       <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Game field. Move with WASD or arrows. J strike, K heavy, L dodge, Space jump, E special."></canvas>
@@ -59,6 +66,30 @@
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
           <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
+        </section>
+        <section id="boss-intro-screen" class="screen leader-intro-screen" aria-labelledby="leader-intro-name" aria-describedby="leader-intro-note" hidden>
+          <div id="leader-intro-body" class="leader-intro-body" tabindex="0" role="region" aria-label="Graphic novel encounter introduction">
+            <article class="leader-card">
+              <div class="leader-art"><div id="leader-story-art"></div><canvas id="leader-portrait" width="260" height="280" role="img"></canvas><p id="leader-portrait-note" role="status" hidden></p></div>
+              <div class="leader-copy">
+                <p id="leader-intro-role" class="eyebrow"></p>
+                <h2 id="leader-intro-name"></h2>
+                <p id="leader-intro-venue"></p><p id="leader-intro-band"></p>
+                <p id="leader-story-series" class="eyebrow"></p>
+                <h3 id="leader-story-title" aria-live="polite"></h3>
+                <p id="leader-story-caption"></p>
+                <div id="leader-story-dialogue" class="leader-story-dialogue"></div>
+                <p id="leader-intro-note" role="status">Combat is paused. Choose Fight or Skip when ready.</p>
+                <p class="leader-intro-help">No reading timer. Read three story panels, then Fight. Back/Next or arrows turn the page; Escape skips the whole story. All clubs are fictional, in Ladadika, Thessaloniki.</p>
+              </div>
+            </article>
+          </div>
+          <div class="leader-intro-actions" role="group" aria-label="Encounter actions">
+            <button id="leader-story-back" class="secondary" disabled>BACK PANEL</button>
+            <button id="leader-fight" class="primary">FIGHT / CONTINUE</button>
+            <button id="leader-skip" class="secondary">SKIP INTRO</button>
+            <button class="text-button" data-menu>MAIN MENU</button>
+          </div>
         </section>
         <section id="intro-screen" class="screen comic-screen" aria-label="Drunkard opening comic" hidden>
           <header class="comic-header">

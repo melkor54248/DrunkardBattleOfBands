@@ -839,6 +839,91 @@ provide keyboard/controller activation and44px touch targets. Settings joins
 the existing scrollable viewport layout to keep Done/Back reachable on phones.
 No new assets or paid generation; encoded/decoded asset budgets are unchanged.
 
+### Leader encounter flow and binding / issue8
+
+`leaders.js` is the UI binding boundary. It reads the actual living captain/
+headliner, validates venue/wave/role/health/phase, and reuses `villainSpriteId`
+and `VILLAIN_NAMES` rather than maintaining a second identity list. The
+simulation initializes `leaderIntroKeys:[]`; only deliberate UI completion
+records a key derived from arena/wave. Keys are unique, limited to the eight
+actual encounters and validated. Repeated completion is idempotent and grants
+no score, health, alliance charges or progression.
+
+`boss-intro` is a distinct screen, not an opening/victory comic chapter.
+The portrait-only first version was rejected by the user. `leader-stories.js`
+now owns eight original three-beat narratives: past/motivation, club arrival,
+Drunkard confrontation. The common canon is Thessaloniki, with all four fictional
+clubs in Ladadika. No real businesses/performers are accused or represented.
+`leader-story-art.js` is generated from eight approved pages by
+`tools/process-leader-pages.js`; its24 contained panels are registered in the
+existing raster manifest. Original pages/provenance (including rejected attempts)
+are archived but not embedded in the release.
+
+Back/Next change the panel index without touching the completion ledger. The
+third panel's Next action becomes Fight; Skip always completes the whole encounter
+story. Arrow keys/controller directions turn panels; native focused buttons use
+the existing held-key release gate. Narration, titles and speaker/text lines
+remain HTML text rather than generated lettering. Missing/failed art reports
+explicitly but leaves story navigation and text usable. Each panel has an alt
+description. Requests use a monotonic image token; leaving the intro or changing
+panels clears callbacks/src and drops the previous image before loading another.
+No reading/auto-start timer; reduced motion has no cinematic movement.
+
+One current640px illustration is resident (about0.93MiB decoded), separate from
+the existing0.278MiB portrait canvas fallback;24 encoded scenes total4,149,236 bytes
+against a6MiB story budget. The full offline HTML must still pass its64MiB gate.
+No runtime provider calls. The user raised the separate art cap to $1.60 total
+including previous attempts, and approved the reference-correct pilot as shown
+before the remaining batch. Twenty requests are estimated/reserved $1.60, with
+no further paid requests authorized at this exhausted cap. All rejected sources
+are retained. Every selected page uses four clean approved public hero-pose
+references; no ambiguous full hero atlas is used in the selected illustrations.
+Each source is1K Nano Banana2 with search/high-thinking disabled; public generated
+character references include John's approved fuller design, not real photo uploads.
+The existing fixed-step loop runs only in `playing`; card/loading states
+therefore freeze all combat movement, damage, actions, guest/AI/revive/buff/
+invulnerability timers and simulation time together. No sleep, autoplay timer
+or combat hit-stop is added. Input clearing reuses held-key/pad neutral gates.
+Fight/Skip completion verifies controller ownership/readiness; Escape/controller
+Back skips, and focused native buttons support Enter/Space/touch/confirm.
+Focus loss keeps the card visible with an explicit paused note. An obsolete
+encounter recovers to deliberate Pause/Resume (or the correct terminal/menu
+screen), never silently resumes a changed fight.
+
+The shared rival loader must finish before the card is opened. Its successful
+transition may now target `boss-intro` without canceling the just-loaded bank.
+A failed combat-art load remains frozen with Retry/Main Menu. Portrait-only
+failure is logged/notified and hides the portrait in favor of text, without
+blocking completion. `drawLeaderPortrait` draws a static actor copy using the
+currently loaded atlas, never mutating the simulation actor. The same260x280
+canvas is reused (291,200 RGBA bytes / about0.278MiB of UI canvas overhead),
+with no new atlas bank or generated illustration.
+
+The DOM leader HUD is a direct child above `#play-area`. Touch layout reserves
+a56px portrait row or48px landscape row, adjusting the existing grid rather
+than overlaying player/touch/attack-lane space. The HUD has an accessible
+progressbar, current/max HP, phase text and phase markers. HP/phase binding
+uses its own snapshot so an unchanged player HUD cannot suppress boss updates.
+Only identity/phase transitions announce a polite live status, not every hit.
+Defeated leaders hide the strip even if support enemies remain.
+
+`LEADER_PHASE_THRESHOLDS` and `leaderPhaseAtHealth` in config are shared by
+simulation and HUD markers. The previous `<0.68` / `<0.35` behavior is preserved,
+including exact-boundary semantics and existing co-op HP scaling. Enemy damage,
+speed, cooldowns, patterns and all other tuning are unchanged.
+
+Intro music reuses the actual captain/headliner track at gain0.65; entering the
+fight changes intensity without changing source ID. Focus/master/music/mute
+policies remain centralized in AudioEngine. Base UI/outcome effects remain
+available while combat-effect scopes are disabled.
+
+The completion ledger is serializable and supports restoring an in-memory run
+with completed or pending intros. A pre-feature in-memory object without the
+field explicitly starts with no completed keys; malformed fields fail loudly.
+There is still no campaign checkpoint/Continue loader (issue2); future loaders
+must preserve/validate this run field. Audio/score/control save schemas are
+unchanged. Post-venue comics and final victory flow remain separate.
+
 ## Milestones, dependencies, and risks
 
 | Milestone | Owner | Dependency | Exit gate |

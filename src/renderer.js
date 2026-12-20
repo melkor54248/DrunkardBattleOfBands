@@ -1099,8 +1099,20 @@ export function drawHeroPortrait(canvas, heroId, clip = 'idle', time = 0) {
     const frame = portraitFrame(actor, clip, time);
     drawFighter(ctx, frame.actor, c, time, true, true, false, frame.scale);
   }
+
   ctx.fillStyle = c.ink; ctx.fillRect(0, 290, 260, 20);
   const phase = actor.action?.signatureId ? signatureVisual(actor.action).phase.toUpperCase() : '';
   text(ctx, clip === 'special' ? phase === 'DRINK' ? 'RETSINA / RAISE - SIP - LOWER' : `${hero.special} / ${phase || 'READY'}` :
     hero.nickname, 130, 304, 8, accent, 'center', 'Consolas');
+}
+
+export function drawLeaderPortrait(canvas, enemy) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas portrait rendering is unavailable');
+  const c = palette();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = c.ink; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const actor = { ...enemy, x: canvas.width / 2, y: canvas.height - 18, moving: false, walkPhase: 0,
+    windupLeft: 0, recovery: 0, stun: 0, flash: 0, vx: 0, vy: 0, dead: false, deathTime: 0 };
+  drawFighter(ctx, actor, c, 0, false, true, true, 1.05);
 }

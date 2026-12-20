@@ -32,7 +32,7 @@
           300
         ],
         "scale": 0.9586056644880174,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -228,7 +228,7 @@
           300
         ],
         "scale": 0.9482758620689655,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -424,7 +424,7 @@
           300
         ],
         "scale": 0.9734513274336283,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -1596,7 +1596,7 @@
           300
         ],
         "scale": 0.8997955010224948,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -1765,7 +1765,7 @@
           300
         ],
         "scale": 0.9341825902335457,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -1934,7 +1934,7 @@
           300
         ],
         "scale": 0.9544468546637744,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2103,7 +2103,7 @@
           300
         ],
         "scale": 0.9205020920502092,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2272,7 +2272,7 @@
           300
         ],
         "scale": 0.9322033898305084,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2441,7 +2441,7 @@
           300
         ],
         "scale": 0.9128630705394191,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2610,7 +2610,7 @@
           300
         ],
         "scale": 0.9302325581395349,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2779,7 +2779,7 @@
           300
         ],
         "scale": 0.9302325581395349,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -2948,7 +2948,7 @@
           300
         ],
         "scale": 0.9586056644880174,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -3117,7 +3117,7 @@
           300
         ],
         "scale": 0.946236559139785,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -3286,7 +3286,7 @@
           300
         ],
         "scale": 0.9734513274336283,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -3455,7 +3455,7 @@
           300
         ],
         "scale": 0.9128630705394191,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -3624,7 +3624,7 @@
           300
         ],
         "scale": 0.944206008583691,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -3793,7 +3793,7 @@
           240
         ],
         "scale": 0.7505330490405118,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -3962,7 +3962,7 @@
           240
         ],
         "scale": 0.7685589519650655,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4131,7 +4131,7 @@
           240
         ],
         "scale": 0.7183673469387756,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4300,7 +4300,7 @@
           240
         ],
         "scale": 0.7227926078028748,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4469,7 +4469,7 @@
           240
         ],
         "scale": 0.7839643652561248,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4638,7 +4638,7 @@
           240
         ],
         "scale": 0.7553648068669528,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4807,7 +4807,7 @@
           240
         ],
         "scale": 0.7602591792656588,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -4976,7 +4976,7 @@
           240
         ],
         "scale": 0.7586206896551725,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5145,7 +5145,7 @@
           240
         ],
         "scale": 0.7787610619469026,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5314,7 +5314,7 @@
           240
         ],
         "scale": 0.7333333333333334,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5483,7 +5483,7 @@
           240
         ],
         "scale": 0.7394957983193278,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5652,7 +5652,7 @@
           240
         ],
         "scale": 0.7619047619047619,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5821,7 +5821,7 @@
           240
         ],
         "scale": 0.7719298245614036,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -5990,7 +5990,7 @@
           240
         ],
         "scale": 0.7537473233404711,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -6159,7 +6159,7 @@
           240
         ],
         "scale": 0.7719298245614036,
-        "standingHeight": 176.0,
+        "standingHeight": 176,
         "frames": [
           {
             "name": "idle-a",
@@ -6332,7 +6332,7 @@
           300
         ],
         "scale": 0.946236559139785,
-        "standingHeight": 220.0,
+        "standingHeight": 220,
         "frames": [
           {
             "name": "idle-a",
@@ -6909,7 +6909,7 @@
           11,
           150
         ],
-        "standingHeight": 140.0,
+        "standingHeight": 140,
         "drawScale": 1.5714285714285714,
         "frames": [
           {
@@ -6967,7 +6967,7 @@
           25,
           150
         ],
-        "standingHeight": 140.0,
+        "standingHeight": 140,
         "drawScale": 1.5714285714285714,
         "frames": [
           {
@@ -7025,7 +7025,7 @@
           12,
           150
         ],
-        "standingHeight": 140.0,
+        "standingHeight": 140,
         "drawScale": 1.5714285714285714,
         "frames": [
           {
@@ -7083,7 +7083,7 @@
           17,
           150
         ],
-        "standingHeight": 140.0,
+        "standingHeight": 140,
         "drawScale": 1.5714285714285714,
         "frames": [
           {
@@ -7119,6 +7119,486 @@
           "y": 150
         },
         "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
+      }
+    },
+    {
+      "id": "leader-story-disco-miniboss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-miniboss-1.png",
+      "provenance": "public/assets/generated/leaders/disco-miniboss-1.provenance.json",
+      "sha256": "c8fec8aba94173f72cb4e39798ce28704792e84e214f114dea7dc38512ad5142",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-disco-miniboss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-miniboss-2.png",
+      "provenance": "public/assets/generated/leaders/disco-miniboss-2.provenance.json",
+      "sha256": "d95bd0db553a7d95da1eefff302393aaeb36024333ac18ecd806d081bfb01c23",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-disco-miniboss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-miniboss-3.png",
+      "provenance": "public/assets/generated/leaders/disco-miniboss-3.provenance.json",
+      "sha256": "2c55df4512256ae4bef322b116bb548ff6c389f282b038085c1e8660dc4c65b9",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-disco-boss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-boss-1.png",
+      "provenance": "public/assets/generated/leaders/disco-boss-1.provenance.json",
+      "sha256": "e5ed4b5a05fb9917f788e4ac54be244502a3b22abbd12b900490302f2734a52e",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-disco-boss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-boss-2.png",
+      "provenance": "public/assets/generated/leaders/disco-boss-2.provenance.json",
+      "sha256": "8fb21eae733255871ccb13e5c3bb469bb40e52bea38258ec9cd7407768ea0fe6",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-disco-boss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/disco-boss-3.png",
+      "provenance": "public/assets/generated/leaders/disco-boss-3.provenance.json",
+      "sha256": "12f5b1300bdcc571be5db17bc5faa06cc0cd8e18aa5860a7957690f426236207",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-miniboss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-miniboss-1.png",
+      "provenance": "public/assets/generated/leaders/synth-miniboss-1.provenance.json",
+      "sha256": "b744f1c710ee8f5753e1e1ce8e148a6c68ab6486a8441967c35080f1b00a55dd",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-miniboss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-miniboss-2.png",
+      "provenance": "public/assets/generated/leaders/synth-miniboss-2.provenance.json",
+      "sha256": "6b14caaa194f64d27708a8fe3201f00840b122878ba402a3c985459d0ae29fbf",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-miniboss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-miniboss-3.png",
+      "provenance": "public/assets/generated/leaders/synth-miniboss-3.provenance.json",
+      "sha256": "6337a2ea870cf204765208d4f24a65973a34099a1f3921f722ecfbc3e90a449d",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-boss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-boss-1.png",
+      "provenance": "public/assets/generated/leaders/synth-boss-1.provenance.json",
+      "sha256": "c2c582dff1c982f8c1d49bbb84414566d350021b95eea97cff9113e861beeb68",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-boss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-boss-2.png",
+      "provenance": "public/assets/generated/leaders/synth-boss-2.provenance.json",
+      "sha256": "6be833754a70e9e9f35b4d899d96f4293bc857266ea7bb7816cd4ce231f94856",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-synth-boss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/synth-boss-3.png",
+      "provenance": "public/assets/generated/leaders/synth-boss-3.provenance.json",
+      "sha256": "cf2800da43efca83e782e01c3a29aa330955caa27591fbdb13f6bb977b7f3164",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-miniboss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-miniboss-1.png",
+      "provenance": "public/assets/generated/leaders/edm-miniboss-1.provenance.json",
+      "sha256": "b39cd622d64dc9f2b0223c76491cdd788da1fc79015a4c93599aad8e35fb1c83",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-miniboss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-miniboss-2.png",
+      "provenance": "public/assets/generated/leaders/edm-miniboss-2.provenance.json",
+      "sha256": "394f32ac9409f293b28aef7cb9b2f60acb22fa5cca6d8a5eb61078c45c274e0c",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-miniboss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-miniboss-3.png",
+      "provenance": "public/assets/generated/leaders/edm-miniboss-3.provenance.json",
+      "sha256": "7207a9698365cb523814bbf1b6d57fefb70ab2832840039822a809e1f7b962b8",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-boss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-boss-1.png",
+      "provenance": "public/assets/generated/leaders/edm-boss-1.provenance.json",
+      "sha256": "d0a956211d39be2e7c76bf7e6c8818718c5e4b95131108f7571f1411b5f72314",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-boss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-boss-2.png",
+      "provenance": "public/assets/generated/leaders/edm-boss-2.provenance.json",
+      "sha256": "1f6c8c8a320eca372203adb921ae242a75246b0fcf83ed700d1fe32bec84fd1d",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-edm-boss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/edm-boss-3.png",
+      "provenance": "public/assets/generated/leaders/edm-boss-3.provenance.json",
+      "sha256": "886981593c186004f324484d904340a7f0c3233a97123f8bdb3b8607c3293c3d",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-greek-pop-miniboss-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-1.png",
+      "provenance": "public/assets/generated/leaders/greek-pop-miniboss-1.provenance.json",
+      "sha256": "df9411fa9f892792041e260f363c25142e2ddf3253a9e7268ac477a9e9d7a8de",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-greek-pop-miniboss-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-2.png",
+      "provenance": "public/assets/generated/leaders/greek-pop-miniboss-2.provenance.json",
+      "sha256": "480ac29a0945ae7e027ed5b335902a3fbcc81dfa275611f35e78d8adbe2639d9",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-greek-pop-miniboss-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-3.png",
+      "provenance": "public/assets/generated/leaders/greek-pop-miniboss-3.provenance.json",
+      "sha256": "65f59384e8e0bfe31b048663c233a7d23a64cb775770519040e9276cbe2a5aa8",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-velvet-king-1",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/velvet-king-1.png",
+      "provenance": "public/assets/generated/leaders/velvet-king-1.provenance.json",
+      "sha256": "85c58e871d0b110bfbdbc04cd667f049ae4a02e5fddbe7f4c2cb57a4282e51d0",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-velvet-king-2",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/velvet-king-2.png",
+      "provenance": "public/assets/generated/leaders/velvet-king-2.provenance.json",
+      "sha256": "00d2e8a9a3f0b481249e3922d6c635737de9dfb420db1b412d2fbcec627e75a8",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 382
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
+      }
+    },
+    {
+      "id": "leader-story-velvet-king-3",
+      "family": "leader-story",
+      "path": "public/assets/generated/leaders/velvet-king-3.png",
+      "provenance": "public/assets/generated/leaders/velvet-king-3.provenance.json",
+      "sha256": "8397e86ece9a8d2124c0ceca0a7653dff5e63f10ef943a3a7d6164a3d436afbf",
+      "background_policy": "full-bleed",
+      "source_size": {
+        "width": 640,
+        "height": 383
+      },
+      "integration": {
+        "display_size": {
+          "width": 1280,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
       }
     }
   ]

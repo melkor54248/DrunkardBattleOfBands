@@ -1,0 +1,59 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nBOTTOM PANEL: SAKIS IS MISSING. Add EXACTLY ONE bald clean-shaven Sakis in the red/dark plaid long-sleeve shirt and black trousers behind Orestis, to the LEFT of Stackbreaker where there is space. He must be clearly recognizable, head visible, with exactly TWO drumsticks total, one in each hand. Retain Orestis, Savvas and John, so the bottom has exactly FOUR Drunkard members. Do not remove, duplicate, swap or obscure any hero. Keep Stackbreaker female with her braided hair and green utility vest.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nBOTTOM PANEL: SAKIS IS MISSING. Add EXACTLY ONE bald clean-shaven Sakis in the red/dark plaid long-sleeve shirt and black trousers behind Orestis, to the LEFT of Stackbreaker where there is space. He must be clearly recognizable, head visible, with exactly TWO drumsticks total, one in each hand. Retain Orestis, Savvas and John, so the bottom has exactly FOUR Drunkard members. Do not remove, duplicate, swap or obscure any hero. Keep Stackbreaker female with her braided hair and green utility vest.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab718e9/yx6gt9oPpXi4tG6zHPNPE_uXMoCi4p.png",
+      "https://v3b.fal.media/files/b/0ab6c3e0/J3woR1Gi76IdoeUJq4GkD_xuZzyUOv.png",
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/rlv6xgCY4kZBxVDU8dacm_hero-sakis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/-X51ObUi7U6oqvObk3t-3_hero-savvas-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/iUyp2PYfbHGRDMttsYcNR_hero-john-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88305
+  },
+  "seed": 88305,
+  "requestId": "01a2903f-e598-7542-8043-297b8c106beb",
+  "generatedAt": "2026-12-19T21:40:52.914Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab718fb/_JjPp8rWamnS0LLATXeCC_zMy7OdNf.png"
+  ],
+  "files": [
+    "edm-miniboss-1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/leaders/leader-edm-miniboss-page-likeness-v3.png",
+  "sourceSha256": "fcbcc58bfef171c14f4dac9cd0140382aeaa6be266aa5fb53bcae5248c146216",
+  "sha256": "b39cd622d64dc9f2b0223c76491cdd788da1fc79015a4c93599aad8e35fb1c83",
+  "storyKey": "2:7",
+  "panelIndex": 0,
+  "setting": {
+    "city": "Thessaloniki",
+    "district": "Ladadika"
+  },
+  "processing": {
+    "tool": "tools/process-leader-pages.js",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 768,
+      "height": 459
+    },
+    "outputWidth": 640,
+    "outputHeight": 383,
+    "paletteColors": 192,
+    "notes": "Split only the authored thirds, Lanczos resize to640px, palette quantize for offline budget. No anatomy retouching or baked dialogue."
+  }
+}

@@ -28,14 +28,14 @@ export function musicState({ screen, returnScreen = 'menu', game, chapter, focus
     if (chapter.nextArena === null) return { id: 'band-song', paused, level: 1, cutoff: 18000 };
     return { id: `${['disco', 'synth', 'edm', 'greek'][chapter.arena]}-venue`, paused, level: 0.65, cutoff: 7000 };
   }
-  if (['playing', 'pause', 'loading'].includes(screen) && game) {
-    paused ||= screen !== 'playing';
+  if (['playing', 'pause', 'loading', 'boss-intro'].includes(screen) && game) {
+    paused ||= !['playing', 'boss-intro'].includes(screen);
     const role = game.wave % 12 === 11 ? 'headliner' : game.wave % 12 === 7 ? 'captain' : 'venue';
     const leader = game.enemies.find((enemy) => enemy.hp > 0 && ['miniboss', 'boss'].includes(enemy.kind));
     const phase = leader?.phase || 1;
     const area = Math.floor(game.wave / 4);
     return { id: `${['disco', 'synth', 'edm', 'greek'][game.arena]}-${role}`, paused,
-      level: role === 'venue' ? 0.8 + area * 0.08 : 0.7 + phase * 0.1,
+      level: screen === 'boss-intro' ? 0.65 : role === 'venue' ? 0.8 + area * 0.08 : 0.7 + phase * 0.1,
       cutoff: role === 'venue' ? 10000 + area * 3000 : 1000 + phase * 5500 };
   }
   return { id: 'band-song', paused, level: 1, cutoff: 18000 };

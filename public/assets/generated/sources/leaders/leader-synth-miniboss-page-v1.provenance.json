@@ -1,0 +1,34 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original broad muscular adult man synth-pop security captain with olive skin, shaved head and neatly trimmed beard, angular cobalt-blue coat with silver shoulder plates over a fully covered dark top, silver-gray combat trousers and heavy black boots, normal human hands and face, empty hands.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established muscular bearded synth captain carefully wires keyboards and prism-shaped lighting in a small club workshop with Ladadika stone walls and shuttered street windows. MIDDLE PANEL: The same synth captain blocks a geometric neon gallery doorway as Drunkard arrive with battered instrument cases, cold blue and rose light reflecting on stone paving. BOTTOM PANEL: Plaid-shirt drummer Sakis taps drumsticks on an instrument case facing the synth captain, geometric lamps and the other three metal bandmates behind.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original broad muscular adult man synth-pop security captain with olive skin, shaved head and neatly trimmed beard, angular cobalt-blue coat with silver shoulder plates over a fully covered dark top, silver-gray combat trousers and heavy black boots, normal human hands and face, empty hands.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established muscular bearded synth captain carefully wires keyboards and prism-shaped lighting in a small club workshop with Ladadika stone walls and shuttered street windows. MIDDLE PANEL: The same synth captain blocks a geometric neon gallery doorway as Drunkard arrive with battered instrument cases, cold blue and rose light reflecting on stone paving. BOTTOM PANEL: Plaid-shirt drummer Sakis taps drumsticks on an instrument case facing the synth captain, geometric lamps and the other three metal bandmates behind.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3d4/CmTvjXcGu1pLglXSaG4Gy_kSkfZ8Fs.png",
+      "https://v3b.fal.media/files/b/0ab6847c/DKU3r8cnDzzNOm-TEur5R_YxlpV1GF.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88102
+  },
+  "seed": 88102,
+  "requestId": "01a28f30-a547-7cf0-bf03-726d6188c878",
+  "generatedAt": "2026-12-19T16:44:36.491Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7120a/TvOA88XPM1hj_oKUdiTvd_WuVUrUJE.png"
+  ],
+  "files": [
+    "leader-synth-miniboss-page-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

@@ -7,7 +7,7 @@ import { SFX_ASSETS, SFX_BUDGET } from '../src/sfx-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['signatures', 'bindings', 'config', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'main'];
+const modules = ['signatures', 'bindings', 'config', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'leader-stories', 'leader-story-art', 'leaders', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);

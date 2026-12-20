@@ -5,6 +5,12 @@ export const HEIGHT = 720;
 export const ARENA_WIDTH = 1480;
 export const BELT = { top: 390, bottom: 625 };
 export const WAVES_PER_AREA = 4;
+export const LEADER_PHASE_THRESHOLDS = Object.freeze([0.68, 0.35]);
+export function leaderPhaseAtHealth(hp, maxHp) {
+  if (!Number.isFinite(hp) || !Number.isFinite(maxHp) || maxHp <= 0) throw new RangeError('Leader health must be finite with a positive maximum.');
+  const ratio = hp / maxHp;
+  return ratio < LEADER_PHASE_THRESHOLDS[1] ? 3 : ratio < LEADER_PHASE_THRESHOLDS[0] ? 2 : 1;
+}
 export const HEROES = [
   { id: 'denim', name: 'ORESTIS', nickname: 'THE SHREDDER', role: 'GUITAR / ALL-ROUNDER', look: 'Denim vest. Short hair. No compromises.',
     maxHp: 140, speed: 245, power: 1, special: SIGNATURES.denim.name, color: 'accent', instrument: 'guitar', hair: 'short',

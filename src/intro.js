@@ -35,9 +35,9 @@ export const INTRO_PANELS = [
   {
     id: 'the-plan',
     url: "./public/assets/generated/intro/intro-04-the-plan-v1.png",
-    location: 'ONE CITY / FOUR RIVAL SCENES',
+    location: 'THESSALONIKI / LADADIKA / FOUR RIVAL SCENES',
     title: 'Their stages. Their crowds.',
-    caption: 'Disco. Synth-pop. EDM. Greek pop. Each has a home. Each has an audience worth winning.',
+    caption: 'One night in Ladadika, Thessaloniki. Four fictional clubs: Disco. Synth-pop. EDM. Greek pop. Each has an audience worth winning.',
     lines: [
       { speaker: 'John', text: 'We go where they play. On their own turf.' },
       { speaker: 'Orestis', text: 'No trend-chasing. We win them over our way.' }
@@ -47,7 +47,7 @@ export const INTRO_PANELS = [
   {
     id: 'their-home-turf',
     url: "./public/assets/generated/intro/intro-05-their-home-turf-v1.png",
-    location: 'THE NIGHT BELONGS TO EVERYONE',
+    location: 'LADADIKA, THESSALONIKI / THE NIGHT BELONGS TO EVERYONE',
     title: 'One room at a time.',
     caption: 'No borrowed spotlight. No guaranteed fans. Just four musicians ready to earn every encore.',
     lines: [{ speaker: 'Sakis', text: 'They came for the beat. Let\'s give them thunder.' }],

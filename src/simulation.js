@@ -1,4 +1,4 @@
-import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex, clamp } from './config.js';
+import { ARENAS, ARENA_WIDTH, BELT, ENEMIES, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex, clamp, leaderPhaseAtHealth } from './config.js';
 import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
 import { signatureFor, signatureAction, signatureHits, SIGNATURE_DRINK_SECONDS, SIGNATURE_SIP_AT } from './signatures.js';
@@ -25,7 +25,7 @@ export function createGame(heroId = 'denim', partnerId = null) {
     status: 'playing', arena: 0, wave: 0, cleared: false, enemies: [], defeated: [], pickups: [],
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
     assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
-    mode: partner ? 'coop' : 'solo', players, player: players[0],
+    mode: partner ? 'coop' : 'solo', players, player: players[0], leaderIntroKeys: [],
   };
   spawnWave(game);
   return game;
@@ -232,7 +232,7 @@ function updateEnemy(game, enemy, dt) {
   enemy.guardBroken = Math.max(0, (enemy.guardBroken || 0) - dt);
   enemy.counter = Math.max(0, (enemy.counter || 0) - dt);
   const leader = enemy.kind === 'boss' || enemy.kind === 'miniboss';
-  enemy.phase = leader ? (enemy.hp / enemy.maxHp < 0.35 ? 3 : enemy.hp / enemy.maxHp < 0.68 ? 2 : 1) : 1;
+  enemy.phase = leader ? leaderPhaseAtHealth(enemy.hp, enemy.maxHp) : 1;
   enemy.x += enemy.vx * dt;
   enemy.vx *= Math.exp(-7 * dt);
   keepInArena(game, enemy);

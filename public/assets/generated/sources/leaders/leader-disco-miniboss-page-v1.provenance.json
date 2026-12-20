@@ -1,0 +1,34 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original very stocky powerful adult woman disco club captain, dark skin, huge silver-gray curly afro, gold structured jacket over a covered black top, charcoal wide flared trousers and heavy bronze platform boots, massive forearms with plain cuffs, confident mature face; empty hands.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established female disco captain repairs a small club dancefloor, kneeling with old boards and tools, warm light through a doorway onto a rainy cobbled Ladadika street. MIDDLE PANEL: The same disco captain stands firmly at an interior dancefloor doorway, blocking four metal bandmates carrying guitars, bass and drumsticks; dancers watch behind her. BOTTOM PANEL: The disco captain faces denim-vest guitarist Orestis in a tense nonviolent pre-fight standoff, the other three bandmates and a repaired dancefloor behind them.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original very stocky powerful adult woman disco club captain, dark skin, huge silver-gray curly afro, gold structured jacket over a covered black top, charcoal wide flared trousers and heavy bronze platform boots, massive forearms with plain cuffs, confident mature face; empty hands.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established female disco captain repairs a small club dancefloor, kneeling with old boards and tools, warm light through a doorway onto a rainy cobbled Ladadika street. MIDDLE PANEL: The same disco captain stands firmly at an interior dancefloor doorway, blocking four metal bandmates carrying guitars, bass and drumsticks; dancers watch behind her. BOTTOM PANEL: The disco captain faces denim-vest guitarist Orestis in a tense nonviolent pre-fight standoff, the other three bandmates and a repaired dancefloor behind them.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3c8/Xen6yeOrw_u0gdb0A_xmX_mSLksCEx.png",
+      "https://v3b.fal.media/files/b/0ab6847c/DKU3r8cnDzzNOm-TEur5R_YxlpV1GF.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88100
+  },
+  "seed": 88100,
+  "requestId": "01a28f30-1830-7332-837f-d7cdeafb5506",
+  "generatedAt": "2026-12-19T16:44:00.383Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab71206/jgAOCpFRIzB3Gky_raY-P_0QznE3Qu.png"
+  ],
+  "files": [
+    "leader-disco-miniboss-page-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

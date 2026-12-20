@@ -12,6 +12,47 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Leader introductions and health display / issue8
+
+Every venue captain and headliner has an original **three-panel graphic-novel
+entrance story**, set in **Ladadika, Thessaloniki**, with a personal backstory,
+club arrival and confrontation with Drunkard. All four clubs and villains are
+fictional. Eight newly illustrated pages provide24 scenes; narration and
+dialogue stay editable rather than baked into the images. **Back Panel / Next
+Panel / Fight**, **Skip Intro**, Enter/Space on the focused button, Escape, touch and
+controller confirm/back deliberately start combat. There is no reading timer.
+Players, enemies, guests, damage and all combat timers pause only while the
+card/loading flow is open. Normal fights still have no hit-stop.
+
+The shared leader health/phase strip sits **above the canvas**, not over player
+health, attack lanes or touch controls. It reflects the actual scaled health and
+phase, including the existing strict below68%/35% transitions. In-world boss
+health and attack telegraphs remain. Quiet encounter music continues through
+the introduction and rises into the fight without restarting.
+
+Completion keys belong to the run and reset on replay, not separately per
+co-op player. They survive serialization of an in-memory run; this does **not**
+implement the separate Continue/checkpoint feature. Focus loss leaves the card
+waiting for deliberate completion. Portrait failure leaves readable text and
+controls; shared art failure uses the existing frozen Retry/Main Menu flow.
+Reduced Motion has no cinematic movement to suppress: portraits/cards are
+already static.
+
+The initial portrait-only implementation was rejected in favor of these stories.
+After rejecting the first batch's character drift, the user raised the Nano
+Banana2 art cap to **$1.60 total including all previous attempts and repairs**.
+They approved a corrected Platform Titan pilot as shown before the remaining
+seven pages were generated. Each selected page now references a clean approved
+pose for **all four heroes**, including bald Sakis in plaid, bald/bearded Savvas
+in black and John's fuller black-clothed design. All eight selected pages were
+visually checked; the owner authorized committing, deploying and closing issue8
+after reviewing the repaired batch.
+Twenty requests estimate/reserve $1.60; no invoice total is claimed.
+The band photo is not uploaded or altered. Original pages
+and request provenance are retained with the source; only contained, locally
+processed panels are embedded. See [story authoring report](public/assets/generated/leaders/authoring-report.json).
+No new audio requests or gameplay tuning changes.
+
 ## Combat impact / issue10
 
 The user explicitly chose **visual/audio feedback only, with no hit-stop**.

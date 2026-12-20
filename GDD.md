@@ -185,6 +185,44 @@ follow actual hits; Riffstorm and Redline Riot can generate separate combo hits.
 
 ## Input and UI flow
 
+### Leader encounters / issue8
+
+The owner approved a manual pre-fight pause for the four captains and four
+headliners, distinct from combat hit-stop (which remains disabled). A separate
+graphic-novel sequence uses the leader's canonical name, venue/faction and
+three original illustrated story beats. The owner rejected portrait-only cards.
+All four fictional clubs are in **Ladadika, Thessaloniki**; this is now the shared
+campaign setting, not a generic unnamed city. Stories remain editable/localizable
+and do not depict or accuse real businesses.
+Back/Next/last-panel Fight and whole-story Skip have no reading timer;
+keyboard, touch and controller input provide equivalent completion.
+The entire combat clock, including guests and both co-op players, stays frozen
+until deliberate completion. Focus loss does not auto-start the fight.
+
+A protected screen-level health/phase strip above the canvas supplements rather
+than replaces in-world telegraphs. It uses actual solo/co-op health and the
+unchanged phase thresholds (strictly below68% and35%). It hides on defeat of
+the leader, non-combat screens and loading. One shared completion record per
+encounter prevents repeat intros/duplicate progression; replay starts fresh.
+Portrait failure preserves textual identity/actions, while unavailable shared
+combat art requires the existing retry or menu route. Illustration-only failures
+preserve narration/dialogue and allow Next or Skip without gameplay progress.
+
+Entrance arcs: Platform Titan built/protects the dancefloor; Mirrorball Monarch
+fears losing his remembered spotlight; Prism Sentinel hides behind precision;
+Neon Regent guards a voice she once struggled to make heard; Stackbreaker kept
+the club alive through a blackout; Circuit Sovereign overcontrols a show after
+an early failure; Golden Maestro forgot the openness that built his stage; the
+Velvet King must decide whether a kingdom can share its final encore.
+Drunkard challenge gatekeeping, not the city or the people who enjoy other genres.
+The user approved eight new three-panel illustrations, then raised the total
+art cap to $1.60 including earlier rejected attempts after finding character
+drift. A reference-correct pilot was explicitly approved as shown before the
+remaining batch. Every selected page references all four approved hero poses;
+Sakis stays bald/in plaid, Savvas bald/long-bearded/in black, and John retains
+his fuller black-clothed build, bandana, sunglasses and V guitar.
+No gameplay likeness replacement, extra recorded dialogue or real photo upload.
+
 ### Combat impact / issue10 scope decision
 
 The owner selected visual/audio improvements **without hit-stop**. No combat

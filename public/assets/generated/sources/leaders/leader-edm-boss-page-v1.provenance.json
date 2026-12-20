@@ -1,0 +1,34 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original tall broad adult male electronic music headliner with dark skin, short white high-top hair, visible stern human face, a lime-lined long black technical stage coat with silver shoulder seams, gray fitted tactical trousers and heavy lime/black boots, small blue wrist panels, empty hands, no helmet, no cape.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established broad male EDM headliner with white high-top hair works alone at a synthesizer console after an empty club show, Ladadika stone walls and dark stage lights. MIDDLE PANEL: The same male EDM headliner stands above an intense but readable electronic stage console, LEDs and bass stacks facing Drunkard entering from the side. BOTTOM PANEL: Plaid-shirt drummer Sakis with two separate drumsticks confronts the male EDM headliner at his console, Drunkard framed against bass stacks.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create ONE original graphic novel page, portrait 9:16, with EXACTLY THREE equal-width horizontal comic panels stacked top to bottom, separated ONLY by thin straight black gutters at exactly one-third and two-thirds of the canvas height. No inset/extra panels, no split columns, no lettering, captions, speech balloons, logos or watermarks; game HTML adds all text. Render rich original inked comic artwork, expressive faces, strong black contours, crosshatching and halftone shading, warm amber/rose night accents; NOT pixel sprites, not a diagram or collage of reference sheets. All events take place in the fictional clubs of Ladadika, Thessaloniki, Greece. Show restored stone/brick warehouse facades, cobbled pedestrian streets, warm tavern lights, old wooden shutters and club interiors near the port; avoid invented recognizable real business signs. Primary villain must match FIRST reference face/gender/hair/build/outfit throughout; Create a professional 2D arcade brawler ANIMATION SPRITE ATLAS of EXACTLY the fictional character in the reference: an original tall broad adult male electronic music headliner with dark skin, short white high-top hair, visible stern human face, a lime-lined long black technical stage coat with silver shoulder seams, gray fitted tactical trousers and heavy lime/black boots, small blue wrist panels, empty hands, no helmet, no cape.. Other references are denim guitarist Orestis and approved stocky John; do not copy the reference sheet composition. Drunkard: Orestis short dark hair denim vest double-cutaway guitar; Sakis short dark hair/plaid shirt and TWO drumsticks; Savvas bald large beard angular long-neck bass; John distinctly stocky/chubby waist and torso, black bandana/sunglasses, V guitar. Keep four heroes visually distinct, intact hands/limbs/instruments. Panels depict consecutive story beats, not combat gore. TOP PANEL: The established broad male EDM headliner with white high-top hair works alone at a synthesizer console after an empty club show, Ladadika stone walls and dark stage lights. MIDDLE PANEL: The same male EDM headliner stands above an intense but readable electronic stage console, LEDs and bass stacks facing Drunkard entering from the side. BOTTOM PANEL: Plaid-shirt drummer Sakis with two separate drumsticks confronts the male EDM headliner at his console, Drunkard framed against bass stacks.. Ensure each of the three scenes fits fully inside its own horizontal panel with 5% margin, no limbs or faces crossing the gutters. Natural physical proportions, preserve approved fuller John, no copied famous artwork.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab6c3e3/4_eQLgjJCszovV1pnZgE3_r1DiO0gX.png",
+      "https://v3b.fal.media/files/b/0ab6847c/DKU3r8cnDzzNOm-TEur5R_YxlpV1GF.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88105
+  },
+  "seed": 88105,
+  "requestId": "01a28f31-77b6-7492-bca4-a80b102f1360",
+  "generatedAt": "2026-12-19T16:45:30.141Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7120f/mrzIwX6wI0Jh8Zhm--mtS_cjXwVrgN.png"
+  ],
+  "files": [
+    "leader-edm-boss-page-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

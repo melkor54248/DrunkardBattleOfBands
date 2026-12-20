@@ -8,7 +8,10 @@ import { AudioEngine } from './audio.js';
 import { musicState } from './music-data.js';
 import { DEFAULT_SAVE, loadSave, writeSave, loadCoopBest, writeCoopBest, loadControls, writeControls, loadImpactLevel, writeImpactLevel } from './save.js';
 import { selectImpacts, impactScale } from './impact.js';
-import { Renderer, drawHeroPortrait } from './renderer.js';
+import { Renderer, drawHeroPortrait, drawLeaderPortrait } from './renderer.js';
+import { currentLeader, pendingLeaderIntro, completeLeaderIntro } from './leaders.js';
+import { leaderStoryFor, leaderStoryNavigation, LEADER_STORY_SETTING } from './leader-stories.js';
+import { LEADER_STORY_ART } from './leader-story-art.js';
 import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
@@ -74,6 +77,14 @@ let comicChapter = null;
 let comicRun = null;
 let comicResumePaused = false;
 let comicWarning = '';
+let leaderIntro = null;
+let leaderIntroRun = null;
+let leaderPortraitWarning = '';
+let leaderHudSnapshot = '';
+let leaderPhaseSnapshot = '';
+let leaderStoryIndex = 0;
+let leaderStoryImage = null;
+let leaderStoryRequest = 0;
 let rivalLoadRequest = 0;
 let rivalLoadPaused = false;
 let rivalLoadWarning = '';
@@ -118,6 +129,8 @@ function recordBest() {
 
 function controllerMenu(action) {
   if (document.hidden || screen === 'playing') return;
+  if (screen === 'boss-intro' && ['back', 'resume'].includes(action)) { finishLeaderIntro(); return; }
+  if (screen === 'boss-intro' && ['left', 'right'].includes(action)) { navigateLeaderStory(action === 'left' ? 'back' : 'next'); return; }
   if (screen === 'intro') {
     const navigation = { left: 'back', right: 'next', activate: 'next', back: 'skip' }[action];
     if (navigation) navigateIntro(navigation);
@@ -192,6 +205,14 @@ function refreshDeviceStatus() {
   if ($('coop-device-message').textContent !== message) $('coop-device-message').textContent = message;
   $('start-button').disabled = !artworkReady || Boolean(error);
   $('resume-button').disabled = Boolean(error);
+  $('leader-fight').disabled = Boolean(error);
+  $('leader-skip').disabled = Boolean(error);
+  if (screen === 'boss-intro') {
+    if (error) $('leader-intro-note').textContent = `Controller disconnected. ${error}`;
+    else if ($('leader-intro-note').textContent.startsWith('Controller disconnected.')) {
+      $('leader-intro-note').textContent = 'Devices ready. Choose Fight or Skip when ready.';
+    }
+  }
   if (screen === 'pause') {
     if (error) $('pause-reason').textContent = `Controller disconnected. ${error}`;
     else if ($('pause-reason').textContent.startsWith('Controller disconnected.')) $('pause-reason').textContent = message;
@@ -378,6 +399,139 @@ function persist() {
   $('best-score').textContent = String(settings.best).padStart(6, '0');
 }
 
+function prepareLeaderIntro(leader) {
+  leaderIntro = leader;
+  leaderIntroRun = game;
+  $('leader-intro-role').textContent = leader.role;
+  $('leader-intro-name').textContent = leader.name;
+  $('leader-intro-venue').textContent = `${leader.venue} / ${leader.genre} / ${LEADER_STORY_SETTING.district}, ${LEADER_STORY_SETTING.city}`;
+  $('leader-intro-band').textContent = leader.band;
+  $('leader-intro-note').textContent = 'Combat is paused. Read at your pace, then choose Fight or Skip.';
+  $('leader-portrait').setAttribute('aria-label', `${leader.name}, ${leader.role.toLowerCase()} of ${leader.venue}`);
+  $('leader-portrait').hidden = false;
+  $('leader-portrait-note').hidden = true;
+  if (leaderPortraitWarning && $('warning').textContent === leaderPortraitWarning) $('warning').hidden = true;
+  leaderPortraitWarning = '';
+  try {
+    if (villainSprites.state !== 'ready' || villainSprites.genre !== leader.genre || villainSprites.area !== areaIndex(game)) {
+      throw new Error('Current encounter artwork is not ready');
+    }
+    drawLeaderPortrait($('leader-portrait'), leader.enemy);
+  } catch (error) {
+    $('leader-portrait').hidden = true;
+    $('leader-portrait-note').hidden = false;
+    $('leader-portrait-note').textContent = 'Portrait unavailable. Encounter information and controls remain available.';
+    leaderPortraitWarning = `Leader portrait unavailable: ${error.message}. You can still read and continue.`;
+    warn(leaderPortraitWarning);
+  }
+  leaderStoryIndex = 0;
+  renderLeaderStory();
+}
+
+function clearLeaderStoryImage() {
+  leaderStoryRequest++;
+  if (leaderStoryImage) {
+    leaderStoryImage.onload = leaderStoryImage.onerror = null;
+    leaderStoryImage.removeAttribute('src');
+    leaderStoryImage.remove();
+    leaderStoryImage = null;
+  }
+}
+
+function renderLeaderStory() {
+  clearLeaderStoryImage();
+  const request = leaderStoryRequest;
+  const story = leaderStoryFor(leaderIntro.key), panel = story.panels[leaderStoryIndex];
+  $('leader-story-series').textContent = `${story.title} / PANEL ${leaderStoryIndex + 1} OF ${story.panels.length}`;
+  $('leader-story-title').textContent = panel.title;
+  $('leader-story-caption').textContent = panel.caption;
+  $('leader-story-dialogue').replaceChildren();
+  for (const line of panel.lines) {
+    const bubble = document.createElement('p'), speaker = document.createElement('strong');
+    speaker.textContent = `${line.speaker}: `;
+    bubble.append(speaker, document.createTextNode(line.text));
+    $('leader-story-dialogue').append(bubble);
+  }
+  $('leader-story-back').disabled = leaderStoryIndex === 0;
+  const last = leaderStoryIndex === story.panels.length - 1;
+  $('leader-fight').textContent = last ? 'FIGHT / CONTINUE' : 'NEXT PANEL';
+  $('leader-fight').setAttribute('aria-label', last ? `Fight ${leaderIntro.name}` : `Next story panel for ${leaderIntro.name}`);
+  $('leader-portrait-note').hidden = false;
+  $('leader-portrait-note').textContent = 'Loading illustrated story panel...';
+  const url = LEADER_STORY_ART[leaderIntro.key]?.[leaderStoryIndex];
+  if (!url) throw new Error(`Missing illustrated leader story: ${leaderIntro.key}/${leaderStoryIndex}`);
+  const image = new Image();
+  image.alt = panel.alt;
+  image.decoding = 'async';
+  leaderStoryImage = image;
+  image.onload = () => {
+    if (request !== leaderStoryRequest) return;
+    if (image.naturalWidth < 640 || image.naturalHeight < 300) { image.onerror(); return; }
+    $('leader-portrait').hidden = true;
+    $('leader-portrait-note').hidden = true;
+    $('leader-story-art').append(image);
+  };
+  image.onerror = () => {
+    if (request !== leaderStoryRequest) return;
+    $('leader-portrait-note').textContent = 'Illustration unavailable. The story and navigation remain available.';
+    leaderPortraitWarning = `Leader story art unavailable: ${panel.title}. Read the text or skip to the encounter.`;
+    warn(leaderPortraitWarning);
+  };
+  image.src = url;
+  $('leader-intro-body').scrollTop = 0;
+  if (screen === 'boss-intro') $('leader-fight').focus({ preventScroll: true });
+}
+
+function navigateLeaderStory(direction) {
+  if (screen !== 'boss-intro') return;
+  const next = leaderStoryNavigation(leaderStoryIndex, direction);
+  if (next.complete) { finishLeaderIntro(); return; }
+  leaderStoryIndex = next.index;
+  renderLeaderStory();
+}
+
+function finishLeaderIntro() {
+  if (screen !== 'boss-intro') return;
+  if (game !== leaderIntroRun) throw new Error('Leader introduction belongs to an obsolete tour.');
+  const error = deviceInput.devicesError();
+  if (error) { warn(`Cannot start the encounter: ${error}`); return; }
+  completeLeaderIntro(game, leaderIntro.key);
+  void audio.unlock(settings);
+  if (villainSprites.state !== 'ready' || villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) {
+    void loadArenaRivals();
+  } else show('playing');
+}
+
+function updateLeaderHud() {
+  const leader = screen === 'playing' ? currentLeader(game) : null;
+  const active = String(Boolean(leader));
+  if (document.documentElement.dataset.leaderActive !== active) document.documentElement.dataset.leaderActive = active;
+  $('leader-hud').hidden = !leader;
+  if (!leader) {
+    if (leaderHudSnapshot) $('leader-phase-status').textContent = '';
+    leaderHudSnapshot = leaderPhaseSnapshot = '';
+    return;
+  }
+  const snapshot = `${leader.key}/${leader.enemy.id}/${leader.hp}/${leader.maxHp}/${leader.phase}`;
+  if (snapshot === leaderHudSnapshot) return;
+  leaderHudSnapshot = snapshot;
+  $('leader-hud-name').textContent = leader.name;
+  $('leader-hud-role').textContent = `${leader.role} / ${leader.genre}`;
+  $('leader-hud-hp').textContent = `${Math.ceil(leader.hp)} / ${leader.maxHp}`;
+  $('leader-hud-phase').textContent = `PHASE ${leader.phase} / 3`;
+  $('leader-health-fill').style.width = `${leader.percent}%`;
+  $('leader-health').setAttribute('aria-label', `${leader.name} health`);
+  $('leader-health').setAttribute('aria-valuenow', leader.hp);
+  $('leader-health').setAttribute('aria-valuemax', leader.maxHp);
+  $('leader-health').setAttribute('aria-valuetext', `${Math.ceil(leader.hp)} of ${leader.maxHp}. Phase ${leader.phase} of 3.`);
+  for (const [index, threshold] of leader.thresholds.entries()) $(`leader-threshold-${index}`).style.left = `${threshold * 100}%`;
+  const phaseKey = `${leader.key}/${leader.phase}`;
+  if (phaseKey !== leaderPhaseSnapshot) {
+    $('leader-phase-status').textContent = `${leader.name}: phase ${leader.phase} of 3.`;
+    leaderPhaseSnapshot = phaseKey;
+  }
+}
+
 function refreshSettings() {
   for (const name of ['master', 'music', 'effects']) {
     $(name).value = settings[name];
@@ -405,14 +559,24 @@ function show(next) {
       $('pause-reason').textContent = `Controller disconnected. ${error}`;
       next = 'pause';
     }
+    if (next === 'playing') {
+      const leader = pendingLeaderIntro(game);
+      if (leader) { prepareLeaderIntro(leader); next = 'boss-intro'; }
+    }
   }
-  if (screen === 'loading' && !['loading', 'playing', 'pause'].includes(next)) {
+  if (screen === 'loading' && !['loading', 'playing', 'pause', 'boss-intro'].includes(next)) {
     rivalLoadRequest++;
     villainSprites.cancel();
     releaseAssistSprites();
     document.documentElement.dataset.villainStatus = villainSprites.state;
     document.documentElement.dataset.villainGenre = villainSprites.genre || '';
     document.documentElement.dataset.area = String(villainSprites.area ?? 0);
+  }
+  if (screen === 'boss-intro' && next !== 'boss-intro') {
+    clearLeaderStoryImage();
+    leaderIntro = leaderIntroRun = null;
+    if (leaderPortraitWarning && $('warning').textContent === leaderPortraitWarning) $('warning').hidden = true;
+    leaderPortraitWarning = '';
   }
   if (screen === 'intro' && next !== 'intro') {
     introImageRequest++;
@@ -435,13 +599,13 @@ function show(next) {
   input.active = next === 'playing' && game?.mode !== 'coop';
   input.clear();
   deviceInput.active = next === 'playing';
-  deviceInput.context = next === 'intro' ? 'comic' : next;
+  deviceInput.context = next === 'intro' ? 'comic' : next === 'boss-intro' ? 'leader-story' : next;
   deviceInput.clear();
   for (const element of document.querySelectorAll('.screen')) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
   }
-  const inGame = game && !['menu', 'select', 'intro', 'loading', 'credits', 'help'].includes(next);
+  const inGame = game && !['menu', 'select', 'intro', 'boss-intro', 'loading', 'credits', 'help'].includes(next);
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
@@ -449,6 +613,7 @@ function show(next) {
   $('player-two-hud').hidden = game?.mode !== 'coop';
   $('ally-owner-controls').hidden = game?.mode !== 'coop';
   if (next === 'controls') controlsEditor.open();
+  if (next === 'boss-intro') $('boss-intro-screen').scrollTop = 0;
   if (next === 'help') { controlsEditor.renderHelp(); $('help-screen').scrollTop = 0; }
   syncTouchControls();
   $('assist-controls').hidden = next !== 'playing';
@@ -620,6 +785,7 @@ function result() {
 }
 
 function updateHud() {
+  updateLeaderHud();
   if (!game) return;
   const p = game.player;
   const signature = [p.hp, p.hype, game.score, game.streak, game.arena, game.wave, game.enemies.length, game.cleared,
@@ -716,6 +882,9 @@ $('intro-back').addEventListener('click', () => navigateIntro('back'));
 $('intro-skip').addEventListener('click', () => navigateIntro('skip'));
 $('replay-intro').addEventListener('click', beginIntro);
 $('start-button').addEventListener('click', start);
+$('leader-fight').addEventListener('click', () => navigateLeaderStory('next'));
+$('leader-story-back').addEventListener('click', () => navigateLeaderStory('back'));
+$('leader-skip').addEventListener('click', finishLeaderIntro);
 $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
 $('resume-button').addEventListener('click', resumeTour);
@@ -779,6 +948,7 @@ function pauseForFocus() {
   deviceInput.clear();
   if (screen === 'loading') rivalLoadPaused = true;
   if (screen === 'intro' && comicChapter) comicResumePaused = true;
+  if (screen === 'boss-intro') $('leader-intro-note').textContent = 'Focus changed. Combat remains paused; choose Fight or Skip when ready.';
   if (screen === 'playing') pauseTour('Focus changed. The whole tour is paused; release controls, then resume.');
 }
 window.addEventListener('blur', pauseForFocus);
@@ -809,6 +979,14 @@ function frame(now) {
   if (!document.hidden) deviceInput.poll();
   refreshDeviceStatus();
   syncBindingPrompts();
+  if (screen === 'boss-intro' && (game !== leaderIntroRun || currentLeader(game)?.key !== leaderIntro?.key)) {
+    if (!game) show('menu');
+    else if (game.status === 'playing') {
+      $('pause-reason').textContent = 'Encounter changed while its introduction was open. Review the tour, then resume deliberately.';
+      show('pause');
+    }
+    else result();
+  }
   if (screen === 'select' && !previewPaused) {
     previewTime += dt;
     portraitAccumulator += dt;
@@ -834,6 +1012,7 @@ function frame(now) {
       if (chapter) beginEncore(chapter);
       else if (game.status !== 'playing') result();
       else if (villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) void loadArenaRivals();
+      else if (pendingLeaderIntro(game)) show('playing');
       syncMusicState();
       const impacts = screen === 'playing' ? selectImpacts(soundEvents, impactLevel) : [];
       if (screen === 'playing') {

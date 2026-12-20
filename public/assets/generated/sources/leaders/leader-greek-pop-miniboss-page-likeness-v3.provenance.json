@@ -1,0 +1,37 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nTOP PANEL: remove ALL supporting people, especially the bandana-wearing John-like figure and bald Sakis-like figure. Show ONLY the older bald/white-side-haired Golden Maestro preparing empty chairs inside his modest early club. No Drunkard heroes, no bandana or plaid characters in this past scene. Preserve his identity, the Ladadika stone architecture, chairs and warm light. MIDDLE and BOTTOM panels: keep all four correct band members. Reduce Sakis props to exactly TWO drumsticks total, one per hand; no bundles.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the FIRST image, a finished original three-panel comic page. Keep EXACTLY THREE horizontal panels at the same thirds, with the same warm inked graphic-novel style, same Ladadika/Thessaloniki setting, same composition except the specific corrections below. Image 2 is the approved rival leader identity; images 3,4,5,6 are approved Orestis, Sakis, Savvas, John respectively. Preserve all correct hero faces, outfits, bald heads, instruments and John's fuller black-clothed build. No text, lettering, logos or extra panels. Apply ONLY these necessary corrections:\nTOP PANEL: remove ALL supporting people, especially the bandana-wearing John-like figure and bald Sakis-like figure. Show ONLY the older bald/white-side-haired Golden Maestro preparing empty chairs inside his modest early club. No Drunkard heroes, no bandana or plaid characters in this past scene. Preserve his identity, the Ladadika stone architecture, chairs and warm light. MIDDLE and BOTTOM panels: keep all four correct band members. Reduce Sakis props to exactly TWO drumsticks total, one per hand; no bundles.\nEvery present-day panel must contain exactly four heroes: Orestis short dark hair/beard/denim/double-cutaway guitar; Sakis bald/plaid/two sticks; Savvas bald/very large beard/BLACK vest/bass; John bandana/sunglasses/beard/BLACK jacket and covered shirt/stocky waist/V guitar. One of each, no swaps or additional members. Do not turn the page into a reference-sheet collage.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab718ed/ppy0BdKdtWDEU1f8aEaJ7_SsGWSLpn.png",
+      "https://v3b.fal.media/files/b/0ab6c3ec/e4oYBubR-Q3X14k8h1XOC_CgEOTIMh.png",
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/rlv6xgCY4kZBxVDU8dacm_hero-sakis-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/-X51ObUi7U6oqvObk3t-3_hero-savvas-likeness-reference.png",
+      "https://v3b.fal.media/files/b/0ab71403/iUyp2PYfbHGRDMttsYcNR_hero-john-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 88307
+  },
+  "seed": 88307,
+  "requestId": "01a29040-2b4c-7b10-bf1e-d35aefaf9261",
+  "generatedAt": "2026-12-19T21:41:13.960Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab718fd/c3JDLjOS6EVKg9Cezr8E4_PQd7AnXD.png"
+  ],
+  "files": [
+    "leader-greek-pop-miniboss-page-likeness-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}
