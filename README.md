@@ -12,6 +12,42 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Environmental hazards and breakable props / issue7
+
+**Art revision:** the owner approved the revised animation pilot for campaign
+integration. Illustrated cases/speakers are now enabled in all four selected
+rooms, with damage states, impact recoil and speaker buildup/discharge/recovery
+tied to actual simulation timing. Cases use separated lid/panel/hardware pieces with deterministic
+flight/rotation/bounce/settling, and a fixed cabinet with independently moving
+cone artwork. The independent new art cap is $1 including repairs; three
+requests estimate/reserve $0.24 so far.
+To preserve the64MiB live-image cap, the game now keeps only one guest fighter
+atlas resident. Calling a different guest briefly freezes combat while their
+art loads, preserves the request and spends the charge only on actual summon.
+Failure offers Retry/Main Menu; focus loss waits for deliberate resume. All five
+guests retain their existing moves. Room transitions release guest/stage art
+before rival-bank swaps. Worst-case ready images:50MiB; swaps:62.375MiB.
+
+Version1.18.0 adds interactive stage equipment to **Mirrorball
+Floor, Prism Gallery, Generator Hall and Gilded Ballroom**: one selected subarea
+in each venue, with fixed placements rather than random blockers.
+
+- **Solid road cases:** illustrated metal corners/latches, wheels and HP strips.
+  Normal attacks/signatures break them for **50 points and one water gift**.
+  They cannot move; walk around them. Broken rubble no longer blocks movement.
+- **Overloaded speakers:** a striped floor rectangle and **1.2-second warning**
+  precede **12 damage** during a short active phase. They hurt **players only**,
+  never opponents, guest allies or fans. Move out, dodge, jump or use protection.
+  Critical warnings remain under Reduced Motion and impact Off.
+- Cases resolve once per run, including simultaneous co-op impacts and
+  reconstructed area state. Props do not gate doors; hazards become safe when
+  the room clears. Area changes release their transient state.
+- Two new illustrated sprite atlases, no new audio or hero/boss tuning changes.
+  Existing Foley/water pickups are reused. Issue2 still owns
+  persistent checkpoints/Continue; this adds no browser save feature.
+
+See [stage rules](src/stage.js), [technical design](TDD.md) and [QA evidence](QA.md).
+
 ## Leader introductions and health display / issue8
 
 Every venue captain and headliner has an original **three-panel graphic-novel

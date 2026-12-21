@@ -127,3 +127,46 @@ test('guest art releases before venue swaps and cancelled loads cannot refill a 
     else globalThis.Image = originalImage;
   }
 });
+
+test('campaign guest selection retains only one atlas, reuses readiness and recovers after failure/cancellation', async () => {
+  const originalImage = globalThis.Image;
+  const pending = [];
+  globalThis.Image = class {
+    naturalWidth = 1024;
+    naturalHeight = 1024;
+    set src(value) { this.url = value; if (value) pending.push(this); }
+    get src() { return this.url; }
+  };
+  try {
+    releaseAssistSprites();
+    assert.throws(() => loadAssistSprites('unknown'), /Unknown guest/);
+    for (const id of Object.keys(ASSIST_DATA)) {
+      const previous = [...assistSprites.images.values()];
+      const loaded = loadAssistSprites(id);
+      assert.equal(assistSprites.images.size, 0);
+      assert.ok(previous.every(image => image.src === ''));
+      pending.at(-1).onload();
+      await loaded;
+      assert.deepEqual([...assistSprites.images.keys()], [id]);
+      const count = pending.length;
+      await loadAssistSprites(id);
+      assert.equal(pending.length, count);
+    }
+    const failure = loadAssistSprites('ally-riffstorm');
+    pending.at(-1).onerror();
+    await assert.rejects(failure, /Cannot load generated artwork/);
+    const retry = loadAssistSprites('ally-riffstorm');
+    pending.at(-1).onload(); await retry;
+    assert.deepEqual([...assistSprites.images.keys()], ['ally-riffstorm']);
+    const obsolete = loadAssistSprites('ally-bastion');
+    const cancelled = assert.rejects(obsolete, /cancelled/);
+    const oldImage = pending.at(-1);
+    const replacement = loadAssistSprites('ally-requiem');
+    pending.at(-1).onload(); await replacement; await cancelled;
+    assert.equal(oldImage.onload, null); assert.equal(oldImage.src, '');
+    assert.deepEqual([...assistSprites.images.keys()], ['ally-requiem']);
+  } finally {
+    releaseAssistSprites();
+    if (originalImage === undefined) delete globalThis.Image; else globalThis.Image = originalImage;
+  }
+});

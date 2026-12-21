@@ -1,0 +1,148 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a production-ready modular 2D game DESTRUCTION PARTS SPRITE SHEET of the SAME touring road case in the reference. EXACTLY 4 columns by 4 rows, sixteen equal square cells, perfectly regular layout; no borders, text, letters, labels, numbering or watermark. Original hand-inked comic style, thick black contours, subtle material shading. The reference case's dark plywood, silver steel corners, aluminum rails, recessed carry handles, caster wheels, latch designs and three-quarter perspective must stay consistent. Fixed camera, light from upper left.\nOpaque objects on perfectly flat uniform vivid MAGENTA #FF00FF. No colored spill, floor, shadows on background, scene, people, bottles, gifts or checkerboard. Each cell has ONLY its specified isolated object/part and ample blank margin on ALL sides. Nothing may touch or cross cell edges. Keep each complete-case body at exactly the same scale, camera, center and baseline across cells0-3. Fit other individual fragments fully within their cells; fragment size will be set by the game. Do NOT draw whole cases in fragment-only cells. These will be separately animated with real trajectories, so parts must be intact isolated pieces, not a series of changing explosions or dust clouds.\nRead cells LEFT TO RIGHT then TOP TO BOTTOM:\n0 complete intact closed case, exactly reference design and camera\n1 complete same closed case, dented front panel, all corners/latches same locations\n2 complete same closed case, deeply dented front, loose latch, all components same locations\n3 complete same case buckling from a hit, still closed, fixed silhouette scale\n4 ONLY the detached whole lid: a flat black plywood top with silver perimeter and corner caps, isolated, no body under it\n5 ONLY detached LEFT side wall of case with silver edging and recessed side handle, isolated, no rest of case\n6 ONLY detached RIGHT side wall, black plywood and silver edges, isolated, no rest of case\n7 ONLY detached FRONT wall with latches and silver frame, isolated, no rest of case\n8 ONLY one small detached black caster wheel with its metal bracket, isolated\n9 ONLY one small detached silver steel ball corner cap, isolated\n10 ONLY a small broken dark plywood splinter, isolated\n11 ONLY one detached silver butterfly latch, isolated\n12 ONLY broken BOTTOM BASE of the case: a low horizontal open tray with casters, NO lid or standing side walls\n13 SAME low broken bottom tray, identical to12\n14 SAME low broken bottom tray, identical to12\n15 ONLY settled low wreckage: broken bottom tray with fallen lid and two small panels lying flat beside it, same case width, no standing full-height walls\nThe rows have different purposes: first row whole closed damage states; second row four separate lid/wall parts; third row four separate tiny hardware parts; last row low base variants and settled low debris. No vague explosions, glow, fire or magical effects. Preserve detailed readable material and crisp alpha-keyable silhouettes.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a production-ready modular 2D game DESTRUCTION PARTS SPRITE SHEET of the SAME touring road case in the reference. EXACTLY 4 columns by 4 rows, sixteen equal square cells, perfectly regular layout; no borders, text, letters, labels, numbering or watermark. Original hand-inked comic style, thick black contours, subtle material shading. The reference case's dark plywood, silver steel corners, aluminum rails, recessed carry handles, caster wheels, latch designs and three-quarter perspective must stay consistent. Fixed camera, light from upper left.\nOpaque objects on perfectly flat uniform vivid MAGENTA #FF00FF. No colored spill, floor, shadows on background, scene, people, bottles, gifts or checkerboard. Each cell has ONLY its specified isolated object/part and ample blank margin on ALL sides. Nothing may touch or cross cell edges. Keep each complete-case body at exactly the same scale, camera, center and baseline across cells0-3. Fit other individual fragments fully within their cells; fragment size will be set by the game. Do NOT draw whole cases in fragment-only cells. These will be separately animated with real trajectories, so parts must be intact isolated pieces, not a series of changing explosions or dust clouds.\nRead cells LEFT TO RIGHT then TOP TO BOTTOM:\n0 complete intact closed case, exactly reference design and camera\n1 complete same closed case, dented front panel, all corners/latches same locations\n2 complete same closed case, deeply dented front, loose latch, all components same locations\n3 complete same case buckling from a hit, still closed, fixed silhouette scale\n4 ONLY the detached whole lid: a flat black plywood top with silver perimeter and corner caps, isolated, no body under it\n5 ONLY detached LEFT side wall of case with silver edging and recessed side handle, isolated, no rest of case\n6 ONLY detached RIGHT side wall, black plywood and silver edges, isolated, no rest of case\n7 ONLY detached FRONT wall with latches and silver frame, isolated, no rest of case\n8 ONLY one small detached black caster wheel with its metal bracket, isolated\n9 ONLY one small detached silver steel ball corner cap, isolated\n10 ONLY a small broken dark plywood splinter, isolated\n11 ONLY one detached silver butterfly latch, isolated\n12 ONLY broken BOTTOM BASE of the case: a low horizontal open tray with casters, NO lid or standing side walls\n13 SAME low broken bottom tray, identical to12\n14 SAME low broken bottom tray, identical to12\n15 ONLY settled low wreckage: broken bottom tray with fallen lid and two small panels lying flat beside it, same case width, no standing full-height walls\nThe rows have different purposes: first row whole closed damage states; second row four separate lid/wall parts; third row four separate tiny hardware parts; last row low base variants and settled low debris. No vague explosions, glow, fire or magical effects. Preserve detailed readable material and crisp alpha-keyable silhouettes.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab74e6e/xUXQ4lTSEErPLyxudxppF_LwcQqE9Y.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 91202
+  },
+  "seed": 91202,
+  "requestId": "01a29906-e4dc-7fd1-886b-7a1d79cbd568",
+  "generatedAt": "2026-12-21T14:35:09.038Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab75281/8mqSdpnyOhM4gLN1fAxZY_5j6JOtra.png"
+  ],
+  "files": [
+    "road-case-sprites.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "../sources/stage/stage-road-case-parts-v2.png",
+  "sourceSha256": "1abb4223168a7c3066a7a5f5f7abee8233b0e56834d466a85071a7f9fde1e4d8",
+  "sha256": "dd1f29aa342f09b90280ee12622e8b40f62f961d4371e294e89c6baffa7ecf97",
+  "processing": {
+    "tool": "tools/process-stage-props.js",
+    "magentaKey": "r-g>28 and b-g>28 -> alpha zero; clear5px external source-cell gutters; no background fabrication",
+    "sourceBounds": [
+      [
+        12,
+        20,
+        244,
+        245
+      ],
+      [
+        12,
+        20,
+        244,
+        245
+      ],
+      [
+        13,
+        21,
+        244,
+        246
+      ],
+      [
+        13,
+        21,
+        242,
+        246
+      ],
+      [
+        10,
+        74,
+        245,
+        185
+      ],
+      [
+        15,
+        54,
+        218,
+        230
+      ],
+      [
+        15,
+        58,
+        246,
+        230
+      ],
+      [
+        83,
+        69,
+        243,
+        230
+      ],
+      [
+        84,
+        75,
+        170,
+        182
+      ],
+      [
+        94,
+        93,
+        163,
+        163
+      ],
+      [
+        84,
+        89,
+        169,
+        168
+      ],
+      [
+        98,
+        75,
+        175,
+        177
+      ],
+      [
+        22,
+        104,
+        236,
+        243
+      ],
+      [
+        22,
+        108,
+        235,
+        242
+      ],
+      [
+        22,
+        117,
+        236,
+        234
+      ],
+      [
+        5,
+        101,
+        251,
+        247
+      ]
+    ],
+    "grid": [
+      4,
+      4
+    ],
+    "runtimeCell": 128,
+    "pivot": [
+      64,
+      122
+    ],
+    "scale": "Uniform 0.4375; cell centering/ground alignment only",
+    "review": "Owner approved revised animation pilot and campaign integration by saying proceed on2026-12-21. Modular case fragments use physical trajectories; fixed speaker cabinet has independent cone motion. Both sheets are integrated in four selected rooms with selective guest residency under64MiB. No further paid requests."
+  }
+}

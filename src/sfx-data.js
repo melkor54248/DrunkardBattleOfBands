@@ -49,6 +49,10 @@ export const SFX_CUES = {
   won: sfxCue(['win'], 100, 0.5, 1, 'outcome'), lost: sfxCue(['lose'], 100, 0.5, 1, 'outcome'),
 };
 export function effectCue(type, event = {}) {
+  if (type === 'stage-hit') return event.heavy ? 'heavy' : 'light';
+  if (type === 'stage-break') return 'guard-break';
+  if (type === 'stage-warn') return 'boss-warn';
+  if (type === 'stage-active') return 'heavy';
   if (type === 'pain') {
     if (!['male', 'female', 'neutral'].includes(event.voiceProfile)) throw new RangeError('Opponent pain requires an authored voice profile.');
     return `pain-${event.voiceProfile}`;

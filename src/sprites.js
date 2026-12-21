@@ -69,7 +69,13 @@ export const drinkSprites = new SpriteBank(() => new Image(), DRINK_DATA);
 export let assistSprites = new SpriteBank(() => new Image(), ASSIST_DATA);
 let assistArtController = new AbortController();
 
-export function loadAssistSprites() {
+export function loadAssistSprites(id = null) {
+  if (id !== null) {
+    if (!Object.hasOwn(ASSIST_DATA, id)) throw new RangeError(`Unknown guest artwork: ${id}`);
+    if (assistSprites.state === 'ready' && assistSprites.images.has(id) && assistSprites.images.size === 1) return Promise.resolve();
+    releaseAssistSprites();
+    assistSprites = new SpriteBank(() => new Image(), { [id]: ASSIST_DATA[id] });
+  }
   return assistSprites.load(assistArtController.signal);
 }
 

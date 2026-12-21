@@ -1,0 +1,46 @@
+{
+  "review": "Owner approved revised animation pilot and campaign integration by saying proceed on2026-12-21. Modular case fragments use physical trajectories; fixed speaker cabinet has independent cone motion. Both sheets are integrated in four selected rooms with selective guest residency under64MiB. No further paid requests.",
+  "cost": {
+    "approvedCapUsd": 1,
+    "approval": "User approved AI sprite-sheet pilot with a NEW $1 TOTAL cap including repairs; show case and speaker in-game before expanding. Separate from exhausted comic-art cap.",
+    "unitUsd": 0.08,
+    "pricingSource": "https://fal.ai/models/fal-ai/nano-banana-2/edit/llms.txt",
+    "resolution": "1K",
+    "actualBilledUsd": null,
+    "attempts": [
+      {
+        "name": "stage-road-case-pilot-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "stage-speaker-pilot-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "stage-road-case-parts-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      }
+    ],
+    "reservedUsd": 0.24
+  },
+  "encodedBytes": 491608,
+  "decodedBytes": 2097152,
+  "assets": [
+    {
+      "kind": "road-case",
+      "encodedBytes": 209628,
+      "sha256": "dd1f29aa342f09b90280ee12622e8b40f62f961d4371e294e89c6baffa7ecf97"
+    },
+    {
+      "kind": "speaker",
+      "encodedBytes": 281980,
+      "sha256": "f2a4a5db5de1c977ca53dfe47739156df17594fa3fbe80e3c314cb8b054da387"
+    }
+  ]
+}

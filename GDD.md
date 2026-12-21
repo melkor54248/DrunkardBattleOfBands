@@ -1,5 +1,47 @@
 # Drunkard: Battle of the Bands
 
+## Environmental interactions / issue7
+
+Owner-approved first pass: one interior subarea per venue (Mirrorball Floor,
+Prism Gallery, Generator Hall, Gilded Ballroom), fixed solid breakable road
+cases, and hazards that damage PLAYERS ONLY. The revised illustrated animation
+pilot was approved for campaign integration; three prop-art attempts reserve
+$0.24 of a separately approved$1 cap. No new audio.
+
+- Two road cases at local belt positions (560,450) and (1040,580):40 HP,
+  illustrated metal corners/latches, wheels and health strip. Contact gives
+  damped recoil; breaking releases physical lid/panel/hardware pieces that
+  fall, bounce and settle. Reduced Motion uses immediate stable state changes.
+  Normal strike/heavy/signature contacts damage them with existing direction,
+  range and depth. Guests and enemies cannot break them. No contact damage.
+- Cases cannot be pushed. They block player/enemy footing, including dodge and
+  knockback, but have clear routes above/below. Enemy approach can detour.
+  Breaking gives50 points and exactly one existing28-health water gift, outside
+  the collision footprint. No kills, streak or Hype credit. Rubble is non-solid.
+- One overloaded speaker at (800,525): a220x80 marked floor rectangle.
+  Three seconds safe, at least1.2 seconds warning, then0.25 seconds active.
+  Twelve damage once per living player per activation; normal invulnerability,
+  dodge, airborne evasion, interruption, downing/revival and defeat rules apply.
+  Enemies, scripted guests and fans/civilians are NOT targets.
+- Critical striped outline, phase label and countdown remain static and visible
+  under Reduced Motion and impact Off. Warning/break announcements also use the
+  existing HTML status region. Speakers themselves are nonblocking scenery with
+  an explicit OVERLOAD label, not breakable cases.
+- All five guest allies remain available. Only the currently requested guest
+  atlas stays resident; the first call for a different guest can freeze combat
+  briefly while its artwork loads. The request is preserved, no charge is
+  spent before summon, focus loss requires deliberate resume and failure offers
+  Retry/Main Menu. This is asset preparation, not normal-combat hit-stop.
+- Props never gate a set, captain/headliner or door. Hazards turn safe when a
+  room clears. Area changes release its props/hazard; new tours reset everything.
+  Eight stable break IDs are retained in the run so reconstructing/revisiting
+  an area cannot repeat its reward. No random placement or instant-kill trap.
+
+Issue2 still owns browser-persistent Continue/checkpoints. Its future safe-boundary
+snapshot must preserve stageBreakKeys and earned score atomically; do not recreate
+case gifts for already broken IDs or replay door healing/refills. This pass adds
+no storage writes, Continue button or checkpoint-loading claim.
+
 ## Player promise
 
 A short, complete, solo or PC-local two-player belt-scrolling beat 'em up about winning over

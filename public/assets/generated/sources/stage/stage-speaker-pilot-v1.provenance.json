@@ -1,0 +1,32 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Make a professional 2D videogame ANIMATION SPRITE ATLAS, EXACTLY 4 columns by 4 rows, sixteen equal SQUARE cells. Entire image square. Reference image is ONLY the game's hand-inked comic art style: thick black contours, subtle crosshatching, rich material shading, realistic touring equipment proportions. NO people, instruments held by people or copied pose. Fixed three-quarter arcade brawler perspective, top and right side visible, front faces lower-left. Every frame has the SAME camera, scale, lighting and bottom-center ground anchor. All intact objects fit within x=15%-85%, y=18%-85% of each cell; fragments fit within 8%-92%. Each cell must contain one complete animation frame, separated by empty space, NOT visible grid lines. Plain perfectly uniform vivid MAGENTA #FF00FF background, no gradients, shadows on background, floor, scene, checkerboard, borders, numbers, letters, labels, UI, logos or watermarks. Magenta NEVER appears on the object. Opaque painted object; no glow blending into the magenta. Exact regular 4x4 layout. Read frames left-to-right, then top-to-bottom.\nDESIGN: A professional vertical black PA SPEAKER CABINET, rounded rugged plywood enclosure with steel corner guards, two large circular woofer cones visibly recessed behind a fine black metal grille, small rectangular horn tweeter at top, recessed side carry handle, a small amber pilot warning lamp. Recognizable touring equipment; NOT a robot, face, amp head or abstract rectangle. Same cabinet in every frame, completely fixed footing and shell, only cones/lamp/electrical details animate. Metallic white sparks stay strictly INSIDE the grille, never outside the silhouette. No smoke, floor damage area or broad glowing aura: the game adds its exact damage-zone overlay separately.\nSIXTEEN FRAMES:\n0 idle cabinet, two clearly visible dark speaker cones behind grille, amber pilot light off\n1 subtle cone movement, cabinet stationary\n2 subtle cone movement back\n3 same idle cabinet as frame0\n4 warning: small amber pilot light on, cones start to tense\n5 warning: cones visibly moving forward, amber light stronger\n6 warning: cones pushed farther forward, cabinet unchanged\n7 warning peak: strained cones and small amber warning light\n8 discharge: cones at maximum excursion, tiny white electrical arc INSIDE grille\n9 discharge: cones pushed back, two tiny white sparks INSIDE cabinet grille\n10 discharge: cones forward, small amber light\n11 discharge ends, cones receding\n12 recovery: cones relax, warning light dimmer\n13 recovery: cones nearly neutral\n14 recovery: pilot light off\n15 same idle cabinet as frame0",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Make a professional 2D videogame ANIMATION SPRITE ATLAS, EXACTLY 4 columns by 4 rows, sixteen equal SQUARE cells. Entire image square. Reference image is ONLY the game's hand-inked comic art style: thick black contours, subtle crosshatching, rich material shading, realistic touring equipment proportions. NO people, instruments held by people or copied pose. Fixed three-quarter arcade brawler perspective, top and right side visible, front faces lower-left. Every frame has the SAME camera, scale, lighting and bottom-center ground anchor. All intact objects fit within x=15%-85%, y=18%-85% of each cell; fragments fit within 8%-92%. Each cell must contain one complete animation frame, separated by empty space, NOT visible grid lines. Plain perfectly uniform vivid MAGENTA #FF00FF background, no gradients, shadows on background, floor, scene, checkerboard, borders, numbers, letters, labels, UI, logos or watermarks. Magenta NEVER appears on the object. Opaque painted object; no glow blending into the magenta. Exact regular 4x4 layout. Read frames left-to-right, then top-to-bottom.\nDESIGN: A professional vertical black PA SPEAKER CABINET, rounded rugged plywood enclosure with steel corner guards, two large circular woofer cones visibly recessed behind a fine black metal grille, small rectangular horn tweeter at top, recessed side carry handle, a small amber pilot warning lamp. Recognizable touring equipment; NOT a robot, face, amp head or abstract rectangle. Same cabinet in every frame, completely fixed footing and shell, only cones/lamp/electrical details animate. Metallic white sparks stay strictly INSIDE the grille, never outside the silhouette. No smoke, floor damage area or broad glowing aura: the game adds its exact damage-zone overlay separately.\nSIXTEEN FRAMES:\n0 idle cabinet, two clearly visible dark speaker cones behind grille, amber pilot light off\n1 subtle cone movement, cabinet stationary\n2 subtle cone movement back\n3 same idle cabinet as frame0\n4 warning: small amber pilot light on, cones start to tense\n5 warning: cones visibly moving forward, amber light stronger\n6 warning: cones pushed farther forward, cabinet unchanged\n7 warning peak: strained cones and small amber warning light\n8 discharge: cones at maximum excursion, tiny white electrical arc INSIDE grille\n9 discharge: cones pushed back, two tiny white sparks INSIDE cabinet grille\n10 discharge: cones forward, small amber light\n11 discharge ends, cones receding\n12 recovery: cones relax, warning light dimmer\n13 recovery: cones nearly neutral\n14 recovery: pilot light off\n15 same idle cabinet as frame0",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 91201
+  },
+  "seed": 91201,
+  "requestId": "01a29867-deca-7002-b0cd-b317e1734179",
+  "generatedAt": "2026-12-21T11:41:26.922Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab74e6f/tO579fkbcvsALzn7VwDFd_drrMU7RO.png"
+  ],
+  "files": [
+    "stage-speaker-pilot-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

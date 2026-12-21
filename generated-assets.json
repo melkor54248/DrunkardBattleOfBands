@@ -7600,6 +7600,48 @@
         "physics_role": "decorative",
         "notes": "Contain the complete story panel. Text/dialogue in HTML; no combat or provider calls."
       }
+    },
+    {
+      "id": "stage-road-case",
+      "family": "stage-prop",
+      "path": "public/assets/generated/stage/road-case-sprites.png",
+      "provenance": "public/assets/generated/stage/road-case-sprites.provenance.json",
+      "sha256": "dd1f29aa342f09b90280ee12622e8b40f62f961d4371e294e89c6baffa7ecf97",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "source_size": {
+        "width": 512,
+        "height": 512
+      },
+      "integration": {
+        "display_size": {
+          "width": 96,
+          "height": 96
+        },
+        "physics_role": "decorative",
+        "notes": "Sprite presentation only. Existing stage.js owns fixed case footing72x44 and exact hazard zone220x80; no generated collision shapes."
+      }
+    },
+    {
+      "id": "stage-speaker",
+      "family": "stage-prop",
+      "path": "public/assets/generated/stage/speaker-sprites.png",
+      "provenance": "public/assets/generated/stage/speaker-sprites.provenance.json",
+      "sha256": "f2a4a5db5de1c977ca53dfe47739156df17594fa3fbe80e3c314cb8b054da387",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "source_size": {
+        "width": 512,
+        "height": 512
+      },
+      "integration": {
+        "display_size": {
+          "width": 144,
+          "height": 144
+        },
+        "physics_role": "decorative",
+        "notes": "Sprite presentation only. Existing stage.js owns fixed case footing72x44 and exact hazard zone220x80; no generated collision shapes."
+      }
     }
   ]
 }

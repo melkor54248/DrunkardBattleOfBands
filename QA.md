@@ -1,5 +1,172 @@
 # Drunkard QA and release record
 
+## Version1.18.0 / issue7 stage interactions
+
+Release authorization:2026-12-21. The owner explicitly requested commit, push,
+deployment and issue closure after approving the integrated prop animations.
+GO for the scoped web release following fresh regression/build checks and
+exact-commit Pages verification. This QA record owns the release evidence;
+release-manager/QA responsibilities are executed directly by the assistant.
+No console certification is involved.
+
+The owner accepts the illustrated cases/speakers, one selected subarea per venue,
+fixed solid props and player-only hazards. Physical-device/controller feel and
+full-tour aesthetic review remain qualified manual checks, not newly certified.
+Issue2 still owns persistent checkpoints; this release's run ledger cannot be
+misrepresented as an implemented Continue/checkpoint feature.
+
+Rollback: forward-revert the release commit and redeploy through the existing
+Pages workflow; previous v1.17.0 /4bd873e is the baseline. Do not reset shared
+history or discard generated sources/provenance.
+
+### Owner-rejected visuals / illustrated animation pilot
+
+On2026-12-21 the owner rejected the initial box-style props as unacceptable and
+requested proper props/animations. The previous technical pass is NOT visual
+acceptance. They authorized a case/speaker pilot under a NEW $1 total cap
+including repairs, to be shown in-game before expansion.
+
+Two initial Nano Banana2 source sheets were generated, $0.16 estimated/reserved.
+The owner requested improvement to every animation aspect. One modular case-parts
+repair ($0.08) brings the total to $0.24 for three attempts; no invoice total
+claimed. Public generated style/case-art references only; no real photos,
+new audio or venue expansion. Case has metal corners/latches/handles/
+wheels, damage states, hit recoil, breakup and settled wreckage. Speaker has
+cabinet/grille/cone detail, phase-driven buildup/discharge and recovery.
+The initial sequential case sheet has a clipped lid and inconsistent breakup;
+it remains archived and is no longer the selected runtime candidate. The repair
+separates lid/panel/hardware pieces. The new pilot adds damped hit translation/
+tilt, eight fixed-size physical debris trajectories with gravity/rotation/bounce,
+and bounded settling into a low debris sprite. Speaker cabinet remains fixed
+while its clipped cone moves independently; overload rings stay inside the true
+active zone. Reduced Motion removes optional motion without hiding phase state.
+Speaker output uses one woofer plus horn rather than the prompted twin-woofer
+design; the revised appearance/animation was subsequently approved for campaign
+integration by the owner's "proceed" instruction.
+
+Both processed atlases were visually inspected. Tests validate real RGBA,
+transparent cell borders, magenta removal, bottom pivots, distinct frame hashes,
+source/runtime provenance, original/new budget separation and actual HP/phase
+frame mapping. Reduced Motion uses static intact/damaged/debris and safe/warn/
+active frames, while the independent critical zone warning stays visible.
+
+The shared browser tool could not connect over CDP. A separate bounded headless
+Edge session successfully rendered the actual game modules in a local review
+scene. Some virtual-time screenshot captures returned a blank canvas despite
+advancing simulation; that was not accepted as visual evidence. A task-owned
+headless browser was then inspected directly over its local CDP connection:
+real canvas pixels and compositor capture confirmed the rendered scene.
+Browser observations recorded all six case body states, eight independently
+moving parts, all16 speaker texture states and cone excursion from about-0.162
+to+0.162, plus one50-point/one-gift break reward and released guest image banks.
+Tests additionally check fragment continuity, constant size, mirrored impact
+direction, deterministic sampling, bounded lifetime and fixed cabinet texture.
+This is a
+pilot review scene, not a full campaign/physical-device art sign-off.
+
+The former memory blocker is resolved: main loads the two stage atlases in the
+four selected rooms, and only one requested guest atlas at a time. Stage and
+guest images release before rival-bank swaps. Exact maximum ready residency is
+50MiB; arbitrary room-pair rival overlap is62.375MiB, under64MiB. All five allies
+remain callable; changing guest can briefly enter the frozen art-loading flow
+with request preserved. No new paid generation, cap increase, commit, deployment
+or closure was performed during integration.
+
+Campaign integration verification (actual source runtime plus rebuilt embedded
+runtime through temporary local HTTP observer hooks, not shipped):
+- All four selected rooms loaded the two stage atlases in both solo and co-op;
+  leaving to a non-prop area released them.
+- All five real guest calls loaded exactly one correct atlas and spent exactly
+  one charge, with stage art still ready. Simultaneous co-op calls honored P1
+  priority without consuming P2's charge or rendering an unloaded guest.
+- In the source browser, blocking a guest PNG produced frozen Retry/Menu without charge/progress;
+  unblocking and Retry completed the original summon once. Blocking a case PNG
+  likewise held combat in an explicit art error state and recovered on Retry.
+- The focus-loss handler during delayed loading held the completed request
+  behind Pause without summoning/spending, then fulfilled it on deliberate
+  resume. Cancelling delayed loading to Menu released stage/guest images and
+  did not summon later or spend a charge.
+- Native keyboard Heavy broke a fully integrated illustrated case with one50
+  score/one ledger ID. Source and embedded runs both had zero uncaught errors.
+- In the final embedded runtime, native CDP touch Heavy also broke an illustrated
+  case for exactly50 score at390x844. That portrait viewport and844x390 landscape
+  had no horizontal overflow. This does not substitute for physical-phone QA.
+- Tests cover selective guest reuse/failure/cancellation, stage abort/retry and
+  every registered room-pair residency combination, not just nominal rooms.
+  Physical hardware/touch feel and full-tour aesthetic review remain manual QA.
+
+Pilot gate:259/259 tests pass; rebuilt offline HTML is63,858,160 bytes, below
+67,108,864 (64MiB). Selected pilot atlases total491,608 encoded bytes. Existing
+tests still validate gameplay/collision/reward invariants; passing them does
+not override owner art review. Final whitespace validation is required.
+
+Final campaign-integration gate:262/262 tests passed. Rebuilt offline HTML is
+63,860,980 bytes, below67,108,864 (64MiB). The asset processor records the owner's
+integration approval without additional paid requests; selected atlas pixels
+and their491,608-byte total are unchanged. Authoring sources, rejected first
+sheet and every paid-attempt receipt remain archived. The live-image cap stays
+64MiB, rather than silently allowing66MiB. No commit/push/deploy or issue closure
+has been performed; owner may now playtest the integrated local campaign.
+
+Owner-approved scope: one interior subarea per venue; players-only hazards;
+fixed solid breakable cases, not movable cases. Design/implementation/QA ownership
+is executed directly by the assistant. GDD owns rules, TDD owns integration.
+Next responsible role: owner playtester reviewing readability and feel.
+This work is not committed, deployed or authorized for issue closure.
+
+Implemented two40-HP cases and one timed overloaded speaker per pilot room.
+All four rooms have deterministic placement with clear belt bypasses and exit
+clearance. Cases give50 score and one existing28-health gift; no kill/Hype/streak
+reward. Normal and all four signature contact geometries are used, not startup.
+Enemies collide/detour but cannot break cases; scripted guests ignore solids.
+Speaker hazards damage only living players in the exact220x80 marked rectangle,
+with full1.2-second warning,0.25-second active phase and3-second safe cooldown.
+Existing invulnerability, air/dodge protection, hurt/downing/revival/loss rules
+remain. Cases never gate clear; cleared rooms disable hazards.
+
+Run state retains eight possible stable break IDs, rejecting malformed/duplicate
+ledgers; reconstruction cannot repeat case score/drops. Structured-clone tests
+cover this boundary, not an unimplemented browser checkpoint. Issue2 must persist
+break IDs and earned score atomically at its future safe boundaries. No unrelated
+save/preferences keys or door-healing/refill policy changed.
+
+Validation:
+- Focused tests cover four-side swept collision, overlap recovery, dodge/knockback,
+  bypass, enemy detour, co-op tether, normal/signature contacts, simultaneous
+  impacts, exactly-once rewards, gift collection, reconstructed/replayed areas,
+  exact hazard edges, full warning timing under coarse steps, invulnerability,
+  player-only/co-op damage, overlapping enemy contact, loss/downing, zero delta,
+  room clear/exit, static warnings and reused SFX.
+- Source browser: all four rooms rendered with their correct area artwork,
+  Reduced Motion and impact Off. Native keyboard Heavy broke a case through
+  the production main/input loop, giving exactly50 score/one ledger ID/one gift.
+  Direct fixture room switching while a previous sprite load was pending caused
+  stale-bank errors; fixtures were corrected to preload a complete bank before
+  replacing game state. No production fallback or sprite-bank change was made.
+- Actual rebuilt self-contained HTML was served locally with temporary observer
+  hooks (not shipped). Native keyboard Heavy broke cases in all four venues,
+  each yielding50 score/one break/one gift. Native ArrowUp left an automatically
+  warned hazard zone before activation with full140 HP; the HTML warning
+  announcement was present. Native CDP touch Heavy broke a second case, producing
+ 100 score/two IDs/two gifts, with no duplication.
+- Portrait390x844 and landscape844x390 had no horizontal overflow. Existing
+  warning/controls layout was preserved. Physical-device play remains manual QA.
+- Ninety render-only samples per room at the portrait viewport measured
+  median0.2-0.4ms and worst p95 below0.81ms, under a16.67ms frame budget on this
+  desktop browser. Stage JSON was238-240 bytes. This is not real-phone profiling
+  or a full gameplay-frame percentile claim.
+- No new live decoded images, audio files or provider requests. Build is
+ 63,189,303 bytes, below67,108,864 (64MiB). Source and embedded runtime both
+  exercised actual stage rules; these offline-content tests used local HTTP,
+  not a claim of fresh file:// campaign navigation.
+
+Final gate:254/254 tests pass and git diff --check is clean. Temporary browser
+routes and input emulation were removed; returning that test tab to the source
+menu stalled in the browser harness. The independently checked user preview
+server remains HTTP200. No observer hooks or test fixtures are shipped.
+Subjective hazard timing, material/prop presentation and touch readability still
+need owner review. No commit, push, deployment or issue closure was performed.
+
 Release candidate:1.17.0 / issue8 leader stories/HUD. The owner authorized commit,
 push, deployment and issue closure on2026-12-20 after the repaired-batch report.
 The previous deployed release is1.16.0. The owner explicitly approved pre-fight combat pause until

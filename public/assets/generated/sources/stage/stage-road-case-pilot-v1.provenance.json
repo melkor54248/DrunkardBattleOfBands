@@ -1,0 +1,32 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Make a professional 2D videogame ANIMATION SPRITE ATLAS, EXACTLY 4 columns by 4 rows, sixteen equal SQUARE cells. Entire image square. Reference image is ONLY the game's hand-inked comic art style: thick black contours, subtle crosshatching, rich material shading, realistic touring equipment proportions. NO people, instruments held by people or copied pose. Fixed three-quarter arcade brawler perspective, top and right side visible, front faces lower-left. Every frame has the SAME camera, scale, lighting and bottom-center ground anchor. All intact objects fit within x=15%-85%, y=18%-85% of each cell; fragments fit within 8%-92%. Each cell must contain one complete animation frame, separated by empty space, NOT visible grid lines. Plain perfectly uniform vivid MAGENTA #FF00FF background, no gradients, shadows on background, floor, scene, checkerboard, borders, numbers, letters, labels, UI, logos or watermarks. Magenta NEVER appears on the object. Opaque painted object; no glow blending into the magenta. Exact regular 4x4 layout. Read frames left-to-right, then top-to-bottom.\nDESIGN: A battered professional black plywood touring FLIGHT CASE, horizontal trunk proportions, silver aluminum edge extrusions, chunky steel ball corners, two butterfly latches, recessed carry handles, four small black caster wheels. No lettering. Recognizable expensive road equipment, not treasure chest, generic box or speaker. Dark charcoal wood, brushed silver metal with warm amber highlights. Breakup must retain the SAME case materials and consistent parts. No collectible, bottle, gift or explosions drawn into frames; the game adds the actual pickup.\nSIXTEEN FRAMES:\n0 intact closed road case, undamaged\n1 same case slightly dented after a hit, still closed\n2 same case deeply dented with loosened metal lid, still solid and closed\n3 impact squash, buckled latch beginning to snap\n4 latch snaps, lid lifting a little\n5 lid flipping upwards and backwards, body starting to split\n6 lid airborne and side panel bending outward\n7 lid falling to side and plywood panels separating\n8 opened broken shell, two metal corners falling\n9 debris falling closer to ground\n10 broken shell flattening with wheel rolling a tiny distance\n11 debris settling with last small movement\n12 completely settled low broken road-case shell and detached lid\n13 SAME final settled wreckage\n14 SAME final settled wreckage\n15 SAME final settled wreckage",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Make a professional 2D videogame ANIMATION SPRITE ATLAS, EXACTLY 4 columns by 4 rows, sixteen equal SQUARE cells. Entire image square. Reference image is ONLY the game's hand-inked comic art style: thick black contours, subtle crosshatching, rich material shading, realistic touring equipment proportions. NO people, instruments held by people or copied pose. Fixed three-quarter arcade brawler perspective, top and right side visible, front faces lower-left. Every frame has the SAME camera, scale, lighting and bottom-center ground anchor. All intact objects fit within x=15%-85%, y=18%-85% of each cell; fragments fit within 8%-92%. Each cell must contain one complete animation frame, separated by empty space, NOT visible grid lines. Plain perfectly uniform vivid MAGENTA #FF00FF background, no gradients, shadows on background, floor, scene, checkerboard, borders, numbers, letters, labels, UI, logos or watermarks. Magenta NEVER appears on the object. Opaque painted object; no glow blending into the magenta. Exact regular 4x4 layout. Read frames left-to-right, then top-to-bottom.\nDESIGN: A battered professional black plywood touring FLIGHT CASE, horizontal trunk proportions, silver aluminum edge extrusions, chunky steel ball corners, two butterfly latches, recessed carry handles, four small black caster wheels. No lettering. Recognizable expensive road equipment, not treasure chest, generic box or speaker. Dark charcoal wood, brushed silver metal with warm amber highlights. Breakup must retain the SAME case materials and consistent parts. No collectible, bottle, gift or explosions drawn into frames; the game adds the actual pickup.\nSIXTEEN FRAMES:\n0 intact closed road case, undamaged\n1 same case slightly dented after a hit, still closed\n2 same case deeply dented with loosened metal lid, still solid and closed\n3 impact squash, buckled latch beginning to snap\n4 latch snaps, lid lifting a little\n5 lid flipping upwards and backwards, body starting to split\n6 lid airborne and side panel bending outward\n7 lid falling to side and plywood panels separating\n8 opened broken shell, two metal corners falling\n9 debris falling closer to ground\n10 broken shell flattening with wheel rolling a tiny distance\n11 debris settling with last small movement\n12 completely settled low broken road-case shell and detached lid\n13 SAME final settled wreckage\n14 SAME final settled wreckage\n15 SAME final settled wreckage",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab71403/2WsZafdMVaIALZ1HLN5aS_hero-orestis-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 91200
+  },
+  "seed": 91200,
+  "requestId": "01a29867-a569-7720-b347-33a1e815f7de",
+  "generatedAt": "2026-12-21T11:41:12.482Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab74e6e/xUXQ4lTSEErPLyxudxppF_LwcQqE9Y.png"
+  ],
+  "files": [
+    "stage-road-case-pilot-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

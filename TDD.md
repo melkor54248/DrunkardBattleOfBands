@@ -1,5 +1,110 @@
 # Drunkard technical design
 
+## Stage interactions / issue7
+
+### Illustrated art / owner-approved campaign integration
+
+The owner rejected the initial procedural case/speaker presentation and approved
+a two-sheet AI-art pilot under a NEW $1 total cap including repairs. Two1K
+requests originally estimated/reserved $0.16. The owner accepted the improved
+design direction but requested all animation aspects improve. One $0.08 modular
+case-parts repair brings the prop-art reservation to $0.24 for three attempts;
+previous comic-art reservations are separate. No venue expansion was generated.
+
+`tools/process-stage-props.js` retains sources/receipts, removes the authored
+magenta matte into real alpha, uniformly scales all frames and aligns bottom
+pivots without changing gameplay bodies. Two512x512 RGBA atlases (4x4 cells,
+128px cells, pivot64,122) total491,608 encoded bytes and2MiB decoded.
+Case display is96px; speaker144px. The first sequential sheet had a clipped lid
+and morphed between inconsistent frames; it is retained as a rejected source.
+The selected repair is a modular parts sheet. Its black exterior cell gutters
+are removed before alpha bounds are measured; no retained object pixels are
+retouched. Metadata records each frame's actual content box.
+
+`stage-art.js` samples case HP, hitAt/brokenAt and speaker phase/left.
+Damage transitions use frames0/1/2. Hit recoil is a0.24s damped translation/tilt
+around fixed feet, not a repeatedly relocated object. Destruction briefly holds3,
+uses broken base12 while eight separate lid/panel/wheel/hardware sprites follow
+analytic gravity, rotation, damping and bounded bounces, then holds settled15.
+Fragments have fixed sizes and expire at0.9s, with a short crossfade into the
+settled debris rather than morphing whole boxes. Time sampling is deterministic,
+requires no particle accumulation and freezes with simulation time. Reduced
+Motion skips recoil/breakup to stable damage/debris states.
+
+Speaker cabinet always draws frame0 at a fixed pivot. Only its clipped cone
+region samples the phase's texture frames and is transformed by bounded,
+continuous excursion, with a progressive amber lamp. The displayed speaker
+output is a single woofer plus horn. Discharge rings are clipped inside the
+unchanged hazard rectangle and exist only during its real active phase.
+Reduced Motion removes excursion and uses static0/7/8 states/rings.
+Renderer's optional stageArt presentation depth-sorts the speaker cabinet while
+keeping the exact floor warning beneath actors. Timers, hitboxes, scores and
+pickup collection remain simulation-owned.
+
+The owner approved proceeding after reviewing the revised pilot. Main now
+instantiates StageArt and loads its2MiB bank only for area1 in each venue.
+Before every rival-bank change it aborts/releases stage and guest art, then loads
+the new rival bank, stage art if required and at most one requested guest atlas.
+`loadAssistSprites(id)` validates the selected ID, releases previous images,
+reuses an already ready single-guest bank and allows clean retry after failure.
+The default all-guest loader remains available for existing tooling/tests; main
+never uses that all-guest mode.
+
+The fixed-step loop checks an eligible ally request before stepping, including
+cooldown expiry during the coming tick. Missing art enters existing frozen
+loading/Retry/Menu flow. Intent records slot/index/run, is queued once after
+successful load and is applied only on a deliberate playing frame. Co-op
+requests follow simulation player order; failed/cancelled loading never spends
+a charge. Focus loss while loading keeps the request behind Pause; menu/result/
+new run clears obsolete intent. Device input uses existing held-input gates.
+This intentionally permits a brief asset-preparation pause when changing guest,
+without slowing normal combat, weakening attack warnings or disabling allies.
+
+Exact registry-derived budgets including all hero/drink atlases: maximum ready
+room with stage art and one guest50MiB; arbitrary old/new rival overlap with
+stage/guests released62.375MiB, under the unchanged64MiB limit. No texture
+downsampling or increased cap is used to hide a residency violation.
+
+`src/stage.js` owns fixed pilot placement, STAGE_RULES, solid footing, approach
+detours, prop contacts and hazard timers. `simulation.js` initializes stage and
+stageBreakKeys, synchronizes at wave/area spawning and calls the module only
+through the normal fixed-step simulation gate. No combat time scaling.
+
+Cases share active normal/signature hit geometry, not button-press/startup damage.
+HP clamps to zero; that transition commits one stable run ID,50 score and one
+water pickup. Co-op contacts resolve sequentially against live HP, so simultaneous
+impacts cannot duplicate rewards. Broken bodies immediately cease blocking.
+The run ledger rejects malformed/duplicate IDs and has at most eight entries.
+It survives a structured clone; it is NOT a persistent checkpoint implementation.
+
+Collision uses axis-swept AABBs with18x12 half-size actor footing around36x22
+half-size case footprints. Normal movement, dodge and knockback resolve before
+enemy/player presentation. Overlap recovery selects a nearest safe face; final
+co-op tether correction considers its allowed X interval so it can slide along
+Y instead of trapping an actor in a case or widening the800px tether.
+Ordinary enemy approaches can choose a clear side around a case. Scripted guest
+entry/exit travel ignores solids; guests neither break cases nor take hazard damage.
+
+Hazard damage uses exactly the displayed center-based220x80 floor rectangle.
+Phase changes grant a fresh full warning/active duration, rather than consuming
+warning time with a coarse-frame overshoot. Per-activation hitSlots record only
+successful damage, allowing invulnerability to expire naturally without duplicate
+hits. The existing damagePlayer path owns hurt audio, hit feedback, stun, revive
+interruption and loss. Enemy attacks and hazards share its invulnerability window.
+Empty/cleared rooms reset the speaker to safe; normal non-playing screens stop
+all stage clocks. Area entry creates a new bounded stage state, not a timer leak.
+
+Renderer draws static hazard footprints beneath actors and depth-sorts cases;
+destroyed rubble is low-profile and gifts spawn outside it. Warning state never
+depends on optional motion/impact strength. Existing light/heavy, guard-break and
+boss-warning samples are reused. The two stage atlases are the only new decoded
+images; no new audio assets or provider requests were added during integration.
+`tools/build.js` includes stage after config; all functionality is offline.
+
+Future issue2 checkpoints must snapshot the break ledger and score together at
+safe boundaries. Mid-hazard restore policy is outside this pass. No localStorage
+keys/preferences, door rewards or unrelated content were modified.
+
 ## Ownership and sources of truth
 
 The assistant owns design, implementation, and initial QA in this small project.

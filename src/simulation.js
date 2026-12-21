@@ -3,6 +3,7 @@ import { MOVES } from './animation.js';
 import { createGuest, advanceGuest } from './assists.js';
 import { signatureFor, signatureAction, signatureHits, SIGNATURE_DRINK_SECONDS, SIGNATURE_SIP_AT } from './signatures.js';
 import { villainPainProfile } from './voice-profiles.js';
+import { syncStage, resolveStageCollision, stageApproachY, strikeStageProps, advanceStage } from './stage.js';
 
 export const PARTY_TETHER = 800;
 export const REVIVE_SECONDS = 2;
@@ -25,7 +26,7 @@ export function createGame(heroId = 'denim', partnerId = null) {
     status: 'playing', arena: 0, wave: 0, cleared: false, enemies: [], defeated: [], pickups: [],
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
     assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
-    mode: partner ? 'coop' : 'solo', players, player: players[0], leaderIntroKeys: [],
+    mode: partner ? 'coop' : 'solo', players, player: players[0], leaderIntroKeys: [], stage: null, stageBreakKeys: [],
   };
   spawnWave(game);
   return game;
@@ -36,6 +37,7 @@ function emit(game, type, data = {}) {
 }
 
 function spawnWave(game) {
+  syncStage(game);
   const start = game.arena * ARENA_WIDTH;
   game.enemies = ARENAS[game.arena].waves[game.wave].map((kind, index) => {
     const tuning = ENEMIES[kind];
@@ -50,10 +52,11 @@ function spawnWave(game) {
   emit(game, 'wave', { text: `${ARENAS[game.arena].areas[areaIndex(game)].name} / SET ${game.wave % WAVES_PER_AREA + 1}` });
 }
 
-function keepInArena(game, actor) {
+function keepInArena(game, actor, previousX = actor.x, previousY = actor.y) {
   const start = game.arena * ARENA_WIDTH;
   actor.x = clamp(actor.x, start + 65, start + ARENA_WIDTH - 65);
   actor.y = clamp(actor.y, BELT.top + 10, BELT.bottom);
+  resolveStageCollision(game, actor, previousX, previousY);
 }
 
 function hitEnemy(game, enemy, damage, direction, force, owner = game.player, gainHype = true, sound = {}) {
@@ -136,6 +139,8 @@ function updateSignature(game, player, action) {
       enemy.stun = Math.max(previousStun, contact.stun);
       enemy.hurtDuration = enemy.stun;
     }
+    strikeStageProps(game, player, contact.damage,
+      prop => signatureHits(spec, prop.x - player.x, prop.y - player.y, action.facing), emit);
     action.resolved = action.nextContact === action.contacts.length;
   }
 }
@@ -178,6 +183,9 @@ function updateAttack(game, dt, player = game.player) {
         hitEnemy(game, enemy, action.damage, special ? (dx >= 0 ? 1 : -1) : action.facing, tuning.force, player, true, sound);
       }
     }
+    strikeStageProps(game, player, action.damage, prop =>
+      Math.abs(prop.x - player.x) <= tuning.reach && Math.abs(prop.y - player.y) <= tuning.lane &&
+      (prop.x - player.x) * action.facing >= -16, emit);
   }
   if (action.elapsed + 1e-9 >= action.duration) player.action = null;
 }
@@ -197,7 +205,7 @@ export function summonAssist(game, index, player = game.player) {
 }
 
 function damagePlayer(game, enemy, player = game.player) {
-  if (player.hp <= 0 || player.invulnerable > 0 || player.jump > 0.14 && player.jump < 0.58) return;
+  if (player.hp <= 0 || player.invulnerable > 0 || player.jump > 0.14 && player.jump < 0.58) return false;
   player.hp = Math.max(0, player.hp - enemy.damage);
   player.invulnerable = 0.85;
   player.stun = 0.2;
@@ -222,9 +230,11 @@ function damagePlayer(game, enemy, player = game.player) {
       emit(game, 'lost');
     } else emit(game, 'downed', { slot: player.slot, text: `P${player.slot + 1} DOWN / HOLD REVIVE NEAR YOUR TEAMMATE` });
   }
+  return true;
 }
 
 function updateEnemy(game, enemy, dt) {
+  const previousX = enemy.x, previousY = enemy.y;
   enemy.cooldown = Math.max(0, enemy.cooldown - dt);
   enemy.stun = Math.max(0, enemy.stun - dt);
   enemy.flash = Math.max(0, enemy.flash - dt);
@@ -235,7 +245,7 @@ function updateEnemy(game, enemy, dt) {
   enemy.phase = leader ? leaderPhaseAtHealth(enemy.hp, enemy.maxHp) : 1;
   enemy.x += enemy.vx * dt;
   enemy.vx *= Math.exp(-7 * dt);
-  keepInArena(game, enemy);
+  keepInArena(game, enemy, previousX, previousY);
   if (enemy.stun > 0 || enemy.hp <= 0 || enemy.recovery > 0) return;
   const living = partyPlayers(game).filter((member) => member.hp > 0);
   const player = [...living].sort((a, b) => {
@@ -250,7 +260,7 @@ function updateEnemy(game, enemy, dt) {
     enemy.dashLeft = Math.max(0, enemy.dashLeft - dt);
     enemy.x += enemy.dashX * dt;
     enemy.y += enemy.dashY * dt;
-    keepInArena(game, enemy);
+    keepInArena(game, enemy, previousX, previousY);
     for (const member of living) {
       if ((member.x - enemy.x) * enemy.attackFacing >= -15 &&
           Math.abs(member.x - enemy.x) < 70 && Math.abs(member.y - enemy.y) < 42) damagePlayer(game, enemy, member);
@@ -302,7 +312,7 @@ function updateEnemy(game, enemy, dt) {
       if (leader) emit(game, 'boss-warn', { enemyId: enemy.id, pattern: enemy.pattern, phase: enemy.phase });
     }
   } else {
-    let targetY = player.y;
+    let targetY = stageApproachY(game, enemy, player);
     if (enemy.kind === 'flanker' && Math.abs(dx) > 160) {
       targetY = clamp(player.y + (enemy.id % 2 ? 110 : -110), BELT.top + 10, BELT.bottom);
     }
@@ -311,6 +321,7 @@ function updateEnemy(game, enemy, dt) {
     const length = Math.hypot(mx, my * 1.4) || 1;
     enemy.x += mx / length * enemy.speed * dt;
     enemy.y += my / length * enemy.speed * dt;
+    keepInArena(game, enemy, previousX, previousY);
   }
 }
 
@@ -371,10 +382,12 @@ function updatePlayer(game, player, input, dt) {
   if (input.revive && game.mode === 'coop') player.action = null;
   player.x += player.vx * dt;
   player.vx *= Math.exp(-9 * dt);
-  keepInArena(game, player);
+  keepInArena(game, player, previousX, previousY);
   if (game.mode === 'coop') {
     const other = game.players.find((member) => member !== player);
     player.x = clamp(player.x, other.x - PARTY_TETHER, other.x + PARTY_TETHER);
+    resolveStageCollision(game, player, player.x, player.y,
+      { left: other.x - PARTY_TETHER, right: other.x + PARTY_TETHER });
   }
   player.moving = player.stun === 0 && player.dodge === 0 &&
     Math.hypot(player.x - previousX, player.y - previousY) > 0.01;
@@ -448,6 +461,8 @@ export function step(game, input, dt) {
     }
   }
   game.enemies = game.enemies.filter((enemy) => enemy.hp > 0);
+  advanceStage(game, dt, damagePlayer, emit);
+  if (game.status !== 'playing') { game.guest = null; return; }
   for (const pickup of game.pickups) {
     pickup.age += dt;
     const player = players.filter((member) => member.hp > 0 && member.hp < member.maxHp &&

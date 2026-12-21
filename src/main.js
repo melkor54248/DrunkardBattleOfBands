@@ -16,6 +16,7 @@ import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSpr
 import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
 import { encoreForProgress } from './encores.js';
+import { StageArt } from './stage-art.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -45,6 +46,7 @@ const audio = new AudioEngine(warn, (message, blocked) => {
 });
 const canvas = $('game');
 const renderer = new Renderer(canvas);
+const campaignStageArt = new StageArt();
 const input = new Input(canvas, () => pauseTour(), undefined, { keyboard: false });
 const coopAllowed = supportsLocalCoop({ userAgent: navigator.userAgent, platform: navigator.platform,
   maxTouchPoints: navigator.maxTouchPoints, mobile: navigator.userAgentData?.mobile });
@@ -88,6 +90,9 @@ let leaderStoryRequest = 0;
 let rivalLoadRequest = 0;
 let rivalLoadPaused = false;
 let rivalLoadWarning = '';
+let guestArtIntent = null;
+let queuedGuestIntent = null;
+let stageArtController = new AbortController();
 const deviceInput = new DeviceInput(pauseTour, controllerMenu, undefined, { mode: 'solo', controls: controlSettings, warn });
 const controlsEditor = new ControlsEditor($('controls-screen'), deviceInput, {
   getControls: () => controlSettings, getMode: () => game?.mode || selectedMode,
@@ -219,12 +224,18 @@ function refreshDeviceStatus() {
   }
 }
 
-async function loadArenaRivals(pauseOnReady = false) {
+async function loadArenaRivals(pauseOnReady = false, guestIntent = null) {
   const run = game;
   const genre = ARENAS[run.arena].genre;
   const area = areaIndex(run);
   const request = ++rivalLoadRequest;
+  guestArtIntent = guestIntent;
+  queuedGuestIntent = null;
   releaseAssistSprites();
+  renderer.stageArt = null;
+  stageArtController.abort(new Error('Stage artwork load superseded.'));
+  campaignStageArt.release();
+  stageArtController = new AbortController();
   rivalLoadPaused = document.hidden || pauseOnReady;
   $('rival-retry').hidden = true;
   $('rival-loading-status').textContent = `ENTERING ${ARENAS[run.arena].areas[area].name} / LOADING ${genre} RIVALS...`;
@@ -233,9 +244,19 @@ async function loadArenaRivals(pauseOnReady = false) {
   try {
     await villainSprites.load(genre, area);
     if (request !== rivalLoadRequest || game !== run) return;
-    $('rival-loading-status').textContent = 'LOADING BACKSTAGE GUESTS...';
-    await loadAssistSprites();
+    if (area === 1) {
+      $('rival-loading-status').textContent = 'LOADING ANIMATED STAGE EQUIPMENT...';
+      await campaignStageArt.load(stageArtController.signal);
+      if (request !== rivalLoadRequest || game !== run) return;
+      renderer.stageArt = campaignStageArt;
+    }
+    if (guestIntent) {
+      $('rival-loading-status').textContent = `LOADING ${ASSISTS[guestIntent.index].name.toUpperCase()}...`;
+      await loadAssistSprites(`ally-${ASSISTS[guestIntent.index].id}`);
+    }
     if (request !== rivalLoadRequest || game !== run) return;
+    queuedGuestIntent = guestIntent ? { ...guestIntent, run } : null;
+    guestArtIntent = null;
     document.documentElement.dataset.villainStatus = 'ready';
     document.documentElement.dataset.villainGenre = genre;
     document.documentElement.dataset.area = String(area);
@@ -551,6 +572,7 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (next === 'menu' || next === 'select' || next === 'won' || next === 'lost') queuedGuestIntent = null;
   if (screen === 'controls' && next !== 'controls') deviceInput.cancelCapture();
   deviceInput.setMode(game?.mode || selectedMode);
   if (next === 'playing' && game) {
@@ -568,6 +590,10 @@ function show(next) {
     rivalLoadRequest++;
     villainSprites.cancel();
     releaseAssistSprites();
+    stageArtController.abort(new Error('Stage artwork load cancelled.'));
+    campaignStageArt.release();
+    renderer.stageArt = null;
+    guestArtIntent = queuedGuestIntent = null;
     document.documentElement.dataset.villainStatus = villainSprites.state;
     document.documentElement.dataset.villainGenre = villainSprites.genre || '';
     document.documentElement.dataset.area = String(villainSprites.area ?? 0);
@@ -733,7 +759,7 @@ updatePreviewToggle();
 $('start-button').disabled = true;
 $('start-button').textContent = 'LOADING GENERATED ART...';
 document.documentElement.dataset.spriteStatus = 'loading';
-Promise.all([heroSprites.load(), drinkSprites.load(), villainSprites.load(), loadAssistSprites()]).then(() => {
+Promise.all([heroSprites.load(), drinkSprites.load(), villainSprites.load()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
   document.documentElement.dataset.villainStatus = 'ready';
@@ -767,8 +793,7 @@ function start() {
   renderer.camera = 0;
   renderer.shake = 0;
   hudSnapshot = '';
-  if (villainSprites.state === 'ready' && villainSprites.genre === ARENAS[0].genre && villainSprites.area === 0 && assistSprites.state === 'ready') show('playing');
-  else void loadArenaRivals();
+  void loadArenaRivals();
   updateHud();
 }
 
@@ -889,7 +914,7 @@ $('replay-button').addEventListener('click', start);
 $('change-hero-button').addEventListener('click', () => { game = null; show('select'); });
 $('resume-button').addEventListener('click', resumeTour);
 $('pause-button').addEventListener('click', () => pauseTour());
-$('rival-retry').addEventListener('click', () => { void loadArenaRivals(rivalLoadPaused); });
+$('rival-retry').addEventListener('click', () => { void loadArenaRivals(rivalLoadPaused, guestArtIntent); });
 $('touch-button').addEventListener('click', () => {
   input.clear();
   touchOverride = !touchControlsEnabled;
@@ -998,11 +1023,36 @@ function frame(now) {
       const previousArena = game.arena;
       const actions = deviceInput.sample();
       if (game.mode === 'solo') actions[0] = mergeActions(actions[0], input.sample());
+      if (queuedGuestIntent) {
+        const intent = queuedGuestIntent;
+        queuedGuestIntent = null;
+        if (intent.run === game) {
+          actions[intent.slot] ||= {};
+          actions[intent.slot][`assist${intent.index + 1}`] = true;
+        }
+      }
+      let missingGuest = null;
+      if (!game.guest && game.assistCooldown <= 1 / 60) {
+        for (const player of game.players) {
+          if (player.hp <= 0) continue;
+          // Match updatePlayer's first-request priority, including unavailable charges.
+          const index = ASSISTS.findIndex((entry, i) => actions[player.slot]?.[`assist${i + 1}`]);
+          if (index >= 0 && game.assists[index]) {
+            if (!assistSprites.images.has(`ally-${ASSISTS[index].id}`)) missingGuest = { index, slot: player.slot };
+            break;
+          }
+        }
+      }
+      if (missingGuest) {
+        void loadArenaRivals(false, missingGuest);
+        accumulator = 0;
+        break;
+      }
       step(game, actions, 1 / 60);
       accumulator -= 1 / 60;
       const soundEvents = [...game.events];
       for (const event of game.events) {
-        if (['wave', 'clear', 'drink', 'special', 'assist', 'downed', 'revive'].includes(event.type)) {
+        if (['wave', 'clear', 'drink', 'special', 'assist', 'downed', 'revive', 'stage-warn', 'stage-break'].includes(event.type)) {
           $('announcement').textContent = event.text;
           announcementTimer = 2;
         }

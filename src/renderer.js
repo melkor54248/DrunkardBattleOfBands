@@ -3,6 +3,7 @@ import { sampleAnimation, solveLimb, armRig, previewActor, portraitFrame, GUITAR
 import { partyPlayers, PARTY_TETHER, REVIVE_SECONDS } from './simulation.js';
 import { signatureFor, signatureVisual } from './signatures.js';
 import { ImpactFeedback, IMPACT_LIMITS, impactScale } from './impact.js';
+import { STAGE_RULES } from './stage.js';
 
 function drawSignatureShape(ctx, x, y, spec, facing, color, filled = false) {
   if (spec.shape === 'radial') {
@@ -541,7 +542,10 @@ export class Renderer {
   }
 
   event(event, reducedMotion) {
-    if (event.type === 'hit' || event.type === 'hurt') {
+    if (event.type === 'stage-break') {
+      this.addEffect({ kind: 'text', x: event.x, y: event.y - 30, vy: reducedMotion ? 0 : -30, vx: 0,
+        text: 'HEALTH GIFT!', life: 0.8, max: 0.8 });
+    } else if (event.type === 'hit' || event.type === 'hurt') {
       this.addEffect({ kind: 'text', x: event.x, y: event.y - 70, vy: reducedMotion ? 0 : -60, vx: 0,
         text: event.type === 'hurt' ? 'OUCH!' : event.heavy ? 'KRRANG!' : `${event.damage}`, life: 0.65, max: 0.65 });
     } else if (event.type === 'block') {
@@ -619,6 +623,74 @@ export class Renderer {
       ctx.fill();
       ctx.restore();
     }
+  }
+
+  drawStageHazards(game, reducedMotion) {
+    const ctx = this.ctx, c = this.colors;
+    for (const hazard of game.stage.hazards) {
+      const live = !game.cleared && hazard.phase !== 'cooldown';
+      const color = hazard.phase === 'active' ? c.danger : c.warning;
+      const left = hazard.x - STAGE_RULES.hazardHalfWidth, top = hazard.y - STAGE_RULES.hazardHalfDepth;
+      const width = STAGE_RULES.hazardHalfWidth * 2, height = STAGE_RULES.hazardHalfDepth * 2;
+      ctx.save();
+      ctx.fillStyle = c.ink; ctx.globalAlpha = live ? 0.7 : 0.2;
+      ctx.fillRect(left, top, width, height);
+      ctx.globalAlpha = 1; ctx.strokeStyle = live ? color : c.steel; ctx.lineWidth = live ? 4 : 2;
+      ctx.strokeRect(left, top, width, height);
+      if (live) {
+        ctx.beginPath();
+        for (let x = left; x < left + width; x += 22) {
+          ctx.moveTo(x, top + height); ctx.lineTo(Math.min(left + width, x + 16), top + height - 16);
+          ctx.moveTo(x, top); ctx.lineTo(Math.min(left + width, x + 16), top + 16);
+        }
+        ctx.stroke();
+      }
+      if (!this.stageArt) {
+        speaker(ctx, hazard.x - 25, top - 4, 0.55, c);
+        ctx.strokeStyle = color; ctx.lineWidth = 3;
+        ctx.strokeRect(hazard.x - 28, top - 106, 60, 103);
+      }
+      this.stageArt?.drawHazardEnergy(ctx, hazard, reducedMotion);
+      text(ctx, 'OVERLOAD', hazard.x, top - 113, 13, c.warning, 'center', 'Consolas');
+      const label = game.cleared ? 'SAFE / EXIT OPEN' : hazard.phase === 'active' ? 'LIVE / LEAVE ZONE' :
+        hazard.phase === 'warning' ? `DANGER / ${hazard.left.toFixed(1)}s` : 'SPEAKER / SAFE';
+      text(ctx, label, hazard.x, hazard.y + 5, 16, live ? color : c.paper, 'center', 'Consolas');
+      ctx.restore();
+    }
+  }
+
+  drawStageProp(prop, time, reducedMotion) {
+    const ctx = this.ctx, c = this.colors;
+    if (this.stageArt) {
+      this.stageArt.drawCase(ctx, prop, time, reducedMotion);
+      if (prop.hp > 0) {
+        ctx.fillStyle = c.ink; ctx.fillRect(prop.x - 24, prop.y - 78, 48, 4);
+        ctx.fillStyle = c.success; ctx.fillRect(prop.x - 24, prop.y - 78, 48 * prop.hp / STAGE_RULES.propHp, 4);
+      }
+      return;
+    }
+    const left = prop.x - STAGE_RULES.propHalfWidth;
+    ctx.save();
+    if (prop.hp <= 0) {
+      ctx.fillStyle = c.steel; ctx.fillRect(left, prop.y + 8, 72, 6);
+      text(ctx, 'BROKEN', prop.x, prop.y, 10, c['text-muted'], 'center', 'Consolas');
+    } else {
+      ctx.fillStyle = c.ink;
+      ctx.fillRect(left, prop.y - STAGE_RULES.propHalfDepth, 72, STAGE_RULES.propHalfDepth * 2);
+      ctx.strokeStyle = c.warning; ctx.lineWidth = 3;
+      ctx.strokeRect(left, prop.y - STAGE_RULES.propHalfDepth, 72, STAGE_RULES.propHalfDepth * 2);
+      ctx.fillStyle = c.leather; ctx.fillRect(left, prop.y - 48, 72, 60);
+      ctx.strokeStyle = c.steel; ctx.lineWidth = 4; ctx.strokeRect(left, prop.y - 48, 72, 60);
+      for (const x of [left + 10, left + 62]) {
+        ctx.strokeStyle = c.steel; ctx.lineWidth = 5;
+        line(ctx, [[x, prop.y - 47], [x, prop.y + 11]], c.steel, 5);
+      }
+      text(ctx, 'GIFT', prop.x, prop.y - 18, 17, c.warning, 'center', 'Consolas');
+      text(ctx, 'BREAK CASE', prop.x, prop.y - 60, 13, c.paper, 'center', 'Consolas');
+      ctx.fillStyle = c.ink; ctx.fillRect(left, prop.y - 55, 72, 4);
+      ctx.fillStyle = c.success; ctx.fillRect(left, prop.y - 55, 72 * prop.hp / STAGE_RULES.propHp, 4);
+    }
+    ctx.restore();
   }
 
   makeBackdrop(arenaIndex, area = 0) {
@@ -959,6 +1031,7 @@ export class Renderer {
       line(ctx, [[end, 400], [end, 635]], gateColor, 3);
       for (let y = 410; y < 630; y += 35) text(ctx, game.cleared ? '>>' : '//', end - 32, y, 24, gateColor);
       ctx.restore();
+      this.drawStageHazards(game, reducedMotion);
       for (const player of players) {
         if (!player.action?.signatureId) continue;
         const phase = signatureVisual(player.action).phase;
@@ -995,9 +1068,16 @@ export class Renderer {
         ctx.fillStyle = c.steel; ctx.fillRect(pickup.x - 5, pickup.y - 34 + bob, 10, 6);
         text(ctx, '+', pickup.x, pickup.y - 10 + bob, 16, c.ink, 'center', 'Consolas');
       }
-      const actors = [...game.enemies, ...game.defeated, ...players, ...(game.guest ? [game.guest] : [])].sort((a, b) => a.y - b.y);
+      const stageSpeakers = this.stageArt ? game.stage.hazards.map(hazard => ({
+        stageSpeaker: hazard, y: hazard.y - STAGE_RULES.hazardHalfDepth - 4,
+      })) : [];
+      const actors = [...game.stage.props, ...stageSpeakers, ...game.enemies, ...game.defeated, ...players, ...(game.guest ? [game.guest] : [])].sort((a, b) => a.y - b.y);
       for (const actor of actors) {
-        if (actor === game.guest) {
+        if (actor.stageProp) {
+          this.drawStageProp(actor, time, reducedMotion);
+        } else if (actor.stageSpeaker) {
+          this.stageArt.drawSpeaker(ctx, actor.stageSpeaker, time, reducedMotion);
+        } else if (actor === game.guest) {
           const color = c[ASSISTS[actor.index].color];
           ctx.save(); ctx.globalAlpha = 0.45;
           ellipse(ctx, actor.x, actor.y + 3, 38, 10, c.ink);
