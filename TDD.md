@@ -1,5 +1,32 @@
 # Drunkard technical design
 
+## Sakis attack continuity repair / v1.18.2
+
+Root cause is recorded in the historical plaid atlas provenance:
+sharedLowerBodyFrames8/10/11 replaced everything below local y204 with neutral
+legs, compensating for truncated source-grid boots. That produced displaced
+waist seams and clipped the heavy follow-through's lower arm. Runtime frame
+selection and single-cell drawImage sampling were correct; no renderer change
+or timing workaround is used.
+
+`tools/repair-sakis-attacks.js` registers the original generated source cells
+against the untouched torso, restores each pose's own lower torso/hips/legs,
+compresses only the truncated lower-leg run to leave boot clearance, and uses
+complete existing neutral boot artwork solely at the missing footwear boundary.
+The192..203 registration band blends the existing/source artwork. All other
+poses and every pixel above192 stay identical. No new anatomy is painted or
+generated. Existing320px cells, foot pivot160/300, frame counts and baseline301
+remain; the original faulty atlas is retained as sources/sakis-attacks-before.png.
+Provenance records baseline/source/output hashes and per-frame registration.
+Historical sharedLowerBodyFrames is retained separately; the active list is empty.
+
+Tests check waist silhouette continuity across the former hard splice, connected
+torso-to-both-boots alpha paths, complete baselines/margins, byte-identical
+untouched poses/upper pixels and actual combo/heavy/Blast Beat frame/timing
+selection. Earlier John/Savvas preservation checks retain the original Sakis
+hash and validate the documented later repair instead of silently changing
+historical expectations. No paid requests, new atlas or physics changes.
+
 ## Unpublished fighter scale correction
 
 Heroes and villains now share the1.04 baseline render multiplier at the same

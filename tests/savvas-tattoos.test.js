@@ -83,10 +83,17 @@ test('comic processing changes only original skin inside reviewed Savvas arm reg
   }
 });
 
-test('all other raster assets, eight hero-free past panels and real band photograph remain byte-identical', () => {
+test('other art stays exact except the documented later Sakis continuity repair with preserved baseline', () => {
   assert.ok(report.protectedAssets.length > 40);
   assert.equal(report.protectedAssets.filter(asset => /leaders\/.*-1\.png$/.test(asset.path)).length, 8);
-  for (const asset of report.protectedAssets) assert.equal(digest(read(asset.path)), asset.sha256, asset.path);
+  for (const asset of report.protectedAssets) {
+    if (asset.path === 'public/assets/generated/plaid-sprites.png') {
+      const repair = JSON.parse(read('public/assets/generated/plaid-sprites.provenance.json')).attackContinuityRepair;
+      assert.equal(repair.baselineSha256, asset.sha256);
+      assert.equal(digest(read(`public/assets/generated/${repair.baselineFile}`)), asset.sha256);
+      assert.equal(digest(read(asset.path)), repair.sha256);
+    } else assert.equal(digest(read(asset.path)), asset.sha256, asset.path);
+  }
 });
 
 test('photographic arm crops and their provider URLs are not distributed with correction sources', () => {

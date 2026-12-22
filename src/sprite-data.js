@@ -270,7 +270,7 @@ export const SPRITE_DATA = {
         "name": "cross-contact",
         "index": 8,
         "contentBox": [
-          103,
+          84,
           92,
           259,
           301
@@ -292,7 +292,7 @@ export const SPRITE_DATA = {
         "contentBox": [
           96,
           64,
-          232,
+          219,
           301
         ]
       },
@@ -300,7 +300,7 @@ export const SPRITE_DATA = {
         "name": "heavy-contact",
         "index": 11,
         "contentBox": [
-          97,
+          87,
           66,
           261,
           301

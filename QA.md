@@ -1,5 +1,53 @@
 # Drunkard QA and release record
 
+## Version1.18.2 / Sakis attack continuity repair
+
+Release authorization:2026-12-22. The owner explicitly requested commit, push
+and deployment after the repaired attack report. Release-manager/QA ownership
+is executed directly; this QA record is the evidence source. GO for the scoped
+web release after fresh tests/build and exact-commit Pages verification.
+Physical-device animation review remains manual; no console certification
+is involved. No new generation or associated charges.
+
+Rollback: forward-revert the release commit and redeploy using the existing
+Pages workflow; previous v1.18.1 /7827f07 is the baseline. Preserve archived
+art/provenance and shared history.
+
+Owner reported his body breaking in two on attack after v1.18.1. Inspection
+confirmed a preprocessing splice, not an animation-state or drawImage crop bug:
+cross-contact8 and heavy10/11 had neutral-pose legs pasted below local y204.
+The source atlas has each complete torso/hip/leg pose but truncated boot edges;
+the old workaround incorrectly replaced the whole lower body.
+
+The local repair restores the original pose geometry through the waist/legs,
+blends the narrow registration band and completes only missing footwear with
+existing boot artwork. No generated request/cost, new character design, changed
+attack frame, gameplay timing, hitbox, health, input or damage. All13 other
+poses and all pixels above192 remain exact. The previous atlas and its hash are
+preserved for reproducibility and cross-feature preservation tests.
+
+Validation:
+- New regression fixtures demonstrate the old8px-or-greater abrupt waist-edge
+  displacement, then require adjacent repaired waist silhouettes to differ by
+  at most3px across the repair band. Alpha connectivity must reach both boots.
+- Cell margins, existing foot baseline/pivots, complete poses, archived/source/
+  output hashes and exact untouched pixel regions pass. Actual combo/heavy
+  contact-frame timing and Blast Beat's jab/cross/kick mapping remain unchanged.
+- Actual source and rebuilt self-contained runtime through temporary local
+  observer hooks: native keyboard J combo, K heavy and E retsina-first Blast
+  Beat exercised frames7/8/9/10/11 facing both left and right. All four runs
+  retained120 HP, spent100 Hype on signature and had zero uncaught errors;
+  Pause kept the actor unchanged. Temporary hooks are not shipped.
+- Corrected source/offline selection attack previews and a contrasting
+  before/after of all three affected cells were visually inspected. Some raw
+  full-game canvas exports were blank in the browser harness and are not
+  claimed as visual evidence. Physical-device animation review remains manual.
+- Full suite272/272 passed. Offline build63,754,942 bytes, under67,108,864
+  (64MiB). Atlas dimensions/resident memory unchanged; no paid assets.
+
+Next responsible role: owner playtester reviewing the repaired attack motion.
+Publication was subsequently authorized on2026-12-22.
+
 ## Version1.18.1 / fighter likeness corrections
 
 Release authorization:2026-12-22. Owner explicitly requested commit, push and

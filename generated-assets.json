@@ -314,7 +314,7 @@
             "name": "cross-contact",
             "index": 8,
             "contentBox": [
-              103,
+              84,
               92,
               259,
               301
@@ -336,7 +336,7 @@
             "contentBox": [
               96,
               64,
-              232,
+              219,
               301
             ]
           },
@@ -344,7 +344,7 @@
             "name": "heavy-contact",
             "index": 11,
             "contentBox": [
-              97,
+              87,
               66,
               261,
               301
@@ -391,7 +391,8 @@
             ]
           }
         ]
-      }
+      },
+      "sha256": "9f9210b90aee2de57b98521357f995ccdf505b64b8e8d8921b1adf63352b8a50"
     },
     {
       "id": "beard-sprites",

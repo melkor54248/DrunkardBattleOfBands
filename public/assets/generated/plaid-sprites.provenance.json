@@ -29,21 +29,17 @@
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
   "sourceFile": "sources/plaid-atlas-v2.png",
   "sourceSha256": "e3207dcd268b4286ad3b2c9680c902e9f8803f0038d8a10ba8541cb7f955e0a4",
-  "sha256": "54824425ad3022319013e8a0f382c695b4b6f9d3212f4042dd570879d2a45900",
+  "sha256": "9f9210b90aee2de57b98521357f995ccdf505b64b8e8d8921b1adf63352b8a50",
   "additionalSources": [],
   "frameSourceOverrides": {},
-  "sharedLowerBodyFrames": [
-    8,
-    10,
-    11
-  ],
+  "sharedLowerBodyFrames": [],
   "transformations": [
     "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
     "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
     "Normalize all sixteen frames with one uniform scale per hero.",
     "Align feet to shared baseline and preserve horizontal cell registration.",
     "Pack sixteen real RGBA frames into a 4x4 atlas; no new anatomy is painted.",
-    "For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion."
+    "Restore each authored source torso/hip/leg silhouette below the waist. Compress only truncated lower-leg run to leave boot clearance, complete missing footwear from existing neutral boots. Blend registration band192..203; preserve all other poses and all upper pixels before192. No paid generation."
   ],
   "sprite": {
     "cell": 320,
@@ -54,7 +50,7 @@
       300
     ],
     "scale": 0.9482758620689655,
-    "standingHeight": 220.0,
+    "standingHeight": 220,
     "frames": [
       {
         "name": "idle-a",
@@ -140,7 +136,7 @@
         "name": "cross-contact",
         "index": 8,
         "contentBox": [
-          103,
+          84,
           92,
           259,
           301
@@ -162,7 +158,7 @@
         "contentBox": [
           96,
           64,
-          232,
+          219,
           301
         ]
       },
@@ -170,7 +166,7 @@
         "name": "heavy-contact",
         "index": 11,
         "contentBox": [
-          97,
+          87,
           66,
           261,
           301
@@ -217,5 +213,97 @@
         ]
       }
     ]
+  },
+  "historicalSharedLowerBodyFrames": [
+    8,
+    10,
+    11
+  ],
+  "attackContinuityRepair": {
+    "rootCause": "Hard neutral lower-body replacement at local y204 in frames8/10/11.",
+    "frames": [
+      {
+        "frame": 8,
+        "registration": {
+          "error": 13244,
+          "x": 39,
+          "y": 57
+        },
+        "ankleRuns": [
+          [
+            87,
+            101
+          ],
+          [
+            180,
+            196
+          ]
+        ],
+        "contentBox": [
+          84,
+          92,
+          259,
+          301
+        ]
+      },
+      {
+        "frame": 10,
+        "registration": {
+          "error": 21328,
+          "x": 39,
+          "y": 57
+        },
+        "ankleRuns": [
+          [
+            103,
+            125
+          ],
+          [
+            188,
+            207
+          ]
+        ],
+        "contentBox": [
+          96,
+          64,
+          219,
+          301
+        ]
+      },
+      {
+        "frame": 11,
+        "registration": {
+          "error": 14533,
+          "x": 39,
+          "y": 57
+        },
+        "ankleRuns": [
+          [
+            90,
+            111
+          ],
+          [
+            178,
+            196
+          ]
+        ],
+        "contentBox": [
+          87,
+          66,
+          261,
+          301
+        ]
+      }
+    ],
+    "repairedFrames": [
+      8,
+      10,
+      11
+    ],
+    "sourceSha256": "e3207dcd268b4286ad3b2c9680c902e9f8803f0038d8a10ba8541cb7f955e0a4",
+    "baselineFile": "sources/sakis-attacks-before.png",
+    "baselineSha256": "54824425ad3022319013e8a0f382c695b4b6f9d3212f4042dd570879d2a45900",
+    "sha256": "9f9210b90aee2de57b98521357f995ccdf505b64b8e8d8921b1adf63352b8a50",
+    "processing": "Restore each authored source torso/hip/leg silhouette below the waist. Compress only truncated lower-leg run to leave boot clearance, complete missing footwear from existing neutral boots. Blend registration band192..203; preserve all other poses and all upper pixels before192. No paid generation."
   }
 }

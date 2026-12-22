@@ -1,12 +1,12 @@
 {
   "name": "drunkard",
-  "version": "1.18.1",
+  "version": "1.18.2",
   "private": true,
   "type": "module",
   "description": "A complete offline-capable heavy-metal belt-scrolling beat 'em up.",
   "scripts": {
     "dev": "node tools/server.js",
-    "test": "node --test tests/game.test.js tests/animation.test.js tests/sprites.test.js tests/input.test.js tests/intro.test.js tests/villain-loading.test.js tests/assists.test.js tests/assist-assets.test.js tests/encores.test.js tests/campaign.test.js tests/john-design.test.js tests/coop.test.js tests/signatures.test.js tests/controls.test.js tests/branding.test.js tests/music.test.js tests/sfx.test.js tests/impact.test.js tests/leaders.test.js tests/leader-stories.test.js tests/stage.test.js tests/stage-art.test.js tests/savvas-tattoos.test.js",
+    "test": "node --test tests/game.test.js tests/animation.test.js tests/sprites.test.js tests/input.test.js tests/intro.test.js tests/villain-loading.test.js tests/assists.test.js tests/assist-assets.test.js tests/encores.test.js tests/campaign.test.js tests/john-design.test.js tests/coop.test.js tests/signatures.test.js tests/controls.test.js tests/branding.test.js tests/music.test.js tests/sfx.test.js tests/impact.test.js tests/leaders.test.js tests/leader-stories.test.js tests/stage.test.js tests/stage-art.test.js tests/savvas-tattoos.test.js tests/sakis-continuity.test.js",
     "validate:assets": "node --test tests/sprites.test.js tests/intro.test.js tests/villain-loading.test.js tests/assist-assets.test.js tests/john-design.test.js tests/signatures.test.js tests/music.test.js tests/sfx.test.js",
     "measure:campaign": "node tools/measure-campaign.js",
     "build": "node tools/build.js",

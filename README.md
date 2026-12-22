@@ -12,6 +12,18 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Sakis attack continuity fix / v1.18.2
+
+The cross-contact, heavy-windup and heavy-contact frames had a hard waist splice:
+their authored upper bodies were combined with the neutral pose's lower body.
+Those three frames now retain their own connected torso/hips/legs, with missing
+source-edge boot tips completed from existing artwork. All13 unrelated poses,
+head/upper-arm pixels, animation frame choices, hit timing and combat rules stay
+unchanged. No paid generation or extra resident image is needed.
+
+The source/offline build and selection previews use the same repaired atlas.
+The owner authorized publication on2026-12-22.
+
 ## Fighter likeness corrections / v1.18.1
 
 Standard villains now share the heroes' baseline drawing scale at the same
