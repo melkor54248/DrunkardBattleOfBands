@@ -1,5 +1,75 @@
 # Drunkard QA and release record
 
+## Version1.18.1 / fighter likeness corrections
+
+Release authorization:2026-12-22. Owner explicitly requested commit, push and
+deployment after the corrected-art report. Release-manager/QA responsibilities
+are executed directly; this QA record is the source of truth. GO for the scoped
+web release after fresh tests/build and exact-commit Pages verification.
+No console certification or newly completed physical-hardware QA is claimed.
+Owner accepts the illustrated tattoo interpretation at existing resolutions;
+this is not a claim of exact photographic reproduction.
+
+Rollback: forward-revert this release commit and redeploy through the existing
+Pages workflow; v1.18.0 /d6e03c3 is the baseline. Preserve source/receipt archives
+and shared history.
+
+Owner reported undersized villains and missing Savvas tattoo sleeves after
+v1.18.0. Local scale fix removes the villain-only0.87 reduction and shares the
+hero1.04 baseline while preserving role sizes, pivots, portraits and hitboxes.
+Eleven targeted sprite tests pass, including actual draw-transform/occupied-height
+checks for28 villain designs at three belt depths; offline build/whitespace pass.
+No new raster assets or memory residency were added by scaling.
+
+Owner supplied three Savvas photographs and explicitly authorized uploading
+arm-only crops to fal.ai/Nano Banana2. Four inspected crops exclude faces,
+bystanders and branding; uncropped originals remain untouched/outside the repo.
+References show asymmetric coverage: dense flowing/figural left-arm ink, with
+more bare upper-right-arm skin and concentrated elbow/forearm motifs. Do not
+replace those differences with matching generic sleeves.
+
+Owner approved the first corrected pose, then raised the total correction cap
+from$1 to$2.40 including the pilot, all depictions and bounded repairs. Inventory:
+16 gameplay/selection poses, two drinking poses, six opening/eight encore comic
+panels and16 present-day leader scenes grouped into eight source pages.
+Twenty-five base requests plus one targeted identity repair reserve$2.08;
+$0.32 remains. All attempts, including the rejected disco-page interpretation,
+are retained. No invoice total claimed.
+
+Full generated comic edits were not blindly imported: some added tattoos to
+other characters, and one replaced foreground John with a duplicate Savvas.
+The targeted repair restored the relevant identity interpretation; final import
+composites ONLY generated ink luminance into original skin inside reviewed
+Savvas-arm regions. It preserves all pixels outside those regions, original
+faces/clothes/instruments/scene anatomy and all eight hero-free past panels.
+The approved pilot is a stylized likeness, not exact photographic reproduction.
+No new full panels, montage downsampling or scene redesign was substituted.
+
+Both corrected sprite sheets and every generated source panel/page were
+inspected, then final runtime comic audit sheets reviewed after compositing.
+Tests compare every pixel of all30 corrected comic panels against its archived
+original, reject edits outside the masks/original skin, verify all other raster
+hashes and the real band photo, and check private photographic crops/URLs are
+absent from public source archives. Public pilot receipt redacts those crop
+URLs; original attachments and crops remain private and unmodified.
+
+Actual source and rebuilt embedded runtime through temporary observer hooks:
+all32 corrected runtime images decoded, Savvas appeared with tattoos beside
+standard villains at the corrected shared baseline scale, native keyboard E
+performed the retsina-first signature with100 Hype spent and unchanged180 HP,
+and Pause kept actor state stable. Both runs had zero uncaught errors.
+Screenshots of the actual rendered source/embedded lineups were inspected.
+These checks use local HTTP for the self-contained HTML, not a fresh claim
+of file:// tour certification or physical-device performance.
+
+Final gate:268/268 tests pass; offline HTML is63,690,463 bytes, below
+67,108,864 (64MiB). Whitespace validation is clean apart from normal LF/CRLF
+conversion notices. Memory dimensions/live-image budget are unchanged; PNG
+compression is lossless at existing scene resolutions. Final-set subjective
+tattoo readability remains a subjective playtest concern; the owner subsequently
+authorized publication on2026-12-22. Fresh release validation is required before
+push; live artifact verification follows the deployment.
+
 ## Version1.18.0 / issue7 stage interactions
 
 Release authorization:2026-12-21. The owner explicitly requested commit, push,

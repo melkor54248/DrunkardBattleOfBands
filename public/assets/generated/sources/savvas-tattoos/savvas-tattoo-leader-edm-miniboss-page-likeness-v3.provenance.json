@@ -1,0 +1,33 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit image1, an existing approved THREE-PANEL portrait comic page. Exactly THREE equal horizontal panels stacked top-to-bottom at the same one-third/two-thirds boundaries, same whole page framing. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nTOP panel is the rival leader's PAST, with NO Drunkard heroes: preserve it EXACTLY, don't add Savvas or tattoos there.\nMIDDLE and BOTTOM each retain EXACTLY FOUR Drunkard heroes, same positions/poses. Add tattoos ONLY to existing exposed arms of bald/very-long-bearded black-vest BASSIST SAVVAS. Keep clean-shaven bald PLAID Sakis, short-haired/bearded DENIM Orestis and stocky BLACK-clothed bandana/sunglasses/V-guitar John unchanged. Keep all rival leaders' faces, hair, genders, builds and outfits identical to image1. Do not swap or delete anyone. Keep all backgrounds, city/stage detail and lighting. Tattoos only on visible skin; never paint through instruments or change arm geometry. No text/logos/watermarks/extra panels.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit image1, an existing approved THREE-PANEL portrait comic page. Exactly THREE equal horizontal panels stacked top-to-bottom at the same one-third/two-thirds boundaries, same whole page framing. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nTOP panel is the rival leader's PAST, with NO Drunkard heroes: preserve it EXACTLY, don't add Savvas or tattoos there.\nMIDDLE and BOTTOM each retain EXACTLY FOUR Drunkard heroes, same positions/poses. Add tattoos ONLY to existing exposed arms of bald/very-long-bearded black-vest BASSIST SAVVAS. Keep clean-shaven bald PLAID Sakis, short-haired/bearded DENIM Orestis and stocky BLACK-clothed bandana/sunglasses/V-guitar John unchanged. Keep all rival leaders' faces, hair, genders, builds and outfits identical to image1. Do not swap or delete anyone. Keep all backgrounds, city/stage detail and lighting. Tattoos only on visible skin; never paint through instruments or change arm geometry. No text/logos/watermarks/extra panels.",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/d6e03c3e3114cb3f3893f55f8ad9c98d30f069d2/public/assets/generated/sources/leaders/leader-edm-miniboss-page-likeness-v3.png",
+      "https://v3b.fal.media/files/b/0ab75444/XVtbQPzMdiQ8jxOMhEFQA_a6AzMNMT.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 93320
+  },
+  "seed": 93320,
+  "requestId": "01a299bd-9764-7a01-a81e-6048f7e2ad3e",
+  "generatedAt": "2026-12-21T17:54:42.421Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7572f/HwwOTIBeNwLH__OrfHS5t_c3tipDsl.png"
+  ],
+  "files": [
+    "savvas-tattoo-leader-edm-miniboss-page-likeness-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

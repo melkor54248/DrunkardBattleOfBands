@@ -35,7 +35,7 @@
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
   "sourceFile": "../sources/leaders/leader-edm-boss-page-likeness-v2.png",
   "sourceSha256": "b4f6d622237de4234515e788bde69a3119162ca9bdac46b09f7dd9b4d3289522",
-  "sha256": "886981593c186004f324484d904340a7f0c3233a97123f8bdb3b8607c3293c3d",
+  "sha256": "467e1172f4a178b4921c16216d707daf3eac64048f98df66bb7faf0ea96b363d",
   "storyKey": "2:11",
   "panelIndex": 2,
   "setting": {
@@ -54,5 +54,71 @@
     "outputHeight": 383,
     "paletteColors": 192,
     "notes": "Split only the authored thirds, Lanczos resize to640px, palette quantize for offline budget. No anatomy retouching or baked dialogue."
+  },
+  "tattooCorrection": {
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "quality": "balanced",
+    "type": "image",
+    "prompt": "Edit image1, an existing approved THREE-PANEL portrait comic page. Exactly THREE equal horizontal panels stacked top-to-bottom at the same one-third/two-thirds boundaries, same whole page framing. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nTOP panel is the rival leader's PAST, with NO Drunkard heroes: preserve it EXACTLY, don't add Savvas or tattoos there.\nMIDDLE and BOTTOM each retain EXACTLY FOUR Drunkard heroes, same positions/poses. Add tattoos ONLY to existing exposed arms of bald/very-long-bearded black-vest BASSIST SAVVAS. Keep clean-shaven bald PLAID Sakis, short-haired/bearded DENIM Orestis and stocky BLACK-clothed bandana/sunglasses/V-guitar John unchanged. Keep all rival leaders' faces, hair, genders, builds and outfits identical to image1. Do not swap or delete anyone. Keep all backgrounds, city/stage detail and lighting. Tattoos only on visible skin; never paint through instruments or change arm geometry. No text/logos/watermarks/extra panels.",
+    "input": {
+      "image_size": "square",
+      "num_images": 1,
+      "prompt": "Edit image1, an existing approved THREE-PANEL portrait comic page. Exactly THREE equal horizontal panels stacked top-to-bottom at the same one-third/two-thirds boundaries, same whole page framing. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nTOP panel is the rival leader's PAST, with NO Drunkard heroes: preserve it EXACTLY, don't add Savvas or tattoos there.\nMIDDLE and BOTTOM each retain EXACTLY FOUR Drunkard heroes, same positions/poses. Add tattoos ONLY to existing exposed arms of bald/very-long-bearded black-vest BASSIST SAVVAS. Keep clean-shaven bald PLAID Sakis, short-haired/bearded DENIM Orestis and stocky BLACK-clothed bandana/sunglasses/V-guitar John unchanged. Keep all rival leaders' faces, hair, genders, builds and outfits identical to image1. Do not swap or delete anyone. Keep all backgrounds, city/stage detail and lighting. Tattoos only on visible skin; never paint through instruments or change arm geometry. No text/logos/watermarks/extra panels.",
+      "image_urls": [
+        "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/d6e03c3e3114cb3f3893f55f8ad9c98d30f069d2/public/assets/generated/sources/leaders/leader-edm-boss-page-likeness-v2.png",
+        "https://v3b.fal.media/files/b/0ab75444/XVtbQPzMdiQ8jxOMhEFQA_a6AzMNMT.png"
+      ],
+      "resolution": "1K",
+      "aspect_ratio": "9:16",
+      "output_format": "png",
+      "enable_web_search": false,
+      "enable_image_search": false,
+      "thinking_level": "minimal",
+      "seed": 93321
+    },
+    "seed": 93321,
+    "requestId": "01a299bd-d312-7900-bd5f-55db385fc8c6",
+    "generatedAt": "2026-12-21T17:55:00.748Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab75730/gSQLG4Yd524tCjsGkgxsa_YomSaxv1.png"
+    ],
+    "files": [
+      "savvas-tattoo-leader-edm-boss-page-likeness-v2.png"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+    "sourceFile": "../sources/savvas-tattoos/savvas-tattoo-leader-edm-boss-page-likeness-v2.png",
+    "sourceSha256": "cebdf36c8c00104ad8e53f870bf0691bf509502391ec97584f24e327afd0af8e",
+    "baselineFile": "../sources/savvas-tattoos/edm-boss-3-before.png",
+    "baselineSha256": "886981593c186004f324484d904340a7f0c3233a97123f8bdb3b8607c3293c3d",
+    "regions": [
+      [
+        0.724,
+        0.458,
+        0.761,
+        0.556
+      ],
+      [
+        0.812,
+        0.457,
+        0.854,
+        0.546
+      ],
+      [
+        0.46,
+        0.781,
+        0.509,
+        0.899
+      ],
+      [
+        0.53,
+        0.786,
+        0.589,
+        0.883
+      ]
+    ],
+    "normalizedPagePanel": 2,
+    "changedPixels": 597,
+    "process": "Only darken original exposed-skin pixels inside manually reviewed Savvas arm rectangles using generated tattoo luminance. Preserve every pixel outside regions, original anatomy and existing ink. Preserve existing leader palette exactly."
   }
 }

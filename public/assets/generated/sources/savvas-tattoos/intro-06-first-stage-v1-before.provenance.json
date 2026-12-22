@@ -1,0 +1,48 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Image1 is existing accepted artwork. Image2 is the USER-APPROVED NEW CHARACTER DESIGN FOR JOHN. Update John to match Image2's noticeably round stomach, full waist, softer lower torso and stockier hips/thighs; no athletic narrow-waist taper. His plain dark T-shirt and open black leather jacket fit over the rounded belly. This is the intended design, not an optional tiny change. Preserve his face, bandana, sunglasses, beard, height, V-shaped guitar and natural connected shoulders/elbows/wrists/hands. Do not merely enlarge his shoulders or horizontally stretch him. No new logos, writing, badges or watermarks.\nImage1 is a graphic-novel panel of FOUR bandmates. Edit ONLY the bandana/sunglasses/black-leather-jacket man JOHN, usually at the right. Image2 is ONLY his body/identity reference, not a new composition.\nKeep EXACTLY Image1's camera, framing, stage/street/room, lighting, background props, all audience members, manager if present, poses/action, instrument cases and positions. DO NOT change the OTHER THREE men: Orestis denim/short beard, bald plaid Sakis, bald very-long-bearded Savvas. Do not add/delete/swap people. If John is seen from behind or partly occluded, adapt only the visible jacket/waist silhouette naturally to his fuller build without changing the others or revealing hidden body parts.\nKeep all source instruments and John's V guitar/case in the same position; resize NOTHING globally. Preserve the ink/crosshatch/halftone comic style. All four keep complete heads/hands and plausible anatomy. Story dialogue is added separately in HTML; NO text, bubbles, UI, frame lines or invented band branding.\nReturn a single opaque full-bleed16:9 landscape scene at1K. Preserve the whole source composition without cropping.",
+    "seed": 71907,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab68fcf/AoTnCtkjEKi2JKZsMAxrr_cRL5mQ0x.png",
+      "https://v3b.fal.media/files/b/0ab6c807/MKJaEkX-EO3MHToCvyrlB_EOA3ojoR.png"
+    ],
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 71907,
+  "requestId": "01a283ec-a434-7323-9d62-56bb3bf01ba0",
+  "generatedAt": "2026-12-17T12:14:30.576Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab6c835/4NkDp1kgTKYxf2tqcJYA__jZ2pj39L.png"
+  ],
+  "files": [
+    "intro-06-first-stage-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "characterDesign": {
+    "id": "john-fuller-build-v2",
+    "conceptSha256": "175f07ae3009c83e82cb62e72a14d202282882c23f277226699ced19f1db049b"
+  },
+  "sourceFile": "../sources/intro/intro-06-first-stage-v3.png",
+  "sourceSha256": "fc58a1c454e41e84cf76c9b578227629ac091242092db2117149744708eae6ff",
+  "sha256": "91568fbc5062f8e6d88735080a632bdf5154ef4e2debc4f1b04872831a8d7b73",
+  "processing": {
+    "tool": "tools/process-intro.py",
+    "pillow": "12.1.1",
+    "steps": [
+      "convert to opaque RGB",
+      "Lanczos resize to width 1024 preserving aspect",
+      "PNG optimize"
+    ],
+    "crop": null,
+    "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  }
+}

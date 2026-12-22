@@ -11,8 +11,46 @@ import { VILLAIN_DATA } from '../src/villain-data.js';
 import { SpriteBank, selectSpriteFrame, selectVillainFrame, villainSpriteId, VILLAIN_ROLES, VILLAIN_CAST } from '../src/sprites.js';
 import { createGame, step } from '../src/simulation.js';
 import { decodeRgba } from './png.js';
+import { drawFighter } from '../src/renderer.js';
+import { heroSprites, villainSprites } from '../src/sprites.js';
 
 const spriteProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+test('all villain casts share the hero baseline scale and retain role sizes at the same belt depth', () => {
+  const heroState = heroSprites.state, heroImages = heroSprites.images;
+  const villainState = villainSprites.state, villainBank = villainSprites.current;
+  const scales = [];
+  const ctx = new Proxy({ globalAlpha: 1, scale: (x, y) => scales.push([x, y]),
+    createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) },
+  { get: (target, key) => key in target ? target[key] : () => {} });
+  const colors = new Proxy({}, { get: () => '#222222' });
+  try {
+    heroSprites.state = 'ready'; heroSprites.images = new Map(HEROES.map(hero => [hero.id, {}]));
+    villainSprites.state = 'ready'; villainSprites.current = { get: () => ({}) };
+    for (const y of [400, 515, 625]) {
+      const depth = 0.93 + (y - 390) / 235 * 0.12;
+      const game = createGame(); game.player.y = y;
+      drawFighter(ctx, game.player, colors, 0, true);
+      assert.ok(Math.abs(scales.at(-1)[1] - 1.04 * depth) < 1e-10);
+      const heroBox = SPRITE_DATA.denim.frames[0].contentBox;
+      const heroHeight = (heroBox[3] - heroBox[1]) * scales.at(-1)[1];
+      for (const [genre, cast] of Object.entries(VILLAIN_CAST)) {
+        for (const [kind, id] of Object.entries(cast)) {
+          const actor = { ...game.enemies[0], ...ENEMIES[kind], kind, genre, y,
+            hp: ENEMIES[kind].hp, maxHp: ENEMIES[kind].hp, facing: 1 };
+          drawFighter(ctx, actor, colors, 0, false);
+          const scale = scales.at(-1)[1], data = VILLAIN_DATA[id], box = data.frames[0].contentBox;
+          assert.ok(Math.abs(scale - 1.04 * depth * actor.size * 320 / data.cell) < 1e-10);
+          const ratio = (box[3] - box[1]) * scale / heroHeight;
+          assert.ok(ratio >= actor.size * 0.94 && ratio <= actor.size * 1.02, `${id}: visual height mismatch`);
+        }
+      }
+    }
+  } finally {
+    heroSprites.state = heroState; heroSprites.images = heroImages;
+    villainSprites.state = villainState; villainSprites.current = villainBank;
+  }
+});
 
 test('all generated hero and villain atlases have real alpha, complete frames, provenance and stable baselines', () => {
   assert.deepEqual(Object.keys(SPRITE_DATA).sort(), HEROES.map((hero) => hero.id).sort());

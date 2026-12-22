@@ -379,6 +379,15 @@ not a change to his height, hitboxes, power/speed/health or identity. Bandana,
 sunglasses, beard and V guitar remain; real band photographs are not retouched.
 Orestis carries a double-cutaway guitar, Savvas an
 angular long-neck bass, John a V-shaped guitar, and Sakis separate drumsticks.
+Savvas's actual asymmetric black-and-grey arm tattoos are canonical: denser
+flowing/figural left-arm coverage; more bare upper-right-arm skin with elbow/
+forearm designs. The owner supplied arm references and approved a corrected
+single-pose interpretation before updates to gameplay, drinking and comics.
+Do not invent identical generic sleeves or transfer tattoos to other heroes.
+Preserve his existing black vest, physique, bald head, beard and bass.
+Standard villains share the heroes' baseline render scale at the same belt
+depth, while existing role sizes preserve smaller agile enemies and larger
+bruisers/captains/headliners. This does not alter combat reach or hitboxes.
 Hands use wrist-oriented palms, thumbs, knuckles, and instrument-specific grips.
 The elbow bends outward rather than folding across the chest unnaturally.
 Both upper arms stay joined to the outfit's shoulder sockets in every pose;

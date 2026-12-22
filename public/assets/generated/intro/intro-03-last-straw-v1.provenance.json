@@ -33,7 +33,7 @@
   },
   "sourceFile": "../sources/intro/intro-03-last-straw-v3.png",
   "sourceSha256": "2db70033507e480e9f2e75bb68d2842522f89e51fceb06c80400b1aff61bd240",
-  "sha256": "8522d21479e992caa63ea9c33ebd683685a36b4d7aa55d582a0c0ef4d44b06dc",
+  "sha256": "2ab9bd9fe4dcf8bd4a2d78b3d4be059f5fc226706067311678eeb7f87af542cd",
   "processing": {
     "tool": "tools/process-intro.py",
     "pillow": "12.1.1",
@@ -44,5 +44,59 @@
     ],
     "crop": null,
     "dialogue": "None baked into processing; editable HTML owns all story dialogue."
+  },
+  "tattooCorrection": {
+    "provider": "fal",
+    "model": "fal-ai/nano-banana-2/edit",
+    "quality": "balanced",
+    "type": "image",
+    "prompt": "Edit image1, an already approved original comic panel. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nSavvas is ONLY the BALD man with the VERY LONG DARK BEARD in black clothing, carrying/playing bass or its case. Do NOT confuse him with bald CLEAN-SHAVEN PLAID drummer Sakis or short-haired bearded DENIM guitarist Orestis. John remains fuller/stocky in BLACK jacket/shirt with bandana, sunglasses and V guitar. All FOUR identities, their exact count, faces, existing clothes and instruments remain unchanged. Preserve all audience, manager, building, props, narrative and stage lighting. Tattoo ONLY visible skin on Savvas; where partly behind a bass/case or another person, keep that occlusion. Do not enlarge/reposition him or change the narrative. No new lettering/dialogue/signs. Return same full-bleed16:9 panel without cropping or added borders.",
+    "input": {
+      "image_size": "square",
+      "num_images": 1,
+      "prompt": "Edit image1, an already approved original comic panel. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nSavvas is ONLY the BALD man with the VERY LONG DARK BEARD in black clothing, carrying/playing bass or its case. Do NOT confuse him with bald CLEAN-SHAVEN PLAID drummer Sakis or short-haired bearded DENIM guitarist Orestis. John remains fuller/stocky in BLACK jacket/shirt with bandana, sunglasses and V guitar. All FOUR identities, their exact count, faces, existing clothes and instruments remain unchanged. Preserve all audience, manager, building, props, narrative and stage lighting. Tattoo ONLY visible skin on Savvas; where partly behind a bass/case or another person, keep that occlusion. Do not enlarge/reposition him or change the narrative. No new lettering/dialogue/signs. Return same full-bleed16:9 panel without cropping or added borders.",
+      "image_urls": [
+        "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/d6e03c3e3114cb3f3893f55f8ad9c98d30f069d2/public/assets/generated/intro/intro-03-last-straw-v1.png",
+        "https://v3b.fal.media/files/b/0ab75444/XVtbQPzMdiQ8jxOMhEFQA_a6AzMNMT.png"
+      ],
+      "resolution": "1K",
+      "aspect_ratio": "16:9",
+      "output_format": "png",
+      "enable_web_search": false,
+      "enable_image_search": false,
+      "thinking_level": "minimal",
+      "seed": 93304
+    },
+    "seed": 93304,
+    "requestId": "01a299b9-3b8d-7753-b7d1-77fad8f465e1",
+    "generatedAt": "2026-12-21T17:49:59.686Z",
+    "sourceUrls": [
+      "https://v3b.fal.media/files/b/0ab75712/xwxthAueIkiMUSyD1oKMB_vqN8skUm.png"
+    ],
+    "files": [
+      "savvas-tattoo-intro-03-last-straw-v1.png"
+    ],
+    "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+    "sourceFile": "../sources/savvas-tattoos/savvas-tattoo-intro-03-last-straw-v1.png",
+    "sourceSha256": "9f434733784978bf4dd64611823c3dd325953d6d84644bf5312ad022d54f5569",
+    "baselineFile": "../sources/savvas-tattoos/intro-03-last-straw-v1-before.png",
+    "baselineSha256": "8522d21479e992caa63ea9c33ebd683685a36b4d7aa55d582a0c0ef4d44b06dc",
+    "regions": [
+      [
+        0.287,
+        0.47,
+        0.395,
+        0.79
+      ],
+      [
+        0.484,
+        0.47,
+        0.633,
+        0.77
+      ]
+    ],
+    "normalizedPagePanel": null,
+    "changedPixels": 10017,
+    "process": "Only darken original exposed-skin pixels inside manually reviewed Savvas arm rectangles using generated tattoo luminance. Preserve every pixel outside regions, original anatomy and existing ink. Preserve existing leader palette exactly."
   }
 }

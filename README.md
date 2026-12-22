@@ -12,6 +12,27 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Fighter likeness corrections / v1.18.1
+
+Standard villains now share the heroes' baseline drawing scale at the same
+depth; the accidental villain-only reduction is removed. Agile roles remain
+slightly smaller and bruisers/captains/headliners larger. Combat hitboxes,
+health, damage and movement are unchanged.
+
+Savvas now uses the owner-approved, photo-referenced asymmetric arm tattoos
+across16 gameplay/selection poses, both signature-drinking poses and30 existing
+comic appearances. His bald head, long beard, black vest, physique and bass
+remain. Comic corrections are composited only into reviewed exposed-arm regions
+on the original art; other characters/backgrounds and eight hero-free past
+panels retain their exact original pixels. Tiny/background tattoos remain
+limited by the original panel resolution, not photorealistic reproductions.
+
+The owner approved an initial pose, then a **$2.40 total correction cap including
+that pilot and repairs**. Twenty-six requests estimate/reserve **$2.08**; no
+invoice total is claimed. Original photographs and arm crops are not distributed.
+See [correction report](public/assets/generated/savvas-tattoo-report.json).
+The owner authorized publication on2026-12-22.
+
 ## Environmental hazards and breakable props / issue7
 
 **Art revision:** the owner approved the revised animation pilot for campaign

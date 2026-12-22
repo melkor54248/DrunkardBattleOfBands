@@ -3,43 +3,35 @@
   "model": "fal-ai/nano-banana-2/edit",
   "quality": "balanced",
   "type": "image",
-  "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of the exact hero in the reference image: Savvas, bald head, very long full dark beard reaching the chest, tall broad strong build, sleeveless black leather vest, black trousers and black boots, dark angular long-neck four-string electric bass on a strap, visible bare forearms; no sunglasses and no bandana.\r\nMatch the reference's face, adult body proportions, outfit, colors, inked comic shading and instrument. Original arcade beat-em-up artwork. SAME identity, same full-body scale, same three-quarter RIGHT-FACING view in EVERY cell.\r\nThe output is exactly 1024 by 1024 pixels containing EXACTLY SIXTEEN separate complete character drawings, arranged in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS. Each cell is 256 by 256 pixels. Every pose must fit wholly inside its own cell with at least 12 pixels clear margin. Do not span cells. No labels, no numbers, no lettering, no logos, no grid/border lines.\r\nBACKGROUND: pure uniform bright MAGENTA RGB(255,0,255) everywhere outside the figures, including between arms, between legs and between the figure and its instrument. This is a chroma-key source. NO checkerboard, NO ground plane, NO shadows, NO light glow, NO magenta/pink clothing or details.\r\nAll standing poses have boots on the same baseline 236 pixels down their own cell, pelvis centered horizontally. Keep figure height about 200 pixels. Kneeling and prone poses retain natural scale: do NOT enlarge them to fill their cell. Keep every limb and instrument inside the cell. Hands grip the actual neck/body/sticks; arms visibly join shoulder sockets. Exactly two arms and two legs.\r\nRead this pose list left to right, then top to bottom:\r\nROW 1: (1) neutral fighting stance with instrument; (2) distinct relaxed breathing stance; (3) walking passing pose with LEFT knee advancing; (4) walking passing pose with RIGHT knee advancing.\r\nROW 2: (5) walking left heel planted, right leg back; (6) walking right heel planted, left leg back; (7) obvious compact punch anticipation, front fist drawn back; (8) fully extended front-hand jab contact toward the RIGHT.\r\nROW 3: (9) rear-hand cross punch contact toward the RIGHT, torso twisted and connected shoulder; (10) powerful horizontal front kick toward the RIGHT with the other boot planted, instrument braced close; (11) overhead heavy-attack anticipation, instrument or sticks raised with anatomically connected arms; (12) overhead heavy strike follow-through toward the RIGHT.\r\nROW 4: (13) airborne jump with both knees tucked; (14) low forward dodge crouch; (15) hurt recoil leaning back with arms reacting; (16) defeated body LYING HORIZONTALLY on the ground, full body and instrument visible at natural scale.\r\nFor a guitarist/bassist the instrument stays on its strap when one hand punches. For Sakis, use drumsticks only and keep them connected to his palms. All outfit patches are plain shapes without writing.\r\nThis must be a usable sprite-sheet grid of sixteen DIFFERENT poses, not a character poster, not repeated identical standing figures, not a storyboard.",
+  "prompt": "Edit image1, the existing transparent 4x4 animation sprite atlas. EXACTLY SIXTEEN cells, FOUR columns and FOUR rows, same square canvas and every pose in exactly the same cell. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nKeep ALL16 poses and motions exactly, including front/rear punch, horizontal kick, overhead attacks, crouch, recoil and prone last cell. The reference pose image2 is only a tattoo guide, NEVER replace all poses with standing figures. Each figure retains the same relative cell size and ground baseline. No clipping, no cross-cell limbs. Background must be pure uniform MAGENTA RGB255,0,255, including limb gaps; no floor, shadows on background, grid lines or checkerboard. No other heroes. Do not rotate/mirror any pose.",
   "input": {
     "image_size": "square",
     "num_images": 1,
-    "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of the exact hero in the reference image: Savvas, bald head, very long full dark beard reaching the chest, tall broad strong build, sleeveless black leather vest, black trousers and black boots, dark angular long-neck four-string electric bass on a strap, visible bare forearms; no sunglasses and no bandana.\r\nMatch the reference's face, adult body proportions, outfit, colors, inked comic shading and instrument. Original arcade beat-em-up artwork. SAME identity, same full-body scale, same three-quarter RIGHT-FACING view in EVERY cell.\r\nThe output is exactly 1024 by 1024 pixels containing EXACTLY SIXTEEN separate complete character drawings, arranged in EXACTLY FOUR EQUAL COLUMNS and FOUR EQUAL ROWS. Each cell is 256 by 256 pixels. Every pose must fit wholly inside its own cell with at least 12 pixels clear margin. Do not span cells. No labels, no numbers, no lettering, no logos, no grid/border lines.\r\nBACKGROUND: pure uniform bright MAGENTA RGB(255,0,255) everywhere outside the figures, including between arms, between legs and between the figure and its instrument. This is a chroma-key source. NO checkerboard, NO ground plane, NO shadows, NO light glow, NO magenta/pink clothing or details.\r\nAll standing poses have boots on the same baseline 236 pixels down their own cell, pelvis centered horizontally. Keep figure height about 200 pixels. Kneeling and prone poses retain natural scale: do NOT enlarge them to fill their cell. Keep every limb and instrument inside the cell. Hands grip the actual neck/body/sticks; arms visibly join shoulder sockets. Exactly two arms and two legs.\r\nRead this pose list left to right, then top to bottom:\r\nROW 1: (1) neutral fighting stance with instrument; (2) distinct relaxed breathing stance; (3) walking passing pose with LEFT knee advancing; (4) walking passing pose with RIGHT knee advancing.\r\nROW 2: (5) walking left heel planted, right leg back; (6) walking right heel planted, left leg back; (7) obvious compact punch anticipation, front fist drawn back; (8) fully extended front-hand jab contact toward the RIGHT.\r\nROW 3: (9) rear-hand cross punch contact toward the RIGHT, torso twisted and connected shoulder; (10) powerful horizontal front kick toward the RIGHT with the other boot planted, instrument braced close; (11) overhead heavy-attack anticipation, instrument or sticks raised with anatomically connected arms; (12) overhead heavy strike follow-through toward the RIGHT.\r\nROW 4: (13) airborne jump with both knees tucked; (14) low forward dodge crouch; (15) hurt recoil leaning back with arms reacting; (16) defeated body LYING HORIZONTALLY on the ground, full body and instrument visible at natural scale.\r\nFor a guitarist/bassist the instrument stays on its strap when one hand punches. For Sakis, use drumsticks only and keep them connected to his palms. All outfit patches are plain shapes without writing.\r\nThis must be a usable sprite-sheet grid of sixteen DIFFERENT poses, not a character poster, not repeated identical standing figures, not a storyboard.",
-    "seed": 54250,
+    "prompt": "Edit image1, the existing transparent 4x4 animation sprite atlas. EXACTLY SIXTEEN cells, FOUR columns and FOUR rows, same square canvas and every pose in exactly the same cell. Image2 is the USER-APPROVED tattoo interpretation of SAVVAS. Copy its asymmetrical black-and-grey arm tattoo coverage onto ONLY SAVVAS's exposed arm skin in image1, adapting the same dense flowing/figural/organic linework to his existing pose. Anatomical LEFT arm has denser shoulder-to-wrist coverage; anatomical RIGHT upper arm retains more bare skin, with concentrated elbow/forearm ink. Do not copy the same sleeve onto both arms. Skin highlights/negative spaces remain visible. Never tattoo clothes, beard, bass or hands. Do not reveal hidden skin or change shirt sleeves. Use the approved illustration, not any real photograph. Preserve image1's exact composition, crop, camera, scale, pose, face, bald head, long dark beard, physique, clothes, bass/case, hands, body orientation, lighting and ink style. ADD ONLY TATTOO INK to existing exposed Savvas arm skin; no other design changes, extra fingers, letters, logos, labels or watermarks.\nKeep ALL16 poses and motions exactly, including front/rear punch, horizontal kick, overhead attacks, crouch, recoil and prone last cell. The reference pose image2 is only a tattoo guide, NEVER replace all poses with standing figures. Each figure retains the same relative cell size and ground baseline. No clipping, no cross-cell limbs. Background must be pure uniform MAGENTA RGB255,0,255, including limb gaps; no floor, shadows on background, grid lines or checkerboard. No other heroes. Do not rotate/mirror any pose.",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/d6e03c3e3114cb3f3893f55f8ad9c98d30f069d2/public/assets/generated/beard-sprites.png",
+      "https://v3b.fal.media/files/b/0ab75444/XVtbQPzMdiQ8jxOMhEFQA_a6AzMNMT.png"
+    ],
     "resolution": "1K",
     "aspect_ratio": "1:1",
     "output_format": "png",
-    "image_urls": [
-      "https://v3b.fal.media/files/b/0ab6843b/wxx2kYAHUgj8bHx-c-yEE_YcsEcWuB.png"
-    ]
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 93300
   },
-  "seed": 54250,
-  "requestId": "01a2798e-4137-79b0-85e0-68de71046157",
-  "generatedAt": "2026-12-15T11:55:09.738Z",
+  "seed": 93300,
+  "requestId": "01a299b7-a5b7-7810-8262-9ccbb4903cba",
+  "generatedAt": "2026-12-21T17:48:12.560Z",
   "sourceUrls": [
-    "https://v3b.fal.media/files/b/0ab68441/KKjlULI_Y1GLBr8dXSsOi_1d1WXurx.png"
+    "https://v3b.fal.media/files/b/0ab75708/YpeCfYZW3BjBWium4IGNC_4Xe7Q9Ob.png"
   ],
   "files": [
     "beard-sprites.png"
   ],
   "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
-  "sourceFile": "sources/beard-atlas-v1.png",
-  "sourceSha256": "01dd0fa57ae1892e5ebadd0d96933b8f4553f2f09922c732cf5f015bc720b5b6",
-  "sha256": "ccbaaaa63074600e9f29259e7bbb0aeee955559a621cd32d546896b8d9703424",
-  "additionalSources": [],
-  "frameSourceOverrides": {},
-  "sharedLowerBodyFrames": [],
-  "transformations": [
-    "Remove explicit magenta chroma matte and unmix magenta edge spill; flood-remove neutral reference background for documented override frames.",
-    "Remove long artificial grid lines outside figure contours; use padded cells to retain complete boot outlines across source grid boundaries.",
-    "Normalize all sixteen frames with one uniform scale per hero.",
-    "Align feet to shared baseline and preserve horizontal cell registration.",
-    "Pack sixteen real RGBA frames into a 4x4 atlas; no new anatomy is painted.",
-    "For Sakis cross/heavy cells with source-edge boot truncation, reuse the complete generated neutral lower body below y=204; retain authored upper-body motion."
-  ],
+  "sourceFile": "sources/savvas-tattoos/savvas-tattoo-gameplay-v1.png",
+  "sourceSha256": "c2b00526c34c2194a8ae60a357d8e994ec9ec23883534c52b6b7945f5e94de04",
   "sprite": {
     "cell": 320,
     "columns": 4,
@@ -49,15 +41,15 @@
       300
     ],
     "scale": 0.9734513274336283,
-    "standingHeight": 220.0,
+    "standingHeight": 220,
     "frames": [
       {
         "name": "idle-a",
         "index": 0,
         "contentBox": [
-          100,
+          101,
           75,
-          258,
+          257,
           301
         ]
       },
@@ -65,9 +57,9 @@
         "name": "idle-b",
         "index": 1,
         "contentBox": [
-          108,
-          71,
-          263,
+          109,
+          72,
+          262,
           301
         ]
       },
@@ -75,9 +67,9 @@
         "name": "walk-pass-left",
         "index": 2,
         "contentBox": [
-          97,
-          81,
-          263,
+          99,
+          80,
+          262,
           301
         ]
       },
@@ -85,9 +77,9 @@
         "name": "walk-pass-right",
         "index": 3,
         "contentBox": [
-          94,
+          96,
           81,
-          260,
+          258,
           301
         ]
       },
@@ -95,9 +87,9 @@
         "name": "walk-contact-left",
         "index": 4,
         "contentBox": [
-          97,
-          81,
-          264,
+          99,
+          80,
+          262,
           301
         ]
       },
@@ -105,9 +97,9 @@
         "name": "walk-contact-right",
         "index": 5,
         "contentBox": [
-          104,
-          79,
-          264,
+          105,
+          80,
+          263,
           301
         ]
       },
@@ -115,9 +107,9 @@
         "name": "jab-windup",
         "index": 6,
         "contentBox": [
-          94,
+          96,
           79,
-          256,
+          255,
           301
         ]
       },
@@ -136,7 +128,7 @@
         "index": 8,
         "contentBox": [
           88,
-          80,
+          79,
           259,
           301
         ]
@@ -145,9 +137,9 @@
         "name": "kick-contact",
         "index": 9,
         "contentBox": [
+          80,
           79,
-          78,
-          266,
+          265,
           301
         ]
       },
@@ -155,7 +147,7 @@
         "name": "heavy-windup",
         "index": 10,
         "contentBox": [
-          96,
+          97,
           59,
           258,
           301
@@ -165,9 +157,9 @@
         "name": "heavy-contact",
         "index": 11,
         "contentBox": [
-          89,
-          59,
-          251,
+          91,
+          60,
+          250,
           301
         ]
       },
@@ -175,7 +167,7 @@
         "name": "jump",
         "index": 12,
         "contentBox": [
-          101,
+          102,
           99,
           254,
           301
@@ -185,8 +177,8 @@
         "name": "dodge",
         "index": 13,
         "contentBox": [
-          67,
-          107,
+          68,
+          109,
           259,
           301
         ]
@@ -195,9 +187,9 @@
         "name": "hurt",
         "index": 14,
         "contentBox": [
-          88,
-          80,
-          244,
+          89,
+          83,
+          243,
           301
         ]
       },
@@ -206,11 +198,25 @@
         "index": 15,
         "contentBox": [
           39,
-          191,
+          193,
           279,
           301
         ]
       }
     ]
-  }
+  },
+  "processing": {
+    "tool": "tools/process-savvas-tattoos.js",
+    "steps": [
+      "key magenta to alpha",
+      "isolate connected pose silhouettes",
+      "uniform scale",
+      "align existing pivots and complete-pose margins"
+    ]
+  },
+  "tattooDesign": {
+    "id": "savvas-reference-tattoos-v1",
+    "approvedPilot": "savvas-tattoo-pose-pilot-v1"
+  },
+  "sha256": "72b96c9b279977d481fdd4faf2d051dd1bf75aea1bebff670d6524ff5d5a1665"
 }

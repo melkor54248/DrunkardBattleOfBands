@@ -18,7 +18,7 @@ export const HEROES = [
   { id: 'plaid', name: 'SAKIS', nickname: 'THE ENGINE', role: 'DRUMS / SPEED', look: 'Plaid shirt. Twin sticks. Double-time fury.',
     maxHp: 120, speed: 285, power: 0.9, special: SIGNATURES.plaid.name, color: 'warning', instrument: 'sticks', hair: 'bald',
     stats: [2, 5, 2], tagline: 'Fast feet and faster hands. Keep the whole pit moving.' },
-  { id: 'beard', name: 'SAVVAS', nickname: 'THE LOW END', role: 'BASS / TANK', look: 'Bald head. Epic beard. Earth-shaking bass.',
+  { id: 'beard', name: 'SAVVAS', nickname: 'THE LOW END', role: 'BASS / TANK', look: 'Bald head. Epic beard. Tattooed arms. Earth-shaking bass.',
     maxHp: 180, speed: 215, power: 1.08, special: SIGNATURES.beard.name, color: 'success', instrument: 'bass', hair: 'beard',
     stats: [4, 2, 5], tagline: 'Built like a speaker stack. Hit like one falling over.' },
   { id: 'bandana', name: 'JOHN', nickname: 'THE OUTLAW', role: 'GUITAR / POWER', look: 'Bandana. Shades. Stocky build. Maximum volume.',

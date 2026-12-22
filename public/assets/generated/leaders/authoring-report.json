@@ -21,8 +21,8 @@
         },
         {
           "name": "disco-miniboss-2.png",
-          "encodedBytes": 177541,
-          "sha256": "d95bd0db553a7d95da1eefff302393aaeb36024333ac18ecd806d081bfb01c23",
+          "encodedBytes": 180591,
+          "sha256": "7b6179554f1029c4fd1747fb18cec20852ebf087d110a287579229b36b36115e",
           "crop": {
             "left": 0,
             "top": 459,
@@ -32,8 +32,8 @@
         },
         {
           "name": "disco-miniboss-3.png",
-          "encodedBytes": 184828,
-          "sha256": "2c55df4512256ae4bef322b116bb548ff6c389f282b038085c1e8660dc4c65b9",
+          "encodedBytes": 187581,
+          "sha256": "e6d114a2cd734fa7e458e5cb92da07d78eceedfad20fe574c73901b6607d5dba",
           "crop": {
             "left": 0,
             "top": 917,
@@ -63,8 +63,8 @@
         },
         {
           "name": "disco-boss-2.png",
-          "encodedBytes": 169441,
-          "sha256": "8fb21eae733255871ccb13e5c3bb469bb40e52bea38258ec9cd7407768ea0fe6",
+          "encodedBytes": 171173,
+          "sha256": "369c055ab6ba154d30a008f6b28bb30240040ff2884323f8c45d05ef1e8f19f6",
           "crop": {
             "left": 0,
             "top": 459,
@@ -74,8 +74,8 @@
         },
         {
           "name": "disco-boss-3.png",
-          "encodedBytes": 174935,
-          "sha256": "12f5b1300bdcc571be5db17bc5faa06cc0cd8e18aa5860a7957690f426236207",
+          "encodedBytes": 176363,
+          "sha256": "9aad14145f1a9a3084f36e2ad0f3117e27093dcb9e1567eb3b758f6acb709be6",
           "crop": {
             "left": 0,
             "top": 917,
@@ -105,8 +105,8 @@
         },
         {
           "name": "synth-miniboss-2.png",
-          "encodedBytes": 167677,
-          "sha256": "6b14caaa194f64d27708a8fe3201f00840b122878ba402a3c985459d0ae29fbf",
+          "encodedBytes": 170767,
+          "sha256": "630586f2a62789d81143cb6661357e124aa22a45d61e84927b14c680aecf9e68",
           "crop": {
             "left": 0,
             "top": 459,
@@ -116,8 +116,8 @@
         },
         {
           "name": "synth-miniboss-3.png",
-          "encodedBytes": 168490,
-          "sha256": "6337a2ea870cf204765208d4f24a65973a34099a1f3921f722ecfbc3e90a449d",
+          "encodedBytes": 171261,
+          "sha256": "507a73aa360c10c2490c9ecbd4a055414b49d6cd42870bd7ac1c90d2ebc2588e",
           "crop": {
             "left": 0,
             "top": 917,
@@ -147,8 +147,8 @@
         },
         {
           "name": "synth-boss-2.png",
-          "encodedBytes": 158082,
-          "sha256": "6be833754a70e9e9f35b4d899d96f4293bc857266ea7bb7816cd4ce231f94856",
+          "encodedBytes": 160449,
+          "sha256": "2b4792a7d7d1ed308d3926c849ef2ce5c6d1db4250b2d80107d6a6f013ad9c9a",
           "crop": {
             "left": 0,
             "top": 459,
@@ -158,8 +158,8 @@
         },
         {
           "name": "synth-boss-3.png",
-          "encodedBytes": 167186,
-          "sha256": "cf2800da43efca83e782e01c3a29aa330955caa27591fbdb13f6bb977b7f3164",
+          "encodedBytes": 170973,
+          "sha256": "b9777185ac108fc4990039e25a83ba02ecc70a953a87939e6c2db9bb728c9826",
           "crop": {
             "left": 0,
             "top": 917,
@@ -189,8 +189,8 @@
         },
         {
           "name": "edm-miniboss-2.png",
-          "encodedBytes": 175678,
-          "sha256": "394f32ac9409f293b28aef7cb9b2f60acb22fa5cca6d8a5eb61078c45c274e0c",
+          "encodedBytes": 177615,
+          "sha256": "20534a33c77a7d4e796e71c769661ec7a83033ad7e816edec356251b4032e402",
           "crop": {
             "left": 0,
             "top": 459,
@@ -200,8 +200,8 @@
         },
         {
           "name": "edm-miniboss-3.png",
-          "encodedBytes": 173647,
-          "sha256": "7207a9698365cb523814bbf1b6d57fefb70ab2832840039822a809e1f7b962b8",
+          "encodedBytes": 175606,
+          "sha256": "fd338cc04ba15212731c0b7706df88429c3cb485a16afc907b53f3b3292d09bf",
           "crop": {
             "left": 0,
             "top": 917,
@@ -231,8 +231,8 @@
         },
         {
           "name": "edm-boss-2.png",
-          "encodedBytes": 169281,
-          "sha256": "1f6c8c8a320eca372203adb921ae242a75246b0fcf83ed700d1fe32bec84fd1d",
+          "encodedBytes": 170627,
+          "sha256": "9c90394f4fa4f06a2a71a334f97d03fbfacdbeecec6e98f54ffb712091aca4f5",
           "crop": {
             "left": 0,
             "top": 459,
@@ -242,8 +242,8 @@
         },
         {
           "name": "edm-boss-3.png",
-          "encodedBytes": 159309,
-          "sha256": "886981593c186004f324484d904340a7f0c3233a97123f8bdb3b8607c3293c3d",
+          "encodedBytes": 161100,
+          "sha256": "467e1172f4a178b4921c16216d707daf3eac64048f98df66bb7faf0ea96b363d",
           "crop": {
             "left": 0,
             "top": 917,
@@ -273,8 +273,8 @@
         },
         {
           "name": "greek-pop-miniboss-2.png",
-          "encodedBytes": 160083,
-          "sha256": "480ac29a0945ae7e027ed5b335902a3fbcc81dfa275611f35e78d8adbe2639d9",
+          "encodedBytes": 161912,
+          "sha256": "df58e1605c1d477845752a59031b0c63dd903136584ab4d5400fbedad3305207",
           "crop": {
             "left": 0,
             "top": 459,
@@ -284,8 +284,8 @@
         },
         {
           "name": "greek-pop-miniboss-3.png",
-          "encodedBytes": 176168,
-          "sha256": "65f59384e8e0bfe31b048663c233a7d23a64cb775770519040e9276cbe2a5aa8",
+          "encodedBytes": 179725,
+          "sha256": "a23509a6ccfe451e7104d85e915ce12d232cb46526d69d7d6b66a9c782142110",
           "crop": {
             "left": 0,
             "top": 917,
@@ -315,8 +315,8 @@
         },
         {
           "name": "velvet-king-2.png",
-          "encodedBytes": 178858,
-          "sha256": "00d2e8a9a3f0b481249e3922d6c635737de9dfb420db1b412d2fbcec627e75a8",
+          "encodedBytes": 181110,
+          "sha256": "e56e1404e65b4aa3557fb0978dfd775ec0f69c7b6ff4a2872f3723dbf6e3d8f0",
           "crop": {
             "left": 0,
             "top": 459,
@@ -326,8 +326,8 @@
         },
         {
           "name": "velvet-king-3.png",
-          "encodedBytes": 179345,
-          "sha256": "8397e86ece9a8d2124c0ceca0a7653dff5e63f10ef943a3a7d6164a3d436afbf",
+          "encodedBytes": 181045,
+          "sha256": "c1261419cc3c72eb8837c806fb9a3b5bf9cabc8b3b448a5ce727e3a94c7590f6",
           "crop": {
             "left": 0,
             "top": 917,
@@ -338,7 +338,7 @@
       ]
     }
   ],
-  "encodedBytes": 4149236,
+  "encodedBytes": 4186585,
   "setting": "Eight fictional club leaders in Ladadika, Thessaloniki. All story text is editable in leader-stories.js.",
   "review": "Technical dimension/crop/provenance checks; image composition and character/story consistency require visual review.",
   "cost": {
@@ -473,5 +473,9 @@
     ],
     "estimatedUsd": 1.6000000000000003,
     "reservedUsd": 1.6000000000000003
+  },
+  "tattooCorrection": {
+    "report": "../savvas-tattoo-report.json",
+    "costIsSeparateFromOriginalArt": true
   }
 }

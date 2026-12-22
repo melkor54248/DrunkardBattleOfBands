@@ -320,7 +320,7 @@ function drawEnemyHealth(ctx, actor, c, scale, accent) {
 export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = false, still = false, portraitScale = 1.12) {
   if (actor.downed) actor = { ...actor, dead: true, deathTime: 0.6, jump: 0 };
   const depth = portrait ? 1 : 0.93 + (actor.y - 390) / 235 * 0.12;
-  const scale = portrait ? portraitScale : (hero ? 1.04 : (actor.size || 1) * 0.87) * depth;
+  const scale = portrait ? portraitScale : 1.04 * (hero ? 1 : (actor.size || 1)) * depth;
   const pose = sampleAnimation(actor, time, still);
   const breadth = actor.id === 'beard' ? 1.15 : actor.id === 'bandana' ? 1.1 :
     actor.id === 'plaid' || actor.kind === 'rusher' ? 0.9 : actor.kind === 'bruiser' ? 1.12 : 1;

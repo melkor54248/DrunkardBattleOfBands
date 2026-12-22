@@ -1,5 +1,53 @@
 # Drunkard technical design
 
+## Unpublished fighter scale correction
+
+Heroes and villains now share the1.04 baseline render multiplier at the same
+belt depth, removing the unintended0.87 villain-only reduction. Existing role
+size, width and atlas-cell normalization remain intact: agile enemies stay
+smaller, bruisers/captains/headliners stay larger. Feet pivots, portraits,
+combat hitboxes and tuning are unchanged. Tests measure actual draw transforms
+and occupied idle heights for all28 villain designs at three belt depths.
+Savvas's tattoo correction is separately authorized below, not funded by earlier
+prop/comic budgets.
+
+### Savvas tattoo correction
+
+Owner-approved single-pose interpretation plus a revised$2.40 TOTAL cap covers
+the initial pilot, gameplay/drinking sheets, six opening/eight encore panels
+and eight leader pages. One targeted identity repair was needed;26 requests
+reserve$2.08, leaving$0.32. No invoice total claimed.
+
+`tools/process-savvas-tattoos.js` preserves rejected sources/receipts, keys sprite
+backgrounds, isolates connected whole-pose silhouettes, uniformly scales them
+into existing runtime cells and updates frame bounds/registries/manifest hashes.
+Both full instruments remain inside drink cells even where provider source
+poses extended beyond the nominal source-cell divide. The original16-pose/
+two-pose mappings, pivots, dimensions, sip timings and decoded memory remain.
+Public source receipts use only the generated approved pose reference. The
+pilot's photographic-crop URLs are redacted; complete receipt and user photos
+remain private/outside the repository.
+
+Comic processing DOES NOT accept full generated images: those sometimes
+tattooed Orestis/Sakis/rivals or changed John. It darkens only original exposed
+skin in manually reviewed Savvas-arm rectangles using generated tattoo
+luminance. Baseline images, masks, changed-pixel counts and source receipts
+are recorded for reproducibility. Pixels outside those regions, original
+anatomy/ink and all eight hero-free past panels stay exact. Leader pixels map
+only to their existing palette; no lossy global quantization or resizing.
+Opaque opening/encore PNGs use RGB with lossless compression, rather than
+unnecessarily encoding alpha; all scenes retain their original resolution.
+Existing John-design preservation tests now verify the archived original
+Savvas hash plus separately authorized correction, while retaining every
+other byte-preservation assertion.
+
+The correction report owns an independent budget/provenance record; earlier
+leader/signature generation ledgers remain historical rather than absorbing
+new requests. Tests verify all32 changed surfaces,30 per-pixel protected comic
+boundaries, every source/runtime hash, alpha/pivots, photographic privacy and
+other raster preservation. No runtime provider calls, extra resident atlases,
+combat hitbox changes or modifications to the original band-photo menu.
+
 ## Stage interactions / issue7
 
 ### Illustrated art / owner-approved campaign integration

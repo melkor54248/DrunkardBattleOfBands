@@ -430,9 +430,9 @@
             "name": "idle-a",
             "index": 0,
             "contentBox": [
-              100,
+              101,
               75,
-              258,
+              257,
               301
             ]
           },
@@ -440,9 +440,9 @@
             "name": "idle-b",
             "index": 1,
             "contentBox": [
-              108,
-              71,
-              263,
+              109,
+              72,
+              262,
               301
             ]
           },
@@ -450,9 +450,9 @@
             "name": "walk-pass-left",
             "index": 2,
             "contentBox": [
-              97,
-              81,
-              263,
+              99,
+              80,
+              262,
               301
             ]
           },
@@ -460,9 +460,9 @@
             "name": "walk-pass-right",
             "index": 3,
             "contentBox": [
-              94,
+              96,
               81,
-              260,
+              258,
               301
             ]
           },
@@ -470,9 +470,9 @@
             "name": "walk-contact-left",
             "index": 4,
             "contentBox": [
-              97,
-              81,
-              264,
+              99,
+              80,
+              262,
               301
             ]
           },
@@ -480,9 +480,9 @@
             "name": "walk-contact-right",
             "index": 5,
             "contentBox": [
-              104,
-              79,
-              264,
+              105,
+              80,
+              263,
               301
             ]
           },
@@ -490,9 +490,9 @@
             "name": "jab-windup",
             "index": 6,
             "contentBox": [
-              94,
+              96,
               79,
-              256,
+              255,
               301
             ]
           },
@@ -511,7 +511,7 @@
             "index": 8,
             "contentBox": [
               88,
-              80,
+              79,
               259,
               301
             ]
@@ -520,9 +520,9 @@
             "name": "kick-contact",
             "index": 9,
             "contentBox": [
+              80,
               79,
-              78,
-              266,
+              265,
               301
             ]
           },
@@ -530,7 +530,7 @@
             "name": "heavy-windup",
             "index": 10,
             "contentBox": [
-              96,
+              97,
               59,
               258,
               301
@@ -540,9 +540,9 @@
             "name": "heavy-contact",
             "index": 11,
             "contentBox": [
-              89,
-              59,
-              251,
+              91,
+              60,
+              250,
               301
             ]
           },
@@ -550,7 +550,7 @@
             "name": "jump",
             "index": 12,
             "contentBox": [
-              101,
+              102,
               99,
               254,
               301
@@ -560,8 +560,8 @@
             "name": "dodge",
             "index": 13,
             "contentBox": [
-              67,
-              107,
+              68,
+              109,
               259,
               301
             ]
@@ -570,9 +570,9 @@
             "name": "hurt",
             "index": 14,
             "contentBox": [
-              88,
-              80,
-              244,
+              89,
+              83,
+              243,
               301
             ]
           },
@@ -581,13 +581,14 @@
             "index": 15,
             "contentBox": [
               39,
-              191,
+              193,
               279,
               301
             ]
           }
         ]
-      }
+      },
+      "sha256": "72b96c9b279977d481fdd4faf2d051dd1bf75aea1bebff670d6524ff5d5a1665"
     },
     {
       "id": "ally-riffstorm-sprites",
@@ -6511,7 +6512,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "a9c6c6e5d2e0b0a035455bdfca93aae3dabb2a0a5608d8d38148871c46cb4ee0",
+      "sha256": "9d581f5626f8fd280e4393a5d698366c5db47ca35988cda997066f313fb98c0a",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6539,7 +6540,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "3ab4166e01779c07aed30f221479ae8e9cfde55d859acd01c4271779e48802ce",
+      "sha256": "0bb2f45866479c3ba3d6b8b4cea7b5e179baf73b2e3576ddbed896e6e228e36a",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6567,7 +6568,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "8522d21479e992caa63ea9c33ebd683685a36b4d7aa55d582a0c0ef4d44b06dc",
+      "sha256": "2ab9bd9fe4dcf8bd4a2d78b3d4be059f5fc226706067311678eeb7f87af542cd",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6595,7 +6596,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "8a8da4a39cc765a9a22da27dc8eaaf6b6198f5fbd121323bc39118e9170b6f27",
+      "sha256": "6854c14aad0971cd4f27819a348a0c68d3400aeebd90bb22b44873d01c4d7fa5",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6623,7 +6624,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "0342051838a9ca9a8a2dcb012e96c58d0b409a345ed1b4951808f1234dc6a5cc",
+      "sha256": "c1ec106c5b4bdf5e01ff44ac474164c887534caceb837e35ce17aef59e2ac9b6",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6651,7 +6652,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "91568fbc5062f8e6d88735080a632bdf5154ef4e2debc4f1b04872831a8d7b73",
+      "sha256": "49054294fd88e11b401d7b101a9999d0dbeaaaa0dc985d80a3e9cc9af0b136ab",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6679,7 +6680,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "9c5f99a7a508d7873aa5236e90b1d775740d15883dd6c730f97953e05fb007e2",
+      "sha256": "5ac12fff5cc31959737770ce3e769c79618edd078b1671d0d84beb1981984f5d",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6707,7 +6708,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "38017dd54a418b28d5b2826d1d55bae65e537d9a2f41862f6e0fdc0fc00f17f5",
+      "sha256": "9dc74e4298f2226200f643707a5f633ba52f355cedfe6ee72ba690ccb892caa1",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6735,7 +6736,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "62db7136eaebb8f1980c09193c5cc75a2274456c266b1de9ace11213c89b286e",
+      "sha256": "90552369cd477a1d5cc2569f64638a9fbcd57c52d3625c8604437833d725de2f",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6763,7 +6764,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "d1c0051cbc5a1d88eb8077bfa66dea7839ccb249812797ae1fefe03d674e0596",
+      "sha256": "bf81ded641492e823a8a5b679d9315339e4c1720101abddde7184a251eed989a",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6791,7 +6792,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "dbc143de868875f000714ddf8798f9a1e5cde8a18215cbf2a15260f7267cb37f",
+      "sha256": "6efb038c4f0ec5599cf970ced65c0e1d204821e9174aecbcb46796a1256e3b27",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6819,7 +6820,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "f777a3a2430f2f5114ded9262c85343af91559186dd8beec9580757c5f982558",
+      "sha256": "3362d7859fcb3229e61b32ac2fcb4f785d10d5007fb36bc15d023ac2b6bf4c0d",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6847,7 +6848,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "a48a4ef6ed05367639b86ed0b8238d47a1adc18313cae598482c9c1c25b38926",
+      "sha256": "99c5442f194e9e41a5739e75532e9334aa0afd87bf366aa508f6174457c7518a",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -6875,7 +6876,7 @@
         "width": 1024,
         "height": 572
       },
-      "sha256": "bccc26c5708d698c00766e3fedb400c1bf989e5759efdf1a8796457a2aebaf10",
+      "sha256": "0efd403c594c078c942ff8c1d5d1e58176d3611b2645c4c72f76960984f2bc92",
       "integration": {
         "display_size": {
           "width": 1280,
@@ -7061,7 +7062,8 @@
           "y": 150
         },
         "notes": "Drink-first signature animation only; simulation owns timing, cost and hit geometry."
-      }
+      },
+      "sha256": "97ca867786f00788f6e3dbe2a9bd9a8420d3353d7b51d7ce98f6bc51eb937ef7"
     },
     {
       "id": "bandana-drink",
@@ -7146,7 +7148,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/disco-miniboss-2.png",
       "provenance": "public/assets/generated/leaders/disco-miniboss-2.provenance.json",
-      "sha256": "d95bd0db553a7d95da1eefff302393aaeb36024333ac18ecd806d081bfb01c23",
+      "sha256": "7b6179554f1029c4fd1747fb18cec20852ebf087d110a287579229b36b36115e",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7166,7 +7168,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/disco-miniboss-3.png",
       "provenance": "public/assets/generated/leaders/disco-miniboss-3.provenance.json",
-      "sha256": "2c55df4512256ae4bef322b116bb548ff6c389f282b038085c1e8660dc4c65b9",
+      "sha256": "e6d114a2cd734fa7e458e5cb92da07d78eceedfad20fe574c73901b6607d5dba",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7206,7 +7208,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/disco-boss-2.png",
       "provenance": "public/assets/generated/leaders/disco-boss-2.provenance.json",
-      "sha256": "8fb21eae733255871ccb13e5c3bb469bb40e52bea38258ec9cd7407768ea0fe6",
+      "sha256": "369c055ab6ba154d30a008f6b28bb30240040ff2884323f8c45d05ef1e8f19f6",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7226,7 +7228,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/disco-boss-3.png",
       "provenance": "public/assets/generated/leaders/disco-boss-3.provenance.json",
-      "sha256": "12f5b1300bdcc571be5db17bc5faa06cc0cd8e18aa5860a7957690f426236207",
+      "sha256": "9aad14145f1a9a3084f36e2ad0f3117e27093dcb9e1567eb3b758f6acb709be6",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7266,7 +7268,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/synth-miniboss-2.png",
       "provenance": "public/assets/generated/leaders/synth-miniboss-2.provenance.json",
-      "sha256": "6b14caaa194f64d27708a8fe3201f00840b122878ba402a3c985459d0ae29fbf",
+      "sha256": "630586f2a62789d81143cb6661357e124aa22a45d61e84927b14c680aecf9e68",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7286,7 +7288,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/synth-miniboss-3.png",
       "provenance": "public/assets/generated/leaders/synth-miniboss-3.provenance.json",
-      "sha256": "6337a2ea870cf204765208d4f24a65973a34099a1f3921f722ecfbc3e90a449d",
+      "sha256": "507a73aa360c10c2490c9ecbd4a055414b49d6cd42870bd7ac1c90d2ebc2588e",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7326,7 +7328,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/synth-boss-2.png",
       "provenance": "public/assets/generated/leaders/synth-boss-2.provenance.json",
-      "sha256": "6be833754a70e9e9f35b4d899d96f4293bc857266ea7bb7816cd4ce231f94856",
+      "sha256": "2b4792a7d7d1ed308d3926c849ef2ce5c6d1db4250b2d80107d6a6f013ad9c9a",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7346,7 +7348,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/synth-boss-3.png",
       "provenance": "public/assets/generated/leaders/synth-boss-3.provenance.json",
-      "sha256": "cf2800da43efca83e782e01c3a29aa330955caa27591fbdb13f6bb977b7f3164",
+      "sha256": "b9777185ac108fc4990039e25a83ba02ecc70a953a87939e6c2db9bb728c9826",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7386,7 +7388,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/edm-miniboss-2.png",
       "provenance": "public/assets/generated/leaders/edm-miniboss-2.provenance.json",
-      "sha256": "394f32ac9409f293b28aef7cb9b2f60acb22fa5cca6d8a5eb61078c45c274e0c",
+      "sha256": "20534a33c77a7d4e796e71c769661ec7a83033ad7e816edec356251b4032e402",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7406,7 +7408,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/edm-miniboss-3.png",
       "provenance": "public/assets/generated/leaders/edm-miniboss-3.provenance.json",
-      "sha256": "7207a9698365cb523814bbf1b6d57fefb70ab2832840039822a809e1f7b962b8",
+      "sha256": "fd338cc04ba15212731c0b7706df88429c3cb485a16afc907b53f3b3292d09bf",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7446,7 +7448,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/edm-boss-2.png",
       "provenance": "public/assets/generated/leaders/edm-boss-2.provenance.json",
-      "sha256": "1f6c8c8a320eca372203adb921ae242a75246b0fcf83ed700d1fe32bec84fd1d",
+      "sha256": "9c90394f4fa4f06a2a71a334f97d03fbfacdbeecec6e98f54ffb712091aca4f5",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7466,7 +7468,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/edm-boss-3.png",
       "provenance": "public/assets/generated/leaders/edm-boss-3.provenance.json",
-      "sha256": "886981593c186004f324484d904340a7f0c3233a97123f8bdb3b8607c3293c3d",
+      "sha256": "467e1172f4a178b4921c16216d707daf3eac64048f98df66bb7faf0ea96b363d",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7506,7 +7508,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/greek-pop-miniboss-2.png",
       "provenance": "public/assets/generated/leaders/greek-pop-miniboss-2.provenance.json",
-      "sha256": "480ac29a0945ae7e027ed5b335902a3fbcc81dfa275611f35e78d8adbe2639d9",
+      "sha256": "df58e1605c1d477845752a59031b0c63dd903136584ab4d5400fbedad3305207",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7526,7 +7528,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/greek-pop-miniboss-3.png",
       "provenance": "public/assets/generated/leaders/greek-pop-miniboss-3.provenance.json",
-      "sha256": "65f59384e8e0bfe31b048663c233a7d23a64cb775770519040e9276cbe2a5aa8",
+      "sha256": "a23509a6ccfe451e7104d85e915ce12d232cb46526d69d7d6b66a9c782142110",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7566,7 +7568,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/velvet-king-2.png",
       "provenance": "public/assets/generated/leaders/velvet-king-2.provenance.json",
-      "sha256": "00d2e8a9a3f0b481249e3922d6c635737de9dfb420db1b412d2fbcec627e75a8",
+      "sha256": "e56e1404e65b4aa3557fb0978dfd775ec0f69c7b6ff4a2872f3723dbf6e3d8f0",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,
@@ -7586,7 +7588,7 @@
       "family": "leader-story",
       "path": "public/assets/generated/leaders/velvet-king-3.png",
       "provenance": "public/assets/generated/leaders/velvet-king-3.provenance.json",
-      "sha256": "8397e86ece9a8d2124c0ceca0a7653dff5e63f10ef943a3a7d6164a3d436afbf",
+      "sha256": "c1261419cc3c72eb8837c806fb9a3b5bf9cabc8b3b448a5ce727e3a94c7590f6",
       "background_policy": "full-bleed",
       "source_size": {
         "width": 640,

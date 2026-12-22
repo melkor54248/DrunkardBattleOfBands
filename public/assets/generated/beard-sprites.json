@@ -7,15 +7,15 @@
     300
   ],
   "scale": 0.9734513274336283,
-  "standingHeight": 220.0,
+  "standingHeight": 220,
   "frames": [
     {
       "name": "idle-a",
       "index": 0,
       "contentBox": [
-        100,
+        101,
         75,
-        258,
+        257,
         301
       ]
     },
@@ -23,9 +23,9 @@
       "name": "idle-b",
       "index": 1,
       "contentBox": [
-        108,
-        71,
-        263,
+        109,
+        72,
+        262,
         301
       ]
     },
@@ -33,9 +33,9 @@
       "name": "walk-pass-left",
       "index": 2,
       "contentBox": [
-        97,
-        81,
-        263,
+        99,
+        80,
+        262,
         301
       ]
     },
@@ -43,9 +43,9 @@
       "name": "walk-pass-right",
       "index": 3,
       "contentBox": [
-        94,
+        96,
         81,
-        260,
+        258,
         301
       ]
     },
@@ -53,9 +53,9 @@
       "name": "walk-contact-left",
       "index": 4,
       "contentBox": [
-        97,
-        81,
-        264,
+        99,
+        80,
+        262,
         301
       ]
     },
@@ -63,9 +63,9 @@
       "name": "walk-contact-right",
       "index": 5,
       "contentBox": [
-        104,
-        79,
-        264,
+        105,
+        80,
+        263,
         301
       ]
     },
@@ -73,9 +73,9 @@
       "name": "jab-windup",
       "index": 6,
       "contentBox": [
-        94,
+        96,
         79,
-        256,
+        255,
         301
       ]
     },
@@ -94,7 +94,7 @@
       "index": 8,
       "contentBox": [
         88,
-        80,
+        79,
         259,
         301
       ]
@@ -103,9 +103,9 @@
       "name": "kick-contact",
       "index": 9,
       "contentBox": [
+        80,
         79,
-        78,
-        266,
+        265,
         301
       ]
     },
@@ -113,7 +113,7 @@
       "name": "heavy-windup",
       "index": 10,
       "contentBox": [
-        96,
+        97,
         59,
         258,
         301
@@ -123,9 +123,9 @@
       "name": "heavy-contact",
       "index": 11,
       "contentBox": [
-        89,
-        59,
-        251,
+        91,
+        60,
+        250,
         301
       ]
     },
@@ -133,7 +133,7 @@
       "name": "jump",
       "index": 12,
       "contentBox": [
-        101,
+        102,
         99,
         254,
         301
@@ -143,8 +143,8 @@
       "name": "dodge",
       "index": 13,
       "contentBox": [
-        67,
-        107,
+        68,
+        109,
         259,
         301
       ]
@@ -153,9 +153,9 @@
       "name": "hurt",
       "index": 14,
       "contentBox": [
-        88,
-        80,
-        244,
+        89,
+        83,
+        243,
         301
       ]
     },
@@ -164,7 +164,7 @@
       "index": 15,
       "contentBox": [
         39,
-        191,
+        193,
         279,
         301
       ]

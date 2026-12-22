@@ -1,0 +1,33 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit the FIRST image, the approved single full-body game pose of Savvas. Make ONE corrected game character illustration, not a sheet, not a collage, not a photorealistic person. Keep exactly the same bald head, face, exceptionally long dark beard, black sleeveless leather vest, black trousers, boots, broad physique, dark angular long-neck bass, pose, orientation and hand placement. SAME comic drawing and shading style. Entire body and instrument fit inside the canvas with10% margin. Uniform opaque neutral charcoal background, no scenery, floor, lettering, branding, watermark or reference insets.\n\nONLY substantive character change: add the real asymmetric BLACK-AND-GREY ARM TATTOOS shown by the four arm-only photo crops. Do not copy photo clothing or alter the existing game design. The crop order after the game pose is:\nIMAGE2: anatomical LEFT ARM, shoulder to wrist. Dense dark flowing curved/organic ornament around shoulder, a central face-like/figural motif on upper arm, lighter intricately shaded scroll/organic motifs continuing through forearm toward wrist. Preserve large dark curves and the actual negative-space pattern.\nIMAGE3: anatomical RIGHT ARM extended. Upper arm has substantially more BARE SKIN than the left. Concentrated dark jagged/ornamental patch near the elbow, fine line/figural designs toward the forearm. Do NOT fill the bare upper-arm space with an invented matching shoulder sleeve.\nIMAGE4: anatomical RIGHT FOREARM detail, bent/raised. Dense black-and-grey figural/face-like imagery with angular radial/architectural lines toward the elbow. This belongs to the SAME right arm as image3, not another sleeve to repeat on both sides.\nIMAGE5: anatomical LEFT FOREARM detail. Dense flowing curved organic forms and figurative black-grey shading. This belongs to image2's left arm.\n\nMatch the visible tattoo layout and coverage to these references, simplified only enough for clean readable comic ink. Preserve the differences between the arms. Wrap the motifs convincingly around the original pose's muscles and foreshortening. Show tattoos on visible shoulder/upper arm/forearm skin only; do not draw ink on the vest, bass, beard, hands or background. No generic identical full-arm black scribbles, no invented text, no matching cloned sleeves, no pure black solid arms. Retain skin highlights and clearly readable tattoo negative space.\n\nThis is a likeness-correction PILOT: preserve the FIRST image's identity and approved game-art proportions above all. Do not borrow the photo faces, stage backgrounds, other people, brands or accessories. No headwear/sunglasses, new props, change of bass, extra limbs or floating hands. One natural standing three-quarter right-facing full-body character only.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit the FIRST image, the approved single full-body game pose of Savvas. Make ONE corrected game character illustration, not a sheet, not a collage, not a photorealistic person. Keep exactly the same bald head, face, exceptionally long dark beard, black sleeveless leather vest, black trousers, boots, broad physique, dark angular long-neck bass, pose, orientation and hand placement. SAME comic drawing and shading style. Entire body and instrument fit inside the canvas with10% margin. Uniform opaque neutral charcoal background, no scenery, floor, lettering, branding, watermark or reference insets.\n\nONLY substantive character change: add the real asymmetric BLACK-AND-GREY ARM TATTOOS shown by the four arm-only photo crops. Do not copy photo clothing or alter the existing game design. The crop order after the game pose is:\nIMAGE2: anatomical LEFT ARM, shoulder to wrist. Dense dark flowing curved/organic ornament around shoulder, a central face-like/figural motif on upper arm, lighter intricately shaded scroll/organic motifs continuing through forearm toward wrist. Preserve large dark curves and the actual negative-space pattern.\nIMAGE3: anatomical RIGHT ARM extended. Upper arm has substantially more BARE SKIN than the left. Concentrated dark jagged/ornamental patch near the elbow, fine line/figural designs toward the forearm. Do NOT fill the bare upper-arm space with an invented matching shoulder sleeve.\nIMAGE4: anatomical RIGHT FOREARM detail, bent/raised. Dense black-and-grey figural/face-like imagery with angular radial/architectural lines toward the elbow. This belongs to the SAME right arm as image3, not another sleeve to repeat on both sides.\nIMAGE5: anatomical LEFT FOREARM detail. Dense flowing curved organic forms and figurative black-grey shading. This belongs to image2's left arm.\n\nMatch the visible tattoo layout and coverage to these references, simplified only enough for clean readable comic ink. Preserve the differences between the arms. Wrap the motifs convincingly around the original pose's muscles and foreshortening. Show tattoos on visible shoulder/upper arm/forearm skin only; do not draw ink on the vest, bass, beard, hands or background. No generic identical full-arm black scribbles, no invented text, no matching cloned sleeves, no pure black solid arms. Retain skin highlights and clearly readable tattoo negative space.\n\nThis is a likeness-correction PILOT: preserve the FIRST image's identity and approved game-art proportions above all. Do not borrow the photo faces, stage backgrounds, other people, brands or accessories. No headwear/sunglasses, new props, change of bass, extra limbs or floating hands. One natural standing three-quarter right-facing full-body character only.",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab71403/-X51ObUi7U6oqvObk3t-3_hero-savvas-likeness-reference.png"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "output_format": "png",
+    "enable_web_search": false,
+    "enable_image_search": false,
+    "thinking_level": "minimal",
+    "seed": 93200
+  },
+  "seed": 93200,
+  "requestId": "01a2994b-b2ab-7590-beda-dbdc5d3744d1",
+  "generatedAt": "2026-12-21T15:50:20.932Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab75444/XVtbQPzMdiQ8jxOMhEFQA_a6AzMNMT.png"
+  ],
+  "files": [
+    "savvas-tattoo-pose-pilot-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "privateReferences": "Four user-authorized arm-only photographic crops; URLs withheld from public distribution. Complete original receipt retained privately."
+}

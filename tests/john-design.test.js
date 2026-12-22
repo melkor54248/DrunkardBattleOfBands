@@ -44,8 +44,17 @@ test('all16 John animation poses and all14 comic panels reference one approved p
   }
 });
 
-test('other heroes, villains, guests and real band photograph remain byte-identical', () => {
+test('John redesign preserves other art except the separately approved Savvas tattoo correction', () => {
   const design = readJohnJson(johnContractPath);
   assert.equal(design.preservedAssets.length, 37);
-  for (const file of design.preservedAssets) assert.equal(johnDigest(file.path), file.sha256, file.path);
+  const tattoos = readJohnJson('public/assets/generated/savvas-tattoo-report.json');
+  for (const file of design.preservedAssets) {
+    if (file.path === 'public/assets/generated/beard-sprites.png') {
+      const correction = tattoos.surfaces.find(surface => surface.path === file.path);
+      assert.equal(correction.baselineSha256, file.sha256);
+      assert.equal(johnDigest('public/assets/generated/sources/savvas-tattoos/beard-sprites-before.png'), file.sha256);
+      assert.equal(johnDigest(file.path), correction.sha256);
+      assert.equal(correction.frames, 16);
+    } else assert.equal(johnDigest(file.path), file.sha256, file.path);
+  }
 });

@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "cost": {
+    "approvedCapUsd": 2.4,
+    "reservedUsd": 2.08,
+    "actualBilledUsd": null,
+    "attempts": [
+      {
+        "name": "savvas-tattoo-pose-pilot-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-owner-review"
+      },
+      {
+        "name": "savvas-tattoo-gameplay-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-drink-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-01-silence-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-02-not-trending-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-03-last-straw-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-04-the-plan-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-05-their-home-turf-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-intro-06-first-stage-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-disco-live-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-disco-to-synth-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-synth-live-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-synth-to-edm-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-edm-live-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-edm-to-greek-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-greek-live-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-encore-final-encore-v1",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-disco-miniboss-page-likeness-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-disco-boss-page-likeness-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-synth-miniboss-page-likeness-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-synth-boss-page-likeness-v3",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-edm-miniboss-page-likeness-v3",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-edm-boss-page-likeness-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-greek-pop-miniboss-page-likeness-v3",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-velvet-king-page-likeness-v2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      },
+      {
+        "name": "savvas-tattoo-leader-disco-boss-page-likeness-v2-repair2",
+        "estimatedUsd": 0.08,
+        "reservedUsd": 0.08,
+        "status": "generated-awaiting-review"
+      }
+    ]
+  },
+  "review": "Owner approved single-pose interpretation; full corrected set requires owner review.",
+  "photoPrivacy": "Only arm crops uploaded with explicit permission; original photographs/crops and their CDN URLs are not distributed.",
+  "surfaces": [
+    {
+      "path": "public/assets/generated/beard-sprites.png",
+      "kind": "gameplay",
+      "source": "savvas-tattoo-gameplay-v1",
+      "sha256": "72b96c9b279977d481fdd4faf2d051dd1bf75aea1bebff670d6524ff5d5a1665",
+      "baselineSha256": "ccbaaaa63074600e9f29259e7bbb0aeee955559a621cd32d546896b8d9703424",
+      "frames": 16
+    },
+    {
+      "path": "public/assets/generated/beard-drink.png",
+      "kind": "drink",
+      "source": "savvas-tattoo-drink-v1",
+      "sha256": "97ca867786f00788f6e3dbe2a9bd9a8420d3353d7b51d7ce98f6bc51eb937ef7",
+      "baselineSha256": "c9f540747b5c18991a7a3a1bca6e6aa507c2f84457d0050189896784c1770c18",
+      "frames": 2
+    },
+    {
+      "path": "public/assets/generated/intro/intro-01-silence-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-01-silence-v1",
+      "changedPixels": 1379,
+      "sha256": "9d581f5626f8fd280e4393a5d698366c5db47ca35988cda997066f313fb98c0a"
+    },
+    {
+      "path": "public/assets/generated/intro/intro-02-not-trending-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-02-not-trending-v1",
+      "changedPixels": 2006,
+      "sha256": "0bb2f45866479c3ba3d6b8b4cea7b5e179baf73b2e3576ddbed896e6e228e36a"
+    },
+    {
+      "path": "public/assets/generated/intro/intro-03-last-straw-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-03-last-straw-v1",
+      "changedPixels": 10017,
+      "sha256": "2ab9bd9fe4dcf8bd4a2d78b3d4be059f5fc226706067311678eeb7f87af542cd"
+    },
+    {
+      "path": "public/assets/generated/intro/intro-04-the-plan-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-04-the-plan-v1",
+      "changedPixels": 3292,
+      "sha256": "6854c14aad0971cd4f27819a348a0c68d3400aeebd90bb22b44873d01c4d7fa5"
+    },
+    {
+      "path": "public/assets/generated/intro/intro-05-their-home-turf-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-05-their-home-turf-v1",
+      "changedPixels": 2852,
+      "sha256": "c1ec106c5b4bdf5e01ff44ac474164c887534caceb837e35ce17aef59e2ac9b6"
+    },
+    {
+      "path": "public/assets/generated/intro/intro-06-first-stage-v1.png",
+      "kind": "intro",
+      "source": "savvas-tattoo-intro-06-first-stage-v1",
+      "changedPixels": 1474,
+      "sha256": "49054294fd88e11b401d7b101a9999d0dbeaaaa0dc985d80a3e9cc9af0b136ab"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-disco-live-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-disco-live-v1",
+      "changedPixels": 1814,
+      "sha256": "5ac12fff5cc31959737770ce3e769c79618edd078b1671d0d84beb1981984f5d"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-disco-to-synth-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-disco-to-synth-v1",
+      "changedPixels": 2048,
+      "sha256": "9dc74e4298f2226200f643707a5f633ba52f355cedfe6ee72ba690ccb892caa1"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-synth-live-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-synth-live-v1",
+      "changedPixels": 1495,
+      "sha256": "90552369cd477a1d5cc2569f64638a9fbcd57c52d3625c8604437833d725de2f"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-synth-to-edm-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-synth-to-edm-v1",
+      "changedPixels": 1953,
+      "sha256": "bf81ded641492e823a8a5b679d9315339e4c1720101abddde7184a251eed989a"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-edm-live-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-edm-live-v1",
+      "changedPixels": 2470,
+      "sha256": "6efb038c4f0ec5599cf970ced65c0e1d204821e9174aecbcb46796a1256e3b27"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-edm-to-greek-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-edm-to-greek-v1",
+      "changedPixels": 4425,
+      "sha256": "3362d7859fcb3229e61b32ac2fcb4f785d10d5007fb36bc15d023ac2b6bf4c0d"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-greek-live-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-greek-live-v1",
+      "changedPixels": 4062,
+      "sha256": "99c5442f194e9e41a5739e75532e9334aa0afd87bf366aa508f6174457c7518a"
+    },
+    {
+      "path": "public/assets/generated/encores/encore-final-encore-v1.png",
+      "kind": "encore",
+      "source": "savvas-tattoo-encore-final-encore-v1",
+      "changedPixels": 3363,
+      "sha256": "0efd403c594c078c942ff8c1d5d1e58176d3611b2645c4c72f76960984f2bc92"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-miniboss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-disco-miniboss-page-likeness-v2",
+      "changedPixels": 1315,
+      "sha256": "7b6179554f1029c4fd1747fb18cec20852ebf087d110a287579229b36b36115e"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-miniboss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-disco-miniboss-page-likeness-v2",
+      "changedPixels": 726,
+      "sha256": "e6d114a2cd734fa7e458e5cb92da07d78eceedfad20fe574c73901b6607d5dba"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-boss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-disco-boss-page-likeness-v2-repair2",
+      "changedPixels": 820,
+      "sha256": "369c055ab6ba154d30a008f6b28bb30240040ff2884323f8c45d05ef1e8f19f6"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-boss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-disco-boss-page-likeness-v2-repair2",
+      "changedPixels": 938,
+      "sha256": "9aad14145f1a9a3084f36e2ad0f3117e27093dcb9e1567eb3b758f6acb709be6"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-miniboss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-synth-miniboss-page-likeness-v2",
+      "changedPixels": 874,
+      "sha256": "630586f2a62789d81143cb6661357e124aa22a45d61e84927b14c680aecf9e68"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-miniboss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-synth-miniboss-page-likeness-v2",
+      "changedPixels": 787,
+      "sha256": "507a73aa360c10c2490c9ecbd4a055414b49d6cd42870bd7ac1c90d2ebc2588e"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-boss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-synth-boss-page-likeness-v3",
+      "changedPixels": 383,
+      "sha256": "2b4792a7d7d1ed308d3926c849ef2ce5c6d1db4250b2d80107d6a6f013ad9c9a"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-boss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-synth-boss-page-likeness-v3",
+      "changedPixels": 5416,
+      "sha256": "b9777185ac108fc4990039e25a83ba02ecc70a953a87939e6c2db9bb728c9826"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-miniboss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-edm-miniboss-page-likeness-v3",
+      "changedPixels": 1166,
+      "sha256": "20534a33c77a7d4e796e71c769661ec7a83033ad7e816edec356251b4032e402"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-miniboss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-edm-miniboss-page-likeness-v3",
+      "changedPixels": 482,
+      "sha256": "fd338cc04ba15212731c0b7706df88429c3cb485a16afc907b53f3b3292d09bf"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-boss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-edm-boss-page-likeness-v2",
+      "changedPixels": 215,
+      "sha256": "9c90394f4fa4f06a2a71a334f97d03fbfacdbeecec6e98f54ffb712091aca4f5"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-boss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-edm-boss-page-likeness-v2",
+      "changedPixels": 597,
+      "sha256": "467e1172f4a178b4921c16216d707daf3eac64048f98df66bb7faf0ea96b363d"
+    },
+    {
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-greek-pop-miniboss-page-likeness-v3",
+      "changedPixels": 712,
+      "sha256": "df58e1605c1d477845752a59031b0c63dd903136584ab4d5400fbedad3305207"
+    },
+    {
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-greek-pop-miniboss-page-likeness-v3",
+      "changedPixels": 6054,
+      "sha256": "a23509a6ccfe451e7104d85e915ce12d232cb46526d69d7d6b66a9c782142110"
+    },
+    {
+      "path": "public/assets/generated/leaders/velvet-king-2.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-velvet-king-page-likeness-v2",
+      "changedPixels": 602,
+      "sha256": "e56e1404e65b4aa3557fb0978dfd775ec0f69c7b6ff4a2872f3723dbf6e3d8f0"
+    },
+    {
+      "path": "public/assets/generated/leaders/velvet-king-3.png",
+      "kind": "leader-page",
+      "source": "savvas-tattoo-leader-velvet-king-page-likeness-v2",
+      "changedPixels": 925,
+      "sha256": "c1261419cc3c72eb8837c806fb9a3b5bf9cabc8b3b448a5ce727e3a94c7590f6"
+    }
+  ],
+  "encodedBytes": 21228593,
+  "protectedAssets": [
+    {
+      "path": "public/assets/generated/denim-sprites.png",
+      "sha256": "620382e710b669fd9556be9c32104d6298d314b23401fb93553a866e3a8b7769"
+    },
+    {
+      "path": "public/assets/generated/plaid-sprites.png",
+      "sha256": "54824425ad3022319013e8a0f382c695b4b6f9d3212f4042dd570879d2a45900"
+    },
+    {
+      "path": "public/assets/generated/ally-riffstorm-sprites.png",
+      "sha256": "5395e4071f5f85e68dad37bd361e534481973a88467520fad313e9d360735d7c"
+    },
+    {
+      "path": "public/assets/generated/ally-bastion-sprites.png",
+      "sha256": "a25bb5cbfc55d42aa3a2d82cdfa6affd1a16d9d5d42dcd66f86274b14d30d176"
+    },
+    {
+      "path": "public/assets/generated/ally-revenants-sprites.png",
+      "sha256": "c38fd0bbab2ab63734a7842e9f21662fd42b9569d2dc40ac7b2c7f92b696d662"
+    },
+    {
+      "path": "public/assets/generated/ally-redline-sprites.png",
+      "sha256": "ae2c8b78063224e0fd7f12a8554299a355bcf1b2ec69f293c47b658dfa77e59d"
+    },
+    {
+      "path": "public/assets/generated/ally-requiem-sprites.png",
+      "sha256": "aa135718ce391faad7b4bf4fff14c3e964ef06b3450f3a9a480120873cbc4c7f"
+    },
+    {
+      "path": "public/assets/generated/disco-sprites.png",
+      "sha256": "978718e0c3aab3e7b8bc75d21d6cccc549e1ccb3d06e2de999622e2cd06dbcb8"
+    },
+    {
+      "path": "public/assets/generated/synth-sprites.png",
+      "sha256": "f2132923f6085f20cdc678a4fc7a41257bc10d7207d6ca7e6c2d01ef211017c1"
+    },
+    {
+      "path": "public/assets/generated/edm-sprites.png",
+      "sha256": "8b560571531d90ccf47dd3296d1bf985437b556aefcb6d58a1e0ad2be8ee0263"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-sprites.png",
+      "sha256": "7513f06387647ea27cb383d9ec2352b3af2e5f8d46214ef8850283111994eed6"
+    },
+    {
+      "path": "public/assets/generated/velvet-king-sprites.png",
+      "sha256": "6a761861ea3767778773b4affea0e2450d25728a32c5e6f7caa2aa347e997c63"
+    },
+    {
+      "path": "public/assets/generated/disco-rusher-sprites.png",
+      "sha256": "a335d3f48b1bbff57b3f90f8595b3e72d68149e6ec1a75bb5777802f67d4503e"
+    },
+    {
+      "path": "public/assets/generated/disco-bruiser-sprites.png",
+      "sha256": "9dd9f411830911f02140a948e9cb9831967902ffed0e99985c26726a2f4e211c"
+    },
+    {
+      "path": "public/assets/generated/synth-rusher-sprites.png",
+      "sha256": "af8dc9b3db162a05a48f4ba28874619e55043f4d5affc11f9551800ea0516650"
+    },
+    {
+      "path": "public/assets/generated/synth-bruiser-sprites.png",
+      "sha256": "d895e9572a4338f87f479b4513dfc75a32e5e7ff513e7692d9bb3b77dbce3158"
+    },
+    {
+      "path": "public/assets/generated/edm-rusher-sprites.png",
+      "sha256": "819198e043dd82285b62c60ee957c55782611b2c0104aa4f3e37498150aea54d"
+    },
+    {
+      "path": "public/assets/generated/edm-bruiser-sprites.png",
+      "sha256": "5c40f609d9f27c8a93dd21f0083313e569e39c6c355849bd2b47ee999a6c4c72"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-rusher-sprites.png",
+      "sha256": "202994b96d8962138c087d8469ba69e0813c402ba616ae3509071e878620b1b6"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-bruiser-sprites.png",
+      "sha256": "03e9c085c0cbc8f6ad6511f8e80484a4e3840a44643ff60070e5fb4f99b98139"
+    },
+    {
+      "path": "public/assets/generated/disco-guard-sprites.png",
+      "sha256": "a381ac65e423f3d1e4f284ee0b3b594ba0486447514461d711c347cb40d09035"
+    },
+    {
+      "path": "public/assets/generated/disco-flanker-sprites.png",
+      "sha256": "b882a60f44cfa6e3c7d6ab1e6f5f9efa91dca23f2ff6aa8e2415126d26dae2b9"
+    },
+    {
+      "path": "public/assets/generated/disco-miniboss-sprites.png",
+      "sha256": "d5040342744f08b84a4cec9d7824f1b8abc7578969432bcc4a34807edb2eb302"
+    },
+    {
+      "path": "public/assets/generated/disco-boss-sprites.png",
+      "sha256": "eee8fb1612ef1da9219fef5b173c7d1c7cef99ba4d7caeafb1c412e573f47f9e"
+    },
+    {
+      "path": "public/assets/generated/synth-guard-sprites.png",
+      "sha256": "d6980e98087fe2d96748d0559dcc3a5a0f0d3fad26db3a3631ed3a0f719a7038"
+    },
+    {
+      "path": "public/assets/generated/synth-flanker-sprites.png",
+      "sha256": "d62e872a72f875b40c35d7309f7f8e427efa87a6fb019db8fa55a62f8b2a9fa5"
+    },
+    {
+      "path": "public/assets/generated/synth-miniboss-sprites.png",
+      "sha256": "3bd2bbf43bb827158a5d16862462b0ebd15ffb407a1e88c87e87c3f3a4100dd9"
+    },
+    {
+      "path": "public/assets/generated/synth-boss-sprites.png",
+      "sha256": "b37fdad210397199a6e24d1e43c7bf5c70fa4bae4537ef12a40df8aafe27c408"
+    },
+    {
+      "path": "public/assets/generated/edm-guard-sprites.png",
+      "sha256": "68be18cead45c9632b69c5b8a0356877f5ed8d37bd7dd658a244e645a8dd568d"
+    },
+    {
+      "path": "public/assets/generated/edm-flanker-sprites.png",
+      "sha256": "e27a1b9158a76fa46772044e2ee357494346a5bf3e6485c7a73eac8c49adfe11"
+    },
+    {
+      "path": "public/assets/generated/edm-miniboss-sprites.png",
+      "sha256": "185d04236eae0583211aeb54d3be0a2801183787ad2d5e1da113550f7265e4f0"
+    },
+    {
+      "path": "public/assets/generated/edm-boss-sprites.png",
+      "sha256": "f80a82e64ea2fbd3031c9ba74d14e805ba73fc893a7b7b7ef0fcb1cd4cc7a8ba"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-guard-sprites.png",
+      "sha256": "a0d908d2f52f368f82b3f176d019343067844551b472e2cc04d5419a64102f2c"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-flanker-sprites.png",
+      "sha256": "b0236f4d22ac232fa1deb08f1bb71105bf6a4560f87ec8ef6465556363141d04"
+    },
+    {
+      "path": "public/assets/generated/greek-pop-miniboss-sprites.png",
+      "sha256": "020724380fe748957a65119e7a3d62d4221ce7a74ed3068f94ea39ed1c6af6ff"
+    },
+    {
+      "path": "public/assets/generated/bandana-sprites.png",
+      "sha256": "de1d22a3b3fee52fb4dc21ccf2ef9b32a8dfb12fbf81032d3948a0885ef368a9"
+    },
+    {
+      "path": "public/assets/generated/denim-drink.png",
+      "sha256": "61986a548fab8c69943454d00c7995e193964dfe5073b6dde63799677d29639d"
+    },
+    {
+      "path": "public/assets/generated/plaid-drink.png",
+      "sha256": "9579b90895108f9bab09058e8aa833e7179a5072cbb6b21047f434797e415a87"
+    },
+    {
+      "path": "public/assets/generated/bandana-drink.png",
+      "sha256": "602c4edc78e64aec2dff6fe2bbe6d11e3e1a725704c6daaa4f731525601d46a0"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-miniboss-1.png",
+      "sha256": "c8fec8aba94173f72cb4e39798ce28704792e84e214f114dea7dc38512ad5142"
+    },
+    {
+      "path": "public/assets/generated/leaders/disco-boss-1.png",
+      "sha256": "e5ed4b5a05fb9917f788e4ac54be244502a3b22abbd12b900490302f2734a52e"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-miniboss-1.png",
+      "sha256": "b744f1c710ee8f5753e1e1ce8e148a6c68ab6486a8441967c35080f1b00a55dd"
+    },
+    {
+      "path": "public/assets/generated/leaders/synth-boss-1.png",
+      "sha256": "c2c582dff1c982f8c1d49bbb84414566d350021b95eea97cff9113e861beeb68"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-miniboss-1.png",
+      "sha256": "b39cd622d64dc9f2b0223c76491cdd788da1fc79015a4c93599aad8e35fb1c83"
+    },
+    {
+      "path": "public/assets/generated/leaders/edm-boss-1.png",
+      "sha256": "d0a956211d39be2e7c76bf7e6c8818718c5e4b95131108f7571f1411b5f72314"
+    },
+    {
+      "path": "public/assets/generated/leaders/greek-pop-miniboss-1.png",
+      "sha256": "df9411fa9f892792041e260f363c25142e2ddf3253a9e7268ac477a9e9d7a8de"
+    },
+    {
+      "path": "public/assets/generated/leaders/velvet-king-1.png",
+      "sha256": "85c58e871d0b110bfbdbc04cd667f049ae4a02e5fddbe7f4c2cb57a4282e51d0"
+    },
+    {
+      "path": "public/assets/generated/stage/road-case-sprites.png",
+      "sha256": "dd1f29aa342f09b90280ee12622e8b40f62f961d4371e294e89c6baffa7ecf97"
+    },
+    {
+      "path": "public/assets/generated/stage/speaker-sprites.png",
+      "sha256": "f2a4a5db5de1c977ca53dfe47739156df17594fa3fbe80e3c314cb8b054da387"
+    },
+    {
+      "path": "public/assets/drunkard-band.jpg",
+      "sha256": "318f1536d6529f5dbcafb81f8e0cd0c78524c25ded36bef05979e8e19a5b5229"
+    }
+  ]
+}
