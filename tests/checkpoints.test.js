@@ -9,6 +9,7 @@ import { TOUR_CHECKPOINT_KEY, TourCheckpointStore, expectedCheckpointLeaders,
 import { SAVE_KEY, CONTROLS_KEY, COOP_BEST_KEY, IMPACT_SAVE_KEY } from '../src/save.js';
 import { DeviceInput } from '../src/device-input.js';
 import { defaultControls } from '../src/bindings.js';
+import { legacyPerformance } from '../src/performance.js';
 
 function boundary(hero = 'denim', arena = 0, area = 0, terminal = false) {
   const game = createGame(hero, null, { arena, area });
@@ -19,6 +20,7 @@ function boundary(hero = 'denim', arena = 0, area = 0, terminal = false) {
   game.player.hp = Math.floor(game.player.maxHp * 0.6); game.player.hype = 67;
   game.score = 12345; game.kills = 10; game.time = 123.45;
   game.assists = [true, false, true, false, true];
+  game.performance = legacyPerformance(arena, terminal);
   if (terminal) { game.status = 'won'; game.wave = 11; game.enemies = []; game.cleared = true; }
   return game;
 }
@@ -76,6 +78,7 @@ test('real subarea exit saves door healing/refill once; repeated Continue cannot
   step(game, {}, 1 / 60);
   assert.equal(game.wave, 4); assert.equal(game.player.hp, 98);
   assert.deepEqual(game.assists, [true, false, false, false, false]);
+  game.performance = legacyPerformance(0);
   const saved = checkpointFromBoundary(game);
   for (let i = 0; i < 10; i++) {
     const restored = restoreTourCheckpoint(saved);
@@ -91,6 +94,7 @@ test('real venue exit persists next destination after healing/refills, with one 
   game.wave = 11; game.leaderIntroKeys.push('0:11');
   game.player.x = ARENA_WIDTH - 100; game.player.hp = 80;
   game.enemies = []; game.cleared = true; game.assists.fill(false);
+  game.performance.venues[0].completed = true;
   step(game, {}, 1 / 60);
   assert.equal(game.arena, 1); assert.equal(game.wave, 0); assert.equal(game.player.hp, 110);
   assert.ok(game.assists.every(Boolean));

@@ -65,7 +65,7 @@
               <button id="play-button" class="secondary large">NEW TOUR</button>
             </div>
             <p id="checkpoint-note" class="checkpoint-note" role="status" aria-live="polite"></p>
-            <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="controls">CONTROLS</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
+            <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="controls">CONTROLS</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button><button data-open="performance">TOUR RECORDS</button></div>
             <div class="best-line">SOLO BEST <strong id="best-score">000000</strong><span>CO-OP BEST <strong id="coop-best-score">000000</strong></span></div>
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
@@ -238,6 +238,11 @@
               venue comics resume before the next fight. Browser profiles,
               different sites and offline files may use separate local storage;
               checkpoints are not cloud saves.
+              Solo results list each played venue and explain a completed-tour
+              performance rank. Time and alliance calls do not reduce rank.
+              TOUR RECORDS keeps local completed bests/history; no online
+              leaderboard or telemetry. Older saves with unavailable earlier
+              statistics remain playable and unranked.
               Interior pilot rooms have solid road cases marked GIFT: strike or use
               your signature to break one for water and50 points. Each drops once
               per run. Walk around the cases; they cannot be moved. Marked OVERLOAD
@@ -283,8 +288,18 @@
           </div>
           <div class="credits-footer"><button data-back class="primary">BACK TO THE GAME</button></div>
         </section>
+        <section id="performance-screen" class="screen modal-screen" aria-labelledby="performance-title" hidden>
+          <div class="modal performance-modal"><h2 id="performance-title">TOUR <em>RECORDS.</em></h2>
+            <div id="performance-history"></div><button data-back class="primary">BACK</button>
+          </div>
+        </section>
         <section id="result-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="retry-checkpoint" class="primary" hidden>RETRY CHECKPOINT</button><button id="replay-button" class="secondary">NEW TOUR / SAME MEMBER</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
+          <div class="modal performance-modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p>
+            <div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div>
+            <section id="performance-summary" aria-label="Solo tour performance"></section>
+            <p id="performance-save-status" role="status" aria-live="polite"></p>
+            <button id="retry-checkpoint" class="primary" hidden>RETRY CHECKPOINT</button><button id="replay-button" class="secondary">NEW TOUR / SAME MEMBER</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button>
+          </div>
         </section>
       </div>
       <div class="arena-bottom" id="arena-bottom" hidden><span>MOVE ON THE DEPTH AXIS. CONTROL THE CROWD.</span><span id="gate-label">EXIT LOCKED / CLEAR THE PIT</span></div>

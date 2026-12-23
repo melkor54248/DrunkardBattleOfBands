@@ -1,12 +1,82 @@
 # Drunkard technical design
 
+## Solo performance aggregation / issue11 (v1.20.0)
+
+`performance.js` owns simulation metrics, the approved rank formula, strict DTO
+validation and bounded local history. Simulation owns updates, not rendering or
+the bounded event/audio queues: accepted score awards route through awardScore,
+successful hitEnemy increments update maximum existing streak, KO resolution
+updates knockouts, damagePlayer records min(currentHP,rawDamage), successful
+summonAssist records one call, and fixed-step step records its delta against
+the ORIGINAL venue before any door transition. Stage-case score uses the same
+award path. No combat tuning, RNG, new damage or score bonuses are introduced.
+
+Solo game.performance contains version1, runId, actual rules label Standard/
+empty optional-gameplay-assist set, an ordered array of played venue rows and
+victoryBonus. A row owns score/activeSeconds/damageTaken/bestStreak/allianceCalls/
+kills plus arena, completion and knownFromStart. Venue completion occurs once
+the final encounter clears; exit walking still adds active time to that venue.
+Door entry creates the next row with zeros; no past row is duplicated.
+Co-op has performance=null and retains its previous shared-score behavior.
+
+Rank uses raw floating-point component results for the specified S/A/B/C
+thresholds, then displays three decimals. The bounded formula ignores time,
+score, ally calls and audiovisual/input preferences. Hero max HP normalizes
+damage as approved; results use current canonical hero tuning. Future issue4
+presets/assist labels require explicit supported-schema and score-policy work,
+not inferred labels or a hidden penalty.
+
+Checkpoints now write DTO version2 to the SAME isolated checkpoint key.
+assertCheckpoint validates performance independently, destination/completion,
+exact fully tracked score+bonus, knockout totals and active-time sum within
+1e-5 for floating-point accumulation. Capture deep-copies it; restore copies it
+onto fresh canonical actors without counting a new step or reward. Seen-intro
+metadata-only writes preserve the performance snapshot unchanged.
+
+On loading legacy version1, migrateCheckpoint validates its exact original
+fields and destination before constructing a version2 in-memory representation.
+Original save bytes are not changed merely by loading. Historical rows/metrics
+are explicitly null/knownFromStart=false, including the partially played current
+venue; new future venues track normally. A legacy victory remains unranked,
+not zero-damage/S-ranked. No unsupported-version guessing; errors remain explicit.
+New solo runs get crypto.randomUUID identities, persisted in safe checkpoints.
+Previously missing IDs get an identity on Continue without inventing metrics.
+Version1-only older game builds will not read version2 snapshots on rollback;
+they must retain the unsupported record and show recovery rather than erase it.
+
+`PerformanceHistory` uses its own `drunkard-performance-v1` key, with version1,
+recent<=10 and bests<=4. Entries retain tour ID, hero, finish timestamp, total
+score and deep-copied fully tracked venue metrics/bonus; ranks are recomputed
+from the formula, not trusted strings. Strict bounds, duplicate/conflicting IDs,
+valid heroes and aggregate score are checked. Only completed fully tracked
+solo victories are recorded. The final comic entrance records the completed
+result; result/Continue re-entry deduplicates by that saved tour ID. Best slots
+compare unrounded points then score; exact ties keep their original result.
+In-memory IDs avoid repeated writes in one session, even as the recent list
+evicts older entries.
+
+Each history write is one localStorage setItem with prior-raw conflict check;
+read/schema/quota/privacy/conflict failures warn and preserve existing bytes.
+Invalid/unsupported records disable persistence rather than silently clearing
+data. Session results remain usable. A failed final history write can retry
+from the final-comic checkpoint; success does not duplicate that tour.
+Existing score-only bests/settings schemas are unchanged. No network calls.
+
+`performance-ui.js` builds DOM with textContent, per-venue definition lists and
+an expandable rank explanation. Results/records use a full-height scrollable
+modal in desktop/portrait/landscape,44px actions and native summary controls;
+keyboard/controller routing includes the explanation. Menu TOUR RECORDS
+displays retained bests and recent tours, with storage status. The builder embeds
+both modules with no images/audio/assets/dependencies or residency changes.
+
 ## Solo checkpoint persistence / issue2 (v1.19.0)
 
 `src/checkpoints.js` owns the versioned DTO, validation, reconstruction and
 single-key I/O. `drunkard-tour-checkpoint-v1` is independent of preferences,
-bindings, impact level and solo/co-op best-score keys. Schema version1 plus
-campaign discriminator `ladadika-v1` reject incompatible/unknown fields rather
-than guessing migrations. Invalid records remain intact until an explicitly
+bindings, impact level and solo/co-op best-score keys. Current schema version2
+includes performance metrics and migrates version1 safely, as described above.
+The `ladadika-v1` campaign discriminator and strict schema reject incompatible/
+unknown fields rather than guessing migrations. Invalid records remain intact until an explicitly
 confirmed new solo start successfully replaces them.
 
 DTO kinds: `area`, `venue-comic`, `final-comic`, `completed`. Payload contains

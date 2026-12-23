@@ -18,6 +18,8 @@ import { INTRO_PANELS, introNavigation } from './intro.js';
 import { encoreForProgress, ENCORE_CHAPTERS } from './encores.js';
 import { StageArt } from './stage-art.js';
 import { TourCheckpointStore, checkpointFromBoundary, checkpointWithLeaderIntro, restoreTourCheckpoint } from './checkpoints.js';
+import { PerformanceHistory } from './performance.js';
+import { renderPerformance, renderPerformanceHistory } from './performance-ui.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -39,6 +41,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMoti
 let controlSettings = storage ? loadControls(storage, warn) : defaultControls();
 let impactLevel = storage ? loadImpactLevel(storage, warn) : 'normal';
 const tourStore = new TourCheckpointStore(storage, warn);
+const performanceHistory = new PerformanceHistory(storage, warn);
 let completedTourComics = [];
 let newTourApproved = false;
 let pendingNewTourAction = null;
@@ -170,6 +173,7 @@ function continueTour() {
   if (!tourStore.canContinue) { warn(tourStore.message || 'No unfinished solo checkpoint is available.'); return; }
   const checkpoint = tourStore.checkpoint;
   game = restoreTourCheckpoint(checkpoint);
+  if (!game.performance.runId) game.performance.runId = crypto.randomUUID();
   completedTourComics = [...checkpoint.completedComics];
   selectedHero = checkpoint.heroId;
   if (selectedPartner === selectedHero) selectedPartner = HEROES.find(hero => hero.id !== selectedHero).id;
@@ -201,6 +205,12 @@ function recordBest() {
   }
 }
 
+function recordTourPerformance() {
+  if (game.mode !== 'solo') return;
+  const previousWarning = performanceHistory.message;
+  if (performanceHistory.record(game) && previousWarning && $('warning').textContent === previousWarning) $('warning').hidden = true;
+}
+
 function controllerMenu(action) {
   if (document.hidden || screen === 'playing') return;
   if (screen === 'boss-intro' && ['back', 'resume'].includes(action)) { finishLeaderIntro(); return; }
@@ -218,14 +228,14 @@ function controllerMenu(action) {
   }
   if (action === 'back') {
     if (screen === 'pause') resumeTour();
-    else if (['settings', 'controls', 'help', 'credits'].includes(screen)) show(returnScreen);
+    else if (['settings', 'controls', 'help', 'credits', 'performance'].includes(screen)) show(returnScreen);
     else if (screen === 'select') show('menu');
     else if (['won', 'lost'].includes(screen)) { game = null; show('menu'); }
     else if (screen === 'new-tour') cancelNewTour();
     return;
   }
   const panel = $(['won', 'lost'].includes(screen) ? 'result-screen' : `${screen}-screen`);
-  const controls = [...(panel?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)') || [])]
+  const controls = [...(panel?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), summary') || [])]
     .filter((element) => element.getClientRects().length > 0);
   const current = document.activeElement;
   if (action === 'activate') {
@@ -449,6 +459,7 @@ function beginEncore(chapter) {
   $('intro-skip').textContent = 'SKIP CHAPTER';
   if (game.status === 'won') {
     recordBest();
+    recordTourPerformance();
   }
   show('intro');
   renderIntro();
@@ -712,7 +723,7 @@ function show(next) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
   }
-  const inGame = game && !['menu', 'select', 'intro', 'boss-intro', 'loading', 'credits', 'help', 'new-tour'].includes(next);
+  const inGame = game && !['menu', 'select', 'intro', 'boss-intro', 'loading', 'credits', 'help', 'new-tour', 'performance'].includes(next);
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
@@ -722,6 +733,7 @@ function show(next) {
   if (next === 'controls') controlsEditor.open();
   if (next === 'boss-intro') $('boss-intro-screen').scrollTop = 0;
   if (next === 'help') { controlsEditor.renderHelp(); $('help-screen').scrollTop = 0; }
+  if (next === 'performance') renderPerformanceHistory($('performance-history'), performanceHistory);
   syncTouchControls();
   $('assist-controls').hidden = next !== 'playing';
   if (next === 'playing') canvas.focus({ preventScroll: true });
@@ -873,6 +885,7 @@ function start() {
   if (error) { warn(error); return; }
   void audio.unlock(settings);
   game = createGame(selectedHero, selectedMode === 'coop' ? selectedPartner : null);
+  if (game.mode === 'solo') game.performance.runId = crypto.randomUUID();
   completedTourComics = [];
   newTourApproved = false;
   saveTourBoundary();
@@ -888,6 +901,9 @@ function start() {
 function result() {
   const won = game.status === 'won';
   recordBest();
+  if (won) recordTourPerformance();
+  renderPerformance($('performance-summary'), game);
+  $('performance-save-status').textContent = game.mode === 'solo' ? performanceHistory.message : '';
   $('result-kicker').textContent = `${game.mode === 'coop' ? 'PC CO-OP / SHARED SCORE / ' : ''}${won ? 'FOUR SCENES. ONE UNFORGETTABLE ENCORE.' : 'THE TOUR IS NOT OVER'}`;
   $('result-title').textContent = won ? 'CROWD WON OVER.' : 'DOWN. NOT OUT.';
   $('result-copy').textContent = won ? `${game.players.map((member) => member.name).join(' & ')} and Drunkard won the crowd on every rival's home turf. Metal never needed permission.` :

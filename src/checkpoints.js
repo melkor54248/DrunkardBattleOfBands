@@ -1,10 +1,11 @@
 import { ARENAS, HEROES, ASSISTS, CAMPAIGN_ENEMIES, WAVES_PER_AREA, areaIndex } from './config.js';
 import { createGame } from './simulation.js';
+import { assertPerformanceForCheckpoint, legacyPerformance } from './performance.js';
 
 export const TOUR_CHECKPOINT_KEY = 'drunkard-tour-checkpoint-v1';
-export const TOUR_CHECKPOINT_VERSION = 1;
+export const TOUR_CHECKPOINT_VERSION = 2;
 const checkpointFields = ['version', 'campaign', 'kind', 'heroId', 'arena', 'area', 'hp', 'hype',
-  'score', 'kills', 'time', 'assists', 'leaderIntroKeys', 'stageBreakKeys', 'completedComics', 'pendingComic'];
+  'score', 'kills', 'time', 'assists', 'leaderIntroKeys', 'stageBreakKeys', 'completedComics', 'pendingComic', 'performance'];
 const checkpointKinds = ['area', 'venue-comic', 'final-comic', 'completed'];
 const uniqueArray = (value, limit, accepts) => Array.isArray(value) && value.length <= limit &&
   value.every(accepts) && new Set(value).size === value.length;
@@ -56,7 +57,20 @@ export function assertCheckpoint(value) {
     if (typeof key !== 'string' || !/^[0-3]:1:case-[01]$/.test(key)) return false;
     return Number(key[0]) * 3 + 1 < progress;
   })) throw new Error('Invalid completed stage props.');
+  assertPerformanceForCheckpoint(value.performance, value);
   return value;
+}
+
+export function migrateCheckpoint(value) {
+  if (!value || value.version !== 1) return assertCheckpoint(value);
+  const oldFields = checkpointFields.filter(field => field !== 'performance');
+  if (Object.keys(value).length !== oldFields.length || oldFields.some(field => !Object.hasOwn(value, field))) {
+    throw new Error('Unexpected legacy checkpoint fields.');
+  }
+  if (!Number.isInteger(value.arena) || !ARENAS[value.arena]) throw new Error('Invalid legacy tour destination.');
+  const terminal = ['final-comic', 'completed'].includes(value.kind);
+  const migrated = { ...value, version: TOUR_CHECKPOINT_VERSION, performance: legacyPerformance(value.arena, terminal) };
+  return assertCheckpoint(migrated);
 }
 
 export function checkpointFromBoundary(game, completedComics = [], pendingComic = null, completed = false) {
@@ -73,6 +87,7 @@ export function checkpointFromBoundary(game, completedComics = [], pendingComic 
     assists: [...game.assists], leaderIntroKeys: [...game.leaderIntroKeys],
     stageBreakKeys: [...game.stageBreakKeys], completedComics: [...completedComics],
     pendingComic: terminal ? completed ? null : 3 : pendingComic,
+    performance: JSON.parse(JSON.stringify(game.performance)),
   };
   return assertCheckpoint(checkpoint);
 }
@@ -86,6 +101,7 @@ export function restoreTourCheckpoint(checkpoint) {
   game.assists = [...checkpoint.assists];
   game.leaderIntroKeys = [...checkpoint.leaderIntroKeys]; game.stageBreakKeys = [...checkpoint.stageBreakKeys];
   game.events = [];
+  game.performance = JSON.parse(JSON.stringify(checkpoint.performance));
   if (checkpoint.kind === 'final-comic') {
     game.status = 'won'; game.cleared = true; game.wave = ARENAS[3].waves.length - 1; game.enemies = [];
   }
@@ -123,7 +139,7 @@ export class TourCheckpointStore {
     if (this.raw === null) return;
     try {
       if (this.raw.length > 8192) throw new Error('Tour checkpoint is too large');
-      this.checkpoint = assertCheckpoint(JSON.parse(this.raw));
+      this.checkpoint = migrateCheckpoint(JSON.parse(this.raw));
       this.status = 'ready';
     } catch (error) {
       this.status = 'invalid';

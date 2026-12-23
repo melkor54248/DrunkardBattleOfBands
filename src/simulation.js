@@ -4,6 +4,7 @@ import { createGuest, advanceGuest } from './assists.js';
 import { signatureFor, signatureAction, signatureHits, SIGNATURE_DRINK_SECONDS, SIGNATURE_SIP_AT } from './signatures.js';
 import { villainPainProfile } from './voice-profiles.js';
 import { syncStage, resolveStageCollision, stageApproachY, strikeStageProps, advanceStage } from './stage.js';
+import { createPerformance, recordPerformanceTime, awardScore, recordPerformanceHit, recordPerformanceDamage, recordPerformanceAlliance, recordPerformanceKo, completePerformanceVenue } from './performance.js';
 
 export const PARTY_TETHER = 800;
 export const REVIVE_SECONDS = 2;
@@ -29,6 +30,7 @@ export function createGame(heroId = 'denim', partnerId = null, entry = null) {
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
     assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
     mode: partner ? 'coop' : 'solo', players, player: players[0], leaderIntroKeys: [], stage: null, stageBreakKeys: [],
+    performance: partner ? null : createPerformance(entry?.arena ?? 0),
   };
   spawnWave(game);
   return game;
@@ -39,6 +41,7 @@ function emit(game, type, data = {}) {
 }
 
 function spawnWave(game) {
+  recordPerformanceTime(game, 0);
   syncStage(game);
   const start = game.arena * ARENA_WIDTH;
   game.enemies = ARENAS[game.arena].waves[game.wave].map((kind, index) => {
@@ -74,7 +77,8 @@ function hitEnemy(game, enemy, damage, direction, force, owner = game.player, ga
   enemy.flash = 0.14;
   game.streak++;
   game.streakTime = 2.5;
-  game.score += Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6)));
+  recordPerformanceHit(game);
+  awardScore(game, Math.round(damage * Math.min(5, 1 + Math.floor(game.streak / 6))));
   if (gainHype) owner.hype = Math.min(100, owner.hype + 11);
   emit(game, 'hit', { x: enemy.x, y: enemy.y - 65, damage, heavy: force > 300, slot: owner.slot,
     targetId: enemy.id, targetKind: enemy.kind, source: 'player', ...sound });
@@ -82,9 +86,10 @@ function hitEnemy(game, enemy, damage, direction, force, owner = game.player, ga
     voiceProfile: villainPainProfile(enemy.genre || ARENAS[game.arena].genre, enemy.kind) });
   if (enemy.hp <= 0) {
     game.kills++;
+    recordPerformanceKo(game);
     if (game.defeated.length < 10) game.defeated.push({ ...enemy, dead: true, deathTime: 0,
       stun: 0, windupLeft: 0, recovery: 0, vx: direction * Math.min(force, 320) });
-    game.score += enemy.kind === 'boss' ? 1200 : 150;
+    awardScore(game, enemy.kind === 'boss' ? 1200 : 150);
     if (gainHype) owner.hype = Math.min(100, owner.hype + 12);
     emit(game, 'ko', { x: enemy.x, y: enemy.y - 70, slot: owner.slot, ...sound });
     if (game.kills % 3 === 0) game.pickups.push({ x: enemy.x, y: enemy.y, age: 0 });
@@ -197,6 +202,7 @@ export function summonAssist(game, index, player = game.player) {
   if (!partyPlayers(game).includes(player)) throw new RangeError('Assist owner is not in this party.');
   if (game.status !== 'playing' || player.hp <= 0 || game.assistCooldown > 0 || game.guest || !game.assists[index]) return false;
   game.assists[index] = false;
+  recordPerformanceAlliance(game);
   game.assistCooldown = 5;
   if (index === 1) player.invulnerable = Math.max(player.invulnerable, 5);
   if (index === 3) player.overdrive = 6;
@@ -208,6 +214,7 @@ export function summonAssist(game, index, player = game.player) {
 
 function damagePlayer(game, enemy, player = game.player) {
   if (player.hp <= 0 || player.invulnerable > 0 || player.jump > 0.14 && player.jump < 0.58) return false;
+  recordPerformanceDamage(game, Math.min(player.hp, enemy.damage));
   player.hp = Math.max(0, player.hp - enemy.damage);
   player.invulnerable = 0.85;
   player.stun = 0.2;
@@ -418,6 +425,7 @@ export function step(game, input, dt) {
   const players = partyPlayers(game);
   const inputs = Array.isArray(input) ? input : [input];
   game.time += dt;
+  recordPerformanceTime(game, dt);
   game.assistCooldown = Math.max(0, game.assistCooldown - dt);
   game.streakTime = Math.max(0, game.streakTime - dt);
   if (!game.streakTime) game.streak = 0;
@@ -485,11 +493,12 @@ export function step(game, input, dt) {
     } else {
       game.cleared = true;
       const venueComplete = game.wave === ARENAS[game.arena].waves.length - 1;
+      if (venueComplete) completePerformanceVenue(game);
       emit(game, 'clear', { text: venueComplete ? 'ENCORE! MOVE RIGHT >>' : 'AREA CLEAR / NEXT DOOR >>' });
       if (venueComplete && game.arena === ARENAS.length - 1) {
         game.status = 'won';
         game.guest = null;
-        game.score += players.reduce((sum, member) => sum + Math.ceil(member.hp), 0) * 10;
+        awardScore(game, players.reduce((sum, member) => sum + Math.ceil(member.hp), 0) * 10, true);
         emit(game, 'won');
       }
     }

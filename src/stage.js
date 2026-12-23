@@ -1,4 +1,5 @@
 import { ARENAS, ARENA_WIDTH, BELT, areaIndex, clamp } from './config.js';
+import { awardScore } from './performance.js';
 
 export const STAGE_RULES = Object.freeze({
   propHp: 40, propScore: 50, propHalfWidth: 36, propHalfDepth: 22,
@@ -89,7 +90,7 @@ export function strikeStageProps(game, player, damage, contains, emit) {
     if (game.stageBreakKeys.includes(prop.id)) throw new Error('Stage prop resolved twice.');
     game.stageBreakKeys.push(prop.id);
     prop.brokenAt = game.time;
-    game.score += STAGE_RULES.propScore;
+    awardScore(game, STAGE_RULES.propScore);
     const pickup = { x: prop.x, y: prop.y + 42, age: 0, propId: prop.id };
     game.pickups.push(pickup);
     emit(game, 'stage-break', { x: prop.x, y: prop.y - 30, slot: player.slot, text: 'CASE BROKEN / HEALTH GIFT' });

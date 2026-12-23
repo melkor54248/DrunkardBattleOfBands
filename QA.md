@@ -1,5 +1,98 @@
 # Drunkard QA and release record
 
+## Version1.20.0 / issue11 ranks and performance
+
+Release authorization:2026-12-23. Owner explicitly requested commit, push,
+deployment and issue closure after the completed performance implementation.
+Release-manager/QA responsibilities are executed directly; this QA record is
+the release source of truth. GO for the scoped web release following fresh
+tests/build and exact-commit Pages verification. No console certification or
+new physical-device acceptance is claimed.
+
+Rollback: forward-revert the release commit and redeploy through the existing
+Pages workflow; v1.19.0 /123f8d7 is the baseline. Do not erase performance history,
+checkpoints or unrelated saved settings. A version1-only older checkpoint loader
+will retain/reject the new version2 slot rather than read it; rollback is not a
+destructive checkpoint downgrade/migration.
+
+Owner approved the damage/streak0..100 formula (60damage-control +40streak,
+S>=85/A>=70/B>=50/C<50), per-venue earned score/active time/actual HP lost/best
+streak/alliance calls/knockouts, unranked partial defeats and no speed/ally/
+presentation-accessibility penalty. Local retention authorized: one best
+completed result per hero and the last10completed fully tracked solo tours.
+Standard/no optional gameplay-assist labels describe current tuning; issue4
+remains separate. GDD owns rules, TDD the aggregation/storage contract.
+Implementation/initial QA executed directly; owner is next playtest role.
+
+Simulation owns every metric at the actual successful mutation/contact, not
+input acceptance or bounded presentation events. Score/KO awards resolve once;
+case score joins the same venue without KO/streak credit. Damage counts only
+actual lost HP, including hazards, not overkill or prevented hits; pickups/
+door healing do not subtract it. Active seconds use fixed-step gameplay delta,
+including exit walks, with original venue attribution across transitions.
+No combat hit-stop/timing/tuning changes.
+
+Version2 checkpoints deep-copy performance with score/resources; Retry rolls
+them back together. Existing version1 checkpoints migrate in memory while
+retaining original bytes and saved gameplay; unavailable historical metrics
+remain null/explicitly labeled. Such tours are unranked and never replace ranked
+records. Leader seen-metadata writes do not capture partial-area metrics.
+
+Validation:
+- Rank boundary tests include exact/just-below S/A/B, clamp limits, invalid
+  inputs, unchanged grade with different time/ally use/accessibility fields,
+  and tie-breaking by score then earlier record.
+- Contacts cover actual HP loss/overkill, shield/invulnerable/hazard overlap,
+  accepted/rejected ally calls, misses, real hit streaks, one-time case score,
+  partial defeat, no co-op collection/history and paused/result stability.
+- Four full deterministic LEGAL-INPUT hero tours completed all176 opponents,
+  restoring safe checkpoints on alternating area entries. All four venue
+  totals matched score+separate final bonus, knockouts and active time; restored
+  terminal snapshots did not award again or duplicate history.
+  These are automation completion checks, not human balance/timing certification.
+- Retention tests record14tours, bound recent to10and bests to4, preserve exact
+  ties, keep better grade over worse high score, and deduplicate result/final-
+  comic reloads. Corrupt/unsupported/oversized history, invalid nested metrics,
+  quotas/privacy and conflicting-tab writes remain explicit without erasure.
+- Actual source and rebuilt embedded runtime via temporary isolated browser
+  observers (not shipped) passed keyboard New Tour/selection, partial unranked
+  defeat with ONLY one played venue, Retry rollback, legacy-checkpoint Continue
+  with Unavailable metrics, full legal-input Orestis tour with checkpoint
+  reconstruction, final-comic reload/result deduplication, and retained records.
+- Source and embedded tours independently produced59082score,176knockouts,
+  four venue rows,1400separate health bonus and B/67.750points; total damage301
+  and best streak24. Reopening final comic/results kept one history entry.
+  Session Pause/result waits and blocked source stage-art loading did not
+  advance statistics; Retry artwork recovered without altering saved stats.
+- Native keyboard opened rank details and TOUR RECORDS; native CDP touch
+  navigated from results. Portrait390x844 and landscape844x390 had no horizontal
+  overflow and reachable actions (final44px target checks recorded below).
+- Corrupt history remained unchanged with an explicit records-screen warning.
+  Deliberate history quota failure did not partially write; reloading the saved
+  final comic after recovery recorded one result. All browser runs had zero
+  uncaught exceptions. Existing checkpoints/preferences stayed separately keyed.
+
+Final gate:299/299 full-suite tests passed, with27/27 focused performance/
+checkpoint tests rerun after final JSON-property-order validation. Rebuilt
+offline HTML63,794,273 bytes, below
+67,108,864 (64MiB). Whitespace validation is clean.
+The final source/embedded mobile checks measured44px result actions in both
+390x844 portrait and844x390 landscape, with no horizontal overflow.
+
+The UNMODIFIED built HTML was also opened by actual file:// URL in the
+task-owned browser, with a completed-tour checkpoint/history fixture copied
+from the measured legal tour into that isolated file's storage. Native
+Continue, final-comic Skip and result rendering showed four rows, B/67.750 and
+one history entry, without test hooks in the file. This is a real offline
+result/restore check, not a claim that the whole file tour was manually played.
+A previous headless verification client stalled; its task-owned browser was
+restarted and the final full source/embedded/file checks passed without
+uncaught exceptions. Temporary browser/server are stopped at completion.
+
+No generation, new assets/dependencies or image-budget changes. Physical phone/
+controller play and subjective rank usefulness remain owner manual QA.
+The owner subsequently authorized publication and issue closure on2026-12-23.
+
 ## Version1.19.0 / issue2 Continue Tour
 
 Release authorization:2026-12-23. The owner explicitly requested commit, push,

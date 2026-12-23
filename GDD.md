@@ -1,5 +1,37 @@
 # Drunkard: Battle of the Bands
 
+## Solo performance feedback / issue11
+
+Owner-approved rules:
+- Per played venue: earned score, active seconds, actual HP lost (including
+  hazards, excluding overkill/blocked/invulnerable damage), best uninterrupted
+  damaging-hit streak, successful alliance calls and knockouts. Do not invent
+  rows for unplayed venues. Defeat is an unranked partial-tour summary.
+- Rank only a complete victory with all four venues tracked from their start.
+  Points =60*max(0,1-totalDamage/(4*heroMaxHP))+
+  40*min(bestHitStreak/20,1), bounded0..100. S>=85, A>=70, B>=50, C<50.
+  Use unrounded points for thresholds; show the breakdown and formula.
+- Time, score, alliance use and presentation/input accessibility preferences
+  never reduce rank. Time is feedback, not a speed-pressure target.
+  Standard/no optional gameplay-assist labels describe current balance.
+  Alliance guests remain legal, supported gameplay with no grade penalty;
+  future difficulty/assist presets still belong to issue4.
+- Active play time includes every running gameplay step and exit walk, but no
+  menu, comic, loading, focus-pause or result-screen time. Normal combat remains
+  unfrozen on impact. Victory health bonus is separate from venue earned score.
+- Retain one best COMPLETED performance per hero plus the last10 COMPLETED,
+  fully tracked solo tours in browser-local history. Compare raw points then
+  total score; keep the prior best on exact ties. No defeat history, co-op
+  history, cloud leaderboard, telemetry or account.
+- Checkpoint Retry rolls current-area statistics/resources back together.
+  Completed prior venues remain committed; Continue/final-comic/result re-entry
+  never duplicate aggregate score, stats or a completed-tour history entry.
+  Existing pre-statistics checkpoints stay playable but missing metrics remain
+  Unavailable, unranked and ineligible to overwrite ranked performance records.
+- Corrupt/unsupported history remains untouched and reports a session-only
+  recording limitation; ordinary settings/best scores stay intact. History and
+  checkpoint schemas are separately versioned and validated.
+
 ## Solo tour checkpoints / issue2
 
 Owner-approved policy: keep the latest safe checkpoint on defeat and offer

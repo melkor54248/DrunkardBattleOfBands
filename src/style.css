@@ -101,7 +101,7 @@ h1 span { color: var(--cp-accent); }
 .checkpoint-note { font: 10px/1.35 Consolas, monospace; color: var(--cp-text-soft); margin: 8px 0 0; max-width: 430px; }
 .checkpoint-note[data-error="true"] { color: var(--cp-danger); }
 html[data-screen="menu"] .poster-copy { overflow-y: auto; }
-.menu-links { display: flex; gap: 22px; margin-top: 20px; }
+.menu-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
 .menu-links button, .text-button { padding: 4px 0; background: none; font-size: 10px; font-weight: 750; letter-spacing: 1px; color: var(--cp-text-soft); }
 .best-line { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: auto; padding-top: 20px; font: 9px Consolas, monospace; color: var(--cp-text-soft); }
 .best-line strong { color: var(--cp-text); font-size: 14px; }
@@ -300,6 +300,25 @@ html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true
 .controls-list dt { color: var(--cp-accent); font-weight: 800; }
 .controls-list dd { margin: 0; color: var(--cp-text-soft); }
 .results-stats { display: flex; gap: 36px; padding: 16px 0; border-top: 1px solid var(--cp-border); }
+.performance-modal { width: min(760px, 100%); min-width: 0; overflow-wrap: anywhere; }
+.performance-modal > button { min-height: 44px; }
+.performance-venues { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+.performance-venue { border: 1px solid var(--cp-border-strong); border-radius: 8px; padding: 12px; min-width: 0; }
+.performance-venue h4 { font-size: 13px; margin: 0 0 8px; }
+.performance-venue dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font: 12px/1.5 Consolas, monospace; margin: 0; }
+.performance-venue dd { margin: 0; text-align: right; }
+.performance-modal details { margin: 16px 0; }
+.performance-modal summary { min-height: 44px; cursor: pointer; font-weight: 800; padding: 12px 0; }
+#performance-screen, #result-screen { align-items: start; }
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) #app {
+  height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
+}
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) .masthead { height: 48px; }
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) footer,
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) .masthead-note { display: none; }
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) #play-area { min-width: 0; min-height: 0; }
+html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) #game-shell { height: 100%; aspect-ratio: auto; }
 .results-stats small, .results-stats strong { display: block; }
 .results-stats small { color: var(--cp-text-soft); font-size: 10px; letter-spacing: 1px; }
 .results-stats strong { font: 32px Consolas, monospace; }

@@ -272,5 +272,5 @@ test('stage events reuse existing Foley, and source/offline wiring contains stat
   assert.ok(renderer.includes('STAGE_RULES.hazardHalfDepth'));
   assert.ok(renderer.includes('LIVE / LEAVE ZONE')); assert.ok(renderer.includes('BREAK CASE'));
   assert.ok(main.includes("'stage-warn', 'stage-break'"));
-  assert.match(build, /'config', 'stage'/);
+  assert.match(build, /'config', 'performance', 'performance-ui', 'stage'/);
 });

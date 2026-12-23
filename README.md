@@ -12,6 +12,44 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Solo tour ranks and performance / issue11
+
+Version1.20.0 adds compact per-venue summaries to solo victory
+and defeat results: **score earned, active play time, actual HP lost, best hit
+streak, alliance calls and knockouts**. Only played venues appear. Defeats show
+an **unranked partial tour**, not fabricated completed results.
+
+Completed, fully tracked solo tours receive an explained0-100 rank:
+
+`60 * max(0, 1 - damageTaken / (4 * heroMaxHP)) + 40 * min(bestHitStreak / 20, 1)`
+
+**S >=85 / A >=70 / B >=50 / C <50**, using unrounded points. Time and score
+are useful feedback, not rank inputs. Alliance guests and audiovisual/input
+accessibility preferences incur **no rank penalty**. Results identify the
+current **Standard difficulty / no optional gameplay assists**; issue4's
+additional presets are not implemented here.
+
+Active time advances only with normal fixed-step gameplay (including walking
+to exits), not menus, comic reading, art loading, focus pauses or result screens.
+Normal combat still has no hit-stop. Damage is actual HP lost, including hazards;
+healing does not subtract it. The streak counts existing uninterrupted damaging
+enemy contacts, including signatures/guests, until damage or its normal timeout.
+The final health bonus is shown separately from earned venue scores.
+
+**TOUR RECORDS** retains the best completed result per hero plus the last10
+completed, fully tracked solo tours, locally only. Best compares performance
+points then total score, keeping the earlier record on an exact tie. Defeat
+summaries are session-only. No telemetry, online leaderboard or account.
+Record errors are explicit and preserve previous records/settings.
+
+Checkpoints now include versioned performance data and a stable tour ID; Retry
+rolls metrics back with saved resources instead of adding failed attempts.
+Reloading the final comic/results cannot add another history entry for the same
+tour. Existing version1 checkpoints migrate without losing progress, but their
+unavailable earlier statistics are labeled rather than invented: those tours
+remain unranked and cannot replace fully tracked performance bests. Existing
+score-only best scores remain available unchanged.
+
 ## Continue Tour and solo checkpoints / issue2
 
 Version1.19.0 adds **CONTINUE TOUR**, explicit **NEW TOUR**
