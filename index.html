@@ -24,10 +24,15 @@
       <div class="top-actions">
         <button id="audio-unlock" class="icon-button" hidden>ENABLE AUDIO</button>
         <button id="mute-button" class="icon-button" aria-label="Mute audio">SOUND ON</button>
+        <button id="fullscreen-button" class="icon-button" aria-pressed="false" aria-controls="app" aria-describedby="fullscreen-status">ENTER FULLSCREEN</button>
         <button id="touch-button" class="icon-button" aria-pressed="false" aria-controls="touch-controls" hidden>TOUCH</button>
         <button id="pause-button" class="icon-button" hidden>PAUSE <kbd id="pause-key">Esc</kbd></button>
       </div>
     </header>
+    <aside id="fullscreen-notice" hidden>
+      <p id="fullscreen-status" role="status" aria-live="polite"></p>
+      <button id="fullscreen-dismiss" class="icon-button">DISMISS</button>
+    </aside>
     <section id="leader-hud" class="leader-hud" aria-label="Leader encounter" hidden>
       <div class="leader-hud-top"><div><small id="leader-hud-role"></small> <b id="leader-hud-name"></b></div><span id="leader-hud-hp"></span><strong id="leader-hud-phase"></strong></div>
       <div id="leader-health" class="leader-health" role="progressbar" aria-label="Leader health" aria-valuemin="0">

@@ -194,7 +194,7 @@ html[data-mode="coop"] .score-hud { grid-column: 3; grid-row: 1; }
 .credits-footer { padding: 12px 16px; border-top: 1px solid var(--cp-border); text-align: center; }
 .credits-footer button { min-width: 180px; min-height: 44px; }
 html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) #app {
-  height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
+  height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) .masthead { height: 48px; }
@@ -257,17 +257,17 @@ input[type="checkbox"] { accent-color: var(--cp-accent); }
 .leader-intro-actions { display: flex; justify-content: center; gap: 12px; padding: 12px; border-top: 1px solid var(--cp-border); background: var(--cp-surface); }
 .leader-intro-actions button { min-width: 120px; min-height: 48px; }
 html[data-screen="boss-intro"] { overflow: hidden; overscroll-behavior: none; }
-html[data-screen="boss-intro"] #app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr); padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left)); }
+html[data-screen="boss-intro"] #app { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left)); }
 html[data-screen="boss-intro"] .masthead { height: 48px; gap: 12px; }
 html[data-screen="boss-intro"] .masthead-note, html[data-screen="boss-intro"] footer { display: none; }
 html[data-screen="boss-intro"] #play-area { min-width: 0; min-height: 0; }
 html[data-screen="boss-intro"] #game-shell { height: 100%; aspect-ratio: auto; }
 html[data-screen="boss-intro"] #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; }
-html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #app { grid-template-rows: 44px 56px minmax(0, 1fr) auto auto; }
+html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #app { grid-template-rows: auto 56px minmax(0, 1fr) auto auto; }
 html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #leader-hud { grid-row: 2; }
 html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #play-area { grid-row: 3; }
 @media (orientation: landscape) {
-  html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #app { grid-template-rows: 44px 48px minmax(0, 1fr) auto; }
+  html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #app { grid-template-rows: auto 48px minmax(0, 1fr) auto; }
   html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #leader-hud { grid-column: 1 / -1; grid-row: 2; min-height: 48px; }
   html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] #play-area,
   html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true"] .dpad,
@@ -311,7 +311,7 @@ html[data-screen="playing"][data-touch-controls="true"][data-leader-active="true
 .performance-modal summary { min-height: 44px; cursor: pointer; font-weight: 800; padding: 12px 0; }
 #performance-screen, #result-screen { align-items: start; }
 html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) #app {
-  height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
+  height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-left));
 }
 html:is([data-screen="performance"], [data-screen="won"], [data-screen="lost"]) .masthead { height: 48px; }
@@ -465,7 +465,7 @@ html[data-screen="playing"][data-touch-controls="true"] { overflow: hidden; over
 html[data-screen="playing"][data-touch-controls="true"] body { overflow: hidden; overscroll-behavior: none; }
 html[data-screen="playing"][data-touch-controls="true"] #app {
   height: 100vh; height: 100dvh; max-width: none; display: grid;
-  grid-template-rows: 44px minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   gap: 4px;
 }
@@ -510,7 +510,7 @@ html[data-screen="playing"][data-touch-controls="true"] #warning { position: fix
 @media (orientation: landscape) {
   html[data-screen="playing"][data-touch-controls="true"] #app {
     grid-template-columns: calc(var(--touch-size) * 3 + 8px) minmax(0, 1fr) clamp(144px, 28vw, 200px);
-    grid-template-rows: 44px minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 4px 8px;
   }
   html[data-screen="playing"][data-touch-controls="true"] .masthead,
@@ -530,7 +530,7 @@ html[data-screen="playing"][data-touch-controls="true"] #warning { position: fix
 html[data-screen="intro"] { overflow: hidden; overscroll-behavior: none; }
 html[data-screen="intro"] #app {
   height: 100vh; height: 100dvh; max-width: 1800px; display: grid;
-  grid-template-rows: 48px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 html[data-screen="intro"] .masthead { height: 48px; }
@@ -597,7 +597,7 @@ html[data-screen="intro"] #warning { position: fixed; z-index: 20; left: 8px; ri
   .comic-reading-hint { font-size: 6px; letter-spacing: 0.5px; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-  html[data-screen="intro"] #app { grid-template-rows: 44px minmax(0, 1fr); }
+  html[data-screen="intro"] #app { grid-template-rows: auto minmax(0, 1fr); }
   html[data-screen="intro"] .masthead { height: 44px; }
   .comic-screen { gap: 4px; padding: 0 0 4px; grid-template-rows: 44px minmax(0, 1fr) 44px; }
   .comic-panel { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr); }
@@ -617,7 +617,7 @@ html[data-screen="intro"] #warning { position: fixed; z-index: 20; left: 8px; ri
 html[data-reduced-motion="true"] button { transition: none; }
 html[data-reduced-motion="true"] .comic-art img { animation: none; }
 html[data-screen="loading"] #app {
-  height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
+  height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
 html[data-screen="loading"] .masthead { height: 48px; }
@@ -626,3 +626,36 @@ html[data-screen="loading"] footer { display: none; }
 html[data-screen="loading"] #play-area { min-height: 0; }
 html[data-screen="loading"] #game-shell { height: 100%; aspect-ratio: auto; }
 html[data-screen="loading"] #warning { position: fixed; z-index: 20; left: 8px; right: 8px; top: 48px; max-height: 20dvh; overflow: auto; pointer-events: none; }
+
+html[data-screen] #app .masthead { height: auto; min-height: 48px; gap: 4px 12px; padding: 4px 0; flex-shrink: 0; }
+.top-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+#fullscreen-button { min-width: 88px; max-width: 112px; min-height: 44px; line-height: 1.3; }
+#fullscreen-notice { position: fixed; z-index: 30; bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); width: min(460px, calc(100% - 16px)); max-height: 50dvh; overflow: auto; padding: 12px; background: var(--cp-surface); border: 2px solid var(--cp-warning); border-radius: 10px; }
+#fullscreen-status { font-size: 12px; line-height: 1.5; margin: 0 0 8px; }
+#fullscreen-dismiss { min-height: 44px; }
+#app:fullscreen { display: flex; flex-direction: column; }
+html[data-screen] #app:fullscreen {
+  width: 100%; height: 100%; max-width: none; margin: 0; overflow: auto;
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: var(--cp-bg);
+}
+#app:fullscreen::backdrop { background: var(--cp-bg); }
+#app:fullscreen .masthead-note, #app:fullscreen footer { display: none; }
+#app:fullscreen #leader-hud, #app:fullscreen #assist-controls { flex-shrink: 0; }
+#app:fullscreen #play-area { flex: 1; min-width: 0; min-height: 0; display: grid; place-items: center; container-type: size; }
+#app:fullscreen #game-shell { width: 100%; height: 100%; aspect-ratio: auto; container-type: size; }
+html[data-screen="playing"] #app:fullscreen #game-shell { width: min(100cqw, calc(100cqh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+#app:fullscreen #game { position: absolute; width: min(100cqw, calc(100cqh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#app:fullscreen .menu-screen { overflow: auto; }
+#app:fullscreen .poster-copy { min-height: min-content; height: auto; }
+@media (max-width: 700px) {
+  html[data-screen] #app .masthead { gap: 4px 8px; }
+  .wordmark { width: 88px; }
+  .top-actions { flex: 1; }
+}
+html[data-screen="playing"][data-immersive-fullscreen="true"] #app:fullscreen > :is(.masthead, #touch-controls, #assist-controls) { display: none; }
+html[data-screen="playing"][data-immersive-fullscreen="true"] #app:fullscreen {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+html[data-screen="playing"][data-immersive-fullscreen="true"] #app:fullscreen #game-shell { border: 0; }
+html[data-screen="playing"][data-immersive-fullscreen="true"] #app:fullscreen .arena-bottom > span:first-child { display: none; }

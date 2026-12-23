@@ -1,5 +1,34 @@
 # Drunkard: Battle of the Bands
 
+## Optional immersive display / issue14
+
+Owner-approved policy: choosing fullscreen or returning to windowed mode during
+combat pauses the whole tour and clears held inputs; require deliberate resume.
+Do not grant rewards, restart an encounter, alter balance, or count paused
+transition time as active play. Menus/comics stay on their current screen.
+
+The header offers Enter/Exit Fullscreen on menu/play/pause, with actual browser
+state reflected in its label and accessible pressed state. Fullscreen includes
+all HUD, announcements, story panels, overlays and touch/alliance controls.
+Keep the field proportional and controls reachable in either orientation.
+During PC fullscreen play at widths>=1000CSS pixels, by default
+hide the header and on-screen control/alliance panels; show only gameplay and
+its health/Hype/score/gate/leader HUD. Expand into the freed space, never stretch.
+Pause restores header controls and menus remain usable. Keyboard/controller
+actions and alliance calls are unchanged. Retain all necessary on-screen
+controls for phones/tablets and smaller screens. Touchscreen PCs use the same
+clean desktop default unless the player explicitly enables Touch from Pause;
+co-op remains keyboard/controller-only.
+Browser Escape/system exit must remain available, never also activate Resume,
+Back or comic Skip with the same press. Windowed emergency input is unchanged.
+
+This is optional presentation, never a gameplay prerequisite or persisted
+preference. No auto-entry, forced orientation, pointer lock or added gameplay
+shortcut. Unsupported/restricted platforms retain normal windowed play with
+explicit help; rejected requests show dismissible feedback. No extra art,
+services or difficulty/rank/checkpoint changes. UI programming owns the
+controller/layout; QA validates lifecycle, input and platform limits.
+
 ## Solo performance feedback / issue11
 
 Owner-approved rules:

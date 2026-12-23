@@ -20,6 +20,7 @@ import { StageArt } from './stage-art.js';
 import { TourCheckpointStore, checkpointFromBoundary, checkpointWithLeaderIntro, restoreTourCheckpoint } from './checkpoints.js';
 import { PerformanceHistory } from './performance.js';
 import { renderPerformance, renderPerformanceHistory } from './performance-ui.js';
+import { FullscreenController, wantsImmersiveFullscreen } from './fullscreen.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -102,6 +103,19 @@ let rivalLoadWarning = '';
 let guestArtIntent = null;
 let queuedGuestIntent = null;
 let stageArtController = new AbortController();
+const fullscreen = new FullscreenController({
+  root: $('app'), button: $('fullscreen-button'), status: $('fullscreen-status'),
+  notice: $('fullscreen-notice'), dismiss: $('fullscreen-dismiss'), document, window,
+  onTransition: () => {
+    const wasPlaying = screen === 'playing';
+    pauseForFocus();
+    syncTouchControls();
+    if (wasPlaying) $('pause-reason').textContent = 'Display mode changed. The whole tour is paused; release controls, then resume.';
+    accumulator = 0;
+    previous = performance.now();
+  },
+  onError: (message) => console.warn(message),
+});
 const deviceInput = new DeviceInput(pauseTour, controllerMenu, undefined, { mode: 'solo', controls: controlSettings, warn });
 const controlsEditor = new ControlsEditor($('controls-screen'), deviceInput, {
   getControls: () => controlSettings, getMode: () => game?.mode || selectedMode,
@@ -189,6 +203,10 @@ function continueTour() {
 }
 
 function resumeTour() {
+  if (fullscreen.pending) {
+    $('pause-reason').textContent = 'Wait for the fullscreen request to finish, then resume deliberately.';
+    return;
+  }
   audio.setFocus(!document.hidden && document.hasFocus());
   void audio.unlock(settings);
   show('playing');
@@ -212,6 +230,7 @@ function recordTourPerformance() {
 }
 
 function controllerMenu(action) {
+  if (fullscreen.pending) return;
   if (document.hidden || screen === 'playing') return;
   if (screen === 'boss-intro' && ['back', 'resume'].includes(action)) { finishLeaderIntro(); return; }
   if (screen === 'boss-intro' && ['left', 'right'].includes(action)) { navigateLeaderStory(action === 'left' ? 'back' : 'next'); return; }
@@ -490,7 +509,12 @@ function navigateIntro(action) {
 }
 
 function syncTouchControls() {
-  touchControlsEnabled = game?.mode !== 'coop' && wantsTouchControls({
+  const immersive = wantsImmersiveFullscreen({
+    fullscreen: document.fullscreenElement === $('app'), desktop: coopAllowed,
+    width: window.innerWidth, touchOverride: game?.mode === 'coop' ? false : touchOverride,
+  });
+  document.documentElement.dataset.immersiveFullscreen = String(immersive);
+  touchControlsEnabled = !immersive && game?.mode !== 'coop' && wantsTouchControls({
     width: window.innerWidth, coarse: coarsePointer.matches, touchPoints: navigator.maxTouchPoints
   }, touchOverride);
   document.documentElement.dataset.touchControls = String(touchControlsEnabled);
@@ -663,6 +687,10 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (next === 'playing' && fullscreen.pending) {
+    $('pause-reason').textContent = 'Display mode is changing. Wait, then resume deliberately.';
+    next = 'pause';
+  }
   if (next === 'menu') { newTourApproved = false; pendingNewTourAction = null; }
   if (next === 'menu' || next === 'select' || next === 'won' || next === 'lost') queuedGuestIntent = null;
   if (screen === 'controls' && next !== 'controls') deviceInput.cancelCapture();
@@ -727,7 +755,7 @@ function show(next) {
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
-  $('touch-button').hidden = next !== 'playing' || game?.mode === 'coop';
+  $('touch-button').hidden = !['playing', 'pause'].includes(next) || game?.mode === 'coop';
   $('player-two-hud').hidden = game?.mode !== 'coop';
   $('ally-owner-controls').hidden = game?.mode !== 'coop';
   if (next === 'controls') controlsEditor.open();
@@ -1033,7 +1061,7 @@ $('touch-button').addEventListener('click', () => {
   input.clear();
   touchOverride = !touchControlsEnabled;
   syncTouchControls();
-  canvas.focus({ preventScroll: true });
+  if (screen === 'playing') canvas.focus({ preventScroll: true });
 });
 window.addEventListener('resize', () => { input.clear(); syncTouchControls(); });
 coarsePointer.addEventListener('change', () => { input.clear(); syncTouchControls(); });

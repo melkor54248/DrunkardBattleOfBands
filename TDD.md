@@ -1,5 +1,58 @@
 # Drunkard technical design
 
+## Optional fullscreen / issue14
+
+`fullscreen.js` owns the standard Fullscreen API, not simulation or persistence.
+The requested element is `#app`, which contains the header, leader HUD, canvas,
+all screen overlays, touch controls and alliance controls. Capability requires
+fullscreenEnabled, requestFullscreen and exitFullscreen; unsupported/policy-
+restricted environments expose a working Fullscreen Help control and notice.
+No video-only WebKit API or CSS pseudo-fullscreen fallback is claimed.
+
+The original native button click calls the API synchronously before awaiting
+its promise, preserving user activation. A pending gate disables duplicate
+requests and prevents game/controller resume while the request is unsettled.
+Labels/aria-pressed read document.fullscreenElement, with fullscreenchange
+handling browser/system exits. Promise rejection, synchronous errors and
+fullscreenerror surface a dismissible notice and console warning. Failed
+requests never optimistically claim entry/exit. A failed exit keeps the actual
+Exit state and browser exit remains available.
+
+The controller registers its Escape capture listener before DeviceInput.
+When Escape reaches the fullscreen page, request native exit without preventing
+the browser's default, and consume only game propagation plus repeats until
+release. If the browser consumes Escape itself, fullscreenchange still pauses.
+Neither path sends Back/Resume/Skip to the game's menu handler.
+
+Main reuses the existing focus/input-neutralization lifecycle at request and
+actual state transitions: clear touch captures and DeviceInput keys/pads, freeze
+loading/comic continuation where appropriate, pause active combat, reset the
+frame accumulator/timestamp. Resume is explicit after the pending request.
+No gameplay step, storage write, reward or history update belongs to fullscreen.
+Existing audio focus/unlock and orientation/visibility rules stay authoritative.
+
+CSS :fullscreen removes the app width cap and reserves safe-area insets.
+Gameplay is contained16:9, while menus/scrollable overlays use available height.
+Touch grids keep their existing separate movement/action/alliance rows or
+columns, including the dedicated leader row. Header rows are intrinsic-height
+so the added44px toggle and audio recovery control can wrap on small screens.
+syncTouchControls derives data-immersive-fullscreen from actual fullscreen,
+the existing desktop/co-op platform detection, width>=1000 and no explicit solo
+Touch opt-in. Automatic touch detection on hybrid PCs does not force panels
+into desktop fullscreen. Co-op ignores solo Touch opt-in. The Touch toggle is
+also available on Pause, without moving focus into the inactive canvas.
+A :fullscreen + playing + immersive rule hides the masthead/touch/alliance
+panels and movement-instruction text.
+It removes the outer8px gutters and game-shell border, preserving safe areas;
+the existing flex play area automatically takes the freed height. HUD/gate/
+leader status remains visible. Leaving playing (Pause, menus, focus loss) or
+fullscreen restores normal chrome; phones/tablets, smaller layouts and explicit
+solo Touch opt-in retain controls. No pointer-activity auto-hide timer or new
+persistent input preference is introduced.
+Renderer's ResizeObserver retains DPR<=2, additionally limiting backing size
+to3200x1800 with one proportional scale, including ultrawide/8K displays.
+Decoded image-bank limits are unchanged; no images or runtime dependencies added.
+
 ## Solo performance aggregation / issue11 (v1.20.0)
 
 `performance.js` owns simulation metrics, the approved rank formula, strict DTO

@@ -1,5 +1,75 @@
 # Drunkard QA and release record
 
+## Version1.21.0 / issue14 optional immersive fullscreen
+
+Owner confirmed: entering or exiting fullscreen during a fight pauses and
+requires deliberate resume. UI programming/QA executed directly; owner is next
+playtest role. Release authorized2026-12-23: owner explicitly requested commit,
+push, deployment and issue closure after the desktop-fullscreen refinement.
+Release-manager/QA responsibilities executed directly. GO for the scoped web
+release after fresh tests/build, exact-commit Pages success and live artifact
+parity. Known physical-device/browser-chrome follow-ups below remain disclosed;
+no console certification or blanket hardware/browser acceptance is claimed.
+
+Rollback: forward-revert the release commit and redeploy through the existing
+Pages workflow; v1.20.0 /02f94be is the baseline. This display feature changes
+no checkpoint/history/settings schema and adds no fullscreen persistence:
+rollback must not erase saved tours, performance history or input preferences.
+
+Owner's fullscreen refinement: PC gameplay (>=1000CSS px) defaults to hiding
+the header/control/alliance panels and movement instructions,
+leaving only the game/HUD and expanding into their freed space. Pause restores
+header controls; phones/tablets, smaller layouts and windowed play retain their
+normal controls. Explicit solo Touch opt-in is available from Pause, including
+on hybrid PCs. Keyboard/controller and alliance hotkeys stay active.
+
+Validation:
+- Final full regression suite:310/310 passing. Offline build stays below the
+  unchanged67,108,864byte limit. The existing local preview serves the new
+  control. Pages publication uses the same embedded release builder.
+- Eleven focused automated tests cover capability/permission/missing APIs,
+  gesture-stack invocation, no auto-entry, actual-state labels, browser-driven
+  exit, duplicate events, concurrent requests, rejection/synchronous/event
+  errors, failed exits, dismiss/retry, Escape propagation/repeats, and held
+  co-op keyboard/controller neutral gates. Renderer tests enforce DPR<=2,
+  proportional3200x1800 backing bounds, including8K/ultrawide/portrait cases.
+  Immersive policy tests cover the exact999/1000px boundary, windowed mode,
+  large phones/tablets and explicit solo Touch opt-in.
+- Actual standard API enter/exit in isolated visible Edge159, using native
+  keyboard and CDP touch gestures, against local source and the embedded
+  HTTP build.36 layout/lifecycle checks per runtime, including999/1000px,
+  1920x1080,2560x1440,1280x900,390x844 and844x390:
+  menu, play, Pause, settings, bindings, checkpoint confirmation,
+  Tour Records, results, comics, leader comic/HUD, touch/alliance controls and
+  PC co-op. Assertions cover bounds,44px toggle, canvas ratio and backing cap.
+  At1920x1080, the game occupies the full1920x1080 field with desktop controls
+  absent; HUD stays visible. Pause restores the header, explicit solo Touch
+  enables the touch layout, and exiting restores windowed controls. Hybrid
+  coarse/touch-capable PC input does not force the desktop panels visible.
+- Escape delivered to the page invokes real exitFullscreen and leaves combat
+  paused; it cannot also resume. Browser-driven exits are covered by controller
+  event tests. Direct OS Escape in the automated viewport session did not
+  reliably exercise the browser chrome exit, so physical desktop Escape/
+  system-exit acceptance remains manual rather than inferred from CDP.
+- Transition pauses freeze the entire recorded game/performance snapshot.
+  Resize/layout changes preserve run identity, score/HP/time, checkpoint and
+  history bytes. Held movement stays neutral after resume until release.
+  Focus blur/focus lifecycle events do not auto-resume. Co-op survives toggles.
+- Real-DOM rejection and unsupported-permission fixtures show dismissible
+  help/error feedback and retain a windowed game. These are explicit fixtures,
+  not certification of every restricted browser.
+- Unmodified self-contained file:// build: actual API entry/exit and reload
+  without automatic re-entry. No runtime test hooks ship in source/build.
+
+Platform follow-up: physical Android touch/orientation/app-switch, iPhone/iPad
+and embedded-view unsupported/help behavior, Safari/Firefox fullscreen and
+assistive-technology focus announcements, physical gamepad neutral/reconnect,
+notched-device safe areas and desktop browser-chrome Escape/system exit.
+No mandatory fullscreen/orientation lock or blanket iOS support is promised.
+Public Pages verification must match this release's exact commit and normalized
+embedded HTML. Deployment/commit/live-build evidence is posted on issue14 after
+successful publication, before closing it.
+
 ## Version1.20.0 / issue11 ranks and performance
 
 Release authorization:2026-12-23. Owner explicitly requested commit, push,

@@ -12,6 +12,38 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Optional fullscreen / v1.21.0 / issue14
+
+Use **ENTER FULLSCREEN / EXIT FULLSCREEN** in the header from the menu, a fight
+or Pause. The whole game enters fullscreen: player/leader HUD, comics, menus,
+touch controls and alliance buttons stay inside it. Entry is always your choice;
+reload and Continue never enter automatically. No new key binding, orientation
+lock, pointer lock or saved fullscreen preference.
+
+On large PC screens (at least1000CSS pixels wide), by default
+fullscreen combat shows **only the game and HUD**: no header, on-screen movement/
+attack buttons or alliance-button panel. The field uses the freed space without
+stretching. Keyboard/controller actions and alliance hotkeys still work.
+Pause (default **P**, or controller Start) brings the header/settings controls
+back; Escape exits fullscreen and pauses. Menus retain their controls, and
+phones/tablets keep on-screen controls. On a touchscreen PC, you can explicitly
+enable **TOUCH** from Pause to retain those controls in solo fullscreen.
+
+Entering or exiting during combat **pauses the whole tour** and releases held
+input. Release keys/center controllers, then deliberately resume. Escape exits
+fullscreen without also resuming the fight or skipping a comic; in windowed
+mode the existing Escape Pause/Back behavior remains. Focus loss and rotation
+retain their normal deliberate-resume rules. No transition/menu time is added
+to active-play statistics, and checkpoints/results/history are unchanged.
+
+Support depends on the browser's **standard Fullscreen API** and permissions.
+If unsupported or blocked (including some iPhone/iPad browsers and embedded
+views), **FULLSCREEN HELP** explains the limitation; windowed play remains
+available. Rejected requests show a dismissible error, not a fake fullscreen
+mode. Try opening the game in a supported browser tab. Fullscreen canvas size
+keeps its16:9 proportions; DPR stays at most2 and backing storage at most
+3200x1800. No extra artwork or dependencies.
+
 ## Solo tour ranks and performance / issue11
 
 Version1.20.0 adds compact per-venue summaries to solo victory
