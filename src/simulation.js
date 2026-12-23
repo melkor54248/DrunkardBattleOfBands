@@ -9,21 +9,23 @@ export const PARTY_TETHER = 800;
 export const REVIVE_SECONDS = 2;
 export function partyPlayers(game) { return game.players || [game.player]; }
 
-export function createGame(heroId = 'denim', partnerId = null) {
+export function createGame(heroId = 'denim', partnerId = null, entry = null) {
   const hero = HEROES.find((entry) => entry.id === heroId);
   if (!hero) throw new Error(`Unknown hero: ${heroId}`);
   const partner = partnerId === null ? null : HEROES.find((entry) => entry.id === partnerId);
   if (partnerId !== null && !partner) throw new Error(`Unknown partner hero: ${partnerId}`);
   if (partnerId === heroId) throw new Error('Co-op players must choose different heroes.');
+  if (entry !== null && (!Number.isInteger(entry.arena) || !ARENAS[entry.arena] ||
+      !Number.isInteger(entry.area) || entry.area < 0 || entry.area > 2)) throw new RangeError('Unknown campaign entry area.');
   const makePlayer = (member, slot) => ({
-    ...member, slot, hp: member.maxHp, x: 240 + slot * 90, y: 515 + slot * 35, facing: 1, cooldown: 0,
+    ...member, slot, hp: member.maxHp, x: entry ? entry.arena * ARENA_WIDTH + 150 + slot * 50 : 240 + slot * 90, y: 515 + slot * 35, facing: 1, cooldown: 0,
     invulnerable: 0, stun: 0, vx: 0, vy: 0, jump: 0, dodge: 0, dodgeCooldown: 0, combo: 0, comboTime: 0,
     hype: 35, action: null, overdrive: 0, moving: false, walkPhase: 0, landing: 0,
     downed: false, reviveProgress: 0,
   });
   const players = [makePlayer(hero, 0), ...(partner ? [makePlayer(partner, 1)] : [])];
   const game = {
-    status: 'playing', arena: 0, wave: 0, cleared: false, enemies: [], defeated: [], pickups: [],
+    status: 'playing', arena: entry?.arena ?? 0, wave: entry ? entry.area * WAVES_PER_AREA : 0, cleared: false, enemies: [], defeated: [], pickups: [],
     score: 0, streak: 0, streakTime: 0, kills: 0, time: 0, events: [], nextId: 1,
     assists: ASSISTS.map(() => true), assistCooldown: 0, guest: null,
     mode: partner ? 'coop' : 'solo', players, player: players[0], leaderIntroKeys: [], stage: null, stageBreakKeys: [],

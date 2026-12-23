@@ -97,6 +97,10 @@ h1 span { color: var(--cp-accent); }
 .primary span { margin-left: 36px; font-size: 24px; line-height: 12px; }
 .secondary { background: var(--cp-surface-soft); border: 1px solid var(--cp-border-strong); }
 .large { font-size: 13px; padding: 18px 24px; }
+.tour-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.checkpoint-note { font: 10px/1.35 Consolas, monospace; color: var(--cp-text-soft); margin: 8px 0 0; max-width: 430px; }
+.checkpoint-note[data-error="true"] { color: var(--cp-danger); }
+html[data-screen="menu"] .poster-copy { overflow-y: auto; }
 .menu-links { display: flex; gap: 22px; margin-top: 20px; }
 .menu-links button, .text-button { padding: 4px 0; background: none; font-size: 10px; font-weight: 750; letter-spacing: 1px; color: var(--cp-text-soft); }
 .best-line { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: auto; padding-top: 20px; font: 9px Consolas, monospace; color: var(--cp-text-soft); }
@@ -189,16 +193,16 @@ html[data-mode="coop"] .score-hud { grid-column: 3; grid-row: 1; }
 .credits-thanks { margin: 20px 0 0; color: var(--cp-accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
 .credits-footer { padding: 12px 16px; border-top: 1px solid var(--cp-border); text-align: center; }
 .credits-footer button { min-width: 180px; min-height: 44px; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #app {
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) #app {
   height: 100vh; height: 100dvh; display: grid; grid-template-rows: 48px minmax(0, 1fr);
   padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
 }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) .masthead { height: 48px; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) .masthead-note,
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) footer { display: none; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #play-area { min-width: 0; min-height: 0; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #game-shell { height: 100%; aspect-ratio: auto; }
-html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"]) #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) .masthead { height: 48px; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) .masthead-note,
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) footer { display: none; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) #play-area { min-width: 0; min-height: 0; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) #game-shell { height: 100%; aspect-ratio: auto; }
+html:is([data-screen="credits"], [data-screen="controls"], [data-screen="help"], [data-screen="settings"], [data-screen="new-tour"]) #warning { position: fixed; z-index: 20; top: 48px; left: 8px; right: 8px; max-height: 20dvh; overflow: auto; pointer-events: none; }
 @media (max-width: 600px) {
   #controls-screen { padding: 12px; }
   .coop-controls { padding: 16px; }

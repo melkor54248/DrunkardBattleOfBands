@@ -60,12 +60,24 @@
             <div class="subtitle"><span>BATTLE OF THE BANDS</span><span class="edition">EST. LOUD</span></div>
             <p class="pitch">Metal isn't trending?<br>Make them listen.</p>
             <p class="menu-description">A belt-scrolling brawl fueled by heavy riffs,<br>flying guitars, and a very bad attitude.</p>
-            <button id="play-button" class="primary large">START THE STORY <span aria-hidden="true">&#8599;</span></button>
+            <div class="tour-actions">
+              <button id="continue-button" class="primary large" aria-describedby="checkpoint-note" hidden>CONTINUE TOUR</button>
+              <button id="play-button" class="secondary large">NEW TOUR</button>
+            </div>
+            <p id="checkpoint-note" class="checkpoint-note" role="status" aria-live="polite"></p>
             <div class="menu-links"><button data-open="help">HOW TO PLAY</button><button data-open="controls">CONTROLS</button><button data-open="settings">SETTINGS</button><button data-open="credits">CREDITS</button></div>
             <div class="best-line">SOLO BEST <strong id="best-score">000000</strong><span>CO-OP BEST <strong id="coop-best-score">000000</strong></span></div>
           </div>
           <div class="photo-caption"><span>THE REAL BAND.<br>YOUR NEXT FIGHT.</span><small>DRUNKARD / REHEARSAL ROOM</small></div>
           <div class="poster-stamp" aria-hidden="true">100%<br>HEAVY<br><small>0% MERCY</small></div>
+        </section>
+        <section id="new-tour-screen" class="screen modal-screen" aria-labelledby="new-tour-title" hidden>
+          <div class="modal">
+            <p class="eyebrow">KEEP YOUR PLACE IN LADADIKA</p><h2 id="new-tour-title">NEW <em>TOUR?</em></h2>
+            <p id="new-tour-copy"></p>
+            <button id="new-tour-cancel" class="primary">CANCEL / KEEP CHECKPOINT</button>
+            <button id="new-tour-confirm" class="secondary">CHOOSE A NEW TOUR</button>
+          </div>
         </section>
         <section id="boss-intro-screen" class="screen leader-intro-screen" aria-labelledby="leader-intro-name" aria-describedby="leader-intro-note" hidden>
           <div id="leader-intro-body" class="leader-intro-body" tabindex="0" role="region" aria-label="Graphic novel encounter introduction">
@@ -219,6 +231,13 @@
             <dt>JOHN</dt><dd>Wall of Death: high-damage forward shockwave. Long reach, narrow lane and the longest vulnerable commitment.</dd></dl>
             <p>Remap solo or either co-op profile in Controls, available from the menu, selection or pause. Connect a standard Xbox-style or PlayStation controller and press/release a button for discovery. Solo auto-pairs the first controller used; co-op assigns each separately. No mobile or online co-op.</p>
             <p>Escape always pauses or backs out. Avoid marked enemy windups. Water restores health.
+              Solo Continue Tour restores the last area-entry checkpoint, not a
+              mid-fight position. Door healing/refills are already included.
+              Defeat keeps that checkpoint for Retry Checkpoint. New Solo Tour
+              asks before replacing it; co-op never overwrites it. Interrupted
+              venue comics resume before the next fight. Browser profiles,
+              different sites and offline files may use separate local storage;
+              checkpoints are not cloud saves.
               Interior pilot rooms have solid road cases marked GIFT: strike or use
               your signature to break one for water and50 points. Each drops once
               per run. Walk around the cases; they cannot be moved. Marked OVERLOAD
@@ -265,7 +284,7 @@
           <div class="credits-footer"><button data-back class="primary">BACK TO THE GAME</button></div>
         </section>
         <section id="result-screen" class="screen modal-screen" hidden>
-          <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="replay-button" class="primary">ONE MORE SET</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
+          <div class="modal"><p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="results-stats"><div><small>TOUR SCORE</small><strong id="result-score"></strong></div><div><small>KNOCKOUTS</small><strong id="result-kills"></strong></div></div><button id="retry-checkpoint" class="primary" hidden>RETRY CHECKPOINT</button><button id="replay-button" class="secondary">NEW TOUR / SAME MEMBER</button><button id="change-hero-button" class="secondary">CHANGE MEMBER</button><button data-menu class="text-button">MAIN MENU</button></div>
         </section>
       </div>
       <div class="arena-bottom" id="arena-bottom" hidden><span>MOVE ON THE DEPTH AXIS. CONTROL THE CROWD.</span><span id="gate-label">EXIT LOCKED / CLEAR THE PIT</span></div>

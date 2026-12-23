@@ -1,5 +1,72 @@
 # Drunkard technical design
 
+## Solo checkpoint persistence / issue2 (v1.19.0)
+
+`src/checkpoints.js` owns the versioned DTO, validation, reconstruction and
+single-key I/O. `drunkard-tour-checkpoint-v1` is independent of preferences,
+bindings, impact level and solo/co-op best-score keys. Schema version1 plus
+campaign discriminator `ladadika-v1` reject incompatible/unknown fields rather
+than guessing migrations. Invalid records remain intact until an explicitly
+confirmed new solo start successfully replaces them.
+
+DTO kinds: `area`, `venue-comic`, `final-comic`, `completed`. Payload contains
+heroId/arena/area, HP/Hype, score/kills/time, five charges, leaderIntroKeys,
+stageBreakKeys, completedComics and pendingComic. Validation bounds numbers,
+hero/destination/campaign, exact fields, record size, unique/reachable ledgers,
+chapter order/pending destinations and terminal placement. It never accepts
+serialized actors, action objects or arbitrary gameplay tuning.
+
+Main compares previous arena/subarea to the actual post-step destination,
+capturing only fresh entries after simulation-owned door healing/refills.
+It saves pending venue/final comic state before entering the comic, then saves
+seen/completed state on deliberate chapter completion/skip. Final snapshots
+hold the already-awarded terminal score. No periodic/unload mid-fight writes.
+Initial solo start creates a checkpoint after replacement confirmation.
+
+Leader intro completion is a separate safe metadata-only write against the
+existing matching solo area snapshot: append only the current area's seen
+leader key. Preserve its original HP/Hype/score/charges/prop records verbatim;
+do not snapshot the current fight. Retry therefore can skip a seen captain/
+headliner without persisting partial-area rewards. Full boundary snapshots
+carry the union of completed previous/current-area keys forward.
+
+`createGame` accepts a validated entry-area descriptor to build fresh canonical
+enemies/stage/player state. Restore applies only DTO values to a new SOLO run,
+keeps player===players[0], copies arrays, resets positioning/action/cooldowns/
+knockback/air/dodge/buffs/streak/revive/guest/pickups and starts safe hazard
+timers. A final-comic restore is already won with no enemies; it cannot pass
+through simulation victory scoring. Completed tombstones are not resumable.
+
+TourCheckpointStore loads/validates without deleting, and uses one atomic
+localStorage.setItem for each complete snapshot. A failed quota/privacy write
+leaves the previous slot intact. It keeps an in-memory copy of that saved DTO,
+not the mutable active game. A pre-write raw comparison rejects detected
+different-tab updates; this is best-effort conflict detection, not a multi-tab
+transaction/locking protocol. Unsupported/corrupt, denied access, write failure
+and tab conflicts have explicit warning/status text. No localStorage.clear or
+unrelated removeItem calls exist.
+
+Menu Continue/New Tour and lost-screen Retry use native focused buttons,
+keyboard/touch/controller menu routing, safe default Cancel and Escape. The
+new-tour confirmation uses the existing full-height scrollable modal layout.
+Continue restores the saved hero/mode without invalidating the distinct co-op
+partner choice, clears input/feedback, then uses the existing frozen artwork
+loading/Retry/Menu path. Stage and selective guest residency rules stay in
+force; no pending guest or action is restored. A pending comic precedes any
+next-room art load. Focus/device loss retains existing deliberate-resume gates.
+
+Fresh DeviceInput instances also block an orphan repeated keydown (a key already
+held when the page reloaded) until keyup and a new press, rather than treating
+it as new movement/attack intent. Existing normal held keys still work.
+Successful checkpoint writes clear only their own previous visible warning,
+not unrelated audio/art/storage warnings.
+
+No new assets or runtime dependencies. The builder includes checkpoints after
+simulation/save modules. Ordinary preferences/best-score formats are unchanged.
+Local HTTP, Pages origins and file:// profiles/locations may have separate or
+restricted browser storage; session-only fallback is reported, not disguised
+as persistence.
+
 ## Sakis attack continuity repair / v1.18.2
 
 Root cause is recorded in the historical plaid atlas provenance:
@@ -176,9 +243,9 @@ boss-warning samples are reused. The two stage atlases are the only new decoded
 images; no new audio assets or provider requests were added during integration.
 `tools/build.js` includes stage after config; all functionality is offline.
 
-Future issue2 checkpoints must snapshot the break ledger and score together at
-safe boundaries. Mid-hazard restore policy is outside this pass. No localStorage
-keys/preferences, door rewards or unrelated content were modified.
+Issue2 checkpoints now store the break ledger and score/resources together at
+safe entries. Restoring resets the area's hazard phase instead of restoring a
+mid-hazard actor state. Stage damage/door rewards remain unchanged.
 
 ## Ownership and sources of truth
 
@@ -1100,9 +1167,10 @@ available while combat-effect scopes are disabled.
 The completion ledger is serializable and supports restoring an in-memory run
 with completed or pending intros. A pre-feature in-memory object without the
 field explicitly starts with no completed keys; malformed fields fail loudly.
-There is still no campaign checkpoint/Continue loader (issue2); future loaders
-must preserve/validate this run field. Audio/score/control save schemas are
-unchanged. Post-venue comics and final victory flow remain separate.
+The issue2 checkpoint module now validates/preserves this field for solo Continue,
+including safe metadata-only updates after a completed current-area leader story.
+Audio/score/control save schemas remain unchanged; checkpoint DTOs use their own
+versioned slot. Post-venue/final chapters use its separate pending/completed kinds.
 
 ## Milestones, dependencies, and risks
 

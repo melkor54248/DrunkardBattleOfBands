@@ -12,6 +12,37 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Continue Tour and solo checkpoints / issue2
+
+Version1.19.0 adds **CONTINUE TOUR**, explicit **NEW TOUR**
+confirmation and **RETRY CHECKPOINT** after a solo defeat.
+
+- Saves at each subarea entry, **after** door healing and alliance refills.
+  Continue restores the chosen hero, health, Hype, score, elapsed tour time,
+  knockouts and charges without applying entry rewards again.
+- Mid-fight progress is not saved. Retry/reload starts that area again with its
+  saved resources, fresh enemies and safe hazard timers; no carried attacks,
+  held-input actions, buffs, pickups or guest actors.
+- Earlier broken-prop records stay committed with their earned score. Current
+  area progress rolls back together, so replaying a case cannot accumulate
+  persistent rewards. Completed leader introductions stay seen: their pre-fight
+  completion updates only the seen record, not mid-area resources or score.
+- Interrupted venue/final comics resume from their first panel before the next
+  fight/results. Completed chapters do not repeat. Final victory is saved with
+  its bonus already included; completing/skipping the last comic retires Continue.
+- New solo tours confirm replacement of an unfinished/unreadable save. The old
+  record remains until the new solo tour actually starts. **Co-op stays
+  session-only and never overwrites the solo checkpoint.**
+- Artwork loads before play; failure offers the existing frozen Retry/Menu
+  flow. Corrupt/unsupported saves remain untouched with explicit recovery.
+  Storage failures show a warning and preserve the previous checkpoint.
+
+The versioned checkpoint uses its own local-storage key, separate from audio,
+controls and best scores. This is browser-local, not a cloud save: different
+profiles, site origins and offline file locations may have separate storage.
+Private mode/storage restrictions can make a tour session-only. Avoid playing
+the same saved tour in multiple tabs; detected conflicting writes are rejected.
+
 ## Sakis attack continuity fix / v1.18.2
 
 The cross-contact, heavy-windup and heavy-contact frames had a hard waist splice:
@@ -76,8 +107,8 @@ in each venue, with fixed placements rather than random blockers.
   reconstructed area state. Props do not gate doors; hazards become safe when
   the room clears. Area changes release their transient state.
 - Two new illustrated sprite atlases, no new audio or hero/boss tuning changes.
-  Existing Foley/water pickups are reused. Issue2 still owns
-  persistent checkpoints/Continue; this adds no browser save feature.
+  Existing Foley/water pickups are reused. The separate issue2 checkpoint
+  layer now persists committed break records with score/resources.
 
 See [stage rules](src/stage.js), [technical design](TDD.md) and [QA evidence](QA.md).
 
@@ -99,9 +130,9 @@ phase, including the existing strict below68%/35% transitions. In-world boss
 health and attack telegraphs remain. Quiet encounter music continues through
 the introduction and rises into the fight without restarting.
 
-Completion keys belong to the run and reset on replay, not separately per
-co-op player. They survive serialization of an in-memory run; this does **not**
-implement the separate Continue/checkpoint feature. Focus loss leaves the card
+Completion keys belong to the run and reset on a new tour, not separately per
+co-op player. Solo Continue preserves them through the separate checkpoint
+layer; Retry does not force rereading a completed leader story. Focus loss leaves the card
 waiting for deliberate completion. Portrait failure leaves readable text and
 controls; shared art failure uses the existing frozen Retry/Main Menu flow.
 Reduced Motion has no cinematic movement to suppress: portraits/cards are

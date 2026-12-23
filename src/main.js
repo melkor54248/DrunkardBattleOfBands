@@ -1,4 +1,4 @@
-import { ARENAS, HEROES, ASSISTS, WAVES_PER_AREA, areaIndex } from './config.js';
+import { ARENAS, HEROES, ASSISTS, ARENA_WIDTH, WAVES_PER_AREA, areaIndex } from './config.js';
 import { createGame, step } from './simulation.js';
 import { Input, wantsTouchControls } from './input.js';
 import { DeviceInput, supportsLocalCoop } from './device-input.js';
@@ -15,8 +15,9 @@ import { LEADER_STORY_ART } from './leader-story-art.js';
 import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
 import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
-import { encoreForProgress } from './encores.js';
+import { encoreForProgress, ENCORE_CHAPTERS } from './encores.js';
 import { StageArt } from './stage-art.js';
+import { TourCheckpointStore, checkpointFromBoundary, checkpointWithLeaderIntro, restoreTourCheckpoint } from './checkpoints.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -37,6 +38,11 @@ try {
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) settings.reducedMotion = true;
 let controlSettings = storage ? loadControls(storage, warn) : defaultControls();
 let impactLevel = storage ? loadImpactLevel(storage, warn) : 'normal';
+const tourStore = new TourCheckpointStore(storage, warn);
+let completedTourComics = [];
+let newTourApproved = false;
+let pendingNewTourAction = null;
+let newTourReturnScreen = 'menu';
 let controlsRevision = 0;
 let bindingSnapshot = '';
 const audio = new AudioEngine(warn, (message, blocked) => {
@@ -115,6 +121,69 @@ function pauseTour(message = 'Tour paused. Release controls before resuming.') {
   show('pause');
 }
 
+function refreshCheckpointUi() {
+  const checkpoint = tourStore.checkpoint;
+  $('continue-button').hidden = !tourStore.canContinue;
+  $('continue-button').disabled = !artworkReady;
+  $('retry-checkpoint').hidden = !(screen === 'lost' && game?.mode === 'solo' && tourStore.canContinue);
+  const message = tourStore.message || (checkpoint ?
+    checkpoint.kind === 'completed' ? 'TOUR COMPLETED. Start a new tour for another encore.' :
+      `${HEROES.find(hero => hero.id === checkpoint.heroId).name} / ${ARENAS[checkpoint.arena].areas[checkpoint.area].name}. Saved at area entry${checkpoint.pendingComic !== null ? ' with a chapter waiting' : ''}.` :
+    'Solo tours checkpoint at area entry. Co-op is session-only.');
+  if ($('checkpoint-note').textContent !== message) $('checkpoint-note').textContent = message;
+  $('checkpoint-note').dataset.error = String(Boolean(tourStore.message));
+}
+
+function persistTourCheckpoint(checkpoint) {
+  const previousWarning = tourStore.message;
+  const saved = tourStore.save(checkpoint);
+  if (saved && previousWarning && $('warning').textContent === previousWarning) $('warning').hidden = true;
+  refreshCheckpointUi();
+  return saved;
+}
+
+function saveTourBoundary(pendingComic = null, completed = false) {
+  if (game?.mode !== 'solo') return;
+  persistTourCheckpoint(checkpointFromBoundary(game, completedTourComics, pendingComic, completed));
+}
+
+function requestNewTour(action) {
+  if (tourStore.needsReplacementConfirmation && !newTourApproved) {
+    pendingNewTourAction = action;
+    newTourReturnScreen = screen;
+    $('new-tour-copy').textContent = tourStore.status === 'invalid' ?
+      'The saved tour is unreadable or unsupported and has not been erased. A new SOLO tour replaces it only when you hit the stage. Co-op leaves it untouched. Settings and best scores stay.' :
+      'A solo checkpoint already exists. A new SOLO tour replaces it only when you hit the stage. Co-op leaves it untouched. Cancel or Continue to keep that tour.';
+    show('new-tour');
+    return;
+  }
+  action();
+}
+
+function cancelNewTour() {
+  pendingNewTourAction = null; newTourApproved = false;
+  show(newTourReturnScreen);
+}
+
+function continueTour() {
+  if (!artworkReady) { warn('Character artwork is not ready. Wait for loading or reload if it failed.'); return; }
+  if (!tourStore.canContinue) { warn(tourStore.message || 'No unfinished solo checkpoint is available.'); return; }
+  const checkpoint = tourStore.checkpoint;
+  game = restoreTourCheckpoint(checkpoint);
+  completedTourComics = [...checkpoint.completedComics];
+  selectedHero = checkpoint.heroId;
+  if (selectedPartner === selectedHero) selectedPartner = HEROES.find(hero => hero.id !== selectedHero).id;
+  selectMode('solo');
+  newTourApproved = false; pendingNewTourAction = null;
+  introCompleted = true;
+  renderer.clearFeedback(); renderer.camera = game.arena * ARENA_WIDTH;
+  hudSnapshot = ''; announcementTimer = 0;
+  input.clear(); deviceInput.clear();
+  void audio.unlock(settings);
+  if (checkpoint.pendingComic !== null) beginEncore(ENCORE_CHAPTERS[checkpoint.pendingComic]);
+  else void loadArenaRivals();
+}
+
 function resumeTour() {
   audio.setFocus(!document.hidden && document.hasFocus());
   void audio.unlock(settings);
@@ -152,6 +221,7 @@ function controllerMenu(action) {
     else if (['settings', 'controls', 'help', 'credits'].includes(screen)) show(returnScreen);
     else if (screen === 'select') show('menu');
     else if (['won', 'lost'].includes(screen)) { game = null; show('menu'); }
+    else if (screen === 'new-tour') cancelNewTour();
     return;
   }
   const panel = $(['won', 'lost'].includes(screen) ? 'result-screen' : `${screen}-screen`);
@@ -209,6 +279,7 @@ function refreshDeviceStatus() {
   const message = error || deviceInput.gamepadProblem || 'Devices ready. Release held controls before starting or resuming.';
   if ($('coop-device-message').textContent !== message) $('coop-device-message').textContent = message;
   $('start-button').disabled = !artworkReady || Boolean(error);
+  refreshCheckpointUi();
   $('resume-button').disabled = Boolean(error);
   $('leader-fight').disabled = Boolean(error);
   $('leader-skip').disabled = Boolean(error);
@@ -389,12 +460,16 @@ function navigateIntro(action) {
   if (next.complete) {
     if (comicChapter) {
       if (game !== comicRun) throw new Error('Comic completion belongs to an obsolete tour.');
+      if (!completedTourComics.includes(comicChapter.arena)) completedTourComics.push(comicChapter.arena);
+      if (game.mode === 'solo') {
+        saveTourBoundary(null, comicChapter.nextArena === null);
+      }
       if (comicChapter.nextArena === null) result();
       else void loadArenaRivals(comicResumePaused);
       return;
     }
     introCompleted = true;
-    $('play-button').textContent = 'CHOOSE YOUR MEMBER \u2197';
+    $('play-button').textContent = 'NEW TOUR';
     show('select');
     return;
   }
@@ -517,6 +592,11 @@ function finishLeaderIntro() {
   const error = deviceInput.devicesError();
   if (error) { warn(`Cannot start the encounter: ${error}`); return; }
   completeLeaderIntro(game, leaderIntro.key);
+  const saved = tourStore.checkpoint;
+  if (game.mode === 'solo' && saved?.kind === 'area' && saved.heroId === game.player.id &&
+      saved.arena === game.arena && saved.area === areaIndex(game)) {
+    persistTourCheckpoint(checkpointWithLeaderIntro(saved, leaderIntro.key));
+  }
   void audio.unlock(settings);
   if (villainSprites.state !== 'ready' || villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) {
     void loadArenaRivals();
@@ -572,6 +652,7 @@ function refreshSettings() {
 }
 
 function show(next) {
+  if (next === 'menu') { newTourApproved = false; pendingNewTourAction = null; }
   if (next === 'menu' || next === 'select' || next === 'won' || next === 'lost') queuedGuestIntent = null;
   if (screen === 'controls' && next !== 'controls') deviceInput.cancelCapture();
   deviceInput.setMode(game?.mode || selectedMode);
@@ -631,7 +712,7 @@ function show(next) {
     const panelId = next === 'won' || next === 'lost' ? 'result-screen' : `${next}-screen`;
     element.hidden = element.id !== panelId;
   }
-  const inGame = game && !['menu', 'select', 'intro', 'boss-intro', 'loading', 'credits', 'help'].includes(next);
+  const inGame = game && !['menu', 'select', 'intro', 'boss-intro', 'loading', 'credits', 'help', 'new-tour'].includes(next);
   $('hud').hidden = !inGame;
   $('arena-bottom').hidden = !inGame;
   $('pause-button').hidden = next !== 'playing';
@@ -783,11 +864,18 @@ function start() {
   if (selectedMode === 'coop') {
     if (!coopAllowed) { warn('PC local co-op is unavailable on mobile. Select Solo Tour.'); return; }
   }
+  if (selectedMode === 'solo' && tourStore.needsReplacementConfirmation && !newTourApproved) {
+    requestNewTour(start);
+    return;
+  }
   deviceInput.setMode(selectedMode);
   const error = deviceInput.devicesError();
   if (error) { warn(error); return; }
   void audio.unlock(settings);
   game = createGame(selectedHero, selectedMode === 'coop' ? selectedPartner : null);
+  completedTourComics = [];
+  newTourApproved = false;
+  saveTourBoundary();
   allyOwner = 0;
   renderer.effects = [];
   renderer.camera = 0;
@@ -899,9 +987,19 @@ for (let index = 0; index < ASSISTS.length; index++) {
 }
 $('play-button').addEventListener('click', () => {
   void audio.unlock(settings);
-  if (introCompleted) show('select');
-  else beginIntro();
+  newTourApproved = false;
+  requestNewTour(() => { if (introCompleted) show('select'); else beginIntro(); });
 });
+$('continue-button').addEventListener('click', continueTour);
+$('retry-checkpoint').addEventListener('click', continueTour);
+$('new-tour-confirm').addEventListener('click', () => {
+  const action = pendingNewTourAction;
+  pendingNewTourAction = null;
+  if (!action) throw new Error('No new-tour action is awaiting confirmation.');
+  newTourApproved = true;
+  action();
+});
+$('new-tour-cancel').addEventListener('click', cancelNewTour);
 $('intro-next').addEventListener('click', () => navigateIntro('next'));
 $('intro-back').addEventListener('click', () => navigateIntro('back'));
 $('intro-skip').addEventListener('click', () => navigateIntro('skip'));
@@ -1021,6 +1119,7 @@ function frame(now) {
     accumulator += dt;
     while (accumulator >= 1 / 60 && screen === 'playing') {
       const previousArena = game.arena;
+      const previousArea = areaIndex(game);
       const actions = deviceInput.sample();
       if (game.mode === 'solo') actions[0] = mergeActions(actions[0], input.sample());
       if (queuedGuestIntent) {
@@ -1059,6 +1158,9 @@ function frame(now) {
       }
       game.events.length = 0;
       const chapter = encoreForProgress(previousArena, game);
+      if (game.mode === 'solo' && (chapter || game.arena !== previousArena || areaIndex(game) !== previousArea)) {
+        saveTourBoundary(chapter?.arena ?? null);
+      }
       if (chapter) beginEncore(chapter);
       else if (game.status !== 'playing') result();
       else if (villainSprites.genre !== ARENAS[game.arena].genre || villainSprites.area !== areaIndex(game)) void loadArenaRivals();

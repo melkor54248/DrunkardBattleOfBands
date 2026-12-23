@@ -130,6 +130,7 @@ export class DeviceInput {
     this.buffers[slot].set(action, this.environment.now() + INPUT_TIMING.tapMs);
   }
   keyDown(event) {
+    if (event.repeat && !this.physicalKeys.has(event.code)) this.blockedKeys.add(event.code);
     this.physicalKeys.add(event.code);
     if (this.capture) {
       event.preventDefault(); event.stopImmediatePropagation?.();

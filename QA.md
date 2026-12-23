@@ -1,5 +1,91 @@
 # Drunkard QA and release record
 
+## Version1.19.0 / issue2 Continue Tour
+
+Release authorization:2026-12-23. The owner explicitly requested commit, push,
+deployment and issue closure following the completed implementation report.
+Release-manager/QA responsibilities are executed directly; this QA record is
+the release source of truth. GO for the scoped web release after fresh tests/
+build and exact-commit Pages verification. Physical phone/controller QA remains
+manual; no console certification, cloud save or co-op persistence is claimed.
+
+Rollback: forward-revert the release commit and redeploy through the existing
+Pages workflow; previous v1.18.2 /5eae298 is the baseline. Preserve shared history
+and unrelated saved settings. The versioned checkpoint slot must not be erased
+by deployment tooling or rollback.
+
+Owner approved safe entry checkpoints, keeping the latest checkpoint on defeat
+with Retry Checkpoint, interrupted/completed comic handling, terminal victory,
+replacement confirmation and solo-only persistence. Design/implementation/QA
+ownership is executed directly by the assistant; GDD owns behavior and TDD the
+DTO/storage/restore contract. Next responsible role: owner playtester.
+
+Implemented versioned campaign-specific solo DTO in a separate storage slot.
+Initial/next-area snapshots include post-door HP/charges, hero, Hype, score,
+kills/time and intro/prop/chapter ledgers. Repeated Continue reconstructs a new
+safe area without reward replay or transient combat state. Current-area progress
+rolls back as one unit; prior-area prop rewards stay committed. Leader story
+completion records only seen metadata against the existing entry snapshot, not
+current damage/score/charges. Pending venue/final comics are persisted before
+display; completion/skip prevents replay. Final bonus is already in the terminal
+snapshot; completed tours hide Continue.
+
+Menu has Continue/New Tour and explicit replacement confirmation; defeat has
+Retry Checkpoint. Corrupt/unsupported saves are retained, and quota/security/
+conflicting-tab writes warn without erasing the old slot or unrelated settings.
+Co-op never writes the solo slot. Restore reuses frozen artwork loading and
+held-input/device gates, with no pending attacks, buffs or guest actors.
+
+Validation:
+- Model tests cover all four heroes in all12 entry areas, exact resources,
+  post-door healing/refill idempotence, prior broken props, current fresh
+  hazards, seen leader/comic ledgers, failed/retried areas and terminal score.
+- Malformed JSON, unsupported versions/campaigns, extra/missing fields, invalid
+  numbers/hero/destinations, duplicate/future ledgers and inconsistent chapters
+  are rejected without writes. Quota/privacy failures retain the previous
+  record; unrelated preference/controls/best-score keys remain untouched.
+- A task-owned browser profile exercised actual source and rebuilt embedded
+  main/input/UI code via temporary observers (not shipped): keyboard New Tour,
+  opening Skip/selection, initial save, actual door transition, three reload/
+  Continues, held-J clearing, Retry after defeat, New Tour cancellation, and
+  co-op start without altering the solo record.
+- A fresh post-reload orphan repeated keydown was rejected until release; normal
+  deliberate presses still work. Model tests cover strike/heavy/movement and
+  actual browser CDP auto-repeat exercised the reload guard in both runtimes.
+- All four saved hero choices continued successfully and then switched to a
+  valid two-distinct-hero co-op tour. This found/fixed a restored-Sakis/default-
+  partner collision before completion.
+- An actual captain intro was skipped after partial-area damage/score changes;
+  only its seen key was persisted. Reload/Continue kept the original98 HP/
+  1234 score and skipped rereading that same encounter story.
+- Venue boundary stored110 HP with the refill already included and a waiting
+  chapter. Reload/Continue reopened the chapter, Skip marked it completed,
+  and another reload resumed the next fight without replaying it/rewards.
+- Final victory stored5500 score (5000 plus the existing50HP bonus). Reload
+  returned to its pending comic with5500, and completing/skipping it left a
+  non-resumable completed record on the next reload.
+- Source blocked-area artwork kept simulation time frozen behind explicit
+  Retry/Menu; unblocking/Retry recovered. Deliberate quota-write and denied
+  storage-read tests produced status/warnings and left the saved bytes intact.
+  Corrupt-save Cancel retained the original; confirmed new solo start replaced
+  it only when entering play. All browser runs had zero uncaught errors.
+- Native CDP touch Continue restored98 HP in390x844 without horizontal overflow.
+  Portrait390x844 and landscape844x390 replacement actions were reachable by
+  scrolling and inside viewport bounds. Physical phone/controller QA remains
+  manual; desktop emulation is not device certification.
+- The UNMODIFIED built HTML was additionally opened by actual file:// URL in
+  the isolated browser: native keyboard New Tour, opening Skip, solo start,
+  full reload and Continue restored Orestis140HP/35Hype/0score. No observer
+  hooks were present in that file build. Browser-specific file storage limits
+  are still documented and errors explicit.
+
+Final gate:285/285 tests pass, build63,771,035 bytes under67,108,864 (64MiB),
+and whitespace validation is clean. Successful quota-error recovery also clears
+only the matching stale checkpoint warning. Temporary test browser/server are
+stopped at completion; production preview remains available. No new paid
+generation, raster/audio assets or dependencies; live-image residency is unchanged.
+The owner subsequently authorized publication and issue closure on2026-12-23.
+
 ## Version1.18.2 / Sakis attack continuity repair
 
 Release authorization:2026-12-22. The owner explicitly requested commit, push

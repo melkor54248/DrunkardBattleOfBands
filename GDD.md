@@ -1,5 +1,40 @@
 # Drunkard: Battle of the Bands
 
+## Solo tour checkpoints / issue2
+
+Owner-approved policy: keep the latest safe checkpoint on defeat and offer
+Retry Checkpoint. One local solo tour slot; co-op remains session-only and
+must not replace it.
+
+- Capture initial solo start and every next-area entry after existing18/30
+  door healing and one/all alliance refills. Persist hero, destination, HP,
+  Hype, score, kills/time, alliance charges and completed prop/intro/chapter
+  records. Continue never reapplies those rewards.
+- Retry/reload restarts the saved area from its safe entry, not a mid-fight
+  position. Current-area damage, score, kills, spent charges and prop gifts
+  roll back together. No extra healing, Hype, score or gift accumulation.
+  Enemies/hazards reset; temporary action/buff/guest actors are discarded.
+- Completing/skipping a leader's pre-fight story records only that seen flag,
+  so retries do not force rereading it. It does not advance the resource/score
+  checkpoint or persist a mid-fight state.
+- Crossing a venue saves the next area plus its waiting victory chapter before
+  showing the comic. Continue shows interrupted chapters from their first panel;
+  completion/skip marks them seen without applying door rewards again.
+- Final victory saves the already-awarded score bonus and waiting final comic.
+  Reloads return to that comic, not another fight/bonus. Completion/skip records
+  a completed tour and hides Continue; New Tour starts another run.
+- New Tour asks before replacing an unfinished/unreadable solo checkpoint and
+  replaces only when a new solo game starts. Cancelling leaves the save intact;
+  choosing co-op never writes that slot. Best scores/preferences stay separate.
+- Invalid/unsupported saves are retained with an explicit recovery message,
+  not silently erased. Storage/write errors warn that newer progress is not
+  saved; play may continue session-only. Loading failures keep combat frozen
+  behind existing Retry/Menu and device/input-neutral gates.
+
+Browser profiles/origins/offline files do not share guaranteed storage. No
+accounts, cloud backup, mid-fight save, co-op persistence or migration of an
+unsupported campaign format is promised.
+
 ## Environmental interactions / issue7
 
 Owner-approved first pass: one interior subarea per venue (Mirrorball Floor,
@@ -37,10 +72,9 @@ $0.24 of a separately approved$1 cap. No new audio.
   Eight stable break IDs are retained in the run so reconstructing/revisiting
   an area cannot repeat its reward. No random placement or instant-kill trap.
 
-Issue2 still owns browser-persistent Continue/checkpoints. Its future safe-boundary
-snapshot must preserve stageBreakKeys and earned score atomically; do not recreate
-case gifts for already broken IDs or replay door healing/refills. This pass adds
-no storage writes, Continue button or checkpoint-loading claim.
+Issue2 now persists stageBreakKeys with the safe-boundary score/resources in one
+checkpoint record. Earlier-area gifts cannot repeat. A retry of the current
+area rolls back its score/resources and case state together, not just its drops.
 
 ## Player promise
 
@@ -349,8 +383,9 @@ heal/refill once; presentation then freezes the run before that venue can tick.
 Continue/Skip loads its cast and resumes the same hero/score/Hype/health.
 The last chapter begins after terminal victory, preserving the win bonus and
 best score even if the player leaves before viewing results. Defeat never
-shows a celebratory comic. Reloading still starts a fresh tour; no checkpoint
-or save-schema feature is introduced.
+shows a celebratory comic. The issue2 solo checkpoint layer now records waiting/
+completed chapters and terminal victory so Continue does not duplicate rewards.
+The comic controls themselves still do not advance simulation or award score.
 
 ## Art and audio direction
 
