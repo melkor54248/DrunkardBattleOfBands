@@ -6525,7 +6525,9 @@
       "review": {
         "status": "accepted",
         "notes": "Four distinct bandmates, connected anatomy, scene continuity and complete uncropped composition reviewed. John uses the user-approved fuller torso/waist design; source photograph is unchanged."
-      }
+      },
+      "embedded_path": "public/assets/generated/intro/intro-01-silence-v1.webp",
+      "embedded_provenance": "public/assets/generated/intro/intro-01-silence-v1.offline.provenance.json"
     },
     {
       "id": "intro-not-trending",
@@ -7933,6 +7935,106 @@
         "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
       },
       "sha256": "4289a554c7879dd1e0bb038079b82612e05ad561434b694a7e69918fb6859f66"
+    },
+    {
+      "id": "signature-denim",
+      "path": "public/assets/generated/signatures/denim.png",
+      "embedded_path": "public/assets/generated/signatures/denim.webp",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/signatures/denim.provenance.json",
+      "source_size": {
+        "width": 640,
+        "height": 448
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 224
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 212
+        },
+        "notes": "Distinct signature presentation; simulation retains contacts and reach."
+      },
+      "sha256": "e5423169f706911bc7370690efcf6ce9517533e2a0aaabd201a9bed81953dee7"
+    },
+    {
+      "id": "signature-plaid",
+      "path": "public/assets/generated/signatures/plaid.png",
+      "embedded_path": "public/assets/generated/signatures/plaid.webp",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/signatures/plaid.provenance.json",
+      "source_size": {
+        "width": 640,
+        "height": 672
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 224
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 212
+        },
+        "notes": "Distinct signature presentation; simulation retains contacts and reach."
+      },
+      "sha256": "6799cd2f174768a1d08d8a54c301f6b7a177da12a92f0d06bd20e48333bc449b"
+    },
+    {
+      "id": "signature-beard",
+      "path": "public/assets/generated/signatures/beard.png",
+      "embedded_path": "public/assets/generated/signatures/beard.webp",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/signatures/beard.provenance.json",
+      "source_size": {
+        "width": 640,
+        "height": 448
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 224
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 212
+        },
+        "notes": "Distinct signature presentation; simulation retains contacts and reach."
+      },
+      "sha256": "50920be776febb854785643f0963f08722a67193cf39ce0aea34c9d1ae1cfcbc"
+    },
+    {
+      "id": "signature-bandana",
+      "path": "public/assets/generated/signatures/bandana.png",
+      "embedded_path": "public/assets/generated/signatures/bandana.webp",
+      "background_policy": "transparent",
+      "corner_alpha_policy": "all-zero",
+      "provenance": "public/assets/generated/signatures/bandana.provenance.json",
+      "source_size": {
+        "width": 640,
+        "height": 448
+      },
+      "integration": {
+        "display_size": {
+          "width": 320,
+          "height": 224
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 160,
+          "y": 212
+        },
+        "notes": "Distinct signature presentation; simulation retains contacts and reach."
+      },
+      "sha256": "222710ac906b02e2e3a77fb541b3b6cfce4a9472544c908ebd9c5595a77329b1"
     }
   ]
 }

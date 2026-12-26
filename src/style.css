@@ -580,6 +580,7 @@ html[data-screen="intro"] #warning { position: fixed; z-index: 20; left: 8px; ri
 .comic-progress .current { background: var(--cp-accent); }
 .comic-reading-hint { margin: 0; padding-bottom: 4px; text-align: center; color: var(--cp-text-soft); font: 8px Consolas, monospace; letter-spacing: 1px; }
 #replay-intro { margin-top: 12px; font-size: 10px; }
+#signature-art-retry { min-height: 44px; }
 @keyframes comic-reveal { from { opacity: 0.3; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) and (orientation: portrait) {
   .comic-screen { gap: 8px; padding: 4px 0 0; }

@@ -345,7 +345,7 @@ export function drawFighter(ctx, actor, c, time = 0, hero = false, portrait = fa
       ctx.translate(actor.x, actor.y);
       ctx.scale(actor.facing || 1, 1);
       ctx.globalAlpha = pose.trail * 0.55;
-      const bassSlam = actor.id === 'beard' && pose.state === 'heavy';
+      const bassSlam = actor.id === 'beard' && (pose.state === 'heavy' || actor.action?.signatureId === 'beard');
       ctx.beginPath();
       ctx.ellipse(bassSlam ? 75 : 40, bassSlam ? -35 : -125, bassSlam ? 65 : 90,
         bassSlam ? 28 : 50, 0, -1.2, 1.2);

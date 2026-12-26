@@ -1,0 +1,187 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create an original professional full-body 2D game SIGNATURE ANIMATION SHEET matching the exact accepted generated hero in the reference. Rich confident inked graphic-novel artwork with controlled shading, consistent adult proportions. Every cell is ONE complete connected man with exactly2arms/2legs, the same exact face/outfit/instrument and same scale. Three-quarter RIGHT-facing view throughout. Boots on the same440px baseline inside each512px cell. Whole body and instrument fit inside with at least28px clear margin. No amputated limbs, split waist, clipped tips, extra instruments or extra people. PURE FLAT MAGENTA RGB255,0,255 background including all gaps. NO shadows, ground, particle effects, energy arcs, glow, writing, labels, borders, gridlines, numbers or watermarks. Make the body/instrument silhouettes DISTINCT across poses, not copied neutral playing stances. Strong readable anticipation/contact/recovery. SAKIS: bald/shaved scalp, CLEAN SHAVEN, no beard, long-sleeve plaid shirt, black trousers, boots, exactly TWO slim drumsticks in his hands in EVERY pose. No drums or guitars. EXACTLY6equal cells, TWO columns by THREE rows.1024x1536 canvas,512x512 cells. Athletic compact stance, legs planted, torso and both stick arms move distinctly; never kick. Read left-to-right/top-to-bottom:1first WINDUP draw RIGHT stick back over right shoulder, LEFT stick guards across chest;2first CONTACT sharp RIGHT-stick forward strike at chest height, right elbow extends with torso twist, LEFT stick retained;3second WINDUP draw LEFT stick back across left shoulder while RIGHT stick guards low, opposite torso twist;4second CONTACT forceful LEFT-stick cross strike forward to the RIGHT, right hand draws back, legs stay planted;5FINAL WINDUP both arms raise both sticks overhead with knees bent and chest braced;6FINAL CONTACT both sticks strike downward in parallel with the torso bending and knees absorbing the strike, both stick tips low in front to the RIGHT. Exactly two sticks per cell, held in his palms, none floating. Same proper clean-shaven Sakis face, no tattoos, no body splits. Three mechanically distinct striking contacts, not a generic punch/kick combo. CORRECTION: never replace a drumstick contact with a clenched empty fist. TOP RIGHT must visibly hold ONE drumstick in the extended striking hand, stick pointing to the right, and ONE drumstick in the guarding hand. EXACTLY TWO VISIBLE STICKS in EVERY cell, including both contacts. No punch or kick. Only percussion-stick strikes.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create an original professional full-body 2D game SIGNATURE ANIMATION SHEET matching the exact accepted generated hero in the reference. Rich confident inked graphic-novel artwork with controlled shading, consistent adult proportions. Every cell is ONE complete connected man with exactly2arms/2legs, the same exact face/outfit/instrument and same scale. Three-quarter RIGHT-facing view throughout. Boots on the same440px baseline inside each512px cell. Whole body and instrument fit inside with at least28px clear margin. No amputated limbs, split waist, clipped tips, extra instruments or extra people. PURE FLAT MAGENTA RGB255,0,255 background including all gaps. NO shadows, ground, particle effects, energy arcs, glow, writing, labels, borders, gridlines, numbers or watermarks. Make the body/instrument silhouettes DISTINCT across poses, not copied neutral playing stances. Strong readable anticipation/contact/recovery. SAKIS: bald/shaved scalp, CLEAN SHAVEN, no beard, long-sleeve plaid shirt, black trousers, boots, exactly TWO slim drumsticks in his hands in EVERY pose. No drums or guitars. EXACTLY6equal cells, TWO columns by THREE rows.1024x1536 canvas,512x512 cells. Athletic compact stance, legs planted, torso and both stick arms move distinctly; never kick. Read left-to-right/top-to-bottom:1first WINDUP draw RIGHT stick back over right shoulder, LEFT stick guards across chest;2first CONTACT sharp RIGHT-stick forward strike at chest height, right elbow extends with torso twist, LEFT stick retained;3second WINDUP draw LEFT stick back across left shoulder while RIGHT stick guards low, opposite torso twist;4second CONTACT forceful LEFT-stick cross strike forward to the RIGHT, right hand draws back, legs stay planted;5FINAL WINDUP both arms raise both sticks overhead with knees bent and chest braced;6FINAL CONTACT both sticks strike downward in parallel with the torso bending and knees absorbing the strike, both stick tips low in front to the RIGHT. Exactly two sticks per cell, held in his palms, none floating. Same proper clean-shaven Sakis face, no tattoos, no body splits. Three mechanically distinct striking contacts, not a generic punch/kick combo. CORRECTION: never replace a drumstick contact with a clenched empty fist. TOP RIGHT must visibly hold ONE drumstick in the extended striking hand, stick pointing to the right, and ONE drumstick in the guarding hand. EXACTLY TWO VISIBLE STICKS in EVERY cell, including both contacts. No punch or kick. Only percussion-stick strikes.",
+    "seed": 162101,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/plaid-sprites.png"
+    ],
+    "aspect_ratio": "2:3",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 162101,
+  "requestId": "01a2b20f-670f-7210-85a3-4829521e2624",
+  "generatedAt": "2026-12-26T11:15:00.944Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7f691/1Zrk6vj_T0VBfmAmuBP7R_7aabbda5b4d04ce8ad7c69f8d1f9bb2a.png"
+  ],
+  "files": [
+    "sakis-signature-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "plaid-source.png",
+  "sourceSha256": "b4889bdebdfb62cf9f4dcd20022300eef02999daf911720ad3c4c4309ed6d8de",
+  "sha256": "6799cd2f174768a1d08d8a54c301f6b7a177da12a92f0d06bd20e48333bc449b",
+  "embeddedSha256": "cf95c3f0fecd567bafd6c99248cc350e4510cbf955b7029d01f23c38b1832cff",
+  "pixelSha256": "b04691b550328f79461a3c5a466368bedae87002831e9fd3ae9900dca245a044",
+  "processing": {
+    "sourceSize": [
+      848,
+      1264
+    ],
+    "uniformScale": 0.5473684210526316,
+    "sourceCenter": 201.25,
+    "standingReference": 1,
+    "standingHeight": 185.0105263157895,
+    "frames": [
+      {
+        "name": "signature-0",
+        "index": 0,
+        "contentBox": [
+          104,
+          14,
+          237,
+          211
+        ],
+        "sourceBox": [
+          99,
+          31,
+          341,
+          392
+        ],
+        "sourceBaseline": 392
+      },
+      {
+        "name": "signature-1",
+        "index": 1,
+        "contentBox": [
+          87,
+          26,
+          269,
+          212
+        ],
+        "sourceBox": [
+          68,
+          54,
+          400,
+          392
+        ],
+        "sourceBaseline": 392
+      },
+      {
+        "name": "signature-2",
+        "index": 2,
+        "contentBox": [
+          105,
+          13,
+          231,
+          213
+        ],
+        "sourceBox": [
+          102,
+          33,
+          331,
+          397
+        ],
+        "sourceBaseline": 397
+      },
+      {
+        "name": "signature-3",
+        "index": 3,
+        "contentBox": [
+          152,
+          27,
+          271,
+          213
+        ],
+        "sourceBox": [
+          186,
+          60,
+          404,
+          399
+        ],
+        "sourceBaseline": 399
+      },
+      {
+        "name": "signature-4",
+        "index": 4,
+        "contentBox": [
+          109,
+          4,
+          225,
+          212
+        ],
+        "sourceBox": [
+          109,
+          20,
+          320,
+          400
+        ],
+        "sourceBaseline": 400
+      },
+      {
+        "name": "signature-5",
+        "index": 5,
+        "contentBox": [
+          94,
+          42,
+          239,
+          212
+        ],
+        "sourceBox": [
+          80,
+          89,
+          345,
+          399
+        ],
+        "sourceBaseline": 399
+      }
+    ]
+  },
+  "notes": "Chroma/grid cleanup and whole-pose uniform registration only. No limb or torso splices. Exact lossless WebP offline variant.",
+  "additionalSources": [
+    {
+      "frame": 3,
+      "file": "plaid-pose-3-source.png",
+      "sha256": "1f15c5531a96cf6535c0f83d8fbbf28e2afcd0d44582f3f8e8df643b0f9f4e66",
+      "generation": {
+        "provider": "fal",
+        "model": "fal-ai/nano-banana-2/edit",
+        "quality": "balanced",
+        "type": "image",
+        "prompt": "Render exactly ONE complete full-body SAKIS game sprite, matching the accepted referenced bald CLEAN-SHAVEN drummer, slim athletic adult build, dark red plaid long-sleeve shirt with sleeves rolled like the reference, black trousers and boots. Original crisp inked graphic-novel game art, same face/clothes/colors as reference. ONE MAN ONLY, no grid/sheet or repeated figures. RIGHT-facing three-quarter view, full body and both boots visible with broad empty margin, stance planted and knees slightly bent. This is the SECOND LEFT-HAND CROSSED-ARM DRUMSTICK STRIKE, NOT another straight front-arm jab. His LEFT shoulder drives forward and LEFT forearm crosses visibly in front of his chest to the RIGHT, left hand holds ONE drumstick pointed horizontally/right at chest height. His RIGHT elbow bends down and RIGHT hand guards near his lower waist holding a SECOND drumstick angled down/left. The two forearms visibly form a crossed/X arrangement across the upper torso, not two parallel extended arms. Torso twisted into the cross stroke, head looks right. Exactly TWO drumsticks and both palms clearly grip them, no empty fist/punch or kick. Exactly2arms/2legs with one continuous torso and natural joined shoulders/elbows. Do not copy the reference straight-jab poses. Flat PURE MAGENTA RGB255,0,255 background everywhere outside silhouette. No shadows, ground, particle effects, labels, writing, borders, gridlines, logos, tattoos or beard.",
+        "input": {
+          "image_size": "square",
+          "num_images": 1,
+          "prompt": "Render exactly ONE complete full-body SAKIS game sprite, matching the accepted referenced bald CLEAN-SHAVEN drummer, slim athletic adult build, dark red plaid long-sleeve shirt with sleeves rolled like the reference, black trousers and boots. Original crisp inked graphic-novel game art, same face/clothes/colors as reference. ONE MAN ONLY, no grid/sheet or repeated figures. RIGHT-facing three-quarter view, full body and both boots visible with broad empty margin, stance planted and knees slightly bent. This is the SECOND LEFT-HAND CROSSED-ARM DRUMSTICK STRIKE, NOT another straight front-arm jab. His LEFT shoulder drives forward and LEFT forearm crosses visibly in front of his chest to the RIGHT, left hand holds ONE drumstick pointed horizontally/right at chest height. His RIGHT elbow bends down and RIGHT hand guards near his lower waist holding a SECOND drumstick angled down/left. The two forearms visibly form a crossed/X arrangement across the upper torso, not two parallel extended arms. Torso twisted into the cross stroke, head looks right. Exactly TWO drumsticks and both palms clearly grip them, no empty fist/punch or kick. Exactly2arms/2legs with one continuous torso and natural joined shoulders/elbows. Do not copy the reference straight-jab poses. Flat PURE MAGENTA RGB255,0,255 background everywhere outside silhouette. No shadows, ground, particle effects, labels, writing, borders, gridlines, logos, tattoos or beard.",
+          "seed": 162404,
+          "aspect_ratio": "3:4",
+          "resolution": "1K",
+          "output_format": "png",
+          "image_urls": [
+            "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/plaid-sprites.png",
+            "https://v3b.fal.media/files/b/0ab7f691/1Zrk6vj_T0VBfmAmuBP7R_7aabbda5b4d04ce8ad7c69f8d1f9bb2a.png"
+          ]
+        },
+        "seed": 162404,
+        "requestId": "01a2b24c-14fc-73f1-8130-264c5009553d",
+        "generatedAt": "2026-12-26T12:21:17.987Z",
+        "sourceUrls": [
+          "https://v3b.fal.media/files/b/0ab7f81f/s8A7-JsVFnX-S5102T8Ix_cedeb48f0a37405c86384785fe545dc1.png"
+        ],
+        "files": [
+          "sakis-cross-contact-v1.png"
+        ],
+        "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+      },
+      "notes": "Complete generated pose substitution, uniformly scaled; no body part stitching."
+    }
+  ]
+}

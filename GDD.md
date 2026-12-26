@@ -1,5 +1,31 @@
 # Drunkard: Battle of the Bands
 
+## Signature animation identity / issue16
+
+Owner approved the four animation concepts and the repaired Orestis pilot,
+then requested more impressive Savvas/John presentation. Keep the accepted
+retsina-first activation and all existing combat rules.
+
+- Orestis: rotate from a coiled guitar windup into a horizontal sweep.
+- Sakis: three clear percussion contacts with two visible drumsticks, including
+  a crossed-arm second stroke and final downward double-stick hit; never reuse
+  the ordinary kick. Return to his accepted neutral stance during recovery.
+- Savvas: lift the angular long-neck bass, compress into a deep planted slam
+  and recover with visible weight. Preserve bald head, long beard and asymmetric
+  arm ink; the existing radial force/stun is unchanged.
+- John: brace the accepted stocky torso/waist, drive the V-guitar forward from
+  a rearward coil and follow through. Keep bandana, sunglasses and beard.
+
+Whole-body motion must remain recognizable without colors/particles alone.
+Keep limbs connected, instruments complete and footing registered. Ordinary
+attack art and all existing drinking frames remain intact. Presentation reads
+the existing authored contact schedule, never creates gameplay hits. Essential
+motion/feedback remains available under Reduced Motion; no combat hit-stop.
+No rank penalty, extra Hype cost, damage bonus or new input binding.
+
+Art/runtime/QA execute the integration; owner playtest is next. No publication
+or issue closure is implied by local implementation.
+
 ## Stage visual direction / issue15
 
 Owner selected detailed graphic-novel venue artwork matching the character art,

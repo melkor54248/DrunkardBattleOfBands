@@ -12,6 +12,35 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Dedicated signature animations / v1.23.0 / issue16
+
+Each hero now has a different full-body/instrument signature sequence, not a
+recolored generic heavy attack:
+
+| Hero | Signature motion |
+| --- | --- |
+| Orestis | Torso coil, broad horizontal guitar-body sweep and controlled recoil |
+| Sakis | Three percussion contacts: stick strike, crossed-arm stroke and final two-stick downward hit; no reused kick |
+| Savvas | Raised angular bass, deep heavyweight slam and grounded recovery |
+| John | Braced V-guitar windup, powerful forward drive and full follow-through |
+
+The accepted likenesses, Savvas's asymmetric tattoos and John's stocky build
+remain. Ordinary attacks and the retsina raise/sip/lower sequence are unchanged.
+Damage, contact times, range, Hype cost, buffs, interruption and controls still
+come from the existing signature rules. No hit-stop or balance change.
+
+The selection screen's **RETSINA / SIGNATURE** preview uses the new art too.
+Signature art participates in existing frozen loading/Retry/Menu handling;
+preview failures have an explicit Retry Signature Art button. Reduced Motion
+retains essential attack feedback and the existing deliberate preview-play option.
+
+Source PNGs and pixel-preserving lossless WebP offline variants have provenance.
+One existing intro image also uses a lossless offline variant to make room;
+its source PNG and appearance are unchanged. Modern WebP-capable browsers are
+required for the optimized offline build. Rendering/image/payload caps stay intact.
+
+[View old-art versus dedicated-contact comparisons](public/assets/generated/signatures/review-signatures.jpg).
+
 ## Illustrated stage backgrounds / v1.22.0 / issue15
 
 Every venue now has **three distinct graphic-novel backgrounds**: twelve rooms

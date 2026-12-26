@@ -1,5 +1,73 @@
 # Drunkard QA and release record
 
+## Version1.23.0 / issue16 dedicated signature animations
+
+Owner approved four concepts, a separate$1.60 generation cap, lossless artwork
+format optimization if needed, and the repaired Orestis in-game pilot. Owner
+then approved remaining heroes and requested stronger Savvas/John motions.
+Art/runtime/QA executed directly. Release authorized2026-12-26: owner explicitly
+requested commit, push, deployment and issue closure after the completed update.
+Release-manager/QA executed directly. GO for the scoped web release after fresh
+tests/build, exact-commit Pages success and live artifact parity. Physical
+hardware/other-browser follow-ups remain disclosed; no blanket certification.
+
+Rollback: forward-revert this release commit and redeploy through the existing
+Pages workflow; v1.22.0 /f1e113c is the baseline. No save/history/control schema
+changes are introduced; do not erase checkpoints, records or preferences.
+
+Eleven requests reserve$0.88 of$1.60, including six rejected candidates.
+Four final sheets plus one complete Sakis cross-contact repair are imported;
+rejects remain session-only. No invoice total is claimed. Preserved identity:
+Orestis denim/short hair/beard, clean-shaven bald Sakis/two sticks, Savvas long
+beard/asymmetric ink/angular bass, and stocky John/bandana/sunglasses/V guitar.
+All new frames use whole-body registration; ordinary/drink art is unchanged.
+
+[Four-character old-atlas/new-contact review](public/assets/generated/signatures/review-signatures.jpg).
+Both facing directions and all18 dedicated poses were captured in-game.
+Review GIF cadence is illustrative; gameplay uses its original contact schedule.
+
+Validation:
+- Final full suite:327/327 passing. Offline build66,635,155bytes, with
+  473,709bytes of headroom under the unchanged64MiB cap. Whitespace checks pass.
+- Eight focused Node tests cover source/output/pixel/provenance hashes,
+  real alpha/clean borders, distinct frames, connected primary silhouettes and
+  attached boots, upright standing normalization, rectangular cells, contact
+  selection/Overdrive/recovery, both facing directions, actor immutability,
+  hurt/death/dodge priority, cancellation/bad dimensions, memory gates and
+  explicit lossless offline optimization receipts.
+  A frame-clock regression verifies reset, stale timestamps, normal16.667ms
+  sampling and the unchanged100ms maximum. A controlled paused150ms CPU stall
+  previously credited100ms of combat time immediately on resume; gameplay entry
+  now resets the clock and accumulator. The same browser check now credits0ms
+  with about10.5ms of active wall time, without changing combat's fixed step.
+- Existing signature tests still verify exact retsina timing, actual damage,
+  geometry, Hype/resource limits, interruption, coarse-step deduplication,
+  friendly fire/KO ownership, buffs and sound. Ordinary Sakis combo/heavy
+  continuity checks remain intact; only signature frame expectations change.
+- Native source keyboard inputs produce58/48/39/115damage for Orestis/Sakis/
+  Savvas/John against the controlled test target, with actual dedicated frames.
+  Touch activates Sakis's three-hit signature (48damage). Simultaneous co-op
+  Savvas/John yields154damage with independent charges/art. A standard-controller
+  fixture produces Orestis58damage; it is emulated, not physical hardware.
+- Embedded HTTP checks reproduce all four damage/frame outcomes using the
+  actual lossless WebP banks. Exact PNG/WebP decoded RGBA equality is verified
+  by the art processor. Edge159 composited transparent edges differ by <=1
+  channel level; opaque intro optimization is identical.
+- Blocked source signature art freezes gameplay and exposes Retry/Menu;
+  retry loads all four, and cancellation cannot resume a stale run. Image
+  completion counts may settle while failed, but HP/Hype/time/score do not.
+- Actual unmodified file:// build loads the complete artwork, starts a native
+  tour and preserves the exact checkpoint bytes across reload/Continue.
+- Owned ready images59.143MiB; rival overlap62.531MiB with old banks released.
+  Original canvas/audio/image/payload limits stay unchanged. No background
+  downgrade, simulation/checkpoint/performance-module change or new runtime
+  dependency. The intentional resume-clock correction excludes paused UI work.
+
+Physical gamepad/mobile hardware and other-browser WebP/alpha behavior remain
+manual. Pages verification must match this release's exact commit and normalized
+embedded HTML; commit/deployment/live smoke evidence is posted on issue16 after
+successful publication, before closing it.
+
 ## Version1.22.0 / issue15 illustrated stage backgrounds
 
 Art/runtime/QA executed directly. Owner chose balanced-tier graphic-novel

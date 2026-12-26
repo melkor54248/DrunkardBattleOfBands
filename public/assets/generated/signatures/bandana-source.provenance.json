@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create exactly FOUR full-body poses of JOHN, a stocky black-clad guitarist with black bandana, sunglasses and beard, same moderate fuller waist as FIRST reference. Black jacket/shirt, black trousers, boots. Exactly ONE dark V-SHAPED guitar, both V points visible. FIRST reference controls identity/outfit/instrument. SECOND reference is ONLY a body-pose guide: do NOT copy that other man or his denim/clothes/guitar shape. Transfer its4pose sequence into JOHN with his V-guitar. Square1024x1024,2x2equal512cells. Pure flat magenta background NO gridlines/shadows/text/effects. Each complete man/instrument safely inside cell with30px margin, same scale and baseline465, face RIGHT. Exactly2arms/2legs with continuous torso and natural hands. TOP LEFT: coiled rearward windup with guitar BODY far LEFT behind torso, both hands holding neck horizontally at chest, no overhead pose. TOP RIGHT: powerful low FORWARD LUNGE to right, both hands holding the guitar NECK as a handle and the V-SHAPED BODY FAR TO THE RIGHT AHEAD of the hands, neck points LEFT toward torso. Precisely use the second reference contact silhouette, but this is JOHN and a V guitar. Do not strum or present a standard playing pose. LOWER LEFT: forceful diagonal follow-through downward/right with torso rotated, V guitar across thighs, visibly different from contact. LOWER RIGHT: relaxed planted recovery returning V guitar to ordinary strapped guard. Strong weighty forward body drive, no comically huge belly, no raised-overhead heavy pose. Preserve dark bandana/sunglasses/beard and full accepted torso.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create exactly FOUR full-body poses of JOHN, a stocky black-clad guitarist with black bandana, sunglasses and beard, same moderate fuller waist as FIRST reference. Black jacket/shirt, black trousers, boots. Exactly ONE dark V-SHAPED guitar, both V points visible. FIRST reference controls identity/outfit/instrument. SECOND reference is ONLY a body-pose guide: do NOT copy that other man or his denim/clothes/guitar shape. Transfer its4pose sequence into JOHN with his V-guitar. Square1024x1024,2x2equal512cells. Pure flat magenta background NO gridlines/shadows/text/effects. Each complete man/instrument safely inside cell with30px margin, same scale and baseline465, face RIGHT. Exactly2arms/2legs with continuous torso and natural hands. TOP LEFT: coiled rearward windup with guitar BODY far LEFT behind torso, both hands holding neck horizontally at chest, no overhead pose. TOP RIGHT: powerful low FORWARD LUNGE to right, both hands holding the guitar NECK as a handle and the V-SHAPED BODY FAR TO THE RIGHT AHEAD of the hands, neck points LEFT toward torso. Precisely use the second reference contact silhouette, but this is JOHN and a V guitar. Do not strum or present a standard playing pose. LOWER LEFT: forceful diagonal follow-through downward/right with torso rotated, V guitar across thighs, visibly different from contact. LOWER RIGHT: relaxed planted recovery returning V guitar to ordinary strapped guard. Strong weighty forward body drive, no comically huge belly, no raised-overhead heavy pose. Preserve dark bandana/sunglasses/beard and full accepted torso.",
+    "seed": 162203,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/bandana-sprites.png",
+      "https://v3b.fal.media/files/b/0ab7f5e7/cOhxKFYgB0oVXzm7cNHg4_d1a0a86c17b94cccb3e7f3879fa19371.png"
+    ]
+  },
+  "seed": 162203,
+  "requestId": "01a2b212-f722-7232-b64a-76d21e25e15c",
+  "generatedAt": "2026-12-26T11:18:54.661Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7f6a9/iaHON8GdBHu235x7cPfQU_d1f72f67070f49fcaf25a1674a90a92a.png"
+  ],
+  "files": [
+    "john-signature-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

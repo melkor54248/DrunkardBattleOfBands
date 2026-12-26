@@ -1,0 +1,10 @@
+{
+  "sourceSha256": "9d581f5626f8fd280e4393a5d698366c5db47ca35988cda997066f313fb98c0a",
+  "sha256": "01c1b9f5bdb613e2bac74b273edd9794c87a9c5a0ce03f762f1c7496657d6577",
+  "pixelSha256": "39ab97a26393d8f18bc9dd1df3eedd8ead04b311061e91dfbf0d3057405864b8",
+  "size": [
+    1024,
+    572
+  ],
+  "method": "Pixel-preserving lossless WebP offline variant; original PNG and source presentation unchanged."
+}

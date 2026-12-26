@@ -1,0 +1,29 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create an original professional full-body 2D game SIGNATURE ANIMATION SHEET matching the exact accepted generated hero in the reference. Rich confident inked graphic-novel artwork with controlled shading, consistent adult proportions. Every cell is ONE complete connected man with exactly2arms/2legs, the same exact face/outfit/instrument and same scale. Three-quarter RIGHT-facing view throughout. Boots on the same440px baseline inside each512px cell. Whole body and instrument fit inside with at least28px clear margin. No amputated limbs, split waist, clipped tips, extra instruments or extra people. PURE FLAT MAGENTA RGB255,0,255 background including all gaps. NO shadows, ground, particle effects, energy arcs, glow, writing, labels, borders, gridlines, numbers or watermarks. Make the body/instrument silhouettes DISTINCT across poses, not copied neutral playing stances. Strong readable anticipation/contact/recovery. SAKIS: bald/shaved scalp, CLEAN SHAVEN, no beard, long-sleeve plaid shirt, black trousers, boots, exactly TWO slim drumsticks in his hands in EVERY pose. No drums or guitars. EXACTLY6equal cells, TWO columns by THREE rows.1024x1536 canvas,512x512 cells. Athletic compact stance, legs planted, torso and both stick arms move distinctly; never kick. Read left-to-right/top-to-bottom:1first WINDUP draw RIGHT stick back over right shoulder, LEFT stick guards across chest;2first CONTACT sharp RIGHT-stick forward strike at chest height, right elbow extends with torso twist, LEFT stick retained;3second WINDUP draw LEFT stick back across left shoulder while RIGHT stick guards low, opposite torso twist;4second CONTACT forceful LEFT-stick cross strike forward to the RIGHT, right hand draws back, legs stay planted;5FINAL WINDUP both arms raise both sticks overhead with knees bent and chest braced;6FINAL CONTACT both sticks strike downward in parallel with the torso bending and knees absorbing the strike, both stick tips low in front to the RIGHT. Exactly two sticks per cell, held in his palms, none floating. Same proper clean-shaven Sakis face, no tattoos, no body splits. Three mechanically distinct striking contacts, not a generic punch/kick combo. CORRECTION: never replace a drumstick contact with a clenched empty fist. TOP RIGHT must visibly hold ONE drumstick in the extended striking hand, stick pointing to the right, and ONE drumstick in the guarding hand. EXACTLY TWO VISIBLE STICKS in EVERY cell, including both contacts. No punch or kick. Only percussion-stick strikes.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create an original professional full-body 2D game SIGNATURE ANIMATION SHEET matching the exact accepted generated hero in the reference. Rich confident inked graphic-novel artwork with controlled shading, consistent adult proportions. Every cell is ONE complete connected man with exactly2arms/2legs, the same exact face/outfit/instrument and same scale. Three-quarter RIGHT-facing view throughout. Boots on the same440px baseline inside each512px cell. Whole body and instrument fit inside with at least28px clear margin. No amputated limbs, split waist, clipped tips, extra instruments or extra people. PURE FLAT MAGENTA RGB255,0,255 background including all gaps. NO shadows, ground, particle effects, energy arcs, glow, writing, labels, borders, gridlines, numbers or watermarks. Make the body/instrument silhouettes DISTINCT across poses, not copied neutral playing stances. Strong readable anticipation/contact/recovery. SAKIS: bald/shaved scalp, CLEAN SHAVEN, no beard, long-sleeve plaid shirt, black trousers, boots, exactly TWO slim drumsticks in his hands in EVERY pose. No drums or guitars. EXACTLY6equal cells, TWO columns by THREE rows.1024x1536 canvas,512x512 cells. Athletic compact stance, legs planted, torso and both stick arms move distinctly; never kick. Read left-to-right/top-to-bottom:1first WINDUP draw RIGHT stick back over right shoulder, LEFT stick guards across chest;2first CONTACT sharp RIGHT-stick forward strike at chest height, right elbow extends with torso twist, LEFT stick retained;3second WINDUP draw LEFT stick back across left shoulder while RIGHT stick guards low, opposite torso twist;4second CONTACT forceful LEFT-stick cross strike forward to the RIGHT, right hand draws back, legs stay planted;5FINAL WINDUP both arms raise both sticks overhead with knees bent and chest braced;6FINAL CONTACT both sticks strike downward in parallel with the torso bending and knees absorbing the strike, both stick tips low in front to the RIGHT. Exactly two sticks per cell, held in his palms, none floating. Same proper clean-shaven Sakis face, no tattoos, no body splits. Three mechanically distinct striking contacts, not a generic punch/kick combo. CORRECTION: never replace a drumstick contact with a clenched empty fist. TOP RIGHT must visibly hold ONE drumstick in the extended striking hand, stick pointing to the right, and ONE drumstick in the guarding hand. EXACTLY TWO VISIBLE STICKS in EVERY cell, including both contacts. No punch or kick. Only percussion-stick strikes.",
+    "seed": 162101,
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/plaid-sprites.png"
+    ],
+    "aspect_ratio": "2:3",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 162101,
+  "requestId": "01a2b20f-670f-7210-85a3-4829521e2624",
+  "generatedAt": "2026-12-26T11:15:00.944Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7f691/1Zrk6vj_T0VBfmAmuBP7R_7aabbda5b4d04ce8ad7c69f8d1f9bb2a.png"
+  ],
+  "files": [
+    "sakis-signature-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

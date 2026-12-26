@@ -22,6 +22,36 @@ const STANCE = {
 };
 
 const FRAMES = {
+  'guitar-sweep': [
+    { lean: -0.2, frontHandX: -35, frontHandY: -145, backHandX: -52, backHandY: -158, guitarAngle: -2.9 },
+    { lean: 0.24, frontHandX: 110, frontHandY: -140, backHandX: 88, backHandY: -148, guitarAngle: 0.05, trail: 1 },
+    { lean: 0.16, frontHandX: 70, frontHandY: -85, guitarAngle: 0.65, trail: 0.4 },
+  ],
+  'stick-right': [
+    { lean: -0.12, frontHandX: 0, frontHandY: -210, backHandX: 40, backHandY: -140 },
+    { lean: 0.18, frontHandX: 105, frontHandY: -158, backHandX: 0, backHandY: -160, trail: 1 },
+    { lean: 0.06, frontHandX: 68, frontHandY: -162, trail: 0.4 },
+  ],
+  'stick-left': [
+    { lean: -0.16, backHandX: -30, backHandY: -180, frontHandX: 15, frontHandY: -115 },
+    { lean: 0.22, backHandX: 105, backHandY: -150, frontHandX: 0, frontHandY: -155, trail: 1 },
+    { lean: 0.1, backHandX: 75, backHandY: -160, trail: 0.4 },
+  ],
+  'double-stick': [
+    { lean: -0.08, frontHandX: 25, frontHandY: -225, backHandX: -15, backHandY: -225 },
+    { lean: 0.28, hipY: 10, frontHandX: 92, frontHandY: -80, backHandX: 65, backHandY: -83, trail: 1 },
+    { lean: 0.18, hipY: 5, frontHandX: 65, frontHandY: -104, backHandX: 38, backHandY: -110, trail: 0.4 },
+  ],
+  'bass-slam': [
+    { lean: -0.14, frontHandX: 40, frontHandY: -250, backHandX: -30, backHandY: -230, guitarY: -225, guitarAngle: -0.4 },
+    { lean: 0.32, hipY: 20, frontHandX: 75, frontHandY: -45, backHandX: 42, backHandY: -67, guitarY: -50, guitarAngle: -0.7, trail: 1 },
+    { lean: 0.22, hipY: 12, frontHandX: 55, frontHandY: -60, guitarAngle: -0.4, trail: 0.5 },
+  ],
+  'v-drive': [
+    { lean: -0.25, frontHandX: -25, frontHandY: -160, backHandX: -45, backHandY: -170, guitarAngle: -3 },
+    { lean: 0.38, hipY: 8, frontHandX: 135, frontHandY: -152, backHandX: 105, backHandY: -160, guitarAngle: 0, trail: 1 },
+    { lean: 0.25, frontHandX: 92, frontHandY: -100, guitarAngle: 0.8, trail: 0.5 },
+  ],
   jab: [
     { lean: -0.09, frontHandX: 15, frontHandY: -146 },
     { lean: 0.16, frontHandX: 95, frontHandY: -157, backHandX: -12, backHandY: -148, trail: 1 },

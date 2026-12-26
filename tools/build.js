@@ -7,7 +7,7 @@ import { SFX_ASSETS, SFX_BUDGET } from '../src/sfx-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['signatures', 'bindings', 'config', 'performance', 'performance-ui', 'stage', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'stage-art-data', 'stage-art', 'background-art-data', 'background-art', 'leader-stories', 'leader-story-art', 'leaders', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'checkpoints', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'fullscreen', 'main'];
+const modules = ['signatures', 'signature-art-data', 'signature-art', 'bindings', 'config', 'performance', 'performance-ui', 'stage', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'stage-art-data', 'stage-art', 'background-art-data', 'background-art', 'leader-stories', 'leader-story-art', 'leaders', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'checkpoints', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'frame-clock', 'fullscreen', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);
@@ -20,8 +20,9 @@ const acceptedAssets = JSON.parse(await read('generated-assets.json'));
 for (const asset of acceptedAssets.assets) {
   const relativeUrl = `./${asset.path}`;
   if (!javascript.includes(JSON.stringify(relativeUrl))) throw new Error(`Generated artwork is not wired: ${asset.id}`);
-  const data = await readFile(resolve(root, asset.path));
-  const mime = /\.jpe?g$/i.test(asset.path) ? 'image/jpeg' : 'image/png';
+  const embeddedPath = asset.embedded_path || asset.path;
+  const data = await readFile(resolve(root, embeddedPath));
+  const mime = /\.webp$/i.test(embeddedPath) ? 'image/webp' : /\.jpe?g$/i.test(embeddedPath) ? 'image/jpeg' : 'image/png';
   javascript = javascript.replaceAll(JSON.stringify(relativeUrl), JSON.stringify(`data:${mime};base64,${data.toString('base64')}`));
 }
 let musicBytes = 0;

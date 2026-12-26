@@ -12,7 +12,7 @@ import { Renderer, drawHeroPortrait, drawLeaderPortrait } from './renderer.js';
 import { currentLeader, pendingLeaderIntro, completeLeaderIntro } from './leaders.js';
 import { leaderStoryFor, leaderStoryNavigation, LEADER_STORY_SETTING } from './leader-stories.js';
 import { LEADER_STORY_ART } from './leader-story-art.js';
-import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites } from './sprites.js';
+import { heroSprites, drinkSprites, villainSprites, assistSprites, loadAssistSprites, releaseAssistSprites, signatureSprites, loadSignatureSprites, releaseSignatureSprites } from './sprites.js';
 import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
 import { encoreForProgress, ENCORE_CHAPTERS } from './encores.js';
@@ -22,6 +22,7 @@ import { TourCheckpointStore, checkpointFromBoundary, checkpointWithLeaderIntro,
 import { PerformanceHistory } from './performance.js';
 import { renderPerformance, renderPerformanceHistory } from './performance-ui.js';
 import { FullscreenController, wantsImmersiveFullscreen } from './fullscreen.js';
+import { FrameClock } from './frame-clock.js';
 
 const $ = (id) => document.getElementById(id);
 function warn(message) {
@@ -57,6 +58,7 @@ const audio = new AudioEngine(warn, (message, blocked) => {
 });
 const canvas = $('game');
 const renderer = new Renderer(canvas);
+const frameClock = new FrameClock(performance.now());
 const campaignStageArt = new StageArt();
 const backgroundArt = new BackgroundArt();
 const input = new Input(canvas, () => pauseTour(), undefined, { keyboard: false });
@@ -79,6 +81,8 @@ let previewTime = 0;
 let previewPaused = settings.reducedMotion;
 let portraitAccumulator = 0;
 let artworkReady = false;
+let signaturePreviewRequest = 0;
+let signaturePreviewWarning = '';
 let touchOverride = null;
 let touchControlsEnabled = false;
 const coarsePointer = matchMedia('(any-pointer: coarse)');
@@ -114,7 +118,7 @@ const fullscreen = new FullscreenController({
     syncTouchControls();
     if (wasPlaying) $('pause-reason').textContent = 'Display mode changed. The whole tour is paused; release controls, then resume.';
     accumulator = 0;
-    previous = performance.now();
+    frameClock.reset(performance.now());
   },
   onError: (message) => console.warn(message),
 });
@@ -334,6 +338,8 @@ async function loadArenaRivals(pauseOnReady = false, guestIntent = null) {
   guestArtIntent = guestIntent;
   queuedGuestIntent = null;
   releaseAssistSprites();
+  signaturePreviewRequest++;
+  releaseSignatureSprites();
   backgroundArt.release();
   renderer.backgroundArt = null;
   renderer.backdrops.clear();
@@ -349,6 +355,10 @@ async function loadArenaRivals(pauseOnReady = false, guestIntent = null) {
   try {
     await villainSprites.load(genre, area);
     if (request !== rivalLoadRequest || game !== run) return;
+    $('rival-loading-status').textContent = 'LOADING CHARACTER SIGNATURE ANIMATIONS...';
+    await loadSignatureSprites();
+    if (request !== rivalLoadRequest || game !== run) return;
+    refreshSignaturePreviews();
     $('rival-loading-status').textContent = `LOADING ${ARENAS[run.arena].areas[area].name} BACKGROUND...`;
     await backgroundArt.load(run.arena, area);
     if (request !== rivalLoadRequest || game !== run) return;
@@ -719,6 +729,8 @@ function show(next) {
     rivalLoadRequest++;
     villainSprites.cancel();
     releaseAssistSprites();
+    signaturePreviewRequest++;
+    releaseSignatureSprites();
     stageArtController.abort(new Error('Stage artwork load cancelled.'));
     campaignStageArt.release();
     backgroundArt.release();
@@ -749,7 +761,9 @@ function show(next) {
     if (comicWarning && $('warning').textContent === comicWarning) $('warning').hidden = true;
     comicWarning = '';
   }
+  const enteringPlay = next === 'playing' && screen !== 'playing';
   screen = next;
+  if (!game && ['menu', 'select'].includes(next) && artworkReady) refreshSignaturePreviews();
   if (!game && ['menu', 'select'].includes(next)) {
     backgroundArt.release();
     renderer.backgroundArt = null;
@@ -785,6 +799,10 @@ function show(next) {
     panel?.querySelector('button:not([hidden]):not(:disabled), input, select')?.focus({ preventScroll: true });
   }
   refreshDeviceStatus();
+  if (enteringPlay) {
+    accumulator = 0;
+    frameClock.reset(performance.now());
+  }
 }
 
 function chooseHero(id) {
@@ -876,8 +894,38 @@ for (const [index, hero] of HEROES.entries()) {
 }
 
 function drawPreviews() {
+  if (previewClip === 'special' && signatureSprites.state !== 'ready') return;
   for (const [id, portrait] of portraits) drawHeroPortrait(portrait, id, previewClip, previewTime);
 }
+function refreshSignaturePreviews() {
+  if (signatureSprites.state === 'ready') {
+    document.querySelector('[data-preview="special"]').disabled = false;
+    $('signature-art-status').textContent = '';
+    $('signature-art-status').hidden = true;
+    $('signature-art-retry').hidden = true;
+    if (signaturePreviewWarning && $('warning').textContent === signaturePreviewWarning) $('warning').hidden = true;
+    signaturePreviewWarning = '';
+    return;
+  }
+  const request = ++signaturePreviewRequest;
+  document.querySelector('[data-preview="special"]').disabled = true;
+  $('signature-art-status').textContent = 'Loading distinct character signatures...';
+  $('signature-art-status').hidden = false;
+  $('signature-art-retry').hidden = true;
+  if (previewClip === 'special') previewClip = 'idle';
+  void loadSignatureSprites().then(() => {
+    if (request !== signaturePreviewRequest) return;
+    refreshSignaturePreviews();
+    drawPreviews();
+  }).catch((error) => {
+    if (request !== signaturePreviewRequest) return;
+    $('signature-art-status').textContent = `Signature preview failed: ${error.message}`;
+    $('signature-art-retry').hidden = false;
+    signaturePreviewWarning = `Signature artwork could not load: ${error.message} Use Retry Signature Art, or start the tour to retry in its loading screen.`;
+    warn(signaturePreviewWarning);
+  });
+}
+$('signature-art-retry').addEventListener('click', refreshSignaturePreviews);
 for (const button of document.querySelectorAll('[data-preview]')) {
   button.addEventListener('click', () => {
     previewClip = button.dataset.preview;
@@ -895,7 +943,7 @@ updatePreviewToggle();
 $('start-button').disabled = true;
 $('start-button').textContent = 'LOADING GENERATED ART...';
 document.documentElement.dataset.spriteStatus = 'loading';
-Promise.all([heroSprites.load(), drinkSprites.load(), villainSprites.load()]).then(() => {
+Promise.all([heroSprites.load(), drinkSprites.load(), villainSprites.load(), loadSignatureSprites()]).then(() => {
   artworkReady = true;
   document.documentElement.dataset.spriteStatus = 'ready';
   document.documentElement.dataset.villainStatus = 'ready';
@@ -1147,7 +1195,7 @@ $('best-score').textContent = String(settings.best).padStart(6, '0');
 $('coop-best-score').textContent = String(coopBest).padStart(6, '0');
 show('menu');
 
-let previous = performance.now();
+frameClock.reset(performance.now());
 let accumulator = 0;
 function syncMusicState() {
   const context = `${screen}/${game?.arena ?? '-'}/${game?.wave ?? '-'}`;
@@ -1156,8 +1204,7 @@ function syncMusicState() {
   audio.tick(0, musicState({ screen, returnScreen, game, chapter: comicChapter }));
 }
 function frame(now) {
-  const dt = Math.min(0.1, (now - previous) / 1000);
-  previous = now;
+  const dt = frameClock.sample(now);
   if (!document.hidden) deviceInput.poll();
   refreshDeviceStatus();
   syncBindingPrompts();

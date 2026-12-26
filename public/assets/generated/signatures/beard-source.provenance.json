@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create exactly FOUR full-body poses of SAVVAS, bald man with exceptionally long dark beard, muscular heavy frame, black sleeveless vest, black trousers/boots, asymmetric tattooed arms from FIRST accepted reference. Anatomical LEFT arm densely tattooed shoulder-to-wrist; RIGHT upper arm mostly bare, concentrated elbow/forearm ink. FIRST reference controls exact face/body/outfit and his ANGULAR LONG-NECK FOUR-STRING BASS. SECOND reference controls only its successful four bass-slam body poses. Repeat those4body actions while correcting instrument geometry: ONE sharp asymmetric POLYGONAL bass body with angular offset horns, not rounded double-cutaway or six-string guitar. Long thin fretted neck, four thick strings and four tuning pegs. No brand lettering. Square1024x1024,2x2equal512cells, pure magenta with NO shadows/gridlines/text/effects. Entire man plus long bass within cell with at least20px margin. Baseline465. Face RIGHT, same scale and2arms/2legs with fully connected body. TOP LEFT: BOTH HANDS lift the complete bass HIGH above head, arms braced, instrument diagonal across top, muscular wide stance, no empty raised fist. TOP RIGHT: deep wide squat and torso driven down, BOTH HANDS bring the sharp bass BODY down in front/right to shin height, neck angles up to right, clearly a bass slam not playing. LOWER LEFT: low weighty follow-through with beard flying slightly forward and bass low/right, knees beginning to rise. LOWER RIGHT: proud planted recovery with long angular bass across torso. Preserve big beard/asymmetric ink in every pose. Dynamic heavyweight silhouette and huge musical slam, not a generic horizontal guitar sweep.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create exactly FOUR full-body poses of SAVVAS, bald man with exceptionally long dark beard, muscular heavy frame, black sleeveless vest, black trousers/boots, asymmetric tattooed arms from FIRST accepted reference. Anatomical LEFT arm densely tattooed shoulder-to-wrist; RIGHT upper arm mostly bare, concentrated elbow/forearm ink. FIRST reference controls exact face/body/outfit and his ANGULAR LONG-NECK FOUR-STRING BASS. SECOND reference controls only its successful four bass-slam body poses. Repeat those4body actions while correcting instrument geometry: ONE sharp asymmetric POLYGONAL bass body with angular offset horns, not rounded double-cutaway or six-string guitar. Long thin fretted neck, four thick strings and four tuning pegs. No brand lettering. Square1024x1024,2x2equal512cells, pure magenta with NO shadows/gridlines/text/effects. Entire man plus long bass within cell with at least20px margin. Baseline465. Face RIGHT, same scale and2arms/2legs with fully connected body. TOP LEFT: BOTH HANDS lift the complete bass HIGH above head, arms braced, instrument diagonal across top, muscular wide stance, no empty raised fist. TOP RIGHT: deep wide squat and torso driven down, BOTH HANDS bring the sharp bass BODY down in front/right to shin height, neck angles up to right, clearly a bass slam not playing. LOWER LEFT: low weighty follow-through with beard flying slightly forward and bass low/right, knees beginning to rise. LOWER RIGHT: proud planted recovery with long angular bass across torso. Preserve big beard/asymmetric ink in every pose. Dynamic heavyweight silhouette and huge musical slam, not a generic horizontal guitar sweep.",
+    "seed": 162203,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png",
+    "image_urls": [
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/beard-sprites.png",
+      "https://v3b.fal.media/files/b/0ab7f675/FciY9iYbzscc4r-sU6h7H_79c90e43a617491bb567d5d685f2e7a4.png"
+    ]
+  },
+  "seed": 162203,
+  "requestId": "01a2b215-91ae-76f2-8373-ea7ae117a55e",
+  "generatedAt": "2026-12-26T11:21:42.705Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7f6b9/g6bye9Vsay0h2MCjuaUwH_c81e960855a84c59aba892cd185dad62.png"
+  ],
+  "files": [
+    "savvas-signature-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a four-frame full-body animation sheet of Orestis matching the approved references: short dark hair and beard, sleeveless pale denim vest, black shirt, distressed blue jeans, boots, one dark double-cutaway electric guitar. Crisp original inked game artwork. Four EQUAL512x512 cells arranged2columns by2rows on a1024x1024 flat pure magenta canvas. Each cell contains exactly one complete man and one complete guitar, clean broad magenta gutters with no shadows/text/borders/effects. At least24px empty margin, all hair/boots/guitar tips inside cells. Same body scale, same two planted boots at baseline465px; about400px head-to-boot height. RIGHT-facing throughout. The guitar is being used for a horizontal sweeping game action, NEVER being played or strummed. Both hands hold the guitar NECK as a handle; the GUITAR BODY is the sweeping end. No playing stance except the final recovery. The image must have radically different arm/torso/guitar silhouettes across the four cells, not four similar playing poses. TOP LEFT: clear coiled WINDUP with shoulders turned left, torso leaning back, knees bent; both hands grip the guitar neck at his chest while the broad guitar BODY is far behind him toward the LEFT, neck nearly horizontal; guitar never over head. TOP RIGHT: CONTACT with shoulders driving right, torso leaning forward, both arms extended to the RIGHT at waist/chest height; both hands grip the neck, and the broad guitar BODY reaches FAR TO THE RIGHT beyond both hands, guitar neck points back toward the torso to the LEFT. This is a swinging guitar-body sweep like a horizontal bat action, NOT a jab, strum or hand on strings. LOWER LEFT: strong FOLLOW-THROUGH with torso twisted right, arms carrying the guitar downward across the front of his thighs and guitar BODY low toward the RIGHT; shoulders and knees visibly different from contact. LOWER RIGHT: RECOVERY with knees straightening and shoulders relaxed; one guitar returned to its strapped guarded playing position across the torso, not attacking. Keep every full-body silhouette connected from shoulders through waist to BOTH boots. Exactly two arms/two legs, one guitar and one slack shoulder strap per frame. Preserve the exact face/outfit, do not add accessories or lettering. IMPORTANT: do not copy the reference's neutral stance into all cells. Invent the four requested full-body actions clearly.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a four-frame full-body animation sheet of Orestis matching the approved references: short dark hair and beard, sleeveless pale denim vest, black shirt, distressed blue jeans, boots, one dark double-cutaway electric guitar. Crisp original inked game artwork. Four EQUAL512x512 cells arranged2columns by2rows on a1024x1024 flat pure magenta canvas. Each cell contains exactly one complete man and one complete guitar, clean broad magenta gutters with no shadows/text/borders/effects. At least24px empty margin, all hair/boots/guitar tips inside cells. Same body scale, same two planted boots at baseline465px; about400px head-to-boot height. RIGHT-facing throughout. The guitar is being used for a horizontal sweeping game action, NEVER being played or strummed. Both hands hold the guitar NECK as a handle; the GUITAR BODY is the sweeping end. No playing stance except the final recovery. The image must have radically different arm/torso/guitar silhouettes across the four cells, not four similar playing poses. TOP LEFT: clear coiled WINDUP with shoulders turned left, torso leaning back, knees bent; both hands grip the guitar neck at his chest while the broad guitar BODY is far behind him toward the LEFT, neck nearly horizontal; guitar never over head. TOP RIGHT: CONTACT with shoulders driving right, torso leaning forward, both arms extended to the RIGHT at waist/chest height; both hands grip the neck, and the broad guitar BODY reaches FAR TO THE RIGHT beyond both hands, guitar neck points back toward the torso to the LEFT. This is a swinging guitar-body sweep like a horizontal bat action, NOT a jab, strum or hand on strings. LOWER LEFT: strong FOLLOW-THROUGH with torso twisted right, arms carrying the guitar downward across the front of his thighs and guitar BODY low toward the RIGHT; shoulders and knees visibly different from contact. LOWER RIGHT: RECOVERY with knees straightening and shoulders relaxed; one guitar returned to its strapped guarded playing position across the torso, not attacking. Keep every full-body silhouette connected from shoulders through waist to BOTH boots. Exactly two arms/two legs, one guitar and one slack shoulder strap per frame. Preserve the exact face/outfit, do not add accessories or lettering. IMPORTANT: do not copy the reference's neutral stance into all cells. Invent the four requested full-body actions clearly.",
+    "seed": 161002,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png",
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab680bd/O6-6V3BC57TacacG3bDAC_z2dbqEBd.png",
+      "https://raw.githubusercontent.com/melkor54248/DrunkardBattleOfBands/f1e113c3c11e339ce69c1648aa60e44e4398be24/public/assets/generated/denim-sprites.png"
+    ]
+  },
+  "seed": 161002,
+  "requestId": "01a2b1f5-85d7-7fe3-a5f0-26dab3eddd1d",
+  "generatedAt": "2026-12-26T10:46:42.296Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7f5e7/cOhxKFYgB0oVXzm7cNHg4_d1a0a86c17b94cccb3e7f3879fa19371.png"
+  ],
+  "files": [
+    "orestis-signature-pilot-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping."
+}

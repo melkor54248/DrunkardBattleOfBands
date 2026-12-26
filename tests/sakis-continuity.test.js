@@ -84,7 +84,7 @@ test('repaired figures keep a connected torso and both complete boots within the
   }
 });
 
-test('actual combo, heavy and Blast Beat still select distinct original attack frames at unchanged contacts', () => {
+test('ordinary combo/heavy retain original frames; Blast Beat selects dedicated stick contacts at unchanged timing', () => {
   for (const [move, frame] of [['jab', 7], ['cross', 8], ['kick', 9], ['heavy', 11]]) {
     const game = createGame('plaid'), player = game.player;
     game.enemies.forEach(enemy => { enemy.cooldown = 100; enemy.x = 1300; });
@@ -101,7 +101,7 @@ test('actual combo, heavy and Blast Beat still select distinct original attack f
   player.action = signatureAction(player, 1);
   for (let index = 0; index < player.action.contacts.length; index++) {
     player.action.elapsed = player.action.contacts[index].at + 0.001;
-    assert.equal(selectSpriteFrame(player, 0), [7, 8, 9][index]);
+    assert.equal(selectSpriteFrame(player, 0), [1, 3, 5][index]);
   }
   assert.equal(SIGNATURES.plaid.cost, 100);
 });

@@ -2,7 +2,9 @@ import { SPRITE_DATA } from './sprite-data.js';
 import { VILLAIN_DATA } from './villain-data.js';
 import { ASSIST_DATA } from './assist-data.js';
 import { DRINK_DATA } from './drink-data.js';
-import { signatureFor, signatureVisual } from './signatures.js';
+import { SIGNATURE_ART_DATA } from './signature-art-data.js';
+import { signatureSpriteFrame } from './signature-art.js';
+import { signatureVisual } from './signatures.js';
 import { animationState, MOVES, sampleAnimation } from './animation.js';
 import { sampleGuest } from './assists.js';
 import { areaRoles } from './config.js';
@@ -66,6 +68,19 @@ export class SpriteBank {
 
 export const heroSprites = new SpriteBank();
 export const drinkSprites = new SpriteBank(() => new Image(), DRINK_DATA);
+export let signatureSprites = new SpriteBank(() => new Image(), SIGNATURE_ART_DATA);
+let signatureArtController = new AbortController();
+export function loadSignatureSprites() {
+  if (signatureSprites.state === 'error') releaseSignatureSprites();
+  return signatureSprites.load(signatureArtController.signal);
+}
+export function releaseSignatureSprites() {
+  signatureArtController.abort(new Error('Signature artwork load cancelled.'));
+  for (const image of signatureSprites.images.values()) image.src = '';
+  signatureSprites.images.clear();
+  signatureSprites = new SpriteBank(() => new Image(), SIGNATURE_ART_DATA);
+  signatureArtController = new AbortController();
+}
 export let assistSprites = new SpriteBank(() => new Image(), ASSIST_DATA);
 let assistArtController = new AbortController();
 
@@ -238,10 +253,7 @@ export function selectSpriteFrame(actor, time = 0) {
   if (actor.action) {
     const action = actor.action, timing = MOVES[action.move];
     if (action.signatureId) {
-      const visual = signatureVisual(action);
-      if (visual.phase === 'recovery' && visual.progress > 0.8) return 0;
-      const move = signatureFor(action.signatureId).poses[visual.index];
-      return (visual.phase === 'anticipation' ? { jab: 6, cross: 6, kick: 12, heavy: 10 } : { jab: 7, cross: 8, kick: 9, heavy: 11 })[move];
+      return signatureSpriteFrame(action) ?? 0;
     }
     if (!timing) throw new Error(`No sprite animation for move ${action.move}.`);
     const contact = action.activeAt ?? timing.activeAt * action.duration / timing.duration;
@@ -260,7 +272,16 @@ export function selectSpriteFrame(actor, time = 0) {
 }
 
 export function drawHeroSprite(ctx, actor, time, scale = 1, portrait = false) {
-  const drinking = animationState(actor) === 'drink';
+  const state = animationState(actor);
+  const drinking = state === 'drink';
+  const signatureFrame = state === 'special' && !actor.landing && actor.action?.signatureId ?
+    signatureSpriteFrame(actor.action) : null;
+  if (signatureFrame !== null) {
+    const data = SIGNATURE_ART_DATA[actor.id];
+    if (!data) throw new Error(`Unknown signature artwork: ${actor.id}`);
+    return paintSprite(ctx, actor, data, signatureSprites.get(actor.id), signatureFrame, time,
+      scale * data.drawScale, portrait);
+  }
   const data = (drinking ? DRINK_DATA : SPRITE_DATA)[actor.id];
   if (!data) throw new Error(`Unknown generated hero: ${actor.id}`);
   const image = (drinking ? drinkSprites : heroSprites).get(actor.id);
