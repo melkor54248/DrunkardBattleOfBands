@@ -12,6 +12,24 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Abusive / second ally / v1.25.0
+
+The second alliance slot is **ABUSIVE**, using the owner's approved
+photo-inspired guitarist: long dark curls, a black sleeveless metal shirt,
+dark jeans, boots and a sharp angular black guitar. The face was revised and
+approved before creating the animation atlas.
+
+**IRON GUARD** still gives the caller immediate five-second invulnerability.
+The former uppercut is now a guitar strike: preparation poses6/7/8, then
+one30-damage contact on frame9. Targeting, knockback, contact timing, charges,
+cooldown, keyboard2/controller/touch controls and co-op ownership are unchanged.
+Other allies and saved charge slots are unaffected.
+
+Sixteen whole-body transparent poses replace the old second-guest bank at the
+same4MiB decoded size, with a pixel-identical lossless WebP offline variant.
+Only the approved musician-only photograph crop was uploaded for reference;
+photographs and photographic reference URLs are not shipped.
+
 ## Crystal Tears / Thunder Line / v1.24.0
 
 The first alliance slot is now **CRYSTAL TEARS**: the owner-approved drummer
@@ -735,7 +753,7 @@ All signatures break guards, but the vulnerable sip/windup can be interrupted
 by damage or dodge, cancelling unresolved contacts. Hype is spent immediately
 and never refunded; signature hits/KOs cannot recharge their own Hype.
 Brief0.16s protection begins at each actual contact, not at activation.
-Iron Bastion's existing shield can still protect a sip. Overdrive speeds the
+Abusive's existing shield can still protect a sip. Overdrive speeds the
 attack/recovery to60% duration but preserves the full readable0.60s sip.
 Player/guest attacks still generate Hype normally; co-op ownership stays personal.
 
@@ -910,7 +928,7 @@ the gate. Defeat the Velvet King and the remaining fighters to win.
 | Key | Ally | Assist |
 |---|---|---|
 | 1 | Crystal Tears | Drummer casts 32/32/31 ranged thunder from his sticks into the captured forward lane |
-| 2 | Iron Bastion | Iron Warden uppercuts nearby targets for 30 damage; immediate five-second invulnerability |
+| 2 | Abusive | Guitarist strikes nearby targets for30 damage; immediate five-second invulnerability |
 | 3 | Steel Revenants | Steel Rider enters and slams nearby targets for 20 damage and three-second stun |
 | 4 | Redline Riot | Overdrive delivers a 12/12 dash combo; immediate six-second movement/attack-recovery boost |
 | 5 | Ashen Requiem | Pit Reaper leaps between current-wave targets with 42-damage spinning strikes |
@@ -923,10 +941,10 @@ perform at a time; the called button reads **ON STAGE** until the fighter exits.
 Damage now lands on the visible hit frames, not when you press the button.
 Target IDs are chosen at call time; dead opponents are skipped and new waves
 are not added. Guests enter, approach, attack, recover and run off-screen.
-All five alliance labels are fictional heavy-metal-inspired names, not real
-bands or endorsements. Summon visuals are five original fictional fighters,
-not portraits of famous band members. No logos,
-recordings, lyrics, or signature characters from those bands are included.
+Crystal Tears and Abusive are owner-requested photo-inspired allies.
+The other three alliances remain fictional heavy-metal-inspired fighters,
+not endorsements or portraits of famous band members. No copied logos,
+recordings, lyrics, or signature characters from unrelated bands are included.
 
 Review the [original guest lineup](public/assets/generated/concepts/backstage-guests-lineup.png).
 The approved balanced fal.ai batch used twelve successful image requests

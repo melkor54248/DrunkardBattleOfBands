@@ -1,5 +1,24 @@
 # Drunkard: Battle of the Bands
 
+## Abusive alliance replacement
+
+Owner approved replacing Iron Bastion in slot2 with **Abusive**, using the
+supplied guitarist photograph and a face-resemblance revision approved before
+atlas generation. Keep long dark curls, lean build, black sleeveless shirt,
+dark jeans/boots and an angular black guitar. No copied logos or audience.
+
+**Iron Guard** retains immediate five-second caller-only invulnerability,
+one shared slot2 charge and the five-second shared cooldown. A guitar strike
+replaces the uppercut visually: preparation frames6/7/8 and one30-damage frame9
+contact at0.23s, with unchanged0.5s duration/280force. Initial targeting remains
+strict280horizontal/150depth; actual contact still uses the existing forward
+melee check. No damage, buff, targeting or save changes; other allies are intact.
+
+The accepted16-pose bank uses true alpha and the same4MiB decoded size. Only
+the approved masked musician crop was uploaded for reference; originals and
+photographic CDN URLs stay private. Art/runtime/QA execute directly, with
+tests and source/embedded summons as the acceptance path.
+
 ## Crystal Tears alliance replacement
 
 Owner approved replacing Riffstorm in slot1 with Crystal Tears, keeping ability
@@ -259,7 +278,7 @@ certification; the aggressive legal-input benchmark clears faster.
 | C18 | Mobile controls | Eight-way sliding pad and simultaneous held attacks; releasing/cancelling one pointer must not release another. All actions, allies and pause fit portrait/landscape viewports from320x568 /568x320 with at least44x44 CSS-pixel targets and a16:9 stage. TOUCH overrides automatic visibility; the named signature button reflects Hype and grounded readiness. Rotation pauses and clears held input. |
 | C19 | Graphic-novel opening | Six illustrated panels establish rejection, resolve and rival home turf, ending at Disco Inferno before selection. Next/Back, arrow keys, Skip/Escape, replay and freely paced reading work on desktop/mobile. Text stays editable, images have descriptions, reduced motion disables reveal effects, and missing comic art warns without blocking selection or combat. |
 | C20 | Area art loading | Start waits for four heroes, guests and entrance cast. Every interior/venue doorway freezes play while the next area's complete cast loads; guests release before overlapping rival banks. Failure/Retry/Menu, cancellation, stale-load protection and replay to entrance all work. Live application-owned character pixels stay within64MiB. |
-| C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Iron Bastion/Redline Riot retain immediate buffs and gain real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/party defeat/victory cancels guests; a single downed co-op hero does not. |
+| C21 | Guest combat animation | Five distinct original guest atlases, sixteen poses each. Arrival/approach/windup/contact/recovery/exit are simulation-owned and pause with play. Abusive/Redline Riot retain immediate buffs and real attacks. Contact poses match HP changes; dead or next-wave targets cannot receive extra guest hits. Gate/party defeat/victory cancels guests; a single downed co-op hero does not. |
 | C22 | Venue victory comics | Three two-panel live-concert/travel chapters appear at completed venue exits. Final victory shows a Greek-pop concert and mixed-scene encore before results. Reuse intro Next/Back/Skip/Escape, no timers. Preserve campaign state and exactly-once gate bonuses; no combat or new-venue rendering under the comic. Missing optional art cannot block progress. |
 | C23 | Expanded opposition | Frontal guards block light attacks and telegraph counters; heavy/rear/special/guest attacks bypass or break guard. Flankers take depth routes; synth/EDM variants commit to marked lunges. All eight leaders unlock three readable attack patterns over health phases, snapshot attacks, and expose recovery. No invulnerable boss waiting phases. |
 | C24 | PC local co-op | Exactly two different heroes, independent keyboard/controller streams and health/Hype, shared screen/score/streak/charges, no friendly fire. Two-second nearby uninterrupted revival restores35% health with2s grace. Damage/distance/release interrupts revival; both down loses.800-unit motion-only tether keeps a downed teammate reachable. Both alive at doors, exactly-once per-member healing and shared refills; final boss victory needs one survivor. Dual named HUDs, P1/P2 markers, separate co-op best, deliberate resume after focus/device loss, full offline support and unchanged solo touch. No mobile or online co-op. |
@@ -370,8 +389,8 @@ by `src/sprites.js`; `src/config.js` still owns all mechanical tuning.
 
 - Crystal Tears / Thunder Line / drummer: forward720-unit call lane,75-unit depth;
   up to95damage per target through three32/32/31 ranged drumstick thunder contacts.
-- Iron Bastion / Iron Guard / Iron Warden: immediate five-second invulnerability;
-  a 30-damage uppercut for targets within 280 horizontal / 150 depth units.
+- Abusive / Iron Guard / guitarist: immediate five-second invulnerability;
+  a30-damage guitar strike for targets within280horizontal/150depth units.
 - Steel Revenants / Steel Shock / Steel Rider: nearby targets within 370 horizontal /
   160 depth units take 20 damage and three-second stun on the visible ground slam.
 - Redline Riot / Overdrive: immediate six-second 55% movement / 40% attack-recovery

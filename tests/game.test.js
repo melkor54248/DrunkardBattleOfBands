@@ -354,7 +354,7 @@ test('Crystal Tears assist is a long directional lane attack with one charge', (
   assert.equal(rear.enemies[0].hp, 1000);
 });
 
-test('Iron Bastion shield prevents an impact and decays with simulation time', () => {
+test('Abusive shield prevents an impact and decays with simulation time', () => {
   const game = isolated(), enemy = game.enemies[0];
   summonAssist(game, 1);
   assert.equal(game.player.invulnerable, 5);

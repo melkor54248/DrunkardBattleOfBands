@@ -1,5 +1,49 @@
 # Drunkard QA and release record
 
+## Version1.25.0 / Abusive second ally
+
+Release authorized2026-12-26: owner explicitly requested commit, push and
+deployment. Release-manager/QA execute directly for this scoped web release.
+Release gates: fresh338-test pass, offline build below64MiB, exact-commit Pages
+success, normalized live artifact parity and hosted Abusive summon smoke test.
+Console certification is not applicable to this browser-only release.
+
+Rollback: forward-revert this release commit and redeploy through the existing
+Pages workflow; v1.24.0 /e250b79 is the baseline. Preserve user checkpoints,
+history and controls; no save schema changes are introduced.
+
+Owner approved the musician-only crop upload, balanced generation within a
+separate$0.80 cap, and a guitar strike retaining30damage and five-second
+invulnerability. First concept's outfit/hair/guitar/pose were accepted but its
+face was revised; owner explicitly approved the second concept before atlas
+generation. Three requests reserve$0.24, not an invoice claim.
+
+Art/runtime/QA execute directly. Abusive replaces only the second identity/
+bank; Iron Guard, charge slot, cooldown, target/contact data and caller-only
+shield remain. New presentation preparation6/7/8 leads into contact9.
+Original photographs and photographic URLs remain private. The atlas is
+whole-pose processed with no limb stitching, with a pixel-identical WebP.
+The retired second source atlas stays archival and is not loaded or embedded.
+
+Targeted validation:58 Node tests pass, including three new gameplay tests
+for exact shield/charge/contact behavior, pure guitar pose timing and strict
+targeting/P2 ownership, plus the new asset/privacy/mapping test. The offline
+build passes its original64MiB gate. Full regression:338/338 Node tests pass;
+shared Python guest processing tests2/2 pass. Regenerating the accepted Abusive
+bank reproduces identical PNG/WebP, registry and manifest hashes.
+
+Source keyboard2 and native touch on slot2 each produce exactly30damage/score,
+one contact, only the second charge spent and only ally-abusive loaded.
+Player2 keyboard7 produces the same contact, ownerSlot1, no P1 protection and
+positive P2 protection. Embedded HTTP reproduces the same30damage/score/charge
+state and active new guest bank. Source in-game art has the approved curls,
+outfit and connected guitar; its label uses white on a dark backing.
+The lossless offline build is66,305,712bytes, with803,152bytes of headroom
+under64MiB. Other four guest mappings are byte-for-byte unchanged; photographic
+upload URLs are absent from public provenance. The original preview is restored.
+Physical controller/mobile and owner playtest remain manual follow-ups;
+this scoped release does not claim physical-hardware certification.
+
 ## Version1.24.0 / Crystal Tears ally replacement
 
 Owner confirmed first-slot name Crystal Tears / ability Thunder Line and a real

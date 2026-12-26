@@ -67,7 +67,7 @@ export function areaRoles(genre, area) {
 }
 export const ASSISTS = [
   { id: 'crystal-tears', name: 'Crystal Tears', ability: 'THUNDER LINE', description: 'A drummer casts three 32/32/31-damage thunder strikes per target in your forward lane.', color: 'accent' },
-  { id: 'bastion', name: 'Iron Bastion', ability: 'IRON GUARD', description: 'Five seconds of invulnerability plus a guest uppercut dealing 30 damage to nearby targets.', color: 'link' },
+  { id: 'abusive', name: 'Abusive', ability: 'IRON GUARD', description: 'Five seconds of invulnerability plus a guitarist strike dealing 30 damage to nearby targets.', color: 'link' },
   { id: 'revenants', name: 'Steel Revenants', ability: 'STEEL SHOCK', description: 'A guest slams nearby targets for 20 damage and three seconds of stun on contact.', color: 'warning' },
   { id: 'redline', name: 'Redline Riot', ability: 'OVERDRIVE', description: 'A guest delivers a 12/12-damage forward dash combo; six seconds of 55% faster movement and 40% faster attack recovery.', color: 'success' },
   { id: 'requiem', name: 'Ashen Requiem', ability: 'RIFT STORM', description: 'A guest leaps between current-wave targets with 42-damage spinning strikes.', color: 'danger' },

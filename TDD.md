@@ -1,5 +1,29 @@
 # Drunkard technical design
 
+## Abusive / second guest guitarist
+
+ASSISTS[1] now uses transient identity abusive/Abusive, preserving Iron Guard,
+charge-array index1, five-second cooldown and immediate caller-only protection.
+Bindings, button, help and HUD use the new name. createGuest/advanceGuest retain
+all second-slot targeting, chase, contact and interruption logic unchanged.
+sampleGuest adds presentation-only preparation frames7/8 at0.08/0.16s before
+the existing frame9 contact at0.23s. Damage remains30, force280, duration0.5s.
+
+tools/process-abusive.py reuses process-assists.py's shared whole-pose
+matte/baseline normalization and compact_guest. It generates16 RGBA256px cells,
+pivot128/240, a1024x1024 PNG and exact lossless WebP. The accepted second
+bank replaces ally-bastion in ASSIST_DATA/manifest; old source assets remain
+archival, never loaded/embedded. General process-assists.py retains both
+accepted photo-inspired banks when regenerating the remaining three guests.
+No new runtime module or renderer branch is required; the existing selective
+SpriteBank and frozen Retry/Menu/cancellation path load ally-abusive.
+
+The new bank replaces4MiB decoded with4MiB; residency/overlap caps are unchanged.
+Public photographic reference fields are redacted in concept/source/derived
+provenance, and originals/crops stay outside the repository. Owner-approved
+face/outfit concept and source hashes remain traceable. No checkpoint, history
+or binding schema changes; other guests and Crystal thunder stay intact.
+
 ## Crystal Tears / ranged guest thunder
 
 ASSISTS[0] changes transient ID/name to crystal-tears/Crystal Tears while keeping

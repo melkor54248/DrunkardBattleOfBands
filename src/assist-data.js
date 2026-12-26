@@ -1,4 +1,4 @@
-// Generated guest registry; see tools/process-assists.py and tools/process-crystal-tears.py.
+// Generated guest registry; see tools/process-assists.py, tools/process-crystal-tears.py and tools/process-abusive.py.
 export const ASSIST_DATA = {
   "ally-crystal-tears": {
     "url": "./public/assets/generated/ally-crystal-tears-sprites.png",
@@ -196,8 +196,8 @@ export const ASSIST_DATA = {
       ]
     }
   },
-  "ally-bastion": {
-    "url": "./public/assets/generated/ally-bastion-sprites.png",
+  "ally-abusive": {
+    "url": "./public/assets/generated/ally-abusive-sprites.png",
     "cell": 256,
     "columns": 4,
     "rows": 4,
@@ -210,160 +210,160 @@ export const ASSIST_DATA = {
         "name": "ready",
         "index": 0,
         "contentBox": [
-          79,
-          59,
-          183,
-          241
+          72,
+          64,
+          190,
+          240
         ]
       },
       {
         "name": "run-pass-left",
         "index": 1,
         "contentBox": [
-          61,
-          65,
-          194,
-          241
+          78,
+          64,
+          204,
+          240
         ]
       },
       {
         "name": "run-pass-right",
         "index": 2,
         "contentBox": [
+          80,
           63,
-          66,
-          194,
-          241
+          203,
+          240
         ]
       },
       {
         "name": "run-contact-left",
         "index": 3,
         "contentBox": [
-          62,
-          62,
-          194,
-          241
+          72,
+          64,
+          201,
+          240
         ]
       },
       {
         "name": "run-contact-right",
         "index": 4,
         "contentBox": [
-          63,
+          77,
           62,
-          194,
-          241
+          203,
+          240
         ]
       },
       {
-        "name": "arrive",
+        "name": "greeting",
         "index": 5,
         "contentBox": [
-          72,
-          77,
-          184,
-          241
+          78,
+          63,
+          206,
+          240
         ]
       },
       {
-        "name": "windup",
+        "name": "guitar-windup",
         "index": 6,
         "contentBox": [
-          62,
-          65,
-          184,
-          241
-        ]
-      },
-      {
-        "name": "jab-contact",
-        "index": 7,
-        "contentBox": [
-          47,
-          65,
-          205,
-          241
-        ]
-      },
-      {
-        "name": "combo-contact",
-        "index": 8,
-        "contentBox": [
-          57,
+          68,
           69,
           210,
-          241
+          240
         ]
       },
       {
-        "name": "uppercut-contact",
+        "name": "guitar-rise-first",
+        "index": 7,
+        "contentBox": [
+          69,
+          64,
+          206,
+          240
+        ]
+      },
+      {
+        "name": "guitar-rise-second",
+        "index": 8,
+        "contentBox": [
+          69,
+          64,
+          205,
+          240
+        ]
+      },
+      {
+        "name": "guitar-strike-contact",
         "index": 9,
         "contentBox": [
-          77,
-          54,
-          179,
-          241
+          69,
+          63,
+          203,
+          240
         ]
       },
       {
-        "name": "slam-windup",
+        "name": "high-guard",
         "index": 10,
         "contentBox": [
-          81,
-          52,
-          179,
-          241
+          71,
+          64,
+          202,
+          240
         ]
       },
       {
-        "name": "slam-contact",
+        "name": "guard-reset",
         "index": 11,
         "contentBox": [
-          67,
-          78,
-          177,
+          72,
+          63,
+          202,
           241
         ]
       },
       {
-        "name": "leap",
+        "name": "enter-stride",
         "index": 12,
         "contentBox": [
-          84,
-          91,
-          168,
-          241
+          72,
+          66,
+          201,
+          240
         ]
       },
       {
-        "name": "spin-contact",
+        "name": "guitar-recovery",
         "index": 13,
         "contentBox": [
-          48,
-          57,
-          222,
-          241
+          68,
+          64,
+          212,
+          240
         ]
       },
       {
-        "name": "dash-contact",
+        "name": "farewell",
         "index": 14,
         "contentBox": [
-          32,
-          78,
-          217,
-          241
+          75,
+          63,
+          200,
+          240
         ]
       },
       {
-        "name": "exit",
+        "name": "exit-stride",
         "index": 15,
         "contentBox": [
-          54,
-          54,
-          197,
-          241
+          66,
+          60,
+          209,
+          240
         ]
       }
     ]

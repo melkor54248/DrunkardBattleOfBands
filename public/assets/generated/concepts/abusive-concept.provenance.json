@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Edit ONLY THE FACE of the FIRST IMAGE, the generated full-body Abusive guitarist concept. Owner explicitly wants EVERYTHING ELSE KEPT EXACTLY: identical long dark curly hair silhouette/length, lean body, sleeveless black shirt and original white chest sigil, both arms/hands, black angular guitar, dark jeans, boots, stance, dimensions, framing, background and comic style. SECOND IMAGE is the authorized masked face/hair photograph of this same musician. Improve facial resemblance strongly: closely match his actual slender oval face, less exaggerated/chiseled cheek and jaw planes, natural narrower straight nose and nose bridge, eye/brow spacing and brow angle, subtle slightly downturned lips, natural rounded chin and light facial stubble. Match his distinctive visible profile/three-quarter proportions rather than a generic handsome comic hero. Retain the first image head orientation, but faithfully transfer the actual facial proportions from the photograph; no aging him, no heavy full beard, no broad square action-hero jaw, no exaggerated hooked nose. The black area across the mouth in the reference is an excluded microphone, NOT a moustache or facial feature; reconstruct natural lips without any microphone. Keep his long curls falling partly over the face, not new hairstyles. Professional fine inked graphic-novel shading, preserve natural skin and fine restrained facial detail. Do not modify any clothing, instrument, body, pose or background. No photo collage, extra people, logos, text, effects or watermark.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Edit ONLY THE FACE of the FIRST IMAGE, the generated full-body Abusive guitarist concept. Owner explicitly wants EVERYTHING ELSE KEPT EXACTLY: identical long dark curly hair silhouette/length, lean body, sleeveless black shirt and original white chest sigil, both arms/hands, black angular guitar, dark jeans, boots, stance, dimensions, framing, background and comic style. SECOND IMAGE is the authorized masked face/hair photograph of this same musician. Improve facial resemblance strongly: closely match his actual slender oval face, less exaggerated/chiseled cheek and jaw planes, natural narrower straight nose and nose bridge, eye/brow spacing and brow angle, subtle slightly downturned lips, natural rounded chin and light facial stubble. Match his distinctive visible profile/three-quarter proportions rather than a generic handsome comic hero. Retain the first image head orientation, but faithfully transfer the actual facial proportions from the photograph; no aging him, no heavy full beard, no broad square action-hero jaw, no exaggerated hooked nose. The black area across the mouth in the reference is an excluded microphone, NOT a moustache or facial feature; reconstruct natural lips without any microphone. Keep his long curls falling partly over the face, not new hairstyles. Professional fine inked graphic-novel shading, preserve natural skin and fine restrained facial detail. Do not modify any clothing, instrument, body, pose or background. No photo collage, extra people, logos, text, effects or watermark.",
+    "seed": 172002,
+    "image_urls": [
+      "Private approved musician-only photograph/generated concept; URLs retained in private staging."
+    ],
+    "aspect_ratio": "3:4",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 172002,
+  "requestId": "01a2b2fe-fde4-7930-84f9-6213171239df",
+  "generatedAt": "2026-12-26T15:36:39.684Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7fcb3/0zAtj5vtT0tQzMunrY2uS_13c637c98d4c4497ba7667a9d263577e.png"
+  ],
+  "files": [
+    "abusive-concept-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "referencePolicy": "User-authorized masked head crop; no photographs or photographic CDN URLs committed."
+}

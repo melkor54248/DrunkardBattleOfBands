@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame, step, summonAssist } from '../src/simulation.js';
 import { GUEST_MOVES, createGuest, sampleGuest } from '../src/assists.js';
-import { ARENA_WIDTH, ARENAS } from '../src/config.js';
+import { ARENA_WIDTH, ARENAS, ASSISTS } from '../src/config.js';
 
 function guestFixture() {
   const game = createGame();
@@ -57,6 +57,67 @@ test('shield and overdrive still start immediately while new attacks wait for th
   assert.equal(speed.game.player.overdrive, 6);
   assert.equal(iron.enemy.hp, 1000);
   assert.equal(speed.enemy.hp, 1000);
+});
+
+test('Abusive retains the second slot, shield and exact guitar contact while only presentation changes', () => {
+  assert.equal(ASSISTS[1].id, 'abusive');
+  assert.equal(ASSISTS[1].name, 'Abusive');
+  assert.equal(ASSISTS[1].ability, 'IRON GUARD');
+  assert.deepEqual(GUEST_MOVES[1], { windup: 6, duration: 0.5,
+    contacts: [{ at: 0.23, frame: 9, damage: 30, force: 280 }] });
+  const { game, enemy } = guestFixture();
+  assert.equal(summonAssist(game, 1), true);
+  assert.equal(game.guest.id, 'ally-abusive');
+  assert.equal(game.player.invulnerable, 5);
+  assert.equal(game.assistCooldown, 5);
+  assert.deepEqual(game.assists, [true, false, true, true, true]);
+  assert.equal(summonAssist(game, 1), false);
+  endGuest(game);
+  assert.equal(enemy.hp, 970);
+  assert.deepEqual(game.events.filter(event => event.type === 'assist-contact').map(event => [event.frame, event.damage]), [[9, 30]]);
+});
+
+test('Abusive guitar preparation advances6/7/8 then contact9 without mutating gameplay state', () => {
+  const { game } = guestFixture();
+  const guest = { ...createGuest(game, 1), phase: 'attack', strike: 0 };
+  for (const [time, expected] of [[0, 6], [0.079, 6], [0.08, 7], [0.159, 7], [0.16, 8], [0.229, 8]]) {
+    guest.phaseTime = time;
+    const before = JSON.stringify(guest);
+    assert.equal(sampleGuest(guest).frame, expected);
+    assert.equal(JSON.stringify(guest), before);
+  }
+  guest.strike = 1; guest.phaseTime = 0.23;
+  assert.equal(sampleGuest(guest).frame, 9);
+  guest.phaseTime = 0.36;
+  assert.equal(sampleGuest(guest).frame, 5);
+  const other = { ...guest, index: 2, strike: 0, phaseTime: 0.16 };
+  assert.equal(sampleGuest(other).frame, GUEST_MOVES[2].windup);
+});
+
+test('Abusive preserves strict280/150 initial targeting and shields only the co-op caller', () => {
+  for (const facing of [-1, 1]) {
+    const { game, enemy } = guestFixture();
+    game.player.facing = facing;
+    enemy.x = game.player.x + facing * 279;
+    enemy.y = game.player.y + 149;
+    assert.deepEqual(createGuest(game, 1).targetIds, [enemy.id]);
+    enemy.x = game.player.x + facing * 280;
+    assert.deepEqual(createGuest(game, 1).targetIds, []);
+    enemy.x = game.player.x + facing * 279; enemy.y = game.player.y + 150;
+    assert.deepEqual(createGuest(game, 1).targetIds, []);
+  }
+  const game = createGame('denim', 'bandana'), [p1, p2] = game.players;
+  const enemy = game.enemies[0];
+  Object.assign(enemy, { hp: 1000, maxHp: 1000, x: p2.x + 70, y: p2.y, speed: 0, cooldown: 100 });
+  game.enemies = [enemy];
+  const p1Protection = p1.invulnerable;
+  assert.equal(summonAssist(game, 1, p2), true);
+  assert.equal(game.guest.ownerSlot, 1);
+  assert.equal(p1.invulnerable, p1Protection);
+  assert.equal(p2.invulnerable, 5);
+  assert.deepEqual(game.assists, [true, false, true, true, true]);
+  endGuest(game);
+  assert.equal(enemy.hp, 970);
 });
 
 test('one visible guest owns the stage even if cooldown is manually reset; charges remain intact on rejection', () => {

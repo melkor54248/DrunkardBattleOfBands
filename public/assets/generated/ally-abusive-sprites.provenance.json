@@ -1,0 +1,208 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of EXACTLY the approved Abusive guitarist in the reference. Preserve his approved slender face/straight narrow nose/soft jaw/light stubble, long thick dark shoulder-length curls, lean adult build, bare untattooed arms, BLACK SLEEVELESS METAL T-SHIRT with small original white jagged sigil (not readable text), black strap, dark worn jeans and dark boots. Same ORIGINAL BLACK ANGULAR ELECTRIC GUITAR with pointed body wings and pointed headstock in ALL16poses; BOTH hands hold/control it naturally; no instrument disappears during walking or salute. Strong inked graphic-novel game art and natural proportions. EXACTLY16complete full-body drawings in4equal columns and4equal rows on1024x1024canvas, each256x256cell. Same scale throughout, three-quarter RIGHT-facing, boots on baseline228px in each cell, head-to-boot height about184px. BROAD clear gutters, at least12px margin for every limb, hair, guitar wing and headstock, NEVER cross cells. PURE FLAT MAGENTA RGB255,0,255 background including all gaps between limbs/instrument, no gridlines, shadows, ground, particle effects, labels, letters, logos, borders or watermarks. Connected natural body/hips/legs,2arms/2legs. POSES left-to-right/top-to-bottom: ROW1 (0)ready guitarist guard stance, (1)walk left foot advancing, (2)walk right foot advancing, (3)walk left foot planted/right back; ROW2 (4)walk right foot planted/left back, (5)friendly guitarist greeting while holding guitar securely, (6)UPWARD GUITAR STRIKE WINDUP lowered guitar body near right hip with bent knees and braced torso, (7)early rising guitar-body sweep with both hands firmly controlling guitar, ROW3 (8)middle rising sweep with torso driving upward, (9)FULL UPWARD GUITAR-BODY STRIKE CONTACT at chest/shoulder height to the right with guitar body leading and both hands holding it, strongly DIFFERENT from6/7/8 (NO bare-fist uppercut), (10)compact high guard windup, (11)guitar guard reset, ROW4 (12)compact entering stride, (13)controlled guitar-strike follow-through/recovery, (14)confident farewell while retaining guitar, (15)fast exit stride facing right. Guitar remains one physically coherent instrument, not bending/stretching. No punches, kicks, shields, armor, other instruments/people, cloned heads, dramatic high overhead swings or text. Prioritize complete unclipped smaller figures with wide magenta margins, and keep approved facial resemblance and curls in every frame. Only animation poses change from the reference.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of EXACTLY the approved Abusive guitarist in the reference. Preserve his approved slender face/straight narrow nose/soft jaw/light stubble, long thick dark shoulder-length curls, lean adult build, bare untattooed arms, BLACK SLEEVELESS METAL T-SHIRT with small original white jagged sigil (not readable text), black strap, dark worn jeans and dark boots. Same ORIGINAL BLACK ANGULAR ELECTRIC GUITAR with pointed body wings and pointed headstock in ALL16poses; BOTH hands hold/control it naturally; no instrument disappears during walking or salute. Strong inked graphic-novel game art and natural proportions. EXACTLY16complete full-body drawings in4equal columns and4equal rows on1024x1024canvas, each256x256cell. Same scale throughout, three-quarter RIGHT-facing, boots on baseline228px in each cell, head-to-boot height about184px. BROAD clear gutters, at least12px margin for every limb, hair, guitar wing and headstock, NEVER cross cells. PURE FLAT MAGENTA RGB255,0,255 background including all gaps between limbs/instrument, no gridlines, shadows, ground, particle effects, labels, letters, logos, borders or watermarks. Connected natural body/hips/legs,2arms/2legs. POSES left-to-right/top-to-bottom: ROW1 (0)ready guitarist guard stance, (1)walk left foot advancing, (2)walk right foot advancing, (3)walk left foot planted/right back; ROW2 (4)walk right foot planted/left back, (5)friendly guitarist greeting while holding guitar securely, (6)UPWARD GUITAR STRIKE WINDUP lowered guitar body near right hip with bent knees and braced torso, (7)early rising guitar-body sweep with both hands firmly controlling guitar, ROW3 (8)middle rising sweep with torso driving upward, (9)FULL UPWARD GUITAR-BODY STRIKE CONTACT at chest/shoulder height to the right with guitar body leading and both hands holding it, strongly DIFFERENT from6/7/8 (NO bare-fist uppercut), (10)compact high guard windup, (11)guitar guard reset, ROW4 (12)compact entering stride, (13)controlled guitar-strike follow-through/recovery, (14)confident farewell while retaining guitar, (15)fast exit stride facing right. Guitar remains one physically coherent instrument, not bending/stretching. No punches, kicks, shields, armor, other instruments/people, cloned heads, dramatic high overhead swings or text. Prioritize complete unclipped smaller figures with wide magenta margins, and keep approved facial resemblance and curls in every frame. Only animation poses change from the reference.",
+    "seed": 172101,
+    "image_urls": [
+      "Approved generated Abusive concept; reference URLs retained in private staging."
+    ],
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 172101,
+  "requestId": "01a2b300-d37e-7362-a75f-7acc313ccdca",
+  "generatedAt": "2026-12-26T15:38:39.818Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7fcbf/9sxJuoT7t-YFycTBChDaL_1ec51d6937864ef7b405e76c55fa3cd6.png"
+  ],
+  "files": [
+    "abusive-atlas-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/abusive-atlas-source.png",
+  "sourceSha256": "24d1e5f9131cb0203de881be123554380ae22ed26cf59fd0562af276d59af142",
+  "sha256": "faac69e1b324be75ca300c74538c3b2e3425afb267bd00371fdb421c3d720c48",
+  "embeddedSha256": "e2176a48d2f5b31e92d61cc972adad831097177c2657e17f6b1f34ad09a4d14c",
+  "additionalSources": [],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 4,
+    "pivot": [
+      128,
+      240
+    ],
+    "frames": [
+      {
+        "name": "ready",
+        "index": 0,
+        "contentBox": [
+          72,
+          64,
+          190,
+          240
+        ]
+      },
+      {
+        "name": "run-pass-left",
+        "index": 1,
+        "contentBox": [
+          78,
+          64,
+          204,
+          240
+        ]
+      },
+      {
+        "name": "run-pass-right",
+        "index": 2,
+        "contentBox": [
+          80,
+          63,
+          203,
+          240
+        ]
+      },
+      {
+        "name": "run-contact-left",
+        "index": 3,
+        "contentBox": [
+          72,
+          64,
+          201,
+          240
+        ]
+      },
+      {
+        "name": "run-contact-right",
+        "index": 4,
+        "contentBox": [
+          77,
+          62,
+          203,
+          240
+        ]
+      },
+      {
+        "name": "greeting",
+        "index": 5,
+        "contentBox": [
+          78,
+          63,
+          206,
+          240
+        ]
+      },
+      {
+        "name": "guitar-windup",
+        "index": 6,
+        "contentBox": [
+          68,
+          69,
+          210,
+          240
+        ]
+      },
+      {
+        "name": "guitar-rise-first",
+        "index": 7,
+        "contentBox": [
+          69,
+          64,
+          206,
+          240
+        ]
+      },
+      {
+        "name": "guitar-rise-second",
+        "index": 8,
+        "contentBox": [
+          69,
+          64,
+          205,
+          240
+        ]
+      },
+      {
+        "name": "guitar-strike-contact",
+        "index": 9,
+        "contentBox": [
+          69,
+          63,
+          203,
+          240
+        ]
+      },
+      {
+        "name": "high-guard",
+        "index": 10,
+        "contentBox": [
+          71,
+          64,
+          202,
+          240
+        ]
+      },
+      {
+        "name": "guard-reset",
+        "index": 11,
+        "contentBox": [
+          72,
+          63,
+          202,
+          241
+        ]
+      },
+      {
+        "name": "enter-stride",
+        "index": 12,
+        "contentBox": [
+          72,
+          66,
+          201,
+          240
+        ]
+      },
+      {
+        "name": "guitar-recovery",
+        "index": 13,
+        "contentBox": [
+          68,
+          64,
+          212,
+          240
+        ]
+      },
+      {
+        "name": "farewell",
+        "index": 14,
+        "contentBox": [
+          75,
+          63,
+          200,
+          240
+        ]
+      },
+      {
+        "name": "exit-stride",
+        "index": 15,
+        "contentBox": [
+          66,
+          60,
+          209,
+          240
+        ]
+      }
+    ]
+  },
+  "transformations": [
+    "Shared magenta matte/grid cleanup, whole-pose baseline normalization and uniform compact_guest scaling; no anatomy stitching."
+  ]
+}

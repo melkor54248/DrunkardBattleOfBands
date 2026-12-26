@@ -128,6 +128,7 @@ export function sampleGuest(guest) {
   } else if (guest.phase === 'attack') {
     const contact = move.contacts[guest.strike - 1];
     frame = contact ? contact.frame : move.windup;
+    if (!contact && guest.index === 1) frame = guest.phaseTime >= 0.16 ? 8 : guest.phaseTime >= 0.08 ? 7 : move.windup;
     if (contact && guest.phaseTime > move.contacts.at(-1).at + 0.12) frame = 5;
     if (guest.index === 4) {
       hop = Math.sin(Math.min(1, guest.phaseTime / 0.38) * Math.PI) * 48;

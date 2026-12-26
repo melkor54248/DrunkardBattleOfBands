@@ -5,7 +5,7 @@ export const MENU_ACTIONS = ['up', 'down', 'left', 'right', 'activate', 'back', 
 export const ACTION_LABELS = {
   up: 'Move up', down: 'Move down', left: 'Move left', right: 'Move right', light: 'Strike', heavy: 'Heavy',
   dodge: 'Dodge', jump: 'Jump', special: 'Signature', revive: 'Hold revive', allyNext: 'Select next alliance',
-  allyCall: 'Call selected alliance', assist1: 'Call Crystal Tears', assist2: 'Call Iron Bastion',
+  allyCall: 'Call selected alliance', assist1: 'Call Crystal Tears', assist2: 'Call Abusive',
   assist3: 'Call Steel Revenants', assist4: 'Call Redline Riot', assist5: 'Call Ashen Requiem',
   pause: 'Pause / resume', activate: 'Confirm', back: 'Back / skip comic',
 };

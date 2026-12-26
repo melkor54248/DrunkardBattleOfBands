@@ -1091,7 +1091,7 @@ export class Renderer {
           ctx.fillStyle = c.ink;
           ctx.fillRect(actor.x - 55, actor.y - 242, 110, 15);
           text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10,
-            actor.index === 0 ? c.paper : color, 'center', 'Consolas');
+            actor.index <= 1 ? c.paper : color, 'center', 'Consolas');
         } else {
           const hero = players.includes(actor);
           const flashScale = reducedMotion ? 0 : impactScale(this.feedback.level);

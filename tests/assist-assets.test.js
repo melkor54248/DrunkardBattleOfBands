@@ -16,9 +16,29 @@ const guestHash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const guestReadJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 test('alliance identities use current names throughout shipped labels and runtime data', () => {
-  assert.deepEqual(ASSISTS.map((ally) => ally.name),   ['Crystal Tears', 'Iron Bastion', 'Steel Revenants', 'Redline Riot', 'Ashen Requiem']);
+  assert.deepEqual(ASSISTS.map((ally) => ally.name),   ['Crystal Tears', 'Abusive', 'Steel Revenants', 'Redline Riot', 'Ashen Requiem']);
   const shipped = ['index.html', 'src/config.js', 'src/assist-data.js'].map((path) => readFileSync(resolve(guestProject, path), 'utf8')).join('\n');
   assert.doesNotMatch(shipped, /metallica|iron maiden|judas priest|mot[öo]rhead|slayer/i);
+  assert.doesNotMatch(shipped, /Iron Bastion|ally-bastion/);
+});
+
+test('Abusive has a guitar contact bank and redacted photographic references, with no retired atlas mapping', () => {
+  const data = ASSIST_DATA['ally-abusive'];
+  assert.equal(data.frames[6].name, 'guitar-windup');
+  assert.equal(data.frames[9].name, 'guitar-strike-contact');
+  assert.equal(ASSIST_DATA['ally-bastion'], undefined);
+  const manifest = guestReadJson(resolve(guestProject, 'generated-assets.json'));
+  const asset = manifest.assets.find(entry => entry.id === 'ally-abusive-sprites');
+  assert.equal(asset.embedded_path, 'public/assets/generated/ally-abusive-sprites.webp');
+  assert.ok(!manifest.assets.some(entry => entry.id === 'ally-bastion-sprites'));
+  for (const filename of [asset.provenance,
+    'public/assets/generated/concepts/abusive-concept.provenance.json',
+    'public/assets/generated/sources/abusive-atlas-source.provenance.json']) {
+    const receipt = guestReadJson(resolve(guestProject, filename));
+    assert.ok(receipt.requestId);
+    assert.ok(receipt.input.image_urls.length > 0);
+    assert.ok(receipt.input.image_urls.every(reference => !/^https?:/.test(reference)));
+  }
 });
 
 test('all five original guests have complete true-alpha custom atlases, real provenance and stable pivots', () => {
@@ -158,7 +178,7 @@ test('campaign guest selection retains only one atlas, reuses readiness and reco
     const retry = loadAssistSprites(    'ally-crystal-tears');
     pending.at(-1).onload(); await retry;
     assert.deepEqual([...assistSprites.images.keys()], [    'ally-crystal-tears']);
-    const obsolete = loadAssistSprites('ally-bastion');
+    const obsolete = loadAssistSprites('ally-abusive');
     const cancelled = assert.rejects(obsolete, /cancelled/);
     const oldImage = pending.at(-1);
     const replacement = loadAssistSprites('ally-requiem');

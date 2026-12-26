@@ -13,7 +13,7 @@ if spec is None or spec.loader is None:
 processing = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(processing)
 
-# Preserve native request names for provenance; runtime identities are fictional.
+# Keep legacy source request names; retain reviewed photo-inspired replacements below.
 GUESTS = {
     "riffstorm": ("metallica", "v1"), "bastion": ("maiden", "v1"),
     "revenants": ("priest", "v2"), "redline": ("motorhead", "v1"), "requiem": ("slayer", "v1"),
@@ -55,14 +55,15 @@ def main() -> None:
     records = []
     runtime = {}
     for guest, (source_id, version) in GUESTS.items():
-        if guest == "riffstorm":
+        if guest in ("riffstorm", "bastion"):
+            identity = "crystal-tears" if guest == "riffstorm" else "abusive"
             current = json.loads((root / "generated-assets.json").read_text(encoding="utf-8"))
-            record = next((asset for asset in current["assets"] if asset["id"] == "ally-crystal-tears-sprites"), None)
+            record = next((asset for asset in current["assets"] if asset["id"] == f"ally-{identity}-sprites"), None)
             if record is None:
-                raise ValueError("Prepare Crystal Tears with tools/process-crystal-tears.py before regenerating guests.")
-            data = json.loads((output_dir / "ally-crystal-tears-sprites.json").read_text(encoding="utf-8"))
+                raise ValueError(f"Prepare {identity} with tools/process-{identity}.py before regenerating guests.")
+            data = json.loads((output_dir / f"ally-{identity}-sprites.json").read_text(encoding="utf-8"))
             records.append(record)
-            runtime["ally-crystal-tears"] = {"url": "./public/assets/generated/ally-crystal-tears-sprites.png", **data}
+            runtime[f"ally-{identity}"] = {"url": f"./public/assets/generated/ally-{identity}-sprites.png", **data}
             continue
         name = f"ally-{guest}"
         source_name = f"ally-{source_id}"
