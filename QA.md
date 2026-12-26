@@ -1,5 +1,69 @@
 # Drunkard QA and release record
 
+## Version1.22.0 / issue15 illustrated stage backgrounds
+
+Art/runtime/QA executed directly. Owner chose balanced-tier graphic-novel
+backgrounds, approved a$1.60 total cap including repairs, approved the assembled
+Disco entrance pilot and then approved the remaining eleven scenes.13 actual
+requests reserve$1.04 total; one second-pilot repair was rejected for unwanted
+lettering and is not imported. No provider invoice total is claimed. No further
+generation is required. Release authorized2026-12-26: owner explicitly requested
+commit, push, deployment and issue closure. Release-manager/QA responsibilities
+executed directly. GO for the scoped web release after fresh tests/build,
+exact-commit Pages success and live artifact parity; known hardware/browser
+follow-ups remain disclosed rather than treated as blanket certification.
+
+Rollback: forward-revert this release commit and redeploy using the existing
+Pages workflow; v1.21.0 /b3bb21c is the baseline. Backgrounds are decorative and
+introduce no checkpoint/history/settings schema change. Do not erase saved
+tours, records or control preferences when rolling back.
+
+All twelve backgrounds have reviewed composition, distinct venue identity,
+original source PNGs and provenance. Architecture/floor are independently
+uniformly scaled, with the floor registered to the unchanged lane. JPEGs total
+2,123,406bytes; quality78/4:4:4, measured minimum36.803dB PSNR against lossless
+compositions. The loading-dock wall text was cleaned using adjacent brick.
+
+All-room before/after evidence, including existing fighters and interior
+cases/speaker warning markings:
+- [Disco Inferno, three rooms](public/assets/generated/backgrounds/review-disco.jpg)
+- [Neon Boulevard, three rooms](public/assets/generated/backgrounds/review-synth.jpg)
+- [Bassline Bunker, three rooms](public/assets/generated/backgrounds/review-edm.jpg)
+- [Bouzoukia Royale, three rooms](public/assets/generated/backgrounds/review-greek.jpg)
+
+Validation:
+- Final full suite:319/319 passing. Build succeeds at66,638,468bytes,
+  leaving470,396bytes below the unchanged67,108,864byte limit. Whitespace
+  validation passes; no new package/runtime dependency.
+- Nine focused tests: all12 distinct JPEGs/dimensions/provenance/source+output
+  hashes/uniform crops/encoding bounds; same-key ready/pending deduplication;
+  room/venue supersession and stale callbacks; missing/bad images and retry;
+  menu cancellation/ready release; synchronous image failure; camera bounds
+  with no procedural cache duplication; deterministic Reduced Motion; owned
+  ready and rival-swap art budgets below64MiB.
+- Visible Edge159, local source and embedded HTTP: all12 actual room backgrounds
+  decode through the integrated load flow. Desktop1920x1080 and2560x1440 plus
+  portrait390x844/landscape844x390 fullscreen checks cover aspect containment,
+  touch/alliance button bounds, co-op attack input and right-edge camera coverage.
+  Pause/layout changes exclude active time. No uncaught browser runtime errors.
+- Blocked source background request shows frozen loading with explicit error
+  and Retry/Main Menu. Game/performance/storage snapshots remain unchanged
+  while waiting; unblocking and Retry activates the correct room. Menu
+  cancellation cannot resume or install stale art.
+- Actual unmodified file:// build: native New Tour, artwork loading, Pause and
+  reload/Continue with the exact same checkpoint bytes; no hooks ship.
+- The background change does not touch simulation/config/signatures/checkpoint/
+  performance modules, collision, rewards, enemy placement or accepted actors.
+
+Owned art bounds: ready54.221MiB / arbitrary rival overlap62.531MiB, with old
+background/stage/guest and procedural canvases released before rival overlap.
+Offline payload remains below the unchanged64MiB hard cap; future art additions
+must budget the small remaining headroom rather than silently increase it.
+Public Pages verification must match the release's exact commit and normalized
+embedded HTML; commit/deployment/live-build evidence is posted on issue15 after
+successful publication, before closing it. Physical phone/gamepad and other-browser
+performance/visual acceptance remain manual; no hardware certification claimed.
+
 ## Version1.21.0 / issue14 optional immersive fullscreen
 
 Owner confirmed: entering or exiting fullscreen during a fight pauses and

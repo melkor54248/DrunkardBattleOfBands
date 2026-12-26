@@ -1,0 +1,73 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Rainy industrial loading dock outside a renovated Ladadika music warehouse. Weathered brick, steel roller doors and old loading gantry, small industrial green service lights, recessed delivery bay and distant electrical conduits above the ground. No trucks or crates. Broad wet flat concrete yard across the lower half with worn low contrast markings.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Rainy industrial loading dock outside a renovated Ladadika music warehouse. Weathered brick, steel roller doors and old loading gantry, small industrial green service lights, recessed delivery bay and distant electrical conduits above the ground. No trucks or crates. Broad wet flat concrete yard across the lower half with worn low contrast markings.",
+    "seed": 152006,
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 152006,
+  "requestId": "01a2aea2-d80c-7440-91ba-35f80246a736",
+  "generatedAt": "2026-12-25T19:17:32.830Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7e020/nUOJJ9abhpHvNvE9cxEJ6_6d2ae9020df443cd942754a6758c95d9.png"
+  ],
+  "files": [
+    "edm-loading-dock.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "edm-loading-dock-source.png",
+  "sourceSha256": "8ff97445dc05895c7f78f6edc1de7ce6b053039887b36c348d32244a14a9c375",
+  "sha256": "1c11f78983b0678be534edc52ae898b58fe60dc3b87ec36ffef4cdb9a255b00b",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "runtimeSize": [
+    1480,
+    720
+  ],
+  "composition": {
+    "architectureSource": [
+      0,
+      137.40540540540536,
+      1376,
+      500
+    ],
+    "architectureTarget": [
+      0,
+      0,
+      1480,
+      390
+    ],
+    "floorSource": [
+      187.93939393939394,
+      545,
+      1188.060606060606,
+      768.0
+    ],
+    "floorTarget": [
+      0,
+      390,
+      1480,
+      330
+    ],
+    "notes": "Both layers scale uniformly; deliberate crops register the horizon to the unchanged lane.24px seam blend and gentle floor-only darkening."
+  },
+  "cleanup": [
+    "Remove illegible generated wall lettering by cloning same-wall brick band x0..244/y117..218 to y228..329."
+  ],
+  "jpeg": {
+    "quality": 78,
+    "subsampling": 0,
+    "psnrDb": 38.691121965106156
+  },
+  "role": "Decorative full-room background only; no physics."
+}

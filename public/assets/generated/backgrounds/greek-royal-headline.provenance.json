@@ -1,0 +1,71 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Grand Greek pop headliner concert stage with crimson theatrical proscenium and elegant gold ornament. Layered deep red velvet curtains, grand gilded arch, warm spotlights above, a distant raised bandstand against the rear wall. Broad empty dark warm audience floor lower half; keep gold highlights up high and never bright hazard-like shapes under fighters.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Grand Greek pop headliner concert stage with crimson theatrical proscenium and elegant gold ornament. Layered deep red velvet curtains, grand gilded arch, warm spotlights above, a distant raised bandstand against the rear wall. Broad empty dark warm audience floor lower half; keep gold highlights up high and never bright hazard-like shapes under fighters.",
+    "seed": 152011,
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 152011,
+  "requestId": "01a2aea3-8847-7810-a667-dc65dd9b16ad",
+  "generatedAt": "2026-12-25T19:18:14.401Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7e025/1dgYHfyV-YDraFnaOwDND_270fc51d18494d3abd7df3b94d9cd3ee.png"
+  ],
+  "files": [
+    "greek-royal-headline.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "greek-royal-headline-source.png",
+  "sourceSha256": "6164f3484573d82cb57059b12959fef6f4105c15949d8b8170841075c99a0895",
+  "sha256": "4289a554c7879dd1e0bb038079b82612e05ad561434b694a7e69918fb6859f66",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "runtimeSize": [
+    1480,
+    720
+  ],
+  "composition": {
+    "architectureSource": [
+      0,
+      147.40540540540536,
+      1376,
+      510
+    ],
+    "architectureTarget": [
+      0,
+      0,
+      1480,
+      390
+    ],
+    "floorSource": [
+      145.33333333333326,
+      526,
+      1230.6666666666667,
+      768.0
+    ],
+    "floorTarget": [
+      0,
+      390,
+      1480,
+      330
+    ],
+    "notes": "Both layers scale uniformly; deliberate crops register the horizon to the unchanged lane.24px seam blend and gentle floor-only darkening."
+  },
+  "cleanup": [],
+  "jpeg": {
+    "quality": 78,
+    "subsampling": 0,
+    "psnrDb": 39.27094348830208
+  },
+  "role": "Decorative full-room background only; no physics."
+}

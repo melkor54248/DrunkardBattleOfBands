@@ -1,0 +1,71 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create one production-quality illustrated background for a side-scrolling belt-scrolling rock-band brawler. Detailed original graphic-novel game environment, confident ink contours, painterly materials and atmospheric depth, sophisticated restrained shading, NOT a comic page or poster. Entire image is one wide landscape scene. Setting: a fictional disco club entrance in the historic Ladadika district of Thessaloniki at rainy midnight. Weathered warm brick and ochre plaster facades, tall recessed windows, cast-iron balconies, ornate amber marquee with rows of small warm bulbs and NO lettering, recessed double-door entrance, distant narrow alley architecture and hazy blue night sky. The building frontage and architecture occupy the upper half; render layered near/middle/distant architecture with elegant perspective, not repeated rectangles. Gold disco glow from upper windows contrasts with subdued blue rainy atmosphere. Quiet wet cobblestone/concrete pavement occupies the entire lower 46 percent, broadly horizontal and continuous left to right for freely moving fighters. Floor horizon at approximately54 percent image height; side-view camera looking slightly down, no steep vanishing-point corridor or stairs. Subtle puddle reflections and low-contrast worn material texture, keep the central and lower fighting lane open and visually calm. Architectural detail above the lane, crisp silhouettes and local highlights without bright distracting shapes near character feet. Full-bleed composition with useful scenery at both edges for a camera panning over a slightly wider-than-screen room. No foreground obstacles, crates, speakers, road cases, vehicles, people, crowds, playable characters, musical instruments, billboards, logos, readable text, watermarks, HUD, UI, frames, borders or panel divisions. Do not include a giant central sign or a DRUNKARD wordmark. It must look like a rich believable game location, not flat geometric placeholder art.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create one production-quality illustrated background for a side-scrolling belt-scrolling rock-band brawler. Detailed original graphic-novel game environment, confident ink contours, painterly materials and atmospheric depth, sophisticated restrained shading, NOT a comic page or poster. Entire image is one wide landscape scene. Setting: a fictional disco club entrance in the historic Ladadika district of Thessaloniki at rainy midnight. Weathered warm brick and ochre plaster facades, tall recessed windows, cast-iron balconies, ornate amber marquee with rows of small warm bulbs and NO lettering, recessed double-door entrance, distant narrow alley architecture and hazy blue night sky. The building frontage and architecture occupy the upper half; render layered near/middle/distant architecture with elegant perspective, not repeated rectangles. Gold disco glow from upper windows contrasts with subdued blue rainy atmosphere. Quiet wet cobblestone/concrete pavement occupies the entire lower 46 percent, broadly horizontal and continuous left to right for freely moving fighters. Floor horizon at approximately54 percent image height; side-view camera looking slightly down, no steep vanishing-point corridor or stairs. Subtle puddle reflections and low-contrast worn material texture, keep the central and lower fighting lane open and visually calm. Architectural detail above the lane, crisp silhouettes and local highlights without bright distracting shapes near character feet. Full-bleed composition with useful scenery at both edges for a camera panning over a slightly wider-than-screen room. No foreground obstacles, crates, speakers, road cases, vehicles, people, crowds, playable characters, musical instruments, billboards, logos, readable text, watermarks, HUD, UI, frames, borders or panel divisions. Do not include a giant central sign or a DRUNKARD wordmark. It must look like a rich believable game location, not flat geometric placeholder art.",
+    "seed": 151001,
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 151001,
+  "requestId": "01a2ae9d-2d03-7a70-ba05-36a6339ca97b",
+  "generatedAt": "2026-12-25T19:11:18.356Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7dffb/QM_Tw3n5AKRDb5sy2yfvS_ef49edff02834019870d07e0e6b55c7d.png"
+  ],
+  "files": [
+    "disco-golden-queue-v1.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "disco-golden-queue-source.png",
+  "sourceSha256": "8c170eb784e8d43944da21e30071e449ac1536871deaeb618c50a4c3fcb5e601",
+  "sha256": "a762c9b74f8a320ea4a7f29b7a4ee8a4393bf3700e5d950355a0c0422bad0d40",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "runtimeSize": [
+    1480,
+    720
+  ],
+  "composition": {
+    "architectureSource": [
+      0,
+      235.40540540540536,
+      1376,
+      598
+    ],
+    "architectureTarget": [
+      0,
+      0,
+      1480,
+      390
+    ],
+    "floorSource": [
+      306.7878787878788,
+      598,
+      1069.2121212121212,
+      768.0
+    ],
+    "floorTarget": [
+      0,
+      390,
+      1480,
+      330
+    ],
+    "notes": "Both layers scale uniformly; deliberate crops register the horizon to the unchanged lane.24px seam blend and gentle floor-only darkening."
+  },
+  "cleanup": [],
+  "jpeg": {
+    "quality": 78,
+    "subsampling": 0,
+    "psnrDb": 38.23728309816026
+  },
+  "role": "Decorative full-room background only; no physics."
+}

@@ -17,6 +17,7 @@ import { signatureFor, signatureVisual } from './signatures.js';
 import { INTRO_PANELS, introNavigation } from './intro.js';
 import { encoreForProgress, ENCORE_CHAPTERS } from './encores.js';
 import { StageArt } from './stage-art.js';
+import { BackgroundArt } from './background-art.js';
 import { TourCheckpointStore, checkpointFromBoundary, checkpointWithLeaderIntro, restoreTourCheckpoint } from './checkpoints.js';
 import { PerformanceHistory } from './performance.js';
 import { renderPerformance, renderPerformanceHistory } from './performance-ui.js';
@@ -57,6 +58,7 @@ const audio = new AudioEngine(warn, (message, blocked) => {
 const canvas = $('game');
 const renderer = new Renderer(canvas);
 const campaignStageArt = new StageArt();
+const backgroundArt = new BackgroundArt();
 const input = new Input(canvas, () => pauseTour(), undefined, { keyboard: false });
 const coopAllowed = supportsLocalCoop({ userAgent: navigator.userAgent, platform: navigator.platform,
   maxTouchPoints: navigator.maxTouchPoints, mobile: navigator.userAgentData?.mobile });
@@ -332,6 +334,9 @@ async function loadArenaRivals(pauseOnReady = false, guestIntent = null) {
   guestArtIntent = guestIntent;
   queuedGuestIntent = null;
   releaseAssistSprites();
+  backgroundArt.release();
+  renderer.backgroundArt = null;
+  renderer.backdrops.clear();
   renderer.stageArt = null;
   stageArtController.abort(new Error('Stage artwork load superseded.'));
   campaignStageArt.release();
@@ -344,6 +349,10 @@ async function loadArenaRivals(pauseOnReady = false, guestIntent = null) {
   try {
     await villainSprites.load(genre, area);
     if (request !== rivalLoadRequest || game !== run) return;
+    $('rival-loading-status').textContent = `LOADING ${ARENAS[run.arena].areas[area].name} BACKGROUND...`;
+    await backgroundArt.load(run.arena, area);
+    if (request !== rivalLoadRequest || game !== run) return;
+    renderer.backgroundArt = backgroundArt;
     if (area === 1) {
       $('rival-loading-status').textContent = 'LOADING ANIMATED STAGE EQUIPMENT...';
       await campaignStageArt.load(stageArtController.signal);
@@ -712,6 +721,8 @@ function show(next) {
     releaseAssistSprites();
     stageArtController.abort(new Error('Stage artwork load cancelled.'));
     campaignStageArt.release();
+    backgroundArt.release();
+    renderer.backgroundArt = null;
     renderer.stageArt = null;
     guestArtIntent = queuedGuestIntent = null;
     document.documentElement.dataset.villainStatus = villainSprites.state;
@@ -739,6 +750,10 @@ function show(next) {
     comicWarning = '';
   }
   screen = next;
+  if (!game && ['menu', 'select'].includes(next)) {
+    backgroundArt.release();
+    renderer.backgroundArt = null;
+  }
   syncMusicState();
   document.documentElement.dataset.screen = next;
   syncModeLabel();

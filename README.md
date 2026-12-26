@@ -12,6 +12,34 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Illustrated stage backgrounds / v1.22.0 / issue15
+
+Every venue now has **three distinct graphic-novel backgrounds**: twelve rooms
+in total, replacing the simple procedural stage scenery during gameplay.
+Disco uses rainy Ladadika frontage, a mirrored amber hall and golden showroom;
+synth-pop moves through a neon arcade, prismatic gallery and rooftop skyline;
+EDM uses a loading dock, generator hall and reactor-themed concert stage;
+Greek pop has a velvet terrace, gilded ballroom and crimson royal proscenium.
+
+Architecture and quiet floor textures are cropped and uniformly scaled as
+separate layers to register the unchanged fighting lane. Characters, props,
+hazard warnings, pickups, exits and HUD stay gameplay-owned, not baked into the
+art. Restrained existing rain/light effects remain Reduced Motion-compatible;
+no new hit-stop, combat rules, collision, rewards or checkpoint policy.
+
+Only the current room's background is decoded. Room/venue transitions and guest
+art loads use the existing frozen artwork-loading screen with Retry/Main Menu;
+failed or cancelled loads cannot start combat with missing or stale scenery.
+Desktop fullscreen and mobile layouts use the same backgrounds, as does the
+self-contained offline build. The accepted JPEGs total2,123,406bytes and have
+source/provenance records; original PNGs and comparison sheets are not embedded.
+
+Before/after reviews:
+[Disco](public/assets/generated/backgrounds/review-disco.jpg),
+[Synth-pop](public/assets/generated/backgrounds/review-synth.jpg),
+[EDM](public/assets/generated/backgrounds/review-edm.jpg),
+[Greek pop](public/assets/generated/backgrounds/review-greek.jpg).
+
 ## Optional fullscreen / v1.21.0 / issue14
 
 Use **ENTER FULLSCREEN / EXIT FULLSCREEN** in the header from the menu, a fight

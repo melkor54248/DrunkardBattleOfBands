@@ -1,5 +1,54 @@
 # Drunkard technical design
 
+## Current-room background artwork / issue15
+
+background-art-data.js maps all twelve canonical arena:area keys to1480x720
+opaque JPEGs. background-art.js owns one ready image or one pending request:
+same-key loads deduplicate, dimensions are checked before activation, invalid/
+failed loads reject explicitly, supersession/menu cancellation clears image
+sources and rejects pending work, and obsolete callbacks cannot activate.
+get rejects missing/wrong-room state instead of silently presenting fallback
+art as a successfully loaded gameplay scene.
+
+Main releases the previous background and procedural canvas cache BEFORE rival
+bank overlap. After the new rival bank becomes current, it loads the room
+background, then existing stage/guest art, under the existing request/run token
+and frozen loading/Retry/Menu UX. Focus loss retains the existing deliberate
+resume policy. Menu/selection with no game releases the ready image. Guest
+loading uses the same bounded flow. No background operation calls simulation
+step, saves a checkpoint, awards score or records a result.
+
+Renderer draws the ready JPEG at the same clamped local-camera offset as the
+original scene, without creating another full-room canvas cache. The old
+procedural renderer remains for non-game menu presentation and before/after
+reviews, not for successful gameplay loading. Generated rooms use reduced
+beam opacity so painterly detail and enemy warnings remain readable; optional
+existing effects freeze under Reduced Motion. Canvas DPR/backing limits and
+fullscreen aspect containment are unchanged.
+
+Source PNGs1376x768 are preserved with hashes. Each provenance sidecar records
+the real provider/model/prompt/seed/request, source and output hashes, exact
+architecture/floor crops and independently uniform scales, quiet floor
+darkening and a narrow24px seam blend. The generated loading-dock wall lettering
+was removed by cloning an adjacent same-wall brick band; the rejected second
+pilot with unwanted marquee text is not imported. The first assembled pilot
+direction was owner-approved before generating the remaining eleven.
+
+JPEG quality78 with4:4:4 sampling yields2,123,406encoded bytes total; measured
+PSNR versus the lossless compositions is at least36.803dB. Both layers scale
+uniformly; physics comes entirely from existing gameplay definitions.
+Generated-assets manifest includes accepted JPEGs as opaque decorative assets;
+build.js now embeds JPEG MIME correctly alongside existing PNG assets. Original
+sources and review sheets are tracked but not embedded.
+
+One owned decoded background =4,262,400bytes (about4.065MiB). Ready
+heroes/drinks/current rivals/stage/one guest/background peak56,855,040bytes
+(54.221MiB). Arbitrary old/new rival overlap peaks65,568,768bytes (62.531MiB),
+with stage/guest/background/procedural caches released first. Both remain under
+64MiB. These are owned decoded-art bounds, not total browser process memory;
+canvas backing, audio, comic presentation and browser internals remain separate.
+Offline HTML remains under67,108,864bytes; no new runtime dependency or service.
+
 ## Optional fullscreen / issue14
 
 `fullscreen.js` owns the standard Fullscreen API, not simulation or persistence.

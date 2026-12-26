@@ -1,0 +1,71 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Grand golden disco showroom headliner stage. Sweeping curved gilded proscenium, sculptural concentric gold arches, velvet amber curtains, tiny mirrorball sparkles above, recessed stage risers against the distant back wall. Broad empty dark glossy audience floor below, no raised platform or obstacles in the playable ground.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Grand golden disco showroom headliner stage. Sweeping curved gilded proscenium, sculptural concentric gold arches, velvet amber curtains, tiny mirrorball sparkles above, recessed stage risers against the distant back wall. Broad empty dark glossy audience floor below, no raised platform or obstacles in the playable ground.",
+    "seed": 152002,
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 152002,
+  "requestId": "01a2aea2-5ff7-7821-8616-5d913ffea71e",
+  "generatedAt": "2026-12-25T19:17:01.939Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7e01d/tPdVB0d61qdMahtzZnxcY_09ba32fd1ae24ec1a9fc29de6a20dbc1.png"
+  ],
+  "files": [
+    "disco-midnight-showroom.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "disco-midnight-showroom-source.png",
+  "sourceSha256": "648bfd4814f2af220c39e34bd36ff2bf2f6b7e75cb795f2bb3b7c5ac3910580c",
+  "sha256": "27d3634fda0c19bface228c24942452d599b4e98d8fb40710326ea2ce85e47d8",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "runtimeSize": [
+    1480,
+    720
+  ],
+  "composition": {
+    "architectureSource": [
+      0,
+      85.40540540540536,
+      1376,
+      448
+    ],
+    "architectureTarget": [
+      0,
+      0,
+      1480,
+      390
+    ],
+    "floorSource": [
+      0.0,
+      450,
+      1376.0,
+      756.8108108108108
+    ],
+    "floorTarget": [
+      0,
+      390,
+      1480,
+      330
+    ],
+    "notes": "Both layers scale uniformly; deliberate crops register the horizon to the unchanged lane.24px seam blend and gentle floor-only darkening."
+  },
+  "cleanup": [],
+  "jpeg": {
+    "quality": 78,
+    "subsampling": 0,
+    "psnrDb": 36.803038263669656
+  },
+  "role": "Decorative full-room background only; no physics."
+}

@@ -1,0 +1,71 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Industrial EDM generator hall inside a historic brick warehouse. Massive generators, ribbed ventilation equipment and overhead pipes located ONLY against the distant back wall above the floor horizon, steel catwalks and restrained green LED indicators. Broad empty dark charcoal concrete dancefloor occupying lower half, all equipment off the playable lane.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a single original full-bleed illustrated game background for a side-scrolling belt-scrolling rock-band brawler. Detailed graphic-novel environment matching crisp inked character sprites: confident thin ink contours, painterly aged materials, nuanced atmospheric perspective, rich architectural depth, dramatic but restrained light. NOT a comic page, poster, flat vector placeholder or photorealistic scene. Wide16:9 landscape. Side view with a slightly downward camera, broad horizontally continuous open ground, no steep corridor perspective. IMPORTANT: architecture and distant environment belong in the UPPER HALF. Its lowest wall/door boundary should meet the broad floor at approximately50-54 percent image height. Entire LOWER HALF is a quiet unobstructed playable floor for full-height fighters; low-contrast texture and subtle reflections only. No foreground clutter, people, crowds, fighters, vehicles, weapons, instruments, crates, road cases, standalone speakers, pickups, healthbars, UI, frames, borders, logos, readable lettering, watermarks or divided panels. Do NOT write any text, including the word NO. Useful scenery at both edges for camera panning. Maintain broad readable spaces behind characters and their feet. Industrial EDM generator hall inside a historic brick warehouse. Massive generators, ribbed ventilation equipment and overhead pipes located ONLY against the distant back wall above the floor horizon, steel catwalks and restrained green LED indicators. Broad empty dark charcoal concrete dancefloor occupying lower half, all equipment off the playable lane.",
+    "seed": 152007,
+    "aspect_ratio": "16:9",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 152007,
+  "requestId": "01a2aea3-151d-7e80-bd7a-ac6badcf54fb",
+  "generatedAt": "2026-12-25T19:17:46.812Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7e022/ItR6MCNDaLeOq1kyOq22E_73a58cd29e1e4122b1235f03f6476de4.png"
+  ],
+  "files": [
+    "edm-generator-hall.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "edm-generator-hall-source.png",
+  "sourceSha256": "1ceac2500c7644acfac2d448c4b818929a54b7c3121c78fc2c631cd43c212ac8",
+  "sha256": "eb6409198390a3f1c7ebc51262df2ee54a2f48d5b273fe90914aba4ccedf43f6",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "runtimeSize": [
+    1480,
+    720
+  ],
+  "composition": {
+    "architectureSource": [
+      0,
+      49.40540540540536,
+      1376,
+      412
+    ],
+    "architectureTarget": [
+      0,
+      0,
+      1480,
+      390
+    ],
+    "floorSource": [
+      0.0,
+      420,
+      1376.0,
+      726.8108108108108
+    ],
+    "floorTarget": [
+      0,
+      390,
+      1480,
+      330
+    ],
+    "notes": "Both layers scale uniformly; deliberate crops register the horizon to the unchanged lane.24px seam blend and gentle floor-only darkening."
+  },
+  "cleanup": [],
+  "jpeg": {
+    "quality": 78,
+    "subsampling": 0,
+    "psnrDb": 39.05067276154085
+  },
+  "role": "Decorative full-room background only; no physics."
+}

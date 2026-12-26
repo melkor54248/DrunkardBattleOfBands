@@ -1,5 +1,32 @@
 # Drunkard: Battle of the Bands
 
+## Stage visual direction / issue15
+
+Owner selected detailed graphic-novel venue artwork matching the character art,
+approved the assembled Disco entrance preview, then approved all twelve rooms.
+The visual pass is decorative: preserve the original fighting belt, actors,
+encounter placement, cases/speaker hazards, exits, pickups, reward rules,
+checkpoints, performance formula and each hero's signature.
+
+| Venue | Entrance | Interior | Headliner room |
+| --- | --- | --- | --- |
+| Disco Inferno | Golden Queue: aged Ladadika frontage, amber marquee, wet paving | Mirrorball Floor: mirrored paneling, hanging mirrorballs, dark wood | Midnight Showroom: layered gilded arches and amber curtains |
+| Neon Boulevard | Neon Arcade: cyan/magenta glass frontage and rainy brick alley | Prism Gallery: glass facets, cyan lines and cold blue floor | Rooftop Transmission: city/waterfront skyline and elevated stage canopy |
+| Bassline Bunker | Loading Dock: wet warehouse yard and steel gantries | Generator Hall: back-wall machinery, catwalks and green indicators | Reactor Stage: suspended lighting rings, mesh and LED towers |
+| Bouzoukia Royale | Velvet Terrace: ochre courtyard, warm sconces and distant fountain | Gilded Ballroom: chandeliers, fluted columns and quiet wood floor | Royal Headline: crimson velvet proscenium and gold ornament |
+
+Keep rich architecture above the lane and broad lower-contrast floor under
+fighters. The scenery must not suggest new collidable obstacles or contain
+baked fighters/HUD. Doors/cases/hazard rectangles remain runtime objects.
+Existing gameplay exit-door graphics remain authoritative even where the
+background contains decorative architecture. No foreground layer may obscure
+combat, and no extra parallax/motion is required to communicate depth.
+Restrained rain/lighting supplements the art; Reduced Motion freezes optional
+motion rather than hiding warning information. Normal combat has no hit-stop.
+
+UI/art/engineering own visual integration and loading; QA owns all-room
+comparisons, layout, failure/lifecycle and budget checks. Owner playtest is next.
+
 ## Optional immersive display / issue14
 
 Owner-approved policy: choosing fullscreen or returning to windowed mode during

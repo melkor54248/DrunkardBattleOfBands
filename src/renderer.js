@@ -959,12 +959,12 @@ export class Renderer {
   background(time, arenaIndex, reducedMotion, area = 0) {
     const ctx = this.ctx, c = this.colors, accent = c[ARENAS[arenaIndex].color];
     const key = `${arenaIndex}:${area}`;
-    if (!this.backdrops.has(key)) {
+    if (!this.backgroundArt && !this.backdrops.has(key)) {
       this.backdrops.clear();
       this.backdrops.set(key, this.makeBackdrop(arenaIndex, area));
     }
     const localCamera = clamp(this.camera - arenaIndex * ARENA_WIDTH, 0, ARENA_WIDTH - WIDTH);
-    ctx.drawImage(this.backdrops.get(key), -localCamera, 0);
+    ctx.drawImage(this.backgroundArt ? this.backgroundArt.get(arenaIndex, area) : this.backdrops.get(key), -localCamera, 0);
     if (area === 0) {
       ctx.save(); ctx.globalAlpha = 0.2; ctx.strokeStyle = c.link; ctx.lineWidth = 1;
       for (let i = 0; i < 60; i++) {
@@ -974,7 +974,7 @@ export class Renderer {
       }
       ctx.restore();
     } else if (area === 2) {
-      ctx.save(); ctx.globalAlpha = 0.12;
+      ctx.save(); ctx.globalAlpha = this.backgroundArt ? 0.035 : 0.12;
       for (let i = 0; i < 8; i++) {
         const x = i * 190 - localCamera * 0.7;
         polygon(ctx, [[x, 135], [x + 100, 145], [x + 40, 390]], accent);
@@ -982,6 +982,7 @@ export class Renderer {
       ctx.restore();
     }
     ctx.save();
+    ctx.globalAlpha = this.backgroundArt ? 0.28 : 1;
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 5; i++) {
       const x = 100 + i * 270 - localCamera;

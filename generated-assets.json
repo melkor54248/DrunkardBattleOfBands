@@ -7645,6 +7645,294 @@
         "physics_role": "decorative",
         "notes": "Sprite presentation only. Existing stage.js owns fixed case footing72x44 and exact hazard zone220x80; no generated collision shapes."
       }
+    },
+    {
+      "id": "background-disco-golden-queue",
+      "path": "public/assets/generated/backgrounds/disco-golden-queue.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/disco-golden-queue.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "a762c9b74f8a320ea4a7f29b7a4ee8a4393bf3700e5d950355a0c0422bad0d40"
+    },
+    {
+      "id": "background-disco-mirrorball-floor",
+      "path": "public/assets/generated/backgrounds/disco-mirrorball-floor.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/disco-mirrorball-floor.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "8b6fda02cdaebf061bac650c6bdb610fa9d184111487cf49e17c7ef5c5f587d7"
+    },
+    {
+      "id": "background-disco-midnight-showroom",
+      "path": "public/assets/generated/backgrounds/disco-midnight-showroom.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/disco-midnight-showroom.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "27d3634fda0c19bface228c24942452d599b4e98d8fb40710326ea2ce85e47d8"
+    },
+    {
+      "id": "background-synth-neon-arcade",
+      "path": "public/assets/generated/backgrounds/synth-neon-arcade.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/synth-neon-arcade.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "804f677a3e0c4ba7fe9b84c3285cbb69eece0b4dfce37b53982b13806e06a9c5"
+    },
+    {
+      "id": "background-synth-prism-gallery",
+      "path": "public/assets/generated/backgrounds/synth-prism-gallery.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/synth-prism-gallery.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "ccefd71906a7b445a8ca90da253d9c9143ff4e3f3a9c4388b40091fabf8c6dfd"
+    },
+    {
+      "id": "background-synth-rooftop-transmission",
+      "path": "public/assets/generated/backgrounds/synth-rooftop-transmission.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/synth-rooftop-transmission.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "acf8429d0b742c5267dabf506a7beca9a5ac44f0b1f0bce7d0cc29ba592ad539"
+    },
+    {
+      "id": "background-edm-loading-dock",
+      "path": "public/assets/generated/backgrounds/edm-loading-dock.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/edm-loading-dock.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "1c11f78983b0678be534edc52ae898b58fe60dc3b87ec36ffef4cdb9a255b00b"
+    },
+    {
+      "id": "background-edm-generator-hall",
+      "path": "public/assets/generated/backgrounds/edm-generator-hall.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/edm-generator-hall.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "eb6409198390a3f1c7ebc51262df2ee54a2f48d5b273fe90914aba4ccedf43f6"
+    },
+    {
+      "id": "background-edm-reactor-stage",
+      "path": "public/assets/generated/backgrounds/edm-reactor-stage.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/edm-reactor-stage.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "774f538113e087686a4a42fbc9ec7e062931befddc1f6fc590e1ddb41d53f5f8"
+    },
+    {
+      "id": "background-greek-velvet-terrace",
+      "path": "public/assets/generated/backgrounds/greek-velvet-terrace.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/greek-velvet-terrace.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "1f0c0505516755b136165b4d4e9df968d46b1be75fc05b013fbefec5e7b8426f"
+    },
+    {
+      "id": "background-greek-gilded-ballroom",
+      "path": "public/assets/generated/backgrounds/greek-gilded-ballroom.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/greek-gilded-ballroom.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "338a9c44529ffdef8ccf2f97eb29fd22770ea611f306720f3e75126ba877ed40"
+    },
+    {
+      "id": "background-greek-royal-headline",
+      "path": "public/assets/generated/backgrounds/greek-royal-headline.jpg",
+      "background_policy": "opaque",
+      "corner_alpha_policy": "opaque",
+      "provenance": "public/assets/generated/backgrounds/greek-royal-headline.provenance.json",
+      "source_size": {
+        "width": 1480,
+        "height": 720
+      },
+      "integration": {
+        "display_size": {
+          "width": 1480,
+          "height": 720
+        },
+        "physics_role": "decorative",
+        "anchor": {
+          "x": 0,
+          "y": 0
+        },
+        "notes": "Current room only. Uniformly scaled cropped architecture/floor, no gameplay obstacle."
+      },
+      "sha256": "4289a554c7879dd1e0bb038079b82612e05ad561434b694a7e69918fb6859f66"
     }
   ]
 }
