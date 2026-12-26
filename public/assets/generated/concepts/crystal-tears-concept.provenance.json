@@ -1,0 +1,30 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Revise the first generated Crystal Tears drummer character to look like a REAL HEAVY METAL MUSICIAN, NOT a plain tidy waiter or corporate vest. Preserve his approved face, small chin goatee/soul patch, short dark hair, plain low black cap, adult build, complete full-body right-facing ready-to-cast pose and TWO wooden drumsticks. Second image is the SAME man face reference. Exact layered outfit: BLACK PATCHED SLEEVELESS METAL VEST over an OPEN WHITE COLLARED SHORT-SLEEVE SHIRT, with a BLACK METAL-GRAPHIC T-SHIRT clearly visible underneath. The WHITE SHIRT IS OPEN FROM NECK TO HEM, not buttoned shut: show a substantial black graphic T-shirt chest/abdomen between the white shirt edges. T-shirt graphic: original red lightning/skull sigil with jagged white riff-like marks, detailed original heavy-metal artwork, NO copied band logos or readable lettering. Vest: dense small SILVER STRASS/RHINESTONES and metal stud accents along shoulders, lapel edges and seams, several elaborate embroidered geometric/skull/music patches with WHITE OUTLINED/SHIELD-SHAPED borders, like a worn decorated metal battle vest. Do not replace decorations with empty grey rectangles. Natural highlights on the silver rhinestones, restrained and not magical particles. Add modest silver necklaces/chain and wrist bracelets, not new tattoos. BLUE JEANS with clearly RIPPED/TORN distressed knees and worn thigh fabric, a restrained waist chain, dark sturdy boots. Black cap may have a small plain original geometric patch, no text/logo. Keep white short sleeves ending above elbows, bare untattooed forearms, black vest ending at waist with open front, black metal tee underneath. Strong professional inked graphic-novel brawler artwork, rich material/detail contrast and natural skin. NO light long-sleeve jacket, NO closed white button shirt, NO suits, NO sunglasses/full beard, NO extra people/instruments, NO text, logos, photographic background, watermarks or copying the photo composition. Plain dark-grey background, no ground/shadows/lightning/glow/effects. Entire character/boots/sticks within generous margins. Focus on authentic decorated HEAVY METAL styling with ripped jeans and strass.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Revise the first generated Crystal Tears drummer character to look like a REAL HEAVY METAL MUSICIAN, NOT a plain tidy waiter or corporate vest. Preserve his approved face, small chin goatee/soul patch, short dark hair, plain low black cap, adult build, complete full-body right-facing ready-to-cast pose and TWO wooden drumsticks. Second image is the SAME man face reference. Exact layered outfit: BLACK PATCHED SLEEVELESS METAL VEST over an OPEN WHITE COLLARED SHORT-SLEEVE SHIRT, with a BLACK METAL-GRAPHIC T-SHIRT clearly visible underneath. The WHITE SHIRT IS OPEN FROM NECK TO HEM, not buttoned shut: show a substantial black graphic T-shirt chest/abdomen between the white shirt edges. T-shirt graphic: original red lightning/skull sigil with jagged white riff-like marks, detailed original heavy-metal artwork, NO copied band logos or readable lettering. Vest: dense small SILVER STRASS/RHINESTONES and metal stud accents along shoulders, lapel edges and seams, several elaborate embroidered geometric/skull/music patches with WHITE OUTLINED/SHIELD-SHAPED borders, like a worn decorated metal battle vest. Do not replace decorations with empty grey rectangles. Natural highlights on the silver rhinestones, restrained and not magical particles. Add modest silver necklaces/chain and wrist bracelets, not new tattoos. BLUE JEANS with clearly RIPPED/TORN distressed knees and worn thigh fabric, a restrained waist chain, dark sturdy boots. Black cap may have a small plain original geometric patch, no text/logo. Keep white short sleeves ending above elbows, bare untattooed forearms, black vest ending at waist with open front, black metal tee underneath. Strong professional inked graphic-novel brawler artwork, rich material/detail contrast and natural skin. NO light long-sleeve jacket, NO closed white button shirt, NO suits, NO sunglasses/full beard, NO extra people/instruments, NO text, logos, photographic background, watermarks or copying the photo composition. Plain dark-grey background, no ground/shadows/lightning/glow/effects. Entire character/boots/sticks within generous margins. Focus on authentic decorated HEAVY METAL styling with ripped jeans and strass.",
+    "seed": 171003,
+    "image_urls": [
+      "Private approved photographic/generated references; URLs retained in private staging."
+    ],
+    "aspect_ratio": "3:4",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 171003,
+  "requestId": "01a2b2c2-5546-7eb3-a1e3-152df2478e62",
+  "generatedAt": "2026-12-26T14:30:24.012Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7fb26/DvHZowzey6y5kfkIUUcF6_6174579925054b1e953ca665db6bc481.png"
+  ],
+  "files": [
+    "crystal-tears-concept-v3.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "referencePolicy": "User-authorized drummer-only crops; no photographs or photo CDN URLs committed."
+}

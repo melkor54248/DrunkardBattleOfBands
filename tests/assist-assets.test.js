@@ -15,8 +15,8 @@ const guestProject = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const guestHash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const guestReadJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
-test('alliance identities use the new fictional names throughout shipped labels and runtime data', () => {
-  assert.deepEqual(ASSISTS.map((ally) => ally.name), ['Riffstorm', 'Iron Bastion', 'Steel Revenants', 'Redline Riot', 'Ashen Requiem']);
+test('alliance identities use current names throughout shipped labels and runtime data', () => {
+  assert.deepEqual(ASSISTS.map((ally) => ally.name),   ['Crystal Tears', 'Iron Bastion', 'Steel Revenants', 'Redline Riot', 'Ashen Requiem']);
   const shipped = ['index.html', 'src/config.js', 'src/assist-data.js'].map((path) => readFileSync(resolve(guestProject, path), 'utf8')).join('\n');
   assert.doesNotMatch(shipped, /metallica|iron maiden|judas priest|mot[öo]rhead|slayer/i);
 });
@@ -152,12 +152,12 @@ test('campaign guest selection retains only one atlas, reuses readiness and reco
       await loadAssistSprites(id);
       assert.equal(pending.length, count);
     }
-    const failure = loadAssistSprites('ally-riffstorm');
+    const failure = loadAssistSprites(    'ally-crystal-tears');
     pending.at(-1).onerror();
     await assert.rejects(failure, /Cannot load generated artwork/);
-    const retry = loadAssistSprites('ally-riffstorm');
+    const retry = loadAssistSprites(    'ally-crystal-tears');
     pending.at(-1).onload(); await retry;
-    assert.deepEqual([...assistSprites.images.keys()], ['ally-riffstorm']);
+    assert.deepEqual([...assistSprites.images.keys()], [    'ally-crystal-tears']);
     const obsolete = loadAssistSprites('ally-bastion');
     const cancelled = assert.rejects(obsolete, /cancelled/);
     const oldImage = pending.at(-1);

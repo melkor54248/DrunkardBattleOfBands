@@ -4,6 +4,8 @@ import { partyPlayers, PARTY_TETHER, REVIVE_SECONDS } from './simulation.js';
 import { signatureFor, signatureVisual } from './signatures.js';
 import { ImpactFeedback, IMPACT_LIMITS, impactScale } from './impact.js';
 import { STAGE_RULES } from './stage.js';
+import { ASSIST_DATA } from './assist-data.js';
+import { crystalThunderPaths } from './thunder.js';
 
 function drawSignatureShape(ctx, x, y, spec, facing, color, filled = false) {
   if (spec.shape === 'radial') {
@@ -1088,7 +1090,8 @@ export class Renderer {
           drawAssistSprite(ctx, actor, 1.04, reducedMotion);
           ctx.fillStyle = c.ink;
           ctx.fillRect(actor.x - 55, actor.y - 242, 110, 15);
-          text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10, color, 'center', 'Consolas');
+          text(ctx, ASSISTS[actor.index].name.toUpperCase(), actor.x, actor.y - 231, 10,
+            actor.index === 0 ? c.paper : color, 'center', 'Consolas');
         } else {
           const hero = players.includes(actor);
           const flashScale = reducedMotion ? 0 : impactScale(this.feedback.level);
@@ -1103,6 +1106,16 @@ export class Renderer {
               ctx.fillStyle = c.success; ctx.fillRect(actor.x - 58, y + 10, 116 * actor.reviveProgress / REVIVE_SECONDS, 9);
             }
           }
+        }
+      }
+      if (game.guest?.index === 0) {
+        for (const bolt of crystalThunderPaths(game.guest, time, ASSIST_DATA[game.guest.id], reducedMotion)) {
+          ctx.save(); ctx.globalAlpha = bolt.alpha;
+          line(ctx, bolt.points, c.link, 4);
+          line(ctx, bolt.points, c.paper, 1.2);
+          ctx.globalAlpha *= 0.6;
+          for (const branch of bolt.branches) line(ctx, branch, c.link, 1.5);
+          ctx.restore();
         }
       }
       if (game.mode === 'coop' && Math.abs(players[0].x - players[1].x) >= PARTY_TETHER - 50) {

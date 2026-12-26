@@ -1,0 +1,232 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/nano-banana-2/edit",
+  "quality": "balanced",
+  "type": "image",
+  "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of EXACTLY the approved Crystal Tears drummer in the reference. Same face, plain low black cap, small chin goatee/soul patch, short dark hair, untattooed arms, BLACK PATCHED SLEEVELESS METAL VEST decorated with silver strass/rhinestone/stud details, OPEN WHITE COLLARED SHORT-SLEEVE SHIRT over BLACK METAL-GRAPHIC T-SHIRT with original red skull/lightning design, torn blue jeans, silver chains/bracelets, dark boots. Exactly TWO wooden drumsticks in his hands in EVERY pose. No guitars/drums, no sunglasses/full beard. Crisp inked graphic-novel game artwork, preserve accepted adult proportions/outfit. EXACTLY16complete full-body drawings in4equal columns and4equal rows on1024x1024canvas, each256x256cell. All figures same scale, three-quarter RIGHT-facing, boots on baseline228px within cell, head-to-boot height about184px. Broad clear gutters, at least12px margin for every limb and stick tip; no figure spans cells. PURE FLAT MAGENTA RGB255,0,255 background including gaps between arms/legs/sticks. NO shadows, ground, particle effects, lightning/glow, labels, letters, logos, gridlines, borders, watermarks or extra people. Effects will be rendered in game. Whole connected torso/hips/legs,2arms/2legs with natural hands holding2sticks. POSES left-to-right/top-to-bottom: ROW1 (0)neutral ready stance, (1)walk left foot advancing, (2)walk right foot advancing, (3)walk left foot planted/right back. ROW2 (4)walk right foot planted/left back, (5)friendly drummer salute holding both sticks, (6)caster WINDUP holding both sticks at chest pointed right, (7)FIRST CAST front arm extends stick diagonally forward/right, other hand retains second stick near waist. ROW3 (8)SECOND CAST opposite arm crosses chest and extends its stick horizontally/right, other arm guards with its stick, (9)small recoil resetting both hands/sticks, (10)DOUBLE CAST WINDUP both sticks lifted diagonally over shoulders (not enormous overhead), (11)FINAL DOUBLE CAST both arms drive the TWO sticks forward/right in parallel at chest height with a braced stance, DIFFERENT from7/8. ROW4 (12)compact entering stride, (13)settling recovery to normal guard, (14)confident farewell drummer gesture holding both sticks, (15)fast exit stride facingright. These are ranged thunder CASTING motions from drumstick tips, NOT punches, kicks, guitar slams or literal throwing-away sticks. Retain both sticks in palms. Keep crystal/stud details and torn knees throughout, but no actual text/logos. Smaller complete figures with broad magenta gutters are better than cropped limbs. CRITICAL REPAIR: Every one of the16figures visibly holds EXACTLY TWO wooden drumsticks. Walking frames1/2/3/4/12/15 must have one clearly protruding40px stick in EACH hand, never an empty clenched fist. Salute frames5/14 retain two sticks, held visibly even while greeting. Two sticks must not merge into one shape. Make each walking leg phase different. Preserve the correct casting poses7/8/11, approved face/outfit, full intact limbs and broad margins. Do not simplify away sticks.",
+  "input": {
+    "image_size": "square",
+    "num_images": 1,
+    "prompt": "Create a professional 2D game ANIMATION SPRITE ATLAS of EXACTLY the approved Crystal Tears drummer in the reference. Same face, plain low black cap, small chin goatee/soul patch, short dark hair, untattooed arms, BLACK PATCHED SLEEVELESS METAL VEST decorated with silver strass/rhinestone/stud details, OPEN WHITE COLLARED SHORT-SLEEVE SHIRT over BLACK METAL-GRAPHIC T-SHIRT with original red skull/lightning design, torn blue jeans, silver chains/bracelets, dark boots. Exactly TWO wooden drumsticks in his hands in EVERY pose. No guitars/drums, no sunglasses/full beard. Crisp inked graphic-novel game artwork, preserve accepted adult proportions/outfit. EXACTLY16complete full-body drawings in4equal columns and4equal rows on1024x1024canvas, each256x256cell. All figures same scale, three-quarter RIGHT-facing, boots on baseline228px within cell, head-to-boot height about184px. Broad clear gutters, at least12px margin for every limb and stick tip; no figure spans cells. PURE FLAT MAGENTA RGB255,0,255 background including gaps between arms/legs/sticks. NO shadows, ground, particle effects, lightning/glow, labels, letters, logos, gridlines, borders, watermarks or extra people. Effects will be rendered in game. Whole connected torso/hips/legs,2arms/2legs with natural hands holding2sticks. POSES left-to-right/top-to-bottom: ROW1 (0)neutral ready stance, (1)walk left foot advancing, (2)walk right foot advancing, (3)walk left foot planted/right back. ROW2 (4)walk right foot planted/left back, (5)friendly drummer salute holding both sticks, (6)caster WINDUP holding both sticks at chest pointed right, (7)FIRST CAST front arm extends stick diagonally forward/right, other hand retains second stick near waist. ROW3 (8)SECOND CAST opposite arm crosses chest and extends its stick horizontally/right, other arm guards with its stick, (9)small recoil resetting both hands/sticks, (10)DOUBLE CAST WINDUP both sticks lifted diagonally over shoulders (not enormous overhead), (11)FINAL DOUBLE CAST both arms drive the TWO sticks forward/right in parallel at chest height with a braced stance, DIFFERENT from7/8. ROW4 (12)compact entering stride, (13)settling recovery to normal guard, (14)confident farewell drummer gesture holding both sticks, (15)fast exit stride facingright. These are ranged thunder CASTING motions from drumstick tips, NOT punches, kicks, guitar slams or literal throwing-away sticks. Retain both sticks in palms. Keep crystal/stud details and torn knees throughout, but no actual text/logos. Smaller complete figures with broad magenta gutters are better than cropped limbs. CRITICAL REPAIR: Every one of the16figures visibly holds EXACTLY TWO wooden drumsticks. Walking frames1/2/3/4/12/15 must have one clearly protruding40px stick in EACH hand, never an empty clenched fist. Salute frames5/14 retain two sticks, held visibly even while greeting. Two sticks must not merge into one shape. Make each walking leg phase different. Preserve the correct casting poses7/8/11, approved face/outfit, full intact limbs and broad margins. Do not simplify away sticks.",
+    "seed": 171102,
+    "image_urls": [
+      "https://v3b.fal.media/files/b/0ab7fb26/DvHZowzey6y5kfkIUUcF6_6174579925054b1e953ca665db6bc481.png"
+    ],
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "output_format": "png"
+  },
+  "seed": 171102,
+  "requestId": "01a2b2cc-f658-7941-93ae-9498c6c2d84c",
+  "generatedAt": "2026-12-26T14:42:07.404Z",
+  "sourceUrls": [
+    "https://v3b.fal.media/files/b/0ab7fb6c/VPykPJ435DZqRvzO5Vkql_129fc105143043318c2c56da5959ef0a.png"
+  ],
+  "files": [
+    "crystal-tears-atlas-v2.png"
+  ],
+  "license": "Generated via fal.ai; review provider and upstream model license terms before shipping.",
+  "sourceFile": "sources/crystal-tears-atlas-source.png",
+  "sourceSha256": "9bee1c4bc3bfed7f81830f3f5c59138d23b658e596882b2cdf110a234ed9eaf2",
+  "sha256": "a466ef9c33c10f167f0df5bf75e55588c92fc1a3278bc15b90c26471475566f0",
+  "embeddedSha256": "ad717522921a653c4c7d89bb0fabed43d4fdd4ee2d67b786747044cc576e0ae5",
+  "additionalSources": [],
+  "sprite": {
+    "cell": 256,
+    "columns": 4,
+    "rows": 4,
+    "pivot": [
+      128,
+      240
+    ],
+    "frames": [
+      {
+        "name": "ready",
+        "index": 0,
+        "contentBox": [
+          74,
+          61,
+          189,
+          241
+        ]
+      },
+      {
+        "name": "run-pass-left",
+        "index": 1,
+        "contentBox": [
+          75,
+          64,
+          194,
+          240
+        ]
+      },
+      {
+        "name": "run-pass-right",
+        "index": 2,
+        "contentBox": [
+          77,
+          64,
+          197,
+          241
+        ]
+      },
+      {
+        "name": "run-contact-left",
+        "index": 3,
+        "contentBox": [
+          76,
+          64,
+          192,
+          240
+        ]
+      },
+      {
+        "name": "run-contact-right",
+        "index": 4,
+        "contentBox": [
+          77,
+          64,
+          192,
+          240
+        ]
+      },
+      {
+        "name": "salute",
+        "index": 5,
+        "contentBox": [
+          75,
+          62,
+          186,
+          241
+        ]
+      },
+      {
+        "name": "thunder-windup",
+        "index": 6,
+        "contentBox": [
+          78,
+          62,
+          199,
+          241
+        ]
+      },
+      {
+        "name": "thunder-cast-first",
+        "index": 7,
+        "contentBox": [
+          72,
+          62,
+          218,
+          241
+        ]
+      },
+      {
+        "name": "thunder-cast-cross",
+        "index": 8,
+        "contentBox": [
+          78,
+          61,
+          196,
+          241
+        ]
+      },
+      {
+        "name": "cast-reset",
+        "index": 9,
+        "contentBox": [
+          78,
+          61,
+          191,
+          241
+        ]
+      },
+      {
+        "name": "double-thunder-windup",
+        "index": 10,
+        "contentBox": [
+          78,
+          56,
+          187,
+          241
+        ]
+      },
+      {
+        "name": "double-thunder-cast",
+        "index": 11,
+        "contentBox": [
+          77,
+          62,
+          210,
+          241
+        ]
+      },
+      {
+        "name": "enter-stride",
+        "index": 12,
+        "contentBox": [
+          84,
+          58,
+          191,
+          241
+        ]
+      },
+      {
+        "name": "recovery",
+        "index": 13,
+        "contentBox": [
+          78,
+          60,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "farewell",
+        "index": 14,
+        "contentBox": [
+          76,
+          56,
+          194,
+          241
+        ]
+      },
+      {
+        "name": "exit-stride",
+        "index": 15,
+        "contentBox": [
+          75,
+          62,
+          198,
+          240
+        ]
+      }
+    ],
+    "thunderTips": {
+      "7": [
+        [
+          218,
+          101
+        ]
+      ],
+      "8": [
+        [
+          196,
+          111
+        ]
+      ],
+      "11": [
+        [
+          190,
+          95
+        ],
+        [
+          209,
+          105
+        ]
+      ]
+    }
+  },
+  "transformations": [
+    "Shared matte/whole-pose baseline normalization and uniform compact guest scaling; no limb stitching."
+  ]
+}

@@ -66,7 +66,7 @@ export function areaRoles(genre, area) {
   return [...new Set(arena.waves.slice(area * WAVES_PER_AREA, (area + 1) * WAVES_PER_AREA).flat())];
 }
 export const ASSISTS = [
-  { id: 'riffstorm', name: 'Riffstorm', ability: 'THUNDER LINE', description: 'A guest charges down your forward lane with a 32/32/31-damage punch, kick and guitar-slam combo per target.', color: 'accent' },
+  { id: 'crystal-tears', name: 'Crystal Tears', ability: 'THUNDER LINE', description: 'A drummer casts three 32/32/31-damage thunder strikes per target in your forward lane.', color: 'accent' },
   { id: 'bastion', name: 'Iron Bastion', ability: 'IRON GUARD', description: 'Five seconds of invulnerability plus a guest uppercut dealing 30 damage to nearby targets.', color: 'link' },
   { id: 'revenants', name: 'Steel Revenants', ability: 'STEEL SHOCK', description: 'A guest slams nearby targets for 20 damage and three seconds of stun on contact.', color: 'warning' },
   { id: 'redline', name: 'Redline Riot', ability: 'OVERDRIVE', description: 'A guest delivers a 12/12-damage forward dash combo; six seconds of 55% faster movement and 40% faster attack recovery.', color: 'success' },

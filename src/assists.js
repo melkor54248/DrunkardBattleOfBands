@@ -1,6 +1,12 @@
 import { ARENA_WIDTH, BELT, ASSISTS, clamp } from './config.js';
 
 export const GUEST_TIMING = { enter: 0.34, exit: 0.42, salute: 0.25, approachSpeed: 2600 };
+export const CRYSTAL_THUNDER = Object.freeze({ reach: 720, lane: 75, behind: 16, seconds: 0.16 });
+export function crystalTargetInRange(origin, target) {
+  const dx = target.x - origin.x, dy = Math.abs(target.y - origin.y);
+  return target.hp > 0 && dx * origin.facing >= -CRYSTAL_THUNDER.behind &&
+    Math.abs(dx) < CRYSTAL_THUNDER.reach && dy < CRYSTAL_THUNDER.lane;
+}
 export const GUEST_MOVES = [
   { windup: 6, duration: 0.64, contacts: [
     { at: 0.22, frame: 7, damage: 32, force: 500 },
@@ -21,7 +27,7 @@ export function createGuest(game, index, player = game.player) {
   const candidates = game.enemies.filter((enemy) => {
     if (enemy.hp <= 0) return false;
     const dx = enemy.x - player.x, dy = Math.abs(enemy.y - player.y);
-    if (index === 0) return dx * player.facing >= -16 && Math.abs(dx) < 720 && dy < 75;
+    if (index === 0) return crystalTargetInRange(player, enemy);
     if (index === 1) return Math.abs(dx) < 280 && dy < 150;
     if (index === 2) return Math.abs(dx) < 370 && dy < 160;
     if (index === 3) return dx * player.facing >= -16 && Math.abs(dx) < 600 && dy < 110;
@@ -33,6 +39,7 @@ export function createGuest(game, index, player = game.player) {
     entryX: player.x - player.facing * 100, entryY: player.y,
     phase: 'enter', phaseTime: 0, elapsed: 0, walkPhase: 0, strike: 0,
     targetIds: candidates.map((enemy) => enemy.id), targetCursor: 0,
+    ...(index === 0 ? { castOrigin: { x: player.x, y: player.y, facing: player.facing }, thunder: [] } : {}),
   };
 }
 
@@ -59,6 +66,7 @@ export function advanceGuest(game, dt, onContact) {
   if (game.status !== 'playing' || guest.arena !== game.arena) { game.guest = null; return; }
   guest.elapsed += dt;
   guest.phaseTime += dt;
+  if (guest.index === 0) guest.thunder = guest.thunder.filter(bolt => game.time - bolt.time + 1e-9 < CRYSTAL_THUNDER.seconds);
   if (guest.phase === 'enter') {
     moveGuest(guest, guest.entryX, guest.entryY, 5000, dt);
     if (guest.phaseTime + 1e-9 >= GUEST_TIMING.enter) guestPhase(guest, guest.targetIds.length ? 'approach' : 'salute');
@@ -72,6 +80,7 @@ export function advanceGuest(game, dt, onContact) {
       guest.targetCursor++;
     }
     if (!target) { guestPhase(guest, 'exit'); return; }
+    if (guest.index === 0) { guest.facing = guest.castOrigin.facing; guestPhase(guest, 'attack'); return; }
     guest.facing = target.x >= guest.x ? 1 : -1;
     const start = game.arena * ARENA_WIDTH;
     const x = clamp(target.x - guest.facing * 76, start + 35, start + ARENA_WIDTH - 35);
@@ -81,15 +90,20 @@ export function advanceGuest(game, dt, onContact) {
   } else if (guest.phase === 'attack') {
     const move = GUEST_MOVES[guest.index];
     const target = game.enemies.find((enemy) => enemy.id === guest.targetIds[guest.targetCursor] && enemy.hp > 0);
-    if (target) {
+    if (target && guest.index !== 0) {
       const start = game.arena * ARENA_WIDTH;
       moveGuest(guest, clamp(target.x - guest.facing * 76, start + 35, start + ARENA_WIDTH - 35),
         clamp(target.y, BELT.top, BELT.bottom), 1600, dt);
     }
     while (guest.strike < move.contacts.length && guest.phaseTime + 1e-9 >= move.contacts[guest.strike].at) {
       const contact = move.contacts[guest.strike++];
-      if (target?.hp > 0 && (target.x - guest.x) * guest.facing >= -16 &&
-          Math.abs(target.x - guest.x) < 115 && Math.abs(target.y - guest.y) < 80) {
+      const reaches = guest.index === 0 ? target && crystalTargetInRange(guest.castOrigin, target) :
+        target?.hp > 0 && (target.x - guest.x) * guest.facing >= -16 &&
+        Math.abs(target.x - guest.x) < 115 && Math.abs(target.y - guest.y) < 80;
+      if (reaches) {
+        if (guest.index === 0) guest.thunder.push({ frame: contact.frame, x: target.x, y: target.y - 95,
+          fromX: guest.x, fromY: guest.y, facing: guest.facing,
+          time: game.time, seed: guest.targetCursor * 3 + guest.strike });
         onContact(target, contact, guest);
       }
     }

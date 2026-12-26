@@ -7,7 +7,7 @@ import { SFX_ASSETS, SFX_BUDGET } from '../src/sfx-data.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFile(resolve(root, path), 'utf8');
-const modules = ['signatures', 'signature-art-data', 'signature-art', 'bindings', 'config', 'performance', 'performance-ui', 'stage', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'stage-art-data', 'stage-art', 'background-art-data', 'background-art', 'leader-stories', 'leader-story-art', 'leaders', 'assists', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'checkpoints', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'frame-clock', 'fullscreen', 'main'];
+const modules = ['signatures', 'signature-art-data', 'signature-art', 'bindings', 'config', 'performance', 'performance-ui', 'stage', 'voice-profiles', 'impact', 'animation', 'sprite-data', 'villain-data', 'assist-data', 'drink-data', 'sprites', 'stage-art-data', 'stage-art', 'background-art-data', 'background-art', 'leader-stories', 'leader-story-art', 'leaders', 'assists', 'thunder', 'simulation', 'input', 'device-input', 'controls-ui', 'save', 'checkpoints', 'music-data', 'music', 'sfx-data', 'sfx', 'audio', 'renderer', 'intro', 'encores', 'frame-clock', 'fullscreen', 'main'];
 let javascript = '';
 for (const name of modules) {
   const source = await read(`src/${name}.js`);

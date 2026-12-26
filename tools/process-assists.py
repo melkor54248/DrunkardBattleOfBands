@@ -55,6 +55,15 @@ def main() -> None:
     records = []
     runtime = {}
     for guest, (source_id, version) in GUESTS.items():
+        if guest == "riffstorm":
+            current = json.loads((root / "generated-assets.json").read_text(encoding="utf-8"))
+            record = next((asset for asset in current["assets"] if asset["id"] == "ally-crystal-tears-sprites"), None)
+            if record is None:
+                raise ValueError("Prepare Crystal Tears with tools/process-crystal-tears.py before regenerating guests.")
+            data = json.loads((output_dir / "ally-crystal-tears-sprites.json").read_text(encoding="utf-8"))
+            records.append(record)
+            runtime["ally-crystal-tears"] = {"url": "./public/assets/generated/ally-crystal-tears-sprites.png", **data}
+            continue
         name = f"ally-{guest}"
         source_name = f"ally-{source_id}"
         source = args.source_dir / f"{source_name}-atlas-{version}.png"
@@ -65,22 +74,6 @@ def main() -> None:
         normalized, _ = processing.process_sheet(source)
         overrides = {}
         additional = []
-        if guest == "riffstorm":
-            base = normalized.copy()
-            repair = args.source_dir / f"{source_name}-atlas-v2.png"
-            repaired, _ = processing.process_sheet(repair)
-            for destination, source_index, sheet, filename in (
-                (7, 14, base, source.name), (8, 13, base, source.name),
-                (10, 10, repaired, repair.name), (11, 11, repaired, repair.name),
-                (15, 2, base, source.name),
-            ):
-                x, y = source_index % 4 * 320, source_index // 4 * 320
-                normalized.paste(sheet.crop((x, y, x + 320, y + 320)), (destination % 4 * 320, destination // 4 * 320))
-                overrides[str(destination)] = {"sourceFile": filename, "sourceIndex": source_index}
-            additional.append({
-                "file": repair.name, "sha256": hashlib.sha256(repair.read_bytes()).hexdigest(),
-                "provenance": json.loads(repair.with_suffix(".provenance.json").read_text(encoding="utf-8")),
-            })
         atlas, data = compact_guest(normalized)
         for retained in args.source_dir.glob(f"{source_name}-atlas-*.png"):
             processing.preserve_source(retained, source_dir / retained.name)

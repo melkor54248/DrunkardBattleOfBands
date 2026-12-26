@@ -1,5 +1,28 @@
 # Drunkard: Battle of the Bands
 
+## Crystal Tears alliance replacement
+
+Owner approved replacing Riffstorm in slot1 with Crystal Tears, keeping ability
+name Thunder Line, charges, five-second cooldown and32/32/31 damage. The selected
+reference is the foreground capped drummer (third from the left) in the supplied
+band photo. Approved final style: black cap/small goatee, strass/patched black
+vest, open white short-sleeve shirt over metal T-shirt, torn jeans, chains and
+two drumsticks. No guitar, famous-band logos or other people in the new artwork.
+
+Enter near the summoning player and cast from a fixed position; do not chase
+opponents. Capture the original720-forward/75-depth/-16-behind eligible roster
+and call origin, then recheck that lane at every authored contact. Three strikes
+per living eligible target; no added targets after a wave change. Retain existing
+0.22/0.36/0.49 attack contacts and0.64-second attack duration. A two-stick final
+bolt is presentation only, never a second damage award. Teammates take no damage.
+No empty-call refund or new charge/score bonus.
+
+Contact-linked lightning should look electrical without full-screen flashes,
+random flicker, hit-stop or hidden collision changes. Reduced Motion uses static
+straight beams; the other four allies retain their original behavior. Existing
+saved charge arrays and controls keep slot1; guest IDs are transient, not saves.
+Art/runtime/QA execute directly; owner playtest is next, no automatic publication.
+
 ## Signature animation identity / issue16
 
 Owner approved the four animation concepts and the repaired Orestis pilot,
@@ -345,8 +368,8 @@ by `src/sprites.js`; `src/config.js` still owns all mechanical tuning.
 
 ### Ally abilities
 
-- Riffstorm / Thunder Line / Thunder Roadie: forward 720-unit lane, 75-unit depth;
-  up to 95 damage per target through a 32/32/31 punch, kick and guitar slam.
+- Crystal Tears / Thunder Line / drummer: forward720-unit call lane,75-unit depth;
+  up to95damage per target through three32/32/31 ranged drumstick thunder contacts.
 - Iron Bastion / Iron Guard / Iron Warden: immediate five-second invulnerability;
   a 30-damage uppercut for targets within 280 horizontal / 150 depth units.
 - Steel Revenants / Steel Shock / Steel Rider: nearby targets within 370 horizontal /
@@ -367,11 +390,12 @@ exit and spends its charge. Guests are invulnerable scripted support, not new
 enemy AI targets or controllable party members. They never obstruct movement.
 
 Assists are intentionally strong but finite. Encounter changes do not refill them;
-interior doors restore one spent charge and venue exits restore all. Alliance labels are fictional heavy-metal-inspired
-names, not famous bands; fighters are not specific celebrity likenesses.
+interior doors restore one spent charge and venue exits restore all. Crystal Tears
+uses the owner's explicitly approved band/character reference; the other four
+alliance labels remain fictional heavy-metal-inspired names.
 This intentionally changes the old instant-damage summons: stun and damage now
 wait for visible contact, while shield/Overdrive remain immediate. Score/Hype
-follow actual hits; Riffstorm and Redline Riot can generate separate combo hits.
+follow actual hits; Crystal Tears and Redline Riot can generate separate combo hits.
 
 ## Input and UI flow
 

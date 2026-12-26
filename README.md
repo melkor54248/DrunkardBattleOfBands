@@ -12,6 +12,29 @@ Created by **Stratos Kourtzanidis & Drunkard**. The in-game credits highlight th
 creators and four band members, with compact artwork/audio acknowledgements.
 Full technical and generation provenance remains in the source documentation.
 
+## Crystal Tears / Thunder Line / v1.24.0
+
+The first alliance slot is now **CRYSTAL TEARS**: the owner-approved drummer
+in a black cap, decorated/strass metal vest, open white short-sleeve shirt over
+a black/red metal T-shirt, torn jeans and chains, carrying two drumsticks.
+
+**THUNDER LINE** casts three ranged thunder strikes instead of the former
+Riffstorm punch/kick/guitar combo. The drummer enters near you and stays planted
+while casting at the original call-time targets. Damage remains32/32/31 per
+target, with the same contact schedule,720-unit forward targeting/75-depth lane,
+one charge and five-second cooldown. Moving outside that original call lane
+can make a target miss; new-wave enemies are never added to the captured roster.
+The final double-stick visual still resolves only one31-damage contact.
+
+Lightning starts at the actual drumstick tips and fades as small jagged/forked
+bolts. Reduced Motion keeps static straight-line strike feedback. Keyboard1,
+controller alliance selection/call and touch slot1 remain unchanged, as do all
+four other allies and saved charge-array slots.
+
+Photo references were used only with explicit approval, cropped to this drummer
+and kept private; original photos and their CDN URLs are not committed. The
+approved generated character/atlas has provenance and a lossless offline variant.
+
 ## Dedicated signature animations / v1.23.0 / issue16
 
 Each hero now has a different full-body/instrument signature sequence, not a
@@ -886,7 +909,7 @@ the gate. Defeat the Velvet King and the remaining fighters to win.
 
 | Key | Ally | Assist |
 |---|---|---|
-| 1 | Riffstorm | Thunder Roadie runs in with a 32/32/31 punch, kick and guitar-slam combo down your forward lane |
+| 1 | Crystal Tears | Drummer casts 32/32/31 ranged thunder from his sticks into the captured forward lane |
 | 2 | Iron Bastion | Iron Warden uppercuts nearby targets for 30 damage; immediate five-second invulnerability |
 | 3 | Steel Revenants | Steel Rider enters and slams nearby targets for 20 damage and three-second stun |
 | 4 | Redline Riot | Overdrive delivers a 12/12 dash combo; immediate six-second movement/attack-recovery boost |
@@ -908,7 +931,7 @@ recordings, lyrics, or signature characters from those bands are included.
 Review the [original guest lineup](public/assets/generated/concepts/backstage-guests-lineup.png).
 The approved balanced fal.ai batch used twelve successful image requests
 (five concepts, five sheets, two repairs), approximately **$0.96**, below the
-$1.50 cap. Riffstorm's recorded pose composites preserve the carried guitar
+$1.50 cap. Legacy Riffstorm (now replaced by Crystal Tears) used recorded pose composites to preserve the carried guitar
 while combining generated punch/kick and repaired instrument-slam cells.
 
 Each guest has sixteen real-alpha 256px cells, drawn at 1.25 scale. The five

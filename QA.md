@@ -1,5 +1,54 @@
 # Drunkard QA and release record
 
+## Version1.24.0 / Crystal Tears ally replacement
+
+Owner confirmed first-slot name Crystal Tears / ability Thunder Line and a real
+ranged replacement, preserving32/32/31 damage, targeting, charges and cooldown.
+Owner explicitly approved character-only photo crops from both references and
+a separate$0.80 image cap. Final approved concept: decorated/strass black metal
+vest, open white short-sleeve shirt over metal T-shirt, torn jeans/chains, black
+cap/small goatee and two sticks. Art/runtime/QA execute directly.
+Release authorized2026-12-26: owner explicitly requested commit, push and
+deployment. Release-manager/QA execute directly for this scoped web release.
+Release gates: fresh334-test pass, offline build below64MiB, exact-commit Pages
+success, normalized live artifact parity and hosted Crystal Tears smoke test.
+Console certification is not applicable to this browser-only release.
+
+Rollback: forward-revert this release commit and redeploy through the existing
+Pages workflow; v1.23.0 /dcef08d is the baseline. Preserve user checkpoints,
+history and controls; no save schema changes are introduced.
+
+Five requests reserve$0.40 of$0.80: three concept attempts plus two atlas attempts.
+The first two outfit concepts are rejected; final heavy-metal concept approved.
+The atlas repair restores visible carried sticks in locomotion/salute poses.
+No invoice total claimed. Private photo crops/URLs remain session-only; original
+attachments are unchanged. Public provenance has reference URLs redacted.
+
+Validation:
+- Seven new tests cover identity/slot/charge/five-second cooldown and exact
+  contact data, forward/depth/behind limits in both directions, stationary
+  ranged casts beyond the old115-unit melee range, actual32/32/31 damage/score,
+  moving-out-of-lane misses, fixed rosters, teammate safety/defeat, deterministic
+  tip-linked paths, snapshot origins/expiry/Reduced Motion and visible art tips.
+- All334 Node tests pass; shared Python guest art tests2/2 pass. Original four
+  guests retain their behavior, alpha, provenance and pivots.
+- New bank4MiB decoded replaces an existing4MiB slot; ready/overlap art caps
+  remain unchanged. PNG474,945bytes / lossless WebP331,580bytes. Offline build
+  is66,484,055bytes, with624,809bytes of headroom under the original64MiB cap,
+  without background/hero art degradation. Final build/whitespace checks pass.
+- Native source keyboard1 goes through real selective-art loading, consumes
+  only slot1, and casts at distance450 with the guest planted100 behind the
+  call origin. All three contacts use frames7/8/11 and produce95 total damage/
+  score; actual jagged/forked bolts start at the visible sticks. The guest exits.
+- Browser touch and Player2 keyboard calls also produce95 damage with the
+  correct owner. Embedded HTTP reproduces all three contacts,95 score and
+  charges[false,true,true,true,true] using the new lossless bank.
+- Actual unmodified file:// build starts New Tour, preserves checkpoint bytes
+  across reload/Continue, and native keyboard1 shows Crystal Tears ON STAGE.
+
+Final owner playtest/physical-controller/mobile hardware acceptance remain
+manual; this scoped release does not claim physical-hardware certification.
+
 ## Version1.23.0 / issue16 dedicated signature animations
 
 Owner approved four concepts, a separate$1.60 generation cap, lossless artwork

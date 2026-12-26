@@ -338,7 +338,7 @@ test('all four genre factions have explicit visual identities and spawn with the
   assert.equal(ASSISTS.length, 5);
 });
 
-test('Riffstorm assist is a long directional lane attack with one charge', () => {
+test('Crystal Tears assist is a long directional lane attack with one charge', () => {
   const game = isolated(), enemy = game.enemies[0];
   enemy.x = game.player.x + 450;
   assert.equal(summonAssist(game, 0), true);
